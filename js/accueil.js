@@ -5,7 +5,7 @@ import { CHAPTERS, scene, fairy } from '../compte-de-fees/js/decor.js';
 import './installer.js';
 import { DECOR } from './decor.js';
 const $ = id => document.getElementById(id);
-const level = key => { try { return Math.max(1, Math.floor(JSON.parse(localStorage.getItem(key))?.level) || 1); } catch { return 1; } };
+const level = key => { try { const d = JSON.parse(localStorage.getItem(key)); return Math.max(1, Math.floor(d?.last === 'free' ? 1 : d?.level) || 1); } catch { return 1; } };
 function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre au ${word} ${l}` : 'Jouer'; } }
 function troupeau() { let p; try { p = JSON.parse(localStorage.getItem('drole-de-mouton.v1'))?.partie; } catch { } $('mouton').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
 function course() { let b; try { b = Math.floor(JSON.parse(localStorage.getItem('cours-filou.v1'))?.best); } catch { } $('filou').querySelector('[data-go]').textContent = b > 0 ? `Battre ${b.toLocaleString('fr-FR')} points` : 'Jouer'; }

@@ -65,5 +65,5 @@ export function deal(board, heat, rnd = Math.random) {
   }
   let last = 0; return best.map(s => { let c; do c = 1 + Math.floor(rnd() * COLORS); while (c === last); last = c; return { s, c, g: -1 }; });
 }
-export const linePoints = (n, streak) => 10 * n * (n + 1) / 2 * Math.min(streak, 10);
+export const linePoints = (n, streak) => 10 * n * (n + 1) / 2 * streak;
 export const CLEAN = 300, GRACE = 3;                    // mur nu ; poses sans casse avant de perdre la série

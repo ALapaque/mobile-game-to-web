@@ -16,10 +16,10 @@ export const stuck = g => { const r = toRows(g.board); return g.tray.every(p => 
 export const cellsOf = (p, x, y) => SHAPES[p.s].cells.map(([a, b]) => (y + b) * N + x + a);
 // Pose la pièce et renvoie ce qui s'est passé, pour l'affichage
 export function place(g, i, x, y) {
-  const p = g.tray[i], put = cellsOf(p, x, y), out = { put, hit: [], gold: 0, lines: 0, points: 0, clean: false, dealt: false, won: false, lost: false };
+  const p = g.tray[i], put = cellsOf(p, x, y), out = { put, hit: [], gold: 0, color: p.c, rows: [], cols: [], lines: 0, points: 0, clean: false, dealt: false, won: false, lost: false };
   put.forEach((c, k) => { g.board[c] = p.g === k ? GOLD : p.c; }); g.tray[i] = null; g.score += put.length;
   const f = full(g.board), hit = new Set(); f.rows.forEach(r => { for (let k = 0; k < N; k++) hit.add(r * N + k); }); f.cols.forEach(c => { for (let k = 0; k < N; k++) hit.add(k * N + c); });
-  out.lines = f.rows.length + f.cols.length; for (const c of hit) { if (g.board[c] === GOLD) out.gold++; out.hit.push([c, g.board[c]]); g.board[c] = 0; }
+  out.rows = f.rows; out.cols = f.cols; out.lines = f.rows.length + f.cols.length; for (const c of hit) { if (g.board[c] === GOLD) out.gold++; out.hit.push([c, g.board[c]]); g.board[c] = 0; }
   if (out.lines) { g.streak++; g.miss = 0; out.points = linePoints(out.lines, g.streak); out.clean = !g.board.some(Boolean); if (out.clean) out.points += CLEAN; g.score += out.points; }
   else if (++g.miss >= GRACE) { g.miss = 0; g.streak = 0; }
   if (g.goal) { g.goal = Math.max(0, g.goal - out.gold); out.won = !g.goal; }
