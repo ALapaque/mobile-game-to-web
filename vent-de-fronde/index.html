@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Vent de Fronde</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un jeu de lance-pierre : catapulte les fromages en révolte et fais tomber les murailles des rats, sur 60 niveaux.">
+<meta name="theme-color" content="#69a9d8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/rozha.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="jeu" tabindex="0" role="application" aria-label="Terrain. Flèches : viser. Entrée : tirer. Espace : pouvoir du fromage."></canvas>
+  <header>
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+    <button id="titre" aria-haspopup="dialog"><h1 id="level">Niveau 1</h1><span id="chapitre"></span></button>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <p id="say" role="status"></p>
+  <div id="outils"><button id="aide" hidden>Montre-moi un tir</button><button id="refaire" class="round" aria-label="Recommencer le niveau"><svg viewBox="0 0 24 24"><path d="M5 12a7.500 7.500 0 1 0 2.600-5.700L4.500 9M4.500 4v5h5"/></svg></button></div>
+  <div id="fin" hidden><div id="etoiles" role="img"></div><p id="mot"></p><div class="rang"><button id="encore" class="grand clair">Rejouer</button><button id="next" class="grand">Niveau suivant</button></div></div>
+</div>
+<dialog id="carte" aria-labelledby="carte-titre"><h2 id="carte-titre">Niveaux</h2><div id="liste"></div><button class="grand ferme">Fermer</button></dialog>
+<dialog id="settings" aria-labelledby="reglages-titre">
+  <h2 id="reglages-titre">Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <label>Musique <input type="checkbox" id="set-music"></label>
+  <p>Pose le doigt n’importe où, tire en arrière, vise avec les pointillés et lâche. Fais tomber les murailles pour déloger tous les rats.</p>
+  <p>Touche l’écran pendant le vol pour lancer le pouvoir du fromage. Moins tu en utilises, plus tu gagnes d’étoiles.</p>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button class="grand ferme">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

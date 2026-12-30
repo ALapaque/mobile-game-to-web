@@ -29,6 +29,10 @@ const out = await p.evaluate(async root => {
   const balle = () => new T.Mesh(new T.SphereGeometry(1, 40, 28), new T.MeshLambertMaterial({ map: foot.ballSkin('cuir') }));
   const bahut = await import(root + 'tohu-bahut/js/objets.js');
   const fete = (await import(root + 'bouquet-final/js/decor.js')).ART;
+  const fronde = await import(root + 'vent-de-fronde/js/decor.js'), rebelles = await import(root + 'vent-de-fronde/js/dessins.js');
+  const rebelle = () => { const c = cv(620, 620), g = c.getContext('2d'); g.translate(310, 310); g.rotate(-.16); g.scale(4, 4); g.translate(-50, -50); rebelles.perso(g, 'camembert', 'vole'); return trim(c); };
+  // Une tour de rats, bâtie avec les pièces du jeu
+  const tour = () => { const c = cv(520, 900), g = c.getContext('2d'), at = (x, y, f) => { g.save(); g.translate(x, y); f(); g.restore(); }, B = (m, x, y, w, h, f) => at(x, y, () => rebelles.brique(g, m, w, h, f)), R = (k, x, y) => at(x, y, () => { g.scale(1.25, 1.25); rebelles.perso(g, k, 'peur'); }); g.translate(60, 60); R('garde', 38, 598); R('rat', 208, 598); for (const x of [0, 170, 350]) B('pierre', x, 570, 34, 160); B('bois', -14, 540, 412, 32); R('rat', 125, 408); for (const x of [40, 310]) B('bois', x, 380, 34, 160); B('bois', 24, 350, 336, 32); B('bois', 14, 230, 356, 120, 'toit'); return trim(c); };
   const VARS = '--mur:#fff6e4;--mur2:#ecd9b8;--toit:#e8443f;--toit2:#bf2f3b;--feuille:#6fbf3a;--feuille2:#3f8f3c;--bois:#7a4a2f;--paille:#ffcf3a;--paille2:#d99a1e;--lampe:#5b4a78';
   const flat = a => Array.isArray(a) ? a[0] : a, sirop = (k, c, l, d) => svg(sirops.ART[k](), `.c{fill:${c}}.l{fill:${l}}.d{fill:${d}}.tc{stroke:${c}}.tl{stroke:${l}}.td{stroke:${d}}`);
   const mouton = k => svg(`<svg viewBox="${pre.ART[k][0]}" style="${VARS}">${pre.ART[k][1]}</svg>`), flore = k => svg(`<svg viewBox="0 0 100 100">${carpe.FLORE[k][0]}</svg>`);
@@ -50,6 +54,7 @@ const out = await p.evaluate(async root => {
     bouillon: ['betterave', 'mais', 'citrouille', 'champignon'].map(convive),
     panier: await Promise.all([svg(panier.ART.velo(panier.FLOORS[0].c)), svg(panier.ART.etage({ ...panier.FLOORS[1].c, b: '#143785', a: '#ff86ae', l: '#fff4d9' })), svg(panier.pigeon()), svg(panier.ART.montgolfiere({ ...panier.FLOORS[0].c, a: '#ffd23c' }))]),
     bazar: await Promise.all([svg(rangement.assis()), svg(rangeables.objet('ours', 0)), svg(rangement.ART.lampe()), svg(rangement.ART.avion())]),
+    fronde: [tour(), ...[['moulin'], ['ballon'], ['ferme']].map(a => trim(fronde.peindre(a, 420, null, rebelles.INK))), rebelle()],
     broc: await Promise.all([svg(stand.broc()), svg(brocante.svg(stand.GENS.souris(), 100, 104)), ...['jukebox', 'theiere', 'lustre'].map(k => svg(brocante.svg(brocante.ART[k]()))), svg(stand.bric(), '.pliee{display:none}')]),
     famille: await Promise.all([...[0, 1, 3, 7, 5].map(i => svg(reunion.convive(reunion.CHAPTERS[0].set[i][0]).replace('0 0 120 162', '0 -8 120 170'), '.bras{display:none}')), svg(reunion.LIEU.lampions())]),
     nuage: await Promise.all(['fauteuil', 'lampadaire', 'gramophone', 'cerfvolant'].map(k => svg(nuage.ART[k]()))),
