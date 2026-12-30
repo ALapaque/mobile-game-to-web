@@ -10,21 +10,38 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 canvas{position:absolute;inset:0;width:100%;height:100%;outline:none}
 #jeu{touch-action:none}
 .title #hud{visibility:hidden}
+/* Décor : seules des transformations bougent, pour rester fluide */
+.title #decor{display:none}
+#decor{position:absolute;top:0;isolation:isolate;overflow:hidden;transition:background-color .7s}
+#decor::before{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0000,var(--lueur));opacity:.6}
+.fond{position:absolute;left:0;bottom:0;width:100%;height:min(42%,110px)}
+.fig{position:absolute;bottom:-3px;transform:translate(-50%,115%) scale(.8,1.150);transform-origin:50% 100%;visibility:hidden;transition:transform .35s ease-in,visibility 0s .35s;will-change:transform}
+.fig.ciel{bottom:auto;transform:translate(-50%,0) scale(0) rotate(-40deg);transform-origin:50% 50%}
+.fig.up{transform:translate(-50%);visibility:visible;transition:transform .7s cubic-bezier(.25,1.900,.45,1),visibility 0s}
+.vie,.fig svg{display:block;height:100%}.vie{position:relative;transform-origin:50% 100%}
+.tourne{position:absolute;top:0;left:50%;aspect-ratio:1;margin-left:-50%;width:100%;animation:tourne 14s linear infinite}
+@keyframes tourne{to{transform:rotate(1turn)}}
+.brise{animation:brise 2.800s ease-in-out infinite alternate}@keyframes brise{from{transform:rotate(-1.800deg)}to{transform:rotate(1.800deg)}}
+.tangue{transform-origin:50% 50%;animation:tangue 3.500s ease-in-out infinite alternate}@keyframes tangue{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.flotte{animation:flotte 2.600s ease-in-out infinite alternate}@keyframes flotte{from{transform:translate(-5%,5%)}to{transform:translate(5%,-5%)}}
+.houle{animation:houle 2.200s ease-in-out infinite alternate}@keyframes houle{from{transform:translateY(5%) rotate(-3deg)}to{transform:translateY(0) rotate(3deg)}}
+.route{animation:route 9s ease-in-out infinite alternate}@keyframes route{0%,12%{transform:translateX(-45%)}88%,100%{transform:translateX(45%)}}
+.saut{animation:saut 3.200s infinite}@keyframes saut{0%,40%,100%{transform:translateY(125%) rotate(-24deg);animation-timing-function:ease-out}68%{transform:none;animation-timing-function:ease-in}96%{transform:translateY(125%) rotate(38deg)}}
+.eclat{transform-origin:50% 50%;animation:eclat 2.200s ease-out infinite}@keyframes eclat{0%{transform:scale(.2);opacity:0}25%{opacity:1}55%{transform:scale(1);opacity:1}90%,100%{transform:scale(1.080) translateY(6%);opacity:0}}
 #app:not(.title) #title{display:none}
 .round{width:48px;height:48px;border-radius:14px;background:var(--step);color:var(--cream);display:grid;place-items:center;padding:0;flex:none}
 .round svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
 
 #hud{position:absolute;inset:0 0 auto;max-width:584px;margin:auto;display:flex;justify-content:space-between;align-items:flex-start;padding:max(10px,env(safe-area-inset-top)) 12px 0;pointer-events:none;min-height:calc(max(10px,env(safe-area-inset-top)) + 100px)}
-#hud button{pointer-events:auto}
+#hud button{pointer-events:auto;background:var(--deep)}
 #mid{text-align:center;padding-top:1px}
 #main{font-size:50px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;gap:10px}
 #main img{width:42px;height:42px}
 #main.hit{animation:hit .3s}
 @keyframes hit{40%{transform:scale(1.180)}}
-#sub{color:var(--soft);font-size:17px;margin-top:3px}
-#streak{position:absolute;bottom:0;left:50%;display:flex;align-items:center;gap:9px;transform:translate(-50%,2px);font-size:18px;font-weight:800;line-height:1;color:var(--gold);white-space:nowrap}
-#streak i{width:9px;height:9px;border-radius:2px;background:var(--gold);transition:background .2s}#streak i.off{background:var(--step)}
-#mid{padding-bottom:28px}
+#sub{color:var(--cream);font-size:17px;margin-top:3px}
+#sub.serie{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;color:var(--gold);white-space:nowrap}
+#sub i{width:9px;height:9px;border-radius:2px;background:var(--gold);transition:background .2s}#sub i.off{background:#0000;box-shadow:inset 0 0 0 1.500px var(--gold)}
 
 /* Écran titre : le mur en haut, le socle peint en bas */
 #title{position:absolute;inset:auto 0 0;min-height:44%;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:26px 20px max(24px,calc(env(safe-area-inset-bottom) + 10px));background:var(--wall);box-shadow:0 -10px 0 var(--cream),0 -16px 0 #0a333166}
@@ -52,6 +69,6 @@ dialog input{appearance:none;-webkit-appearance:none;flex:none;width:58px;height
 dialog input::after{content:"";position:absolute;inset:4px auto 4px 4px;width:26px;border-radius:7px;background:#fff;transition:transform .15s}
 dialog input:checked{background:var(--step)}dialog input:checked::after{transform:translateX(24px)}
 dialog :focus-visible{outline-color:var(--step)}
-@media (max-height:640px){#hud{min-height:calc(max(8px,env(safe-area-inset-top)) + 84px)}#main{font-size:38px}#sub{font-size:15px}#mid{padding-bottom:24px}}
-@media (min-aspect-ratio:115/100){#hud{max-width:none;flex-direction:column;align-items:flex-start;right:auto;width:180px;gap:12px;padding-left:max(14px,env(safe-area-inset-left))}#mid{text-align:left}#main{justify-content:flex-start;font-size:38px}#streak{position:static;transform:none}#title{inset:0 auto 0 0;width:min(420px,52%);box-shadow:10px 0 0 var(--cream)}h1{font-size:min(60px,16vh)}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+@media (max-height:640px){#hud{min-height:calc(max(8px,env(safe-area-inset-top)) + 84px)}#main{font-size:38px}#sub{font-size:15px}}
+@media (min-aspect-ratio:115/100){#hud{max-width:none;flex-direction:column;align-items:flex-start;right:auto;width:180px;gap:12px;padding-left:max(14px,env(safe-area-inset-left))}#mid{text-align:left}#main{justify-content:flex-start;font-size:38px}#sub.serie{justify-content:flex-start}#title{inset:0 auto 0 0;width:min(420px,52%);box-shadow:10px 0 0 var(--cream)}h1{font-size:min(60px,16vh)}}
+@media (prefers-reduced-motion:reduce){.vie,.tourne{animation:none!important}*{animation-duration:.01s!important;transition:none!important}}

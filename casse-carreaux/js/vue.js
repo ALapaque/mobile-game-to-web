@@ -1,5 +1,6 @@
 // Affichage : un fond fixe (mur de mortier) et un calque animé, redessiné seulement quand quelque chose bouge.
 import { N, SHAPES } from './regles.js';
+import { size as decorSize } from './decor.js';
 import { bake, mortar, wallColor } from './carreaux.js';
 const $ = id => document.getElementById(id), back = $('fond'), front = $('jeu'), B = back.getContext('2d'), F = front.getContext('2d');
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
@@ -16,10 +17,13 @@ export function layout() {
   const wide = L.W > L.H * 1.15; let size;
   if (wide) {
     size = Math.min(L.H - 28, L.W - 380); L.x = Math.round((L.W - size) / 2); L.y = Math.round((L.H - size) / 2); const w = Math.min(190, (L.W - size) / 2 - 16), h = size / 3;
+    decorSize({ w: L.x - 18, h: L.H, top: hud.bottom - 20, u: Math.min((L.H - hud.bottom) * .75, L.x * .62) });
     L.slots = [0, 1, 2].map(i => ({ x: L.x + size + 14, y: L.y + i * h, w, h }));
   } else {
-    const top = hud.bottom + 6, room = L.H - safe - top; size = Math.min(L.W - 20, 560, room / 1.42); const h = Math.min(size * .44, room - size - 20), gap = Math.max(0, room - size - h) / 3;
-    L.x = Math.round((L.W - size) / 2); L.y = Math.round(top + gap); L.slots = [0, 1, 2].map(i => ({ x: L.x + i * size / 3, y: L.y + size + gap + 8, w: size / 3, h }));
+    // le décor prend toute la hauteur libre au-dessus du mur
+    const top = $('sub').getBoundingClientRect().bottom + 12, room = L.H - safe - top; size = Math.min(L.W - 20, 560, (room - 98) / 1.33); const h = size * .33, free = Math.max(0, room - size - h - 18), gap = Math.min(16, free * .1);
+    L.x = Math.round((L.W - size) / 2); L.y = Math.round(L.H - safe - h - size - 18 - gap * 2); L.slots = [0, 1, 2].map(i => ({ x: L.x + i * size / 3, y: L.y + size + 14 + gap, w: size / 3, h }));
+    const band = L.y - 8 - top; decorSize({ w: L.W, h: L.y - 7, top: top - 8, u: Math.min(band + 14, L.W * .42, 230) });
   }
   L.cell = Math.floor(size / N * 2) / 2; const s = L.slots[0]; L.small = Math.min(L.cell * .62, (s.w - 10) / 5, (s.h - 8) / 5);
   const d = Math.min(3, devicePixelRatio || 1); dpr = d; for (const c of [back, front]) { c.width = Math.round(L.W * d); c.height = Math.round(L.H * d); }
@@ -33,7 +37,8 @@ function paintBack() {
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { mortar(B, x * s, y * s, s); wall.push({ x, y, c: wallColor(x, y), off: 0 }); }
     return;
   }
-  const s = L.cell * N, p = 8, r = 12; B.fillStyle = '#062d2b'; B.beginPath(); B.roundRect?.(L.x - p, L.y - p + 5, s + p * 2, s + p * 2, r); B.fill();
+  const s = L.cell * N, p = 8, r = 12; if (L.W <= L.H * 1.15) { B.fillStyle = '#0f514e'; B.fillRect(0, L.y - p, L.W, L.H); B.fillStyle = '#062d2b'; B.fillRect(0, L.y - p + 11, L.W, 5); B.fillStyle = '#e6d8bf'; B.fillRect(0, L.y - p, L.W, 11); }
+  B.fillStyle = '#062d2b'; B.beginPath(); B.roundRect?.(L.x - p, L.y - p + 5, s + p * 2, s + p * 2, r); B.fill();
   B.fillStyle = '#e6d8bf'; B.beginPath(); if (B.roundRect) B.roundRect(L.x - p, L.y - p, s + p * 2, s + p * 2, r); else B.rect(L.x - p, L.y - p, s + p * 2, s + p * 2); B.fill();
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) mortar(B, L.x + x * L.cell, L.y + y * L.cell, L.cell);
 }
@@ -57,6 +62,12 @@ function puff(x, y, n) { if (calm.matches) return; for (let k = 0; k < n; k++) d
 // Partie perdue : le mur se bouche de bas en haut
 export function fill() { const t = now(); greys = []; board.forEach((v, i) => { if (!v) greys.push({ i, c: 1 + Math.floor(Math.random() * 7), at: t + 350 + (N - 1 - Math.floor(i / N)) * 75 + i % N * 14 }); }); tick(); }
 export function burstAll(after = 0) { const t = now(); board.forEach((v, i) => { if (v) { shatter(i, v, t + after + (i % N + Math.floor(i / N)) * 45); board[i] = 0; } }); drops.clear(); tick(); }
+// Quelques éclats s'envolent vers la figurine qui va surgir
+export function gather(hit, to, after, done) {
+  if (calm.matches) return done(); const t = now(), n = Math.min(9, hit.length);
+  for (let k = 0; k < n; k++) { const [c, v] = hit[Math.floor(k * hit.length / n)], cut = art.shards[v][k % 2]; flying.push({ x: L.x + (c % N + .5) * L.cell, y: L.y + (Math.floor(c / N) + .5) * L.cell, at: t + after + k * 28, p: cut[k % cut.length], to: { x: to.x, y: to.y, hit: k === n - 1 ? () => { puff(to.x, to.y, 7); done(); } : null } }); }
+  tick();
+}
 export const busy = () => dying.length > 0;
 export const moveTray = (i, g) => { tray[i] = g; tick(); };
 
@@ -80,7 +91,7 @@ function frame(t) {
   // éclats, poussière, or, textes
   let n = 0; for (const b of bits) { b.vy += 1500 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt; if (b.y > L.H + 60) continue; bits[n++] = b; const w = b.p.w * b.s, h = b.p.h * b.s; F.save(); F.translate(b.x, b.y); F.rotate(b.r); F.drawImage(b.p.img, -w / 2, -h / 2, w, h); F.restore(); } bits.length = n;
   F.fillStyle = '#f3e8d2'; n = 0; for (const d of dust) { const k = (t - d.at) / d.long; if (k >= 1) continue; dust[n++] = d; d.x += d.vx * dt; d.y += d.vy * dt; F.globalAlpha = .55 * (1 - k); F.beginPath(); F.arc(d.x, d.y, d.r * (1 + k * 2), 0, 7); F.fill(); } dust.length = n; F.globalAlpha = 1;
-  n = 0; for (const f of flying) { const k = (t - f.at) / 620; if (k >= 1) { f.to?.hit?.(); continue; } flying[n++] = f; if (k < 0) continue; const e = k * k * (3 - 2 * k), x = f.x + (f.to.x - f.x) * e, y = f.y + (f.to.y - f.y) * e - Math.sin(k * Math.PI) * 60, s = L.cell * (1.15 - .55 * e); F.save(); F.translate(x, y); F.rotate(k * 6.28); F.drawImage(art.tile[8], -s / 2, -s / 2, s, s); F.restore(); } flying.length = n;
+  n = 0; for (const f of flying) { const k = (t - f.at) / 620; if (k >= 1) { f.to?.hit?.(); continue; } flying[n++] = f; if (k < 0) continue; const e = k * k * (3 - 2 * k), x = f.x + (f.to.x - f.x) * e, y = f.y + (f.to.y - f.y) * e - Math.sin(k * Math.PI) * 60, s = L.cell * (1.15 - .55 * e); F.save(); F.translate(x, y); F.rotate(k * (f.p ? 11 : 6.28)); if (f.p) F.drawImage(f.p.img, -f.p.w * s / 2, -f.p.h * s / 2, f.p.w * s, f.p.h * s); else F.drawImage(art.tile[8], -s / 2, -s / 2, s, s); F.restore(); } flying.length = n;
   F.textAlign = 'center'; F.textBaseline = 'middle'; F.lineJoin = 'round'; n = 0;
   for (const w of words) { const k = (t - w.at) / w.long; if (k >= 1) continue; words[n++] = w; if (k < 0) continue; const s = calm.matches ? 1 : pop(clamp(k * 5, 0, 1)); F.save(); F.globalAlpha = k > .7 ? (1 - k) / .3 : 1; F.translate(w.x, w.y - k * 26); F.scale(s, s); F.font = FONT(w.size); F.lineWidth = w.size * .22; F.strokeStyle = '#0b3b39'; F.strokeText(w.text, 0, 0); F.fillStyle = w.color; F.fillText(w.text, 0, 0); F.restore(); } words.length = n;
   if (scene === 'game' && drag.on) { const p = tray[drag.i], s = L.small + (L.cell - L.small) * drag.k; if (drag.k < 1) { drag.k = Math.min(1, drag.k + dt * 9); live = true; } if (p) { F.fillStyle = '#04201f4d'; F.beginPath(); for (const [a, b] of SHAPES[p.s].cells) F.rect(drag.x + a * s + 3, drag.y + b * s + s * .22, s, s); F.fill(); piece(p, drag.x, drag.y, s); } }

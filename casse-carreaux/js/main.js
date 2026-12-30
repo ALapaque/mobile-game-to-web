@@ -2,6 +2,7 @@ import { N, SHAPES, full, fitsAnywhere, toRows } from './regles.js';
 import { create, canPlace, cellsOf, place, stuck } from './partie.js';
 import { save, persist, wipe } from './save.js';
 import * as V from './vue.js';
+import * as D from './decor.js';
 import { play, note, wake, sleep, enable, load } from './audio.js';
 import { bake } from './carreaux.js';
 const $ = id => document.getElementById(id), L = V.L, drag = V.drag, fr = n => n.toLocaleString('fr-FR');
@@ -11,21 +12,31 @@ const goldImg = bake(96).tile[8].toDataURL();
 
 /* ---------- écrans ---------- */
 function title() {
-  timers.forEach(clearTimeout); timers = []; cancel(); g = null; over = false; $('app').className = 'title'; $('end').hidden = $('tip').hidden = true; $('streak').hidden = true;
+  timers.forEach(clearTimeout); timers = []; cancel(); g = null; over = false; $('app').className = 'title'; $('end').hidden = $('tip').hidden = true;
   $('go-free').lastChild.textContent = save.free ? `En cours : ${fr(save.free.score)}` : save.best ? `Record ${fr(save.best)}` : 'Bats ton record';
   $('go-site').firstChild.textContent = `Chantier ${save.level}`; $('go-site').lastChild.textContent = save.site ? 'En cours' : 'Récupère l’or';
   V.setScene('title');
 }
 function open(mode, again) {
   timers.forEach(clearTimeout); timers = []; cancel(); const old = save[mode]; g = old && !again && !stuck(old) ? old : Object.assign(create(mode === 'site' ? save.level : 0), { rec: save.best });
-  save[mode] = g; persist(); over = false; shown = g.score; goldShown = g.goal; $('app').className = 'play'; $('end').hidden = true; hud(); V.setScene('game'); V.show(g, true); dims();
+  save[mode] = g; persist(); over = false; shown = g.score; goldShown = g.goal; $('app').className = 'play'; $('end').hidden = true; hud(); g.pop ??= 0; D.setScene(sceneOf()); D.lower(); V.setScene('game'); V.show(g, true); dims(); later(() => D.raise(figures(), 90), 350);
   $('tip').hidden = save.seen; $('tip').style.top = `${L.y + L.cell * 6.6}px`; $('tip').textContent = g.start ? 'Glisse une pièce sur le mur. Casse les lignes où brille l’or.' : 'Glisse une pièce sur le mur. Une ligne pleine vole en éclats.';
   play('pose1', { after: .15 });
+}
+// Sans fin : un nouveau quartier toutes les huit casses. Chantier : le quartier se remplit avec l'or, et finit complet.
+const sceneOf = () => g.start ? g.level - 1 : Math.floor(g.pop / D.COUNT), figures = () => g.start ? g.pop : g.pop % D.COUNT;
+function grow(res) {
+  const was = figures(), game = g; if (g.start) g.pop = res.won ? D.COUNT : Math.min(D.COUNT - 1, Math.max(g.pop + 1, Math.floor(D.COUNT * (1 - g.goal / g.start)))); else g.pop++;
+  const full = !g.start && g.pop % D.COUNT === 0; if (g.start && g.pop === was) return;
+  V.gather(res.hit, D.spot(was), 230, () => {
+    if (g !== game) return; if (full || sceneOf() % D.SCENES.length === D.current()) { D.raise(full ? D.COUNT : figures(), 80); play('surgit'); }
+    if (full) { D.cheer(); play('gagne', { after: .15, vol: .6 }); later(D.lower, 2000); later(() => { D.setScene(sceneOf()); V.word(D.SCENES[D.current()].name, L.x + L.cell * 4, L.y + L.cell * .9, Math.min(44, L.cell * .85), '#ffc92e', 250, 1300); later(() => D.raise(figures(), 90), 300); }, 2450); }
+  });
 }
 const mode = () => g.start ? 'site' : 'free';
 function hud() {
   const m = $('main'); if (g.start) { m.innerHTML = `<img alt="Or restant :" src="${goldImg}"><span>${goldShown}</span>`; $('sub').textContent = `Chantier ${g.level}`; } else { m.textContent = fr(Math.round(shown)); const b = Math.max(save.best, g.score); $('sub').textContent = b ? `Record ${fr(b)}` : 'Sans fin'; }
-  const s = $('streak'), on = g.streak > 1; s.hidden = !on; if (on) s.innerHTML = `Série ×${Math.min(10, g.streak)} ${[0, 1, 2].map(k => `<i class="${k >= 3 - g.miss ? 'off' : ''}"></i>`).join('')}`;
+  const s = $('sub'), on = g.streak > 1; s.className = on ? 'serie' : ''; if (on) s.innerHTML = `Série ×${Math.min(10, g.streak)} ${[0, 1, 2].map(k => `<i class="${k >= 3 - g.miss ? 'off' : ''}"></i>`).join('')}`;
 }
 const bump = () => { const m = $('main'); m.classList.remove('hit'); void m.offsetWidth; m.classList.add('hit'); };
 function count() { if (!g || g.start) return; const d = g.score - shown; if (Math.abs(d) < 1) { shown = g.score; return hud(); } shown += Math.max(1, d * .16); hud(); requestAnimationFrame(count); }
@@ -43,13 +54,13 @@ function drop(i, x, y) {
     const big = res.clean ? 'Mur nu !' : WORDS[Math.min(5, res.lines)], mid = L.x + L.cell * 4, y0 = Math.max(L.y + L.cell, Math.min(at.y, L.y + L.cell * 6.5));
     if (big) V.word(big, mid, y0, Math.min(60, L.cell * 1.15), '#ffc92e', 170, 1150); V.word(`+${fr(res.points)}`, big ? mid : at.x, y0 + (big ? L.cell * 1.05 : 0), Math.min(44, L.cell * .8), '#fbf1dc', 200, 950); bump();
   }
-  hud(); count(); dims(); const s = mode();
+  if (res.lines) grow(res); hud(); count(); dims(); const s = mode();
   if (!g.start && g.score > save.best) { if (g.rec && save.best <= g.rec) V.word('Nouveau record !', L.x + L.cell * 4, L.y + L.cell * .8, Math.min(40, L.cell * .75), '#ffc92e', 700, 1300); save.best = g.score; }
   if (res.won) { save.level++; save.site = null; win(); } else if (res.lost) { save[s] = null; lose(); }
   persist(); $('say').textContent = res.lines ? `${res.lines} ligne${res.lines > 1 ? 's' : ''}, ${res.points} points` : '';
 }
 function ending(head, text, go) { $('end').querySelector('h2').textContent = head; $('end-text').textContent = text; $('end-go').textContent = go; $('end').hidden = false; }
-function win() { over = true; V.setDim([false, false, false]); V.burstAll(900); play('casse1', { after: .95 }); play('casse2', { after: 1.25 }); play('gagne', { after: .8 }); later(() => ending('Chantier terminé', `Tout l’or est récupéré, avec ${fr(g.score)} points.`, `Chantier ${save.level}`), 2000); }
+function win() { over = true; V.setDim([false, false, false]); V.burstAll(900); play('casse1', { after: .95 }); play('casse2', { after: 1.25 }); play('gagne', { after: .8 }); later(D.cheer, 1250); later(() => ending('Chantier terminé', `Tout l’or est récupéré, avec ${fr(g.score)} points.`, `Chantier ${save.level}`), 2000); }
 function lose() {
   over = true; const wait = V.busy() ? 900 : 350; later(() => { V.fill(); play('perdu', { after: .4 }); }, wait);
   later(() => g.start ? ending('Plus de place', `Il restait ${g.goal} carreau${g.goal > 1 ? 'x' : ''} d’or.`, 'Réessayer') : ending(g.score > g.rec ? 'Nouveau record !' : 'Plus de place', g.score > g.rec ? `${fr(g.score)} points.` : `${fr(g.score)} points. Ton record est de ${fr(save.best)}.`, 'Rejouer'), wait + 1500);

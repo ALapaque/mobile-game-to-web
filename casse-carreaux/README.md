@@ -8,6 +8,7 @@ Puzzle de blocs sur un mur de 8 sur 8 : on pose trois pièces de carreaux, une l
 | `js/chantiers.js` | Murs de départ, calculés à partir du numéro du chantier |
 | `js/partie.js` | Une partie : poser, casser, gagner, perdre |
 | `js/vue.js`, `js/carreaux.js` | Animations et dessins des carreaux |
+| `js/decor.js` | Les trois quartiers et leurs figurines, qui surgissent à chaque ligne cassée |
 | `js/main.js` | Écrans, doigt, clavier, réglages |
 | `js/save.js`, `js/audio.js` | Progression locale, sons |
 | `tools/essai.mjs` | Fait jouer un robot pour vérifier la difficulté |

@@ -17,13 +17,13 @@
 </head>
 <body>
 <div id="app" class="title">
+  <div id="decor" aria-hidden="true"></div>
   <canvas id="fond" aria-hidden="true"></canvas>
   <canvas id="jeu" tabindex="0" role="application" aria-label="Mur de 8 cases sur 8. Touches 1, 2 et 3 pour prendre une pièce, flèches pour la déplacer, Entrée pour la poser."></canvas>
   <header id="hud">
     <button id="menu" class="round" aria-label="Retour au menu"><svg viewBox="0 0 24 24"><path d="M14.500 5L7.500 12l7 7"/></svg></button>
     <div id="mid"><p id="main"></p><p id="sub"></p></div>
     <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
-    <p id="streak" hidden></p>
   </header>
   <section id="title">
     <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>

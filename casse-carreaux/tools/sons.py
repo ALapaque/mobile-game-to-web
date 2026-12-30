@@ -28,4 +28,5 @@ for v in range(2):  # casser : un choc, puis une pluie d'éclats de plus en plus
     write(f'casse{v + 1}', mix(1.1, p))
 write('note', mix(.6, [(0, 1, load(f'{I}Glass_medium_004'))]))
 write('or', mix(1, [(0, .8, load('opengameart/bell-3')), (0, .35, load(f'{I}Glass_medium_003', 1.5))]), .7)
+write('surgit', mix(.5, [(k * .055, .5 + k * .17, load(f'interface-sounds/drop_00{k % 2 + 2}', .8 * 1.26 ** k)) for k in range(4)] + [(.16, .5, load(f'{I}Plate_light_002', 1.1))]))
 write('gagne', load('music-jingles/jingles_STEEL02')); write('perdu', load('music-jingles/jingles_STEEL01'))
