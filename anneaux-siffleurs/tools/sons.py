@@ -27,3 +27,6 @@ mix('coupe', (0, 1, load(R + 'metalClick', .3)), (.07, .8, load(I + 'impactMetal
 mix('reveil', *[(i * .08, .8, lame(m, .6)) for i, m in enumerate((67, 74, 79))])
 mix('gagne', *[(i * .1, .7, lame(m, 1.3)) for i, m in enumerate((65, 69, 72, 77, 81))], *[(.62, .45, lame(m, 1.8)) for m in (65, 72, 77, 84)], (.6, .16, souffle(.5, 4000, 9000, lambda t: arc(t) * (np.sin(t * 90) > 0))))
 mix('perdu', *[(i * .2, .8, lame(m, 1.2)) for i, m in enumerate((69, 65, 62))], (.6, .4, souffle(.6, 3500, 9000, pique)))
+def monte(d, a, b): t = np.arange(int(d * SR)) / SR; f = a * (b / a) ** (t / d); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** .8
+mix('pousse', (0, .8, monte(.24, 260, 780)), (.16, .5, lame(84, .5)), (.05, .3, souffle(.35, 2500, 8000, arc)))
+mix('eclot', (0, 1, load(O + 'ice-4', .3, 1.3)), *[(.16 + i * .09, .6, lame(m, .45)) for i, m in enumerate((84, 88, 91))])

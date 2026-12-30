@@ -6,5 +6,6 @@ Montés par `tools/sons.py`. Les enregistrements sont en CC0 1.0 (libres, sans a
 | --- | --- |
 | cran | OpenGameArt : clock_tick |
 | ouvre, coupe | Kenney, RPG Audio : metalLatch, metalClick ; Impact Sounds : impactMetal_light |
+| eclot | OpenGameArt : ice ; kalimba calculé |
 | bute, siffle | Kenney, Impact Sounds : impactWood ; souffle calculé |
-| note, reveil, file, gagne, perdu | calculés |
+| note, reveil, file, pousse, gagne, perdu | calculés |
