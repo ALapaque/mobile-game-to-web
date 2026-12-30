@@ -2,7 +2,7 @@ import { newRun, step, strike } from './sim.js';
 import { UPGRADES, WEAPONS, bossName, themeFor, ROAD } from './data.js';
 import { createView } from './view.js';
 import { save, persist, wipe } from './save.js';
-import { play, wake, sleep } from './audio.js';
+import { play, wake, sleep, music, groans } from './audio.js';
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = id => document.getElementById(id), fmt = n => Math.floor(n).toLocaleString('fr-FR');
@@ -13,7 +13,7 @@ try { view = createView($('game'), save.light ? 'légère' : 'haute'); } catch (
   $('fatal').textContent = 'Ce navigateur ne peut pas afficher la 3D (WebGL). Essaie avec une version récente de Chrome, Safari ou Firefox.';
   throw e;
 }
-const go = s => { screen = s; document.body.dataset.screen = s; };
+const go = s => { const mode = { menu: 'menu', settings: 'menu', hud: G?.phase === 'boss' ? 'boss' : 'run', paused: 'pause' }[s]; if (mode) music(mode); screen = s; document.body.dataset.screen = s; };
 const text = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
 function anim(e, frames, o) { return e.animate && !calm() ? e.animate(frames, { duration: 400, easing: 'cubic-bezier(.2,.9,.3,1.2)', ...o }) : null; }
 const flash = c => { const f = $('flash'); f.style.color = c; anim(f, [{ opacity: .95 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' }); };
@@ -42,7 +42,7 @@ $('shop').append(...UPGRADES.map(u => {
     if (l >= u.max || save.coins < c) return play('bad');
     const had = save.coins; save.coins -= c; save.up[u.id]++; persist(); buzz([12, 30, 25]);
     G = newRun(save.level, save.up); view.fx({ k: 'buy', id: u.id, w: save.up.weapon }); shop(); roll('coins', had, save.coins, 450); flyCoins($('coins'), b);
-    play('coin'); setTimeout(() => play({ squad: 'land', weapon: 'whoosh', armor: 'shield', strike: 'jet', loot: 'coin' }[u.id] || 'power'), 230); if (u.id === 'weapon') setTimeout(() => play('slot'), 950); else setTimeout(() => play('good'), 420);
+    play('cash'); setTimeout(() => play({ squad: 'land', weapon: 'whoosh', armor: 'shield', strike: 'jet', loot: 'coin' }[u.id] || 'power'), 230); if (u.id === 'weapon') setTimeout(() => play('slot'), 950); else setTimeout(() => play('good'), 420);
     b.classList.remove('bought'); void b.offsetWidth; b.classList.add('bought');
     const gain = document.createElement('em'); gain.textContent = { squad: '+1', damage: '+12 %', armor: '+5 %', strike: '+1', loot: '+10 %' }[u.id] || 'Nouveau'; b.append(gain); setTimeout(() => gain.remove(), 950);
   };
@@ -69,22 +69,22 @@ function weapon(name) { play('whoosh'); setTimeout(() => play('slot'), 880); toa
 function events() {
   for (const e of G.fx) {
     view.fx(e);
-    if (e.k === 'shot') play('shot', e.w);
-    if (e.k === 'zdie') play('zdie');
-    if (e.k === 'sdie') { play('sdie'); buzz(Math.min(60, 12 * e.n)); }
+    if (e.k === 'shot') play('shot' + e.w);
+    if (e.k === 'zdie') play(e.big ? 'bigdie' : 'zdie', e.x);
+    if (e.k === 'sdie') { play('sdie', e.x); buzz(Math.min(60, 12 * e.n)); }
     if (e.k === 'gate') {
       if (e.gun) weapon(e.text); else { play(e.good ? (e.kind === 'dmg' || e.kind === 'rate' ? 'power' : 'good') : 'bad'); toast(e.text, !e.good ? 'bad' : e.kind === 'dmg' || e.kind === 'rate' ? 'gun' : ''); flash(!e.good ? '#ff2438' : e.kind === 'add' || e.kind === 'mul' ? '#4f9dff' : '#ff9a1e'); buzz(e.good ? 20 : [40, 30, 60]); if (e.d > 0) for (let i = 0; i < Math.min(8, e.d); i++) setTimeout(() => play('land'), 380 + i * 60);  }
     }
     if (e.k === 'loot') { if (e.gun) weapon(e.text); else { play('power'); toast(e.text, e.n ? '' : 'gun'); flash('#ffc61a'); } buzz(35); }
     if (e.k === 'item') { play({ rage: 'rage', shield: 'shield', cash: 'coin' }[e.kind] || 'power'); toast(e.text, e.kind === 'rage' ? 'bad' : e.kind === 'cash' ? 'gun' : ''); flash({ rage: '#ff3d1e', shield: '#57b6ff', cash: '#ffc61a' }[e.kind] || '#fff'); buzz(25); if (e.kind === 'strike') bump('strike'); if (e.kind === 'cash') bump('run-coins'); }
     if (e.k === 'strike') { play('jet'); }
-    if (e.k === 'boom' && e.r > 1) play('boom');
-    if (e.k === 'slam' || e.k === 'crash') { play('slam'); buzz(70); }
-    if (e.k === 'splat') play('sdie');
-    if (e.k === 'guard') play('shield'); if (e.k === 'wind') play('jet');
-    if (e.k === 'boss') { play('boss'); buzz([80, 60, 80]); $('boss-bar').hidden = false; text('boss-label', bossName(G.level)); text('boss-hint', G.boss.hint); $('boss-hint').style.opacity = 1; }
-    if (e.k === 'bossdie') { play('boom'); play('won'); flash('#ffe08a'); hold(.45, .45); buzz([60, 40, 160]); }
-    if (e.k === 'lost') { play('lost'); buzz(200); }
+    if (e.k === 'boom' && e.r > 1) play('boom', e.x);
+    if (e.k === 'slam' || e.k === 'crash') { play(e.k === 'crash' && e.style === 'ice' ? 'ice' : e.k, e.x); buzz(70); }
+    if (e.k === 'splat') play({ ice: 'ice', fire: 'boom', candy: 'boom' }[e.style] || 'splat', e.x);
+    if ('guard wind beam roll jump blink drain'.includes(e.k)) play(e.k, e.x);
+    if (e.k === 'boss') { music('boss'); play('cry' + G.boss.cry[0], 0, G.boss.cry[1] * (G.boss.big ? .88 : 1)); buzz([80, 60, 80]); $('boss-bar').hidden = false; text('boss-label', bossName(G.level)); text('boss-hint', G.boss.hint); $('boss-hint').style.opacity = 1; }
+    if (e.k === 'bossdie') { play('boom', e.x); play('bigdie', e.x, .7); music('off'); setTimeout(() => play('won'), 450); flash('#ffe08a'); hold(.45, .45); buzz([60, 40, 160]); }
+    if (e.k === 'lost') { music('off'); play('lost'); buzz(200); }
   }
   G.fx.length = 0;
 }
@@ -138,13 +138,15 @@ function resume() { wake(); go('hud'); }
 function doStrike() { wake(); if (strike(G)) buzz(40); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); sleep(); } else wake(); });
 addEventListener('blur', () => keys.clear());
+addEventListener('pointerup', wake); document.addEventListener('click', e => { const b = e.target.closest?.('button'); if (b && !b.id.startsWith('up-') && b.id !== 'strike') play('click'); });
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('gesturestart', e => e.preventDefault());
 
 $('play').onclick = start; $('pause').onclick = pause; $('resume').onclick = resume; $('strike').onclick = e => { doStrike(); e.currentTarget.blur(); };
 $('quit').onclick = () => { bank(); menu(); }; $('end-go').onclick = () => { wake(); menu(); };
-$('open-settings').onclick = () => { $('set-sound').checked = save.sound; $('set-vibe').checked = save.vibe; $('set-rich').checked = view.quality !== 'légère'; text('wipe', 'Effacer ma progression'); delete $('wipe').dataset.sure; go('settings'); };
+$('open-settings').onclick = () => { $('set-sound').checked = save.sound; $('set-music').checked = save.music; $('set-vibe').checked = save.vibe; $('set-rich').checked = view.quality !== 'légère'; text('wipe', 'Effacer ma progression'); delete $('wipe').dataset.sure; go('settings'); };
 $('close-settings').onclick = menu;
+$('set-music').onchange = e => { save.music = e.target.checked; persist(); wake(); };
 $('set-sound').onchange = e => { save.sound = e.target.checked; persist(); if (save.sound) { wake(); play('good'); } };
 $('set-vibe').onchange = e => { save.vibe = e.target.checked; persist(); buzz(40); };
 $('set-rich').onchange = e => { save.light = !e.target.checked; persist(); save.ratio = 0; persist(); view.setQuality(save.light ? 'légère' : 'haute'); };
@@ -171,7 +173,7 @@ function frame(now) {
     slow = Math.max(0, slow - dt); const d = dt * (slow > 0 ? slowK : 1), n = Math.ceil(d / .02); for (let i = 0; i < n; i++) step(G, d / n);
     if (G.t > 5) $('hint').classList.add('off');
     if (G.phase === 'won' || G.phase === 'lost') { bank(); if (G.endT > (G.phase === 'won' ? 2 : 1.4)) finish(); }
-    events(); hud(); view.watch(raw);
+    events(); hud(); if (G.phase === 'run' || G.phase === 'boss') groans(G.zombies); view.watch(raw);
   }
   view.draw(G, screen === 'paused' ? 0 : dt, screen === 'menu' || screen === 'settings');
 }
