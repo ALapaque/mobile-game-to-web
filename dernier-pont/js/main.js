@@ -135,7 +135,7 @@ const stop = e => { if (e.cancelable) e.preventDefault(); }, hard = { passive: f
 for (const k of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) document.addEventListener(k, stop, hard);
 cv.addEventListener('touchstart', stop, hard);
 document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !e.target.closest?.('.card')) stop(e); }, hard);
-let tapped = 0; document.addEventListener('touchend', e => { const n = e.timeStamp; if (n - tapped < 350 && !e.target.closest?.('button,label,input')) stop(e); tapped = n; }, hard);
+let tapped = 0; document.addEventListener('touchend', e => { const n = e.timeStamp; if (n - tapped < 350 && !e.target.closest?.('button,label,input,a')) stop(e); tapped = n; }, hard);
 // Si la page est quand même agrandie, on la remet à sa taille.
 const vp = document.querySelector('meta[name=viewport]'), size = vp.content;
 window.visualViewport?.addEventListener('resize', () => { if (visualViewport.scale > 1.01) { vp.content = size.replace('initial-scale=1,', 'initial-scale=1.0001,'); requestAnimationFrame(() => { vp.content = size; scrollTo(0, 0); }); } });
@@ -165,13 +165,7 @@ $('set-vibe').onchange = e => { save.vibe = e.target.checked; persist(); buzz(40
 $('set-rich').onchange = e => { save.light = !e.target.checked; persist(); save.ratio = 0; persist(); view.setQuality(save.light ? 'légère' : 'haute'); };
 $('wipe').onclick = e => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Toucher encore pour tout effacer'; } else { wipe(); menu(); } };
 
-/* ---------- installation ---------- */
-const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone, framed = (() => { try { return self !== top; } catch { return true; } })();
-let prompt; addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; $('install').hidden = false; });
-$('install').onclick = async () => { if (!prompt) return; prompt.prompt(); await prompt.userChoice; prompt = null; $('install').hidden = true; };
-addEventListener('appinstalled', () => { $('install').hidden = true; });
-if (!installed && !framed && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) $('ios-tip').hidden = false;
-if (!framed && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => { });
 
 /* ---------- boucle ---------- */
 // Le jeu avance d'exactement une image à chaque affichage, avec une durée lissée : pas d'à-coups entre deux images.

@@ -1,0 +1,42 @@
+@font-face{font-family:Bungee;src:url(../dernier-pont/fonts/bungee.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:800;src:url(../dernier-pont/fonts/barlow-800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Grandstander;font-weight:100 900;src:url(../chats-perches/fonts/grandstander.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--night:#17344a;--ink:#1b1530;--slant:clamp(34px,11vw,70px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{height:100%;background:var(--night);-webkit-text-size-adjust:100%}
+body{min-height:100%;display:flex;flex-direction:column;color:#fff;font:800 20px/1.2 "Barlow Condensed",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:max(10px,env(safe-area-inset-top)) 16px 0}
+h1{font-size:22px;line-height:1;padding:9px 14px;border-radius:12px;background:var(--ink)}
+#install{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#ffc61a;color:var(--ink);font:inherit;cursor:pointer}
+/* Deux affiches bord à bord, séparées par une diagonale */
+main{flex:1;display:grid;grid-template-rows:1fr 1fr;min-height:560px}
+main a{position:relative;display:flex;align-items:flex-end;overflow:hidden;color:inherit;text-decoration:none;isolation:isolate}
+main a:focus-visible{outline:5px solid #fff;outline-offset:-9px}
+main a>div{position:relative;display:grid;justify-items:start;gap:7px;width:100%;transition:transform .15s}
+main a:active>div{transform:scale(.97)}
+h2{font-weight:400;line-height:.950}
+b{display:inline-block;margin-top:5px;padding:12px 20px 11px;border-radius:14px;font-size:21px;line-height:1.1}
+#pont{background:#f6a869;padding:0 18px 20px}
+#pont img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:-1}
+#pont::after{content:"";position:absolute;inset:38% 0 0;z-index:-1;background:linear-gradient(#1b153000,#1b1530d9 62%)}
+#pont h2{font-family:Bungee,Impact,sans-serif;font-size:clamp(34px,10.500vw,54px)}
+#pont b{background:#ffc61a;color:var(--ink)}
+#chats{flex-direction:column;align-items:stretch;margin-top:calc(var(--slant)*-1);padding:0 0 max(24px,calc(env(safe-area-inset-bottom) + 8px));background:var(--night);clip-path:polygon(0 var(--slant),100% 0,100% 100%,0 100%);z-index:1;font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:700}
+#pont{padding-bottom:calc(var(--slant) + 16px)}
+#facade{flex:1;min-height:0;display:grid;grid-template:repeat(3,1fr)/repeat(5,1fr)}
+#chats>div{padding:16px 18px 0}
+#facade>span{position:relative;background:var(--w);overflow:hidden}
+#facade i{position:absolute;inset:16% 20%;border-radius:12px 12px 3px 3px;background:#1a2c44;box-shadow:0 0 0 3px var(--f)}
+#facade .shut i{background:repeating-linear-gradient(180deg,var(--f) 0 9px,var(--d) 9px 12px)}
+#facade .home i{background:#ffd873;box-shadow:0 0 0 3px var(--f),0 0 26px 8px #ffdf85aa}
+#facade svg{position:absolute;inset:auto 0 15%;margin:auto;height:80%;width:100%}
+.eyes{transform-origin:32px 35px;animation:blink 5s infinite}
+#facade :nth-child(3n) .eyes{animation-delay:-2s}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+#chats h2{font-weight:900;font-size:clamp(36px,11vw,56px)}
+#chats p{font-size:18px;font-weight:600}
+#chats b{background:#ffd35c;color:#2d2208;font-weight:800;padding:14px 20px 9px}
+#ios-tip{padding:14px 20px max(18px,env(safe-area-inset-bottom));background:var(--ink);text-align:center;font-size:18px}
+@media (min-width:760px){main{grid-template:1fr/1fr 1fr}#chats{margin:0 0 0 calc(var(--slant)*-1);clip-path:polygon(var(--slant) 0,100% 0,100% 100%,0 100%);padding-bottom:30px}#chats>div{padding-left:calc(var(--slant) + 18px)}#pont{padding-bottom:30px}h2{font-size:46px!important}}
+@media (prefers-reduced-motion:reduce){.eyes{animation:none}main a>div{transition:none}}

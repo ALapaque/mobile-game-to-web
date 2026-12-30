@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Chats Perchés</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un puzzle de logique : installe un chat par maison, par étage et par colonne, sans qu’ils se touchent.">
+<meta name="theme-color" content="#17344a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+    <h1 id="level">Niveau 1</h1>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <div id="state"><p id="count"></p><p id="hearts" role="img"></p></div>
+  <ul id="rules">
+    <li data-rule="reg">Un chat par couleur</li>
+    <li data-rule="line">Un par ligne et colonne</li>
+    <li data-rule="near">Ils ne se touchent pas</li>
+  </ul>
+  <div id="house"><div id="roof" aria-hidden="true"></div><div id="board" role="grid" aria-label="Façade"></div></div>
+  <footer>
+    <p id="say" role="status"></p>
+    <div id="tools"><button id="undo">Annuler</button><button id="hint">Indice</button></div>
+    <button id="next" hidden></button>
+  </footer>
+</main>
+<dialog id="settings">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <label>Fermer les volets tout seul <input type="checkbox" id="set-auto"></label>
+  <p>Touche une fenêtre pour fermer ses volets, ou glisse le doigt pour en fermer plusieurs. Touche deux fois de suite pour y installer un chat. Deux chats ne se touchent jamais, même en diagonale. Trois erreurs, et ils filent.</p>
+  <button id="restart" class="plain">Recommencer ce niveau</button>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button id="close" class="main">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

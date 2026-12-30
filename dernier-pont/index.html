@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dernier Pont</title>
+<meta name="claude:search" content="Jeu mobile de tir contre des zombies, en français. Le joueur fait glisser une escouade sur un pont à deux voies, choisit des panneaux de bonus (soldats, armes, cadence), affronte un boss à chaque niveau, puis dépense ses pièces en améliorations. 3D stylisée au soleil couchant, dans l'esprit des runners à portails.">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Mène ton escouade sur le pont, choisis la bonne voie et abats les boss zombies.">
+<meta name="theme-color" content="#f6a869">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="menu">
+<canvas id="game" aria-label="Terrain de jeu"></canvas>
+
+<section id="menu" class="screen">
+  <header class="bar">
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4.5l8 7M6.5 10v9.500h11V10"/></svg></a>
+    <p class="money"><i class="coin"></i><span id="coins">0</span></p>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  </header>
+  <div class="sign">
+    <h1>Dernier Pont</h1>
+    <p><b id="level-name">Niveau 1</b><span id="boss-name"></span></p>
+  </div>
+  <div class="dock">
+    <div id="shop"></div>
+    <button id="play" class="go">Jouer</button>
+  </div>
+</section>
+
+<div id="flash" aria-hidden="true"></div>
+<section id="hud" class="screen">
+  <header class="bar">
+    <button id="pause" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div class="track"><div id="track-fill"></div><span id="track-text">Niveau 1</span></div>
+    <p class="money"><i class="coin"></i><span id="run-coins">0</span></p>
+  </header>
+  <div id="boss-bar" hidden><b id="boss-label"></b><div><i id="boss-fill"></i></div><p id="boss-hint"></p></div>
+  <div id="toast" role="status"></div>
+  <p id="hint">Glisse le doigt pour choisir ta voie</p>
+  <div class="foot">
+    <p id="gun"><b id="gun-name"></b><span id="boosts"></span></p>
+    <button id="strike"><svg viewBox="0 0 24 24"><path d="M12 2l3.4 5v8l3 4H5.6l3-4V7z"/></svg><span>Frappe</span><b id="strike-n">1</b></button>
+  </div>
+</section>
+
+<section id="end" class="screen modal"><div class="card">
+  <h2 id="end-title"></h2><p id="end-text"></p>
+  <dl id="end-rows"></dl>
+  <button id="end-go" class="go"></button>
+</div></section>
+
+<section id="paused" class="screen modal"><div class="card">
+  <h2>Pause</h2>
+  <button id="resume" class="go">Reprendre</button>
+  <button id="quit" class="plain">Quitter le niveau</button>
+</div></section>
+
+<section id="settings" class="screen modal"><div class="card">
+  <h2>Réglages</h2>
+  <label class="row">Bruitages <input type="checkbox" id="set-sound"></label>
+  <label class="row">Musique <input type="checkbox" id="set-music"></label>
+  <label class="row">Vibrations <input type="checkbox" id="set-vibe"></label>
+  <label class="row">Graphismes détaillés <input type="checkbox" id="set-rich"></label>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button id="close-settings" class="go">Fermer</button>
+</div></section>
+
+<p id="fatal" hidden></p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
