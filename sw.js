@@ -30,6 +30,10 @@ const FILES = [
   ...under('cours-filou/', ['', 'css/style.css', 'fonts/shrikhand.woff2', 'fonts/sansita-700.woff2', 'fonts/sansita-800.woff2',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/forme.js', 'js/filou.js', 'js/decor.js', 'js/monde.js', 'js/vue.js', 'js/save.js', 'js/audio.js', 'js/sounds.js',
     'sounds/effets.mp3', 'sounds/pompe.mp3', 'sounds/theme.mp3']),
+  'images/anneaux-siffleurs.jpg',
+  ...under('anneaux-siffleurs/', ['', 'css/style.css', 'fonts/bagel.woff2', 'fonts/outfit.woff2',
+    'js/main.js', 'js/regles.js', 'js/niveaux.js', 'js/dessin.js', 'js/save.js', 'js/audio.js',
+    'sounds/bute.mp3', 'sounds/coupe.mp3', 'sounds/cran.mp3', 'sounds/file.mp3', 'sounds/gagne.mp3', 'sounds/note.mp3', 'sounds/ouvre.mp3', 'sounds/perdu.mp3', 'sounds/reveil.mp3', 'sounds/siffle.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 

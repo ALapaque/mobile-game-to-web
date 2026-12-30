@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Anneaux Siffleurs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un puzzle à tourner : fais glisser chaque serpent dans ses attaches pour le libérer, dans le bon ordre.">
+<meta name="theme-color" content="#eeb296">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="sand" aria-hidden="true"></canvas>
+<canvas id="board" tabindex="0" role="application" aria-label="Serpents enroulés. Tab ou N change de serpent, les flèches gauche et droite le font tourner."></canvas>
+<main>
+  <header>
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+    <h1 id="level">Niveau 1</h1>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <div id="state"><p id="hearts" role="img"></p><p id="left"></p></div>
+  <div id="stage"></div>
+  <footer>
+    <p id="say" role="status"></p>
+    <div id="tools"><button id="hint">Indice</button><button id="cut">Couper (1)</button></div>
+    <div id="end" hidden><button id="more">Encore un cœur</button><button id="next"></button></div>
+  </footer>
+</main>
+<dialog id="settings">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <label>Cœurs <input type="checkbox" id="set-hearts"></label>
+  <p>Fais tourner un serpent pour amener son ouverture sous l’attache qui le tient : elle s’ouvre. Un serpent ne peut pas tourner tant qu’une attache est vissée sur lui. Le forcer coûte un cœur.</p>
+  <button id="restart" class="plain">Recommencer ce niveau</button>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button id="close" class="main">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

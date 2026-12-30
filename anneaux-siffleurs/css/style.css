@@ -1,0 +1,46 @@
+@font-face{font-family:Bagel;src:url(../fonts/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;font-weight:100 900;src:url(../fonts/outfit.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--sand:#eeb296;--plum:#3a0f2c;--shell:#fff3e6;--teal:#086168;--teal2:#04383d;--red:#c3123f}
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overscroll-behavior:none;touch-action:none}
+body{position:fixed;inset:0;overflow:hidden;color:var(--plum);background:var(--sand);font:600 17px/1.3 Outfit,"Avenir Next",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+#board:focus{outline:none}
+#sand,#board{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+main{position:relative;height:100%;max-width:600px;margin:auto;display:flex;flex-direction:column;pointer-events:none;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+main button,main a{pointer-events:auto}
+header{display:flex;align-items:center;justify-content:space-between}
+h1{font:400 31px/1 Bagel,sans-serif}
+.round{width:46px;height:46px;border-radius:50%;background:var(--plum);color:var(--shell);display:grid;place-items:center;padding:0}
+.round svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}
+#state{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:6px;font-weight:700;font-size:18px;min-height:32px}
+#hearts{display:flex;gap:4px}
+#hearts svg{width:27px;height:27px;fill:var(--red);stroke:var(--plum);stroke-width:2;transition:transform .25s}
+#hearts .off{fill:#d58e76;stroke:#8d4a44;transform:scale(.8)}
+#hearts .hurt{animation:hurt .5s}
+@keyframes hurt{25%{transform:scale(1.500) rotate(-14deg)}60%{transform:scale(.6) rotate(10deg)}}
+#stage{flex:1;min-height:0;margin:0 -6px}
+footer{display:grid;gap:8px}
+#say{min-height:2.600em;display:grid;place-content:center;text-align:center;font-size:18px;text-wrap:balance}
+#tools,#end{display:flex;gap:10px}
+#tools button,#end button,.main{flex:1;min-height:56px;border-radius:28px;font-size:clamp(16px,4.500vw,19px);font-weight:700;padding:0 12px}
+#tools button,#more{background:var(--shell);box-shadow:0 4px 0 #b9674f}
+#tools button:disabled{background:#f3c9b3;color:#7a4446;box-shadow:none;cursor:default}
+#tools .on{background:var(--red);color:#fff;box-shadow:0 4px 0 #75062a}
+#next,.main{background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--teal2);font-size:21px!important}
+button:active:not(:disabled){transform:translateY(3px)}
+dialog{position:fixed;inset:auto 0 0;margin:auto auto 0;width:100%;max-width:600px;max-height:92%;overflow:auto;padding:24px 22px max(24px,env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:var(--shell);color:var(--plum);touch-action:pan-y}
+dialog[open]{display:grid;gap:12px}
+dialog::backdrop{background:#3a0f2c99}
+dialog h2{font:400 31px/1 Bagel,sans-serif}
+dialog p{font-weight:500}
+dialog label{display:flex;justify-content:space-between;align-items:center;min-height:46px;font-size:19px;cursor:pointer}
+dialog input{appearance:none;-webkit-appearance:none;flex:none;width:58px;height:34px;border-radius:17px;background:#a8877d;position:relative;cursor:pointer}
+dialog input::after{content:"";position:absolute;inset:4px auto 4px 4px;width:26px;border-radius:50%;background:#fff;transition:transform .15s}
+dialog input:checked{background:var(--teal)}dialog input:checked::after{transform:translateX(24px)}
+.plain{min-height:44px;background:none;text-align:left;padding:0;font-size:18px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media (max-height:640px){#say{font-size:16px}#state{margin-top:0}#tools button,#end button{min-height:46px}footer{gap:5px}}
+@media (orientation:landscape) and (max-height:560px){main{max-width:940px;display:grid;grid-template:auto auto 1fr/300px 1fr}#stage{grid-column:2;grid-row:1/-1}footer{align-self:end}}
+@media (prefers-reduced-motion:reduce){#hearts svg{animation:none!important}dialog input::after{transition:none}}
