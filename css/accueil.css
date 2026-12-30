@@ -101,10 +101,10 @@ b{display:inline-block;margin-top:5px;padding:12px 20px 11px;border-radius:14px;
 #anneaux b{background:#086168;color:#fff;font-weight:700}
 @font-face{font-family:Swashed;font-weight:700;src:url(../quatre-epingles/fonts/sansita-swashed-700.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Sansita Epingles";font-weight:700;src:url(../quatre-epingles/fonts/sansita-700.woff2) format("woff2");font-display:swap}
-#epingles{background:#ef7f9f;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:"Sansita Epingles","Trebuchet MS",sans-serif;font-weight:700}
+#epingles{background:#ef7f9f;color:#1d2350;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:"Sansita Epingles","Trebuchet MS",sans-serif;font-weight:700}
 #epingles:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
 #epingles img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-1}
-#epingles::after{content:"";position:absolute;inset:38% 0 0;z-index:-1;background:linear-gradient(#1d235000,#1d2350ee 52%)}
+#epingles::after{content:"";position:absolute;inset:38% 0 0;z-index:-1;background:linear-gradient(#ef7f9f00,#ef7f9fc8 34%,#ef7f9f 75%)}
 #epingles h2{font-family:Swashed,Georgia,serif;font-weight:700;font-size:clamp(36px,11.500vw,58px)}
 #epingles p{font-size:18px}
 #epingles b{background:#ffd23f;color:#1d2350}

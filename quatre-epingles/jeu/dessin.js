@@ -1,4 +1,4 @@
-// Tapis de coupe, tissus, épingles et boutons, dessinés sur canvas.
+// Tissus, boutons, mètre ruban et cintres, dessinés sur canvas.
 export const INK = '#1d2350', TAU = Math.PI * 2;
 export const HEADS = [['#e8303a', '#ff8d86', 'rouge'], ['#ffc414', '#fff0a0', 'jaune'], ['#1f6be6', '#8fc0ff', 'bleue'], ['#ffffff', '#ffffff', 'blanche'], ['#14a05a', '#86e3ac', 'verte'], ['#7b3fe0', '#c8a8ff', 'violette'], ['#ff7a1a', '#ffc793', 'orange']];
 // fond, motif, second motif, couleur vive, têtes à éviter
@@ -46,34 +46,19 @@ export function cloth(g, look, s) {
   if (g.pompon) { c.fillStyle = INK; disc(c, 0, .04, .275); c.fillStyle = vif; disc(c, 0, .04, .25); c.strokeStyle = '#ffffff66'; c.lineWidth = .02; for (let i = 0; i < 22; i++) { const t = i * 2.4, r = .06 + i * .0075; c.beginPath(); c.moveTo(Math.cos(t) * r * .6, .04 + Math.sin(t) * r * .6); c.lineTo(Math.cos(t) * r, .04 + Math.sin(t) * r); c.stroke(); } }
   return cv;
 }
-/** La même silhouette, d'une seule couleur, pour l'ombre. */
-export function shade(cv) { const o = document.createElement('canvas'); o.width = cv.width; o.height = cv.height; const c = o.getContext('2d'); c.drawImage(cv, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = INK; c.fillRect(0, 0, o.width, o.height); return o; }
-
-export function mat(c, W, H, ox, oy, u) {
-  c.fillStyle = '#ef7f9f'; c.fillRect(0, 0, W, H); const line = (a, w, step) => { c.strokeStyle = a; c.lineWidth = w; c.beginPath(); for (let x = ox % (step * u) - step * u; x < W; x += step * u) { c.moveTo(x, 0); c.lineTo(x, H); } for (let y = oy % (step * u) - step * u; y < H; y += step * u) { c.moveTo(0, y); c.lineTo(W, y); } c.stroke(); };
-  line('#ffffff30', 1, 1); line('#ffffff66', 1.5, 5); c.strokeStyle = '#ffffff40'; c.lineWidth = 1.5; for (const r of [.5, .8, 1.15]) { c.beginPath(); c.arc(W * .5, H * .5, W * r * .55, 0, TAU); c.stroke(); } c.beginPath(); c.moveTo(W / 2 - H, H * 1.5); c.lineTo(W / 2 + H, -H / 2); c.moveTo(W / 2 - H, -H / 2); c.lineTo(W / 2 + H, H * 1.5); c.stroke();
+/** Le tissu à plat pour la 3D : le motif déborde du contour, sans bord. Couvre x de -1.2 à 1.2 et y de -0.2 à h + 0.2. */
+export function fabric(g, look, s) {
+  const cv = document.createElement('canvas'), [, a, , vif] = look.tint; cv.width = Math.ceil(2.4 * s); cv.height = Math.ceil((g.h + .4) * s); const c = cv.getContext('2d'); c.scale(cv.width / 2.4, cv.height / (g.h + .4)); c.translate(1.2, .2); c.lineJoin = 'round'; print(c, look, g.h);
+  for (const m of g.more) { if (m.c === 's') continue; trace(c, m.pts); c.fillStyle = c.strokeStyle = m.c === 'a' ? vif : a; c.lineWidth = .05; c.stroke(); c.fill(); if (m.c === 'b') { c.setLineDash([.045, .035]); c.strokeStyle = '#ffffffc0'; c.lineWidth = .015; c.stroke(); c.setLineDash([]); } if (g.id === 'bonnet' || g.id === 'chaussette' && m === g.more[0]) { c.save(); c.clip(); c.strokeStyle = '#0002'; c.lineWidth = .035; for (let x = -1.2; x < 1.2; x += .09) { c.beginPath(); c.moveTo(x, -1); c.lineTo(x, 3); c.stroke(); } c.restore(); } }
+  c.lineWidth = .005; c.strokeStyle = '#ffffff30'; for (let y = -.2; y < g.h + .2; y += .022) { c.beginPath(); c.moveTo(-1.2, y); c.lineTo(1.2, y); c.stroke(); } c.strokeStyle = '#1d235012'; for (let x = -1.2; x < 1.2; x += .022) { c.beginPath(); c.moveTo(x, -.2); c.lineTo(x, g.h + .2); c.stroke(); }
+  c.setLineDash([.05, .035]); c.strokeStyle = '#ffffffd0'; c.lineWidth = .016; const cy = g.h / 2; trace(c, g.shape.map(([x, y]) => [x * .84, cy + (y - cy) * .9])); if (!['pantalon', 'salopette', 'moufle', 'chaussette', 'kimono'].includes(g.id)) c.stroke(); for (const m of g.more) if (m.c === 's') { trace(c, m.pts, false); c.stroke(); }
+  return cv;
 }
+/** Le dessus d'un bouton. */
+export function buttonTop(n, vif, font) { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d'); c.fillStyle = n ? '#ffc414' : vif === '#ffc941' ? '#fff0d6' : vif; c.fillRect(0, 0, 128, 128); c.strokeStyle = '#ffffff80'; c.lineWidth = 7; c.beginPath(); c.arc(64, 64, 47, 2.6, 5.6); c.stroke(); c.strokeStyle = '#1d235055'; c.beginPath(); c.arc(64, 64, 47, -.5, 2.3); c.stroke(); c.fillStyle = INK; if (n) { c.font = `700 ${n > 9 ? 62 : 74}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n, 64, 68); } else { for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) disc(c, 64 + a * 16, 64 + b * 16, 8); c.strokeStyle = '#fff'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(48, 48); c.lineTo(80, 80); c.moveTo(80, 48); c.lineTo(48, 80); c.stroke(); } return cv; }
+/** Le mètre ruban qui entoure la boîte à musique. */
+export function ruler() { const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 32; const c = cv.getContext('2d'); c.fillStyle = '#ffd23f'; c.fillRect(0, 0, 1024, 32); c.fillStyle = INK; for (let i = 0; i < 128; i++) c.fillRect(i * 8, 0, i % 8 ? 1.5 : 3, i % 8 ? 10 : 19); c.fillRect(0, 0, 1024, 2); return cv; }
 
-/** Une épingle, dessinée le long de +x, la tête en (0, 0), longue de `len`, `u` = taille d'une case. */
-export function pin(c, len, u, k, lift = 0) {
-  const [m, hi] = HEADS[k], r = u * .29; c.lineCap = 'round';
-  c.strokeStyle = INK; c.lineWidth = u * .17; c.beginPath(); c.moveTo(-len, 0); c.lineTo(0, 0); c.stroke();
-  c.strokeStyle = '#c9d3ea'; c.lineWidth = u * .095; c.beginPath(); c.moveTo(-len + u * .02, 0); c.lineTo(0, 0); c.stroke();
-  c.strokeStyle = '#fff'; c.lineWidth = u * .035; c.beginPath(); c.moveTo(-len + u * .1, -u * .018); c.lineTo(-r, -u * .018); c.stroke();
-  c.fillStyle = INK; disc(c, 0, 0, r + u * .035); c.fillStyle = m; disc(c, 0, 0, r - u * .01);
-}
-/** Le reflet reste en haut à gauche quel que soit l'angle. */
-export function shine(c, x, y, u, k) { const [m, hi] = HEADS[k]; c.fillStyle = k === 3 ? '#cdd6ee' : '#1d235033'; c.beginPath(); c.arc(x, y, u * .27, .1, 2.4); c.arc(x - u * .07, y - u * .07, u * .27, 2.1, .4, true); c.fill(); c.fillStyle = hi; c.beginPath(); c.ellipse(x - u * .09, y - u * .1, u * .1, u * .07, -.7, 0, TAU); c.fill(); c.fillStyle = '#fff'; disc(c, x - u * .11, y - u * .12, u * .04); }
-/** Le pli de tissu qui retient le milieu de l'épingle. */
-export function fold(c, len, u, color) { const a = -len * .62, w = Math.min(u * .7, len * .26); c.lineCap = 'round'; c.strokeStyle = INK + '66'; c.lineWidth = u * .3; c.beginPath(); c.moveTo(a - w / 2, 0); c.lineTo(a + w / 2, 0); c.stroke(); c.strokeStyle = color; c.lineWidth = u * .23; c.beginPath(); c.moveTo(a - w / 2, 0); c.lineTo(a + w / 2, 0); c.stroke(); c.strokeStyle = '#ffffff80'; c.lineWidth = u * .05; c.beginPath(); c.moveTo(a - w / 2, -u * .05); c.lineTo(a + w / 2, -u * .05); c.stroke(); }
-
-export function button(c, x, y, u, n, vif, font) {
-  c.save(); c.translate(x, y); const r = u * .42; c.fillStyle = '#1d235040'; disc(c, u * .05, u * .1, r); c.fillStyle = INK; disc(c, 0, 0, r + u * .03); c.fillStyle = n ? '#ffc414' : vif === '#ffc941' ? '#fff0d6' : vif; disc(c, 0, 0, r - u * .01);
-  c.strokeStyle = '#ffffff90'; c.lineWidth = u * .045; c.beginPath(); c.arc(0, 0, r * .76, 2.6, 5.6); c.stroke(); c.strokeStyle = '#1d235055'; c.beginPath(); c.arc(0, 0, r * .76, -.4, 2.2); c.stroke();
-  if (n) { c.fillStyle = INK; c.font = `700 ${u * (n > 9 ? .42 : .5)}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n, 0, u * .03); }
-  else { c.fillStyle = INK; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) disc(c, a * u * .1, b * u * .1, u * .048); c.strokeStyle = '#fff'; c.lineWidth = u * .045; c.beginPath(); c.moveTo(-u * .1, -u * .1); c.lineTo(u * .1, u * .1); c.moveTo(u * .1, -u * .1); c.lineTo(-u * .1, u * .1); c.stroke(); }
-  c.restore();
-}
 /** Cintre, pinces ou épingle à linge : l'accroche est en (0, 0), le haut du vêtement en y = t. */
 export function hanger(c, g, s, t) {
   c.lineCap = c.lineJoin = 'round'; const both = f => { c.strokeStyle = INK; c.lineWidth = s * .085; f(); c.strokeStyle = '#ffd23f'; c.lineWidth = s * .045; f(); };

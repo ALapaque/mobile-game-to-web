@@ -14,19 +14,22 @@
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-180.png">
 <link rel="preload" href="fonts/sansita-swashed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="../dernier-pont/vendor/three.module.min.js">
+<link rel="modulepreload" href="../dernier-pont/vendor/three.core.min.js">
+<link rel="stylesheet" href="css/jeu.css">
 </head>
 <body>
+<div id="decor" aria-hidden="true"><div id="loin"></div></div>
 <canvas id="board"></canvas>
 <header>
   <a class="tool" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
   <div id="title"><h1 id="level">Niveau 1</h1><p id="left"></p></div>
   <button id="open-settings" class="tool" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
 </header>
-<div id="tape"><i></i></div>
+<p id="say" role="status"></p>
 <div id="table"><div id="keys" role="group" aria-label="Épingles"></div></div>
 <footer>
-  <p id="say" role="status"></p>
+  <p id="bravo" role="status"></p>
   <div id="tools">
     <div id="cushion" role="img"></div>
     <button id="hint"><svg viewBox="0 0 24 24"><path d="M9 17.500c0-2.500-3-3.500-3-7.500a6 6 0 0 1 12 0c0 4-3 5-3 7.500ZM10 21h4"/></svg><span>Indice</span></button>
@@ -38,8 +41,8 @@
   <h2 tabindex="-1" autofocus>Réglages</h2>
   <label>Sons <input type="checkbox" id="set-sound"></label>
   <label>Trait de craie sous le doigt <input type="checkbox" id="set-chalk"></label>
-  <p>Touche une épingle : elle part tout droit, du côté de sa tête. Si une autre épingle ou un bouton lui barre la route, elle revient et tu perds une épingle de secours. Tu en as quatre par vêtement.</p>
-  <p>Garde le doigt posé pour voir la trajectoire à la craie, et glisse ailleurs pour changer d’avis. Deux épingles reliées par un fil partent ensemble. Un bouton doré saute quand le nombre d’épingles indiqué est retiré.</p>
+  <p>Glisse le doigt pour faire tourner le vêtement. Touche une épingle : elle part tout droit, du côté de sa tête. Si une autre épingle ou un bouton lui barre la route, elle revient et tu perds une épingle de secours. Tu en as quatre par vêtement.</p>
+  <p>Garde le doigt posé pour voir la trajectoire à la craie, et glisse pour changer d’avis. Deux épingles reliées par un fil partent ensemble. Un bouton doré saute quand le nombre d’épingles indiqué est retiré.</p>
   <button id="restart" class="plain">Recommencer ce vêtement</button>
   <button id="wipe" class="plain">Effacer ma progression</button>
   <button class="main" data-close>Fermer</button>
@@ -50,6 +53,6 @@
   <div id="clothes"></div>
   <button class="main" data-close>Fermer</button>
 </dialog>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="jeu/main.js"></script>
 </body>
 </html>
