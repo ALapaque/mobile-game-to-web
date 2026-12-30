@@ -1,0 +1,23 @@
+// Les ballons : dessinés une fois, puis tournés. L'éclairage est posé par-dessus et ne tourne pas.
+export const BALLS = [
+  { id: 'orange', name: 'Le classique', price: 0 }, { id: 'tricolore', name: 'Le bicolore', price: 15 }, { id: 'pasteque', name: 'La pastèque', price: 30 }, { id: 'camembert', name: 'Le camembert', price: 50 },
+  { id: 'laine', name: 'La pelote', price: 80 }, { id: 'lune', name: 'La lune', price: 120 }, { id: 'facettes', name: 'La boule à facettes', price: 170 }, { id: 'pigeon', name: 'Le pigeon dodu', price: 230 },
+];
+const TAU = Math.PI * 2, S = 128, INK = '#2a1430';
+const disc = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+const line = (g, c, w, ...d) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; for (const p of d) g.stroke(new Path2D(p)); };
+const seams = (g, c, w = 5) => line(g, c, w, 'M64 0V128', 'M0 64H128', 'M22 8Q60 64 22 120', 'M106 8Q68 64 106 120');
+const ART = {
+  orange(g) { disc(g, 64, 64, 64, '#ff8420'); g.fillStyle = '#e8650c'; for (let i = 0; i < 150; i++) { const a = i * 2.4, r = 5.2 * Math.sqrt(i); g.fillRect(64 + Math.cos(a) * r, 64 + Math.sin(a) * r, 2, 2); } seams(g, INK); },
+  tricolore(g) { disc(g, 64, 64, 64, '#fff8ea'); g.fillStyle = '#2756e0'; g.fill(new Path2D('M22 8Q60 64 22 120H-20V8Z')); g.fill(new Path2D('M106 8Q68 64 106 120H150V8Z')); seams(g, INK); },
+  pasteque(g) { disc(g, 64, 64, 64, '#2f9b45'); disc(g, 64, 64, 55, '#e4f7c4'); disc(g, 64, 64, 49, '#ff4560'); for (let i = 0; i < 16; i++) { const a = i * TAU / 8 + (i > 7 ? .4 : 0), r = i > 7 ? 18 : 35; g.save(); g.translate(64 + Math.cos(a) * r, 64 + Math.sin(a) * r); g.rotate(a); g.fillStyle = INK; g.beginPath(); g.ellipse(0, 0, 5, 2.8, 0, 0, TAU); g.fill(); g.restore(); } },
+  camembert(g) { disc(g, 64, 64, 64, '#e9d9b4'); disc(g, 64, 64, 57, '#fff7e4'); g.fillStyle = '#ffd873'; g.fill(new Path2D('M64 64L104 -6L140 40Z')); line(g, '#dcbf7c', 4, 'M64 64L100 8M64 64L122 44'); disc(g, 92, 34, 4, '#e9b94a'); disc(g, 102, 42, 3, '#e9b94a'); g.globalAlpha = .5; for (const [x, y, r] of [[34, 40, 7], [48, 88, 9], [84, 92, 6], [28, 70, 4], [62, 30, 4]]) disc(g, x, y, r, '#ecdcb9'); g.globalAlpha = 1; },
+  laine(g) { disc(g, 64, 64, 64, '#ff5f9e'); line(g, '#c92f72', 4, 'M4 40Q60 10 118 50', 'M0 58Q58 26 124 68', 'M2 78Q56 44 122 86', 'M10 96Q58 62 112 104'); line(g, '#ffb0d0', 4, 'M30 8Q90 50 64 126', 'M48 2Q108 50 84 124', 'M68 0Q124 48 102 116', 'M14 22Q70 60 46 124'); },
+  lune(g) { disc(g, 64, 64, 64, '#e8e9ff'); for (const [x, y, r] of [[40, 38, 15], [86, 56, 11], [52, 90, 19], [96, 94, 9], [18, 70, 8], [76, 22, 7]]) { disc(g, x, y, r, '#b3b6e4'); disc(g, x + r * .16, y + r * .2, r * .78, '#cdd0f3'); } },
+  facettes(g) { disc(g, 64, 64, 64, '#8a8fb8'); const C = ['#e9f0ff', '#b9a4ff', '#7fe0ff', '#ff9ad0', '#cdd6f2', '#9aa6d6', '#fff']; for (let r = 0; r < 9; r++) { const y0 = -Math.cos(r / 9 * Math.PI) * 63, y1 = -Math.cos((r + 1) / 9 * Math.PI) * 63, w = Math.sqrt(Math.max(0, 4000 - ((y0 + y1) / 2) ** 2)); for (let k = 0; k < 9; k++) { const x0 = -Math.cos(k / 9 * Math.PI) * w, x1 = -Math.cos((k + 1) / 9 * Math.PI) * w; g.fillStyle = C[(r * 5 + k * 3 + r * k) % 7]; g.fillRect(64 + x0 + 1, 64 + y0 + 1, x1 - x0 - 2, y1 - y0 - 2); } } },
+  pigeon(g) { disc(g, 64, 64, 64, '#8f9bc4'); g.fillStyle = '#2fae8c'; g.fill(new Path2D('M-4 78Q64 60 132 78V132H-4Z')); g.fillStyle = '#a259c9'; g.fill(new Path2D('M-4 96Q64 80 132 96V132H-4Z')); g.fillStyle = '#ff3b4e'; g.fill(new Path2D('M0 22Q64 6 128 22V40Q64 24 0 40Z')); for (const x of [40, 88]) { disc(g, x, 58, 15, '#fff'); disc(g, x + 2, 59, 8.5, INK); disc(g, x + 5, 56, 2.8, '#fff'); } g.fillStyle = '#ffb52e'; g.fill(new Path2D('M52 70h24L64 90Z')); },
+};
+const made = {};
+function image(id) { if (made[id]) return made[id]; const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); g.beginPath(); g.arc(64, 64, 62, 0, TAU); g.clip(); ART[id](g); return made[id] = c; }
+let light; function shine() { if (light) return light; light = document.createElement('canvas'); light.width = light.height = S; const g = light.getContext('2d'); let q = g.createRadialGradient(46, 38, 10, 64, 64, 66); q.addColorStop(0, '#ffffff66'); q.addColorStop(.35, '#ffffff00'); q.addColorStop(.62, '#2a143000'); q.addColorStop(1, '#2a143080'); disc(g, 64, 64, 62, q); g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.arc(64, 64, 61, 0, TAU); g.stroke(); return light; }
+export function drawBall(g, id, x, y, r, a = 0) { g.save(); g.translate(x, y); g.rotate(a); g.drawImage(image(id), -r, -r, 2 * r, 2 * r); g.rotate(-a); g.drawImage(shine(), -r, -r, 2 * r, 2 * r); g.restore(); }

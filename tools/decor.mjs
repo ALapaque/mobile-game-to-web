@@ -19,7 +19,7 @@ const out = await p.evaluate(async root => {
 
   const M = await import(root + 'dernier-pont/js/models.js'), F = await import(root + 'cours-filou/js/decor.js');
   const carreaux = await inner('casse-carreaux/js/decor.js', 'const host =', 'ART'), sirops = await inner('bar-a-sirops/js/decor.js', '', 'ART'), pre = await inner('drole-de-mouton/js/pre.js', 'const decor =', 'ART');
-  const gelees = await import(root + 'gelees-pressees/js/decor.js'), carpe = await import(root + 'carpe-duo/js/jardin.js'), epi = await import(root + 'quatre-epingles/jeu/decor.js'), bouillon = await import(root + 'bouillon-de-mots/js/convives.js'), sable = await import(root + 'anneaux-siffleurs/js/jardin.js');
+  const gelees = await import(root + 'gelees-pressees/js/decor.js'), carpe = await import(root + 'carpe-duo/js/jardin.js'), epi = await import(root + 'quatre-epingles/jeu/decor.js'), bouillon = await import(root + 'bouillon-de-mots/js/convives.js'), panier = await import(root + 'panier-perce/js/decor.js'), sable = await import(root + 'anneaux-siffleurs/js/jardin.js');
   const foot = await import(root + 'pied-de-poule/js/poules.js'), { TEAMS } = await import(root + 'pied-de-poule/js/matchs.js');
   const bete = id => new T.Mesh(foot.beast(TEAMS.find(t => t.id === id)), new T.MeshLambertMaterial({ vertexColors: true }));
   const balle = () => new T.Mesh(new T.SphereGeometry(1, 40, 28), new T.MeshLambertMaterial({ map: foot.ballSkin('cuir') }));
@@ -41,6 +41,7 @@ const out = await p.evaluate(async root => {
     epingles: await Promise.all([['mannequin'], ['bobine'], ['machine'], ['^papillon'], ['bobine', 0, 0, '#2c8577']].map(piece)),
     foot: [solid([[bete('mouton')]], -.3), solid([[bete('cochon')]], .2), solid([[bete('grenouille')]], -.25), solid([[balle()]], .5)],
     bouillon: ['betterave', 'mais', 'citrouille', 'champignon'].map(convive),
+    panier: await Promise.all([svg(panier.ART.velo(panier.FLOORS[0].c)), svg(panier.ART.etage({ ...panier.FLOORS[1].c, b: '#143785', a: '#ff86ae', l: '#fff4d9' })), svg(panier.pigeon()), svg(panier.ART.montgolfiere({ ...panier.FLOORS[0].c, a: '#ffd23c' }))]),
   };
   const res = {};
   for (const [id, list] of Object.entries(sets)) { const h = Math.max(...list.map(c => c.height)), w = list.reduce((s, c) => s + c.width + GAP, -GAP), c = cv(w, h), g = c.getContext('2d'); let x = 0; const at = list.map(q => { g.drawImage(q, x, h - q.height); const r = [x, q.width, q.height]; x += q.width + GAP; return r; }); res[id] = { url: c.toDataURL('image/webp', .86), w, h, at }; }
