@@ -25,6 +25,8 @@ function chantier() { let s; try { s = JSON.parse(localStorage.getItem('pignon-s
 chantier(); addEventListener('pageshow', chantier);
 function traversee() { let r = 0; try { r = +JSON.parse(localStorage.getItem('poule-mouillee.v1'))?.record || 0; } catch { } $('poule').querySelector('[data-go]').textContent = r > 1 ? `Battre ×${r.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'Jouer'; }
 traversee(); addEventListener('pageshow', traversee);
+function tapis() { let d; try { d = JSON.parse(localStorage.getItem('tapis-volant.v1')); } catch { } $('tapis').querySelector('[data-go]').textContent = /^[A-Z]{4}$/.test(d?.code) ? `Revenir à la table ${d.code}` : d?.solo ? 'Reprendre la partie' : 'Jouer'; }
+tapis(); addEventListener('pageshow', tapis);
 // La façade de l'affiche : mur, encadrement, ombre
 const W = { r: ['#e2573d', '#f6c0b4', '#8c3f36'], j: ['#f0b429', '#fbe2a6', '#957b2c'], b: ['#55a9e0', '#bfdff4', '#3c7199'], v: ['#86b84f', '#cfe3b7', '#597a45'], c: ['#f4e4c3', '#fdf8ec', '#978f7f'] };
 const MAP = ['rrjjj', 'rbbjv', 'cbbvv'], HOME = { '1,3': 0, '2,1': 3, '1,0': 4, '0,4': 2 }, SHUT = ['0,1', '0,2', '1,1', '2,2', '1,4', '2,3'];
@@ -75,6 +77,7 @@ const LEVER = {
   foot: [[0, 9, 30, 42], [1, 90, 31, 42], [2, 28, 25, 42], [3, 47, 11, 42]],
   pignon: [[0, 50, 56, 41], [1, 78, 33, 58, 'ciel'], [2, 12, 47, 41], [3, 95, 36, 41], [5, 73, 11, 41], [4, 30, 20, 73, 'ciel']],
   poule: [[4, 31, 45, 43], [0, 9, 38, 43], [1, 90, 35, 43], [3, 57, 17, 72, 'ciel'], [6, 21, 16, 41], [5, 62, 43, 39]],
+  tapis: [[4, 95, 42, 58], [0, 25, 27, 53], [1, 50, 27, 55], [2, 75, 27, 53], [3, 9, 26, 70, 'ciel']],
   fete: [[1, 7, 30, 43], [0, 96, 40, 43], [2, 73, 24, 71, 'ciel']],
 };
 for (const [id, set] of Object.entries(LEVER)) {

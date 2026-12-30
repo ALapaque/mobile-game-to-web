@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tapis Volant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Poker et blackjack sur un tapis volant, contre des bots ou entre amis avec un code. Jetons fictifs, aucun argent réel.">
+<meta name="theme-color" content="#38b6d1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="../js/rideau.js"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="monde" aria-hidden="true"><div id="decor"></div><div id="nuages"></div><div id="brume"></div></div>
+<div id="app" data-ecran="menu">
+  <header>
+    <button id="retour" class="rond" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></button>
+    <button id="code" hidden></button>
+    <button id="reglages" class="rond" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <h1>Tapis <br>Volant</h1>
+  <div id="vol"><div id="tapis"></div></div>
+  <div id="table">
+    <div id="places"></div>
+    <div id="banque" hidden></div>
+    <div id="pot" hidden></div>
+    <div id="board"></div>
+    <div id="mises"></div>
+    <div id="moi"></div>
+  </div>
+  <p id="annonce" role="status"></p>
+  <section id="panneau"></section>
+  <canvas id="fete" aria-hidden="true"></canvas>
+  <p id="toast" role="status" hidden></p>
+</div>
+<dialog id="d-reglages">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="son"></label>
+  <div id="regles"></div>
+  <button class="b" data-ferme>Fermer</button>
+  <button class="b clair" id="quitter" hidden>Quitter la table</button>
+</dialog>
+<dialog id="d-qui"><h2>Qui es-tu ?</h2><input id="nom" maxlength="12" autocomplete="nickname" autocapitalize="words" enterkeyhint="done" placeholder="Ton prénom" aria-label="Ton prénom"><div id="tetes" role="radiogroup" aria-label="Ton voyageur"></div><button class="b" id="qui-ok">C’est moi</button></dialog>
+<dialog id="d-code"><h2>Rejoindre une table</h2><p>Tape les 4 lettres que ton ami t’a données.</p><input id="lettres" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="CODE" aria-label="Code de la table"><p id="err" role="alert"></p><button class="b" id="code-ok">Monter à bord</button><button class="b clair" data-ferme>Annuler</button></dialog>
+<dialog id="d-mots"><h2>Dire un mot</h2><div id="mots"></div><button class="b clair" data-ferme>Fermer</button></dialog>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="../js/maj.js"></script>
+</body>
+</html>
