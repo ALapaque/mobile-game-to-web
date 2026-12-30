@@ -2,6 +2,7 @@ import { read, solve, next } from './regles.js';
 import { LEVELS } from './niveaux.js';
 import { save, persist, wipe } from './save.js';
 import { cat } from './chat.js';
+import { quarter, sky, runner } from './toits.js';
 import { play, wake, sleep, enable } from './audio.js';
 
 const $ = id => document.getElementById(id), HINTS = 3;
@@ -10,7 +11,8 @@ const WALLS = [['#e2573d', 'rouge'], ['#f0b429', 'jaune'], ['#55a9e0', 'bleue'],
 const mix = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.500 2.500 3.500 9 2 12 6.500 15 2 21.500 3.500 21.500 8.500 21.500 12 19 15.500 12 20.500Z"/></svg>';
 
-let L, sol, g, cells = [], walls, past = [], help = null, over = false, busy = false;
+let L, sol, g, cells = [], walls, past = [], help = null, over = false, busy = false, pieces = [], moving = false;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- niveau ---------- */
 // Après le dernier niveau, les plus grands reviennent retournés et tournés : ce sont d'autres façades.
@@ -26,7 +28,7 @@ function open(again) {
   g = save.game; if (again || !g || !g.hearts || g.cats.some(i => !sol.includes(i)) || [...g.shut, ...g.bad].some(i => i < 0 || i >= size) || g.cats.length === L.n) g = { level: save.level, cats: [], shut: [], bad: [], hearts: 3, hints: HINTS };
   save.game = g; persist(); past = []; help = null; over = busy = false; tap = null;
   walls = shuffled(WALLS.slice(0, Math.max(6, L.n)), save.level * 7919).slice(0, L.n);
-  build(); draw(); $('next').hidden = true; $('tools').hidden = false; $('house').className = '';
+  build(); draw(); raise(); $('next').hidden = true; $('tools').hidden = false; $('house').className = '';
   say(save.level === 1 && !g.cats.length ? 'Une touche ferme les volets. Deux touches installent un chat.' : '');
 }
 function build() {
@@ -38,7 +40,9 @@ function build() {
   });
   let d = ''; reg.forEach((r, i) => { const x = L.col(i), y = L.row(i); if (x < n - 1 && reg[i + 1] !== r) d += `M${x + 1} ${y}v1`; if (y < n - 1 && reg[i + n] !== r) d += `M${x} ${y + 1}h1`; });
   b.replaceChildren(...cells); b.insertAdjacentHTML('beforeend', `<svg id="lines" viewBox="0 0 ${n} ${n}"><path d="${d}" stroke-width="${n / 90}"/></svg>`);
-  $('roof').innerHTML = `<svg viewBox="0 0 400 64" preserveAspectRatio="none"><g fill="#0e2233"><path d="M0 64V52L16 36H384L400 52V64Z"/><path d="M52 38V14H48V8H84V14H80V38ZM322 38V20H318V14H350V20H346V38Z"/><path d="M196 38V6M184 10H208M188 17H204" stroke="#0e2233" stroke-width="3"/><path class="tail" d="M285 40C304 40 306 26 299 18 297 14 303 12 305 17 313 30 304 46 285 45Z"/><path d="M250 40C250 30 256 26 256 20L255 9 262 14H269L276 9 275 21C284 26 290 32 290 40Z"/></g><circle cx="262" cy="19" r="1.600" fill="#ffd35c"/><circle cx="269" cy="19" r="1.600" fill="#ffd35c"/></svg>`;
+  const q = quarter(save.level), root = document.documentElement.style; root.setProperty('--night', q.night); root.setProperty('--step', mix(q.night, '#8fc4e0', .24)); root.setProperty('--soft', mix(q.night, '#ffffff', .72)); root.setProperty('--dim', mix(q.night, '#ffffff', .42)); document.querySelector('meta[name=theme-color]').content = q.night;
+  $('sky').innerHTML = sky(q); pieces = [...$('sky').children];
+  $('roof').innerHTML = '<svg viewBox="0 0 400 26" preserveAspectRatio="none"><path d="M0 26V18L14 2H386L400 18V26Z" fill="#0e2233"/><path d="M12 9H388M6 16H394" stroke="#24405a" stroke-width="1.500" stroke-dasharray="13 4"/></svg>';
 }
 
 /* ---------- affichage ---------- */
@@ -63,6 +67,28 @@ function draw() {
 const say = t => { $('say').textContent = t; };
 function rule(k, cls) { for (const li of $('rules').children) { li.classList.remove('bad', 'lit'); if (li.dataset.rule === k) { void li.offsetWidth; li.classList.add(cls); } } clearTimeout(rule.t); if (k) rule.t = setTimeout(() => rule(), 2200); }
 
+/* ---------- la vie sur les toits ---------- */
+// Une pièce au départ, puis d'autres à chaque chat : au dernier, tout le décor est là.
+function raise(wait = 0) {
+  const n = 1 + Math.round((pieces.length - 1) * g.cats.length / L.n); let fresh = 0;
+  pieces.forEach((p, i) => { if (i >= n || p.classList.contains('up')) return; p.style.transitionDelay = wait + fresh++ * 140 + 'ms'; p.classList.add('up'); }); return fresh;
+}
+function greet(i) {                                    // la lumière gagne la maison du chat, de proche en proche
+  if (calm.matches) return;
+  L.reg.forEach((r, j) => { if (r !== L.reg[i] || j === i || g.bad.includes(j)) return; const c = cells[j]; c.style.setProperty('--w', 60 + 70 * Math.max(Math.abs(L.row(i) - L.row(j)), Math.abs(L.col(i) - L.col(j)))); c.classList.add('coucou'); setTimeout(() => c.classList.remove('coucou'), 1500); });
+}
+function parade() {                                    // trois chats filent sur le faîte
+  if (calm.matches) return; const s = $('sky'), W = s.clientWidth;
+  for (let k = 0; k < 3; k++) { const d = document.createElement('span'); d.className = 'court'; d.innerHTML = runner; s.append(d); const w = d.offsetWidth, x = u => u * (W + w) - w, h = k === 1 ? .7 : 1;
+    d.animate([0, .17, .33, .5, .67, .83, 1].map((u, m) => ({ transform: `translate(${x(u)}px,${m % 2 ? -26 * h : 0}%) rotate(${m % 2 ? 0 : m ? 5 : 0}deg) scale(${h})`, opacity: u && u < 1 ? 1 : 0 })), { duration: 1700, delay: 700 + k * 330, fill: 'both' }).finished.catch(() => { }).then(() => d.remove()); }
+}
+// La rue défile jusqu'à la maison suivante.
+async function walk() {
+  if (moving) return; moving = true; const h = $('house'), fresh = !g.hearts;
+  const go = (a, b, ease) => calm.matches || fresh ? null : h.animate([{ transform: `translateX(${a}vw)` }, { transform: `translateX(${b}vw)` }], { duration: 300, easing: ease, fill: 'both' }).finished.catch(() => { });
+  await go(0, -110, 'ease-in'); open(true); await go(110, 0, 'cubic-bezier(.2,.8,.3,1)'); h.getAnimations().forEach(a => a.cancel()); moving = false;
+}
+
 /* ---------- jouer ---------- */
 function keep() { past.push(g.shut.slice()); if (past.length > 60) past.shift(); }
 function setShut(i, v) { if (g.cats.includes(i) || g.bad.includes(i) || g.shut.includes(i) === v) return false; g.shut = v ? [...g.shut, i] : g.shut.filter(j => j !== i); play(v ? 'volet' : 'loquet'); return true; }
@@ -82,8 +108,8 @@ function putCat(i) {
   if (sol.includes(i)) {
     g.shut = g.shut.filter(j => j !== i); g.cats.push(i); if (save.auto) L.reg.forEach((_, j) => { if (auto(j) && !g.shut.includes(j)) g.shut.push(j); });
     play('miaou' + (1 + g.cats.length % 2), 1 + (L.reg[i] - L.n / 2) * .035); say('');
-    if (g.cats.length === L.n) win(); else persist();
-    return draw();
+    const full = g.cats.length === L.n; if (full) win(); else persist();
+    draw(); greet(i); if (raise(260)) play('surgit', .9 + g.cats.length * .04, .26); if (full) parade(); return;
   }
   g.hearts--; g.bad.push(i); g.shut = g.shut.filter(j => j !== i); busy = true; play('feulement'); navigator.vibrate?.([40, 30, 70]);
   const c = cells[i], here = L; c.insertAdjacentHTML('beforeend', cat(L.reg[i])); c.classList.add('angry');
@@ -97,7 +123,7 @@ function win() {
   say(was === LEVELS.length ? `Tu as perché les chats des ${LEVELS.length} façades. La suite les mélange.` : 'Tout le monde est perché !');
   setTimeout(() => { $('level').textContent = `Niveau ${was}`; });
 }
-function lose() { over = true; $('house').className = 'lost'; play('perdu', 1, .5); say('Les chats ont filé.'); $('tools').hidden = true; $('next').hidden = false; $('next').textContent = 'Réessayer'; }
+function lose() { over = true; $('house').className = 'lost'; pieces.forEach((p, i) => { p.style.transitionDelay = 400 + i * 60 + 'ms'; p.classList.remove('up'); }); play('perdu', 1, .5); say('Les chats ont filé.'); $('tools').hidden = true; $('next').hidden = false; $('next').textContent = 'Réessayer'; }
 
 /* ---------- indices ---------- */
 const names = us => { const a = us.map(k => walls[k][1]); return a.length === 1 ? `La maison ${a[0]}` : `Les maisons ${a.slice(0, -1).join(', ')} et ${a.at(-1)}`; };
@@ -123,7 +149,7 @@ $('hint').onclick = () => {
   const h = findHint(); if (!h || !g.hints) return; g.hints--; help = h; persist(); say(h.text); rule(h.rule, 'lit'); clearTimeout(rule.t); draw();
 };
 $('undo').onclick = () => { wake(); if (!past.length || over || busy) return; clearHelp(); g.shut = past.pop(); play('loquet'); persist(); draw(); };
-$('next').onclick = () => { wake(); open(true); };
+$('next').onclick = () => { wake(); walk(); };
 
 /* ---------- toucher ---------- */
 let press = null, tap = null;
