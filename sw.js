@@ -15,6 +15,7 @@ const FILES = [
   ...under('casse-carreaux/', ['', 'css/style.css', 'fonts/bricolage.woff2',
     'js/main.js', 'js/partie.js', 'js/regles.js', 'js/chantiers.js', 'js/carreaux.js', 'js/vue.js', 'js/save.js', 'js/audio.js',
     'sounds/pose1.mp3', 'sounds/pose2.mp3', 'sounds/pose3.mp3', 'sounds/prise.mp3', 'sounds/refus.mp3', 'sounds/casse1.mp3', 'sounds/casse2.mp3', 'sounds/note.mp3', 'sounds/or.mp3', 'sounds/gagne.mp3', 'sounds/perdu.mp3']),
+  ...under('drole-de-mouton/', ['', 'css/style.css', 'fonts/chango.woff2', 'fonts/gabarito.woff2', 'js/main.js', 'js/regles.js', 'js/mots.js', 'js/dessins.js', 'js/save.js', 'js/audio.js', 'sounds/bele1.mp3', 'sounds/bele2.mp3', 'sounds/bele3.mp3', 'sounds/ciseaux.mp3', 'sounds/cloche.mp3', 'sounds/debut.mp3', 'sounds/gagne.mp3', 'sounds/grillons.mp3', 'sounds/laine.mp3', 'sounds/loup.mp3', 'sounds/oiseaux.mp3', 'sounds/pop.mp3', 'sounds/rate.mp3', 'sounds/renard.mp3', 'sounds/roulement.mp3', 'sounds/tambour.mp3', 'sounds/touche.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 

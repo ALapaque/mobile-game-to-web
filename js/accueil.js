@@ -1,9 +1,11 @@
 import { cat } from '../chats-perches/js/chat.js';
 import { bake, mortar, wallColor } from '../casse-carreaux/js/carreaux.js';
+import { mouton } from '../drole-de-mouton/js/dessins.js';
 const $ = id => document.getElementById(id);
 const level = key => { try { return Math.max(1, Math.floor(JSON.parse(localStorage.getItem(key))?.level) || 1); } catch { return 1; } };
 function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre au ${word} ${l}` : 'Jouer'; } }
-progress(); addEventListener('pageshow', progress);
+function troupeau() { let p; try { p = JSON.parse(localStorage.getItem('drole-de-mouton.v1'))?.partie; } catch { } $('mouton').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
+progress(); troupeau(); addEventListener('pageshow', () => { progress(); troupeau(); });
 
 // La façade de l'affiche : mur, encadrement, ombre
 const W = { r: ['#e2573d', '#f6c0b4', '#8c3f36'], j: ['#f0b429', '#fbe2a6', '#957b2c'], b: ['#55a9e0', '#bfdff4', '#3c7199'], v: ['#86b84f', '#cfe3b7', '#597a45'], c: ['#f4e4c3', '#fdf8ec', '#978f7f'] };
@@ -18,6 +20,9 @@ function tiles() {
   for (let x = 0; x * s < r.width - 1; x++) for (const [k, p] of art.shards[wallColor(x, row)][x % 2].entries()) { const a = x * 7.3 + k * 2.9; g.save(); g.translate((x + p.x) * s + Math.sin(a) * s * .3, (row + p.y + .12) * s + Math.cos(a * 1.7) * s * .4); g.rotate(Math.sin(a * 2.3) * 1.1); g.drawImage(p.img, -p.w * s / 2, -p.h * s / 2, p.w * s, p.h * s); g.restore(); }
 }
 tiles(); let sized; addEventListener('resize', () => { clearTimeout(sized); sized = setTimeout(tiles, 100); });
+
+// Le pré de Drôle de Mouton, où l'un des moutons a une drôle de queue
+$('pre').innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 70C70 0 150 10 220 60S350 90 400 30V300H0Z" fill="#8fc93f"/><path d="M0 120C110 70 260 80 400 115V300H0Z" fill="#23713f"/></svg>` + [1, 0, 3, 9].map((k, i) => mouton(k, i === 3 ? 'loup' : '')).join('');
 
 let ask; const installed = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('install').hidden = false; });

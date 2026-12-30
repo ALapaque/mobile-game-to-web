@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Drôle de Mouton</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un jeu à plusieurs sur un seul téléphone : chacun a un mot secret, et un loup se cache dans le troupeau.">
+<meta name="theme-color" content="#ffd54a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/chango.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-heure="0">
+<div id="decor" aria-hidden="true"><i id="astre"></i><i class="nuage n1"></i><i class="nuage n2"></i><div id="etoiles"></div>
+  <svg viewBox="0 0 400 300" preserveAspectRatio="none"><path class="c1" d="M0 90C70 20 150 30 220 80S350 110 400 50V300H0Z"/><path class="c2" d="M0 150C90 90 190 130 260 160S360 150 400 120V300H0Z"/><path class="c3" d="M0 220C110 170 260 180 400 215V300H0Z"/></svg></div>
+<header>
+  <a class="rond" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+  <button id="ouvrir" class="rond" aria-label="Règles et réglages"><svg viewBox="0 0 24 24"><path d="M8.500 9.200C8.500 4.500 15.800 4.600 15.700 9.100 15.600 12 12 12 12 15"/><path d="M12 19.300v.1"/></svg></button>
+</header>
+<main id="ecran"></main>
+<div id="compte" hidden aria-live="assertive"></div>
+<dialog id="reglages">
+  <h2>Comment jouer</h2>
+  <ol>
+    <li><b>Le mot.</b> Le téléphone fait le tour. Chacun regarde son mot sans le montrer.</li>
+    <li><b>L’indice.</b> À tour de rôle, dites un seul mot qui évoque le vôtre.</li>
+    <li><b>La tonte.</b> Votez. Le mouton le plus suspect perd sa laine, et on voit qui se cachait dessous.</li>
+  </ol>
+  <p>Les <b>moutons</b> ont tous le même mot. Un <b>loup</b> a un mot proche, mais il ne sait pas qu’il est le loup. Le <b>renard</b> n’a aucun mot : il bluffe, et s’il est tondu, il gagne quand même en devinant le mot des moutons.</p>
+  <p>Les moutons gagnent quand tous les intrus sont tondus. Les intrus gagnent s’il ne reste qu’un mouton.</p>
+  <label>Sons <input type="checkbox" id="son"></label>
+  <button id="arreter" class="lien">Arrêter cette partie</button>
+  <button id="zero" class="lien">Remettre les scores à zéro</button>
+  <button id="fermer" class="gros">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
