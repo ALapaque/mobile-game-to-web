@@ -1,16 +1,22 @@
 // Tout ce qui se voit : la nappe, la grille de ramequins, le bol, les lettres qui nagent, le vermicelle.
 import { Bol } from './bol.js';
-import { porcelaine, sprite, pate, toile, oublie } from './cuisine.js';
+import { SOUPES, porcelaine, sprite, pate, toile, oublie } from './cuisine.js';
+import { CONVIVES, TABLEES, PLACES, croquis, visage } from './convives.js';
 const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => 1 - (1 - t) ** 3, rebond = t => { const c = 2.2; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
 export class Vue {
-  constructor(fond, jeu, calme) { this.fond = fond; this.jeu = jeu; this.g = jeu.getContext('2d'); this.bol = new Bol(); this.calme = calme; this.t = 0; this.lettres = []; this.cases = []; this.vols = []; this.gouttes = []; this.garni = []; this.trait = []; this.doigt = null; this.niveau = 0; this.but = 0; this.secousse = 0; this.visee = null; this.demo = null; }
+  constructor(fond, jeu, calme) { this.fond = fond; this.jeu = jeu; this.g = jeu.getContext('2d'); this.bol = new Bol(); this.calme = calme; this.t = 0; this.lettres = []; this.cases = []; this.vols = []; this.gouttes = []; this.garni = []; this.trait = []; this.doigt = null; this.niveau = 0; this.but = 0; this.secousse = 0; this.visee = null; this.demo = null; this.convives = []; this.regard = [0, 0]; }
   charge(N, vues, soupe, ordre, arrive = true) {
     this.N = N; this.soupe = soupe; this.bol.teinte(soupe.clair, soupe.base, soupe.fond); this.vols = []; this.trait = []; this.doigt = null; this.visee = null; this.but = 1; this.fini = 0;
     if (arrive) this.niveau = this.calme ? 1 : 0; else this.niveau = 1;
     this.cases = [...N.cells].map(([k, ch]) => ({ k, ch: ch.toUpperCase(), x: k % 10, y: k / 10 | 0, plein: vues.trouvees.has(k) ? 1 : 0, vu: vues.vues.has(k), t: arrive && !this.calme ? -(k % 10 + (k / 10 | 0)) * .035 : 1, saut: 0 }));
     this.lettres = ordre.map((i, place) => ({ i, ch: N.letters[i].toUpperCase(), place, dx: 0, dy: 0, haut: 0, t: arrive && !this.calme ? -.45 - place * .11 : 1, rot: Math.sin(i * 7.7) * .16, ph: i * 2.1, a: place / ordre.length * TAU - Math.PI / 2 }));
+    // p : place du ressort (0 caché, 1 debout), v : sa vitesse, saut : petit bond de joie
+    this.convives = [...(TABLEES[Math.max(0, SOUPES.indexOf(soupe))]), 'souris'].map((nom, i) => ({ nom, a: PLACES[i] * Math.PI / 180, p: 0, v: 0, la: false, dans: 0, saut: 0, attente: 0, cil: 1 + i * .9 % 3 })); this.debout(vues.debout ?? 1, arrive ? .5 : 0); if (!arrive || this.calme) for (const c of this.convives) if (c.la) c.p = 1;
     this.dispose();
   }
+  /** Fait surgir (ou garde) les n premiers convives, après un délai en secondes. Rend le nombre de nouveaux. */
+  debout(n, delai = 0) { let k = 0; this.convives.forEach((c, i) => { if (i < n && !c.la) { c.la = true; c.dans = delai + k++ * .14; if (this.calme) c.p = 1; } }); return k; }
+  joie(delai = 0, force = 1) { if (this.calme) return; this.convives.forEach((c, i) => { if (c.la) { c.attente = delai + i * .035; c.force = force; c.bond = true; } }); }
   /** Place tout : zones = { W, H, grille:{x,y,w,h}, bol:{x,y,r} } en pixels CSS. */
   zones(z) { this.z = z; const d = this.d = Math.min(3, devicePixelRatio || 1); for (const c of [this.fond, this.jeu]) { c.width = z.W * d; c.height = z.H * d; } oublie(); if (this.N) this.dispose(); }
   dispose() {
@@ -18,6 +24,7 @@ export class Vue {
     const n = N.letters.length, R = z.bol.r * .84; this.R = R; this.rl = R * (n > 5 ? .69 : n > 3 ? .64 : .54); this.sl = Math.min(R * .62, 2 * this.rl * Math.sin(Math.PI / n) * (n > 5 ? .98 : .8));
     const px = u * d; this.vide = toile(px); this.pleine = toile(px); for (const [c, p] of [[this.vide, 0], [this.pleine, 1]]) this.ramequin(c.getContext('2d'), px, p);
     const s = this.soupe, k = n > 5 ? .3 : .36; this.garni = s.garni.map((nom, i) => { const a = i / 3 * TAU + 1 + n, q = R * k * (nom === 'creme' ? 1.1 : 1); return { cv: sprite(nom, q * d), s: q * 1.5, r: R * (n > 5 ? .2 : .19), a, ph: i * 2.3 }; });
+    const h = this.hc = z.bol.r * .4; for (const c of this.convives) c.cv = croquis(c.nom, h * d);
     this.yeux = Array.from({ length: 13 }, (_, i) => { const a = i * 2.4, r = .18 + .74 * ((i * .618) % 1); return { u: Math.cos(a) * r, v: Math.sin(a) * r, s: .018 + .03 * ((i * .37) % 1) }; }); this.nappe();
   }
   ramequin(g, s, plein) { // une case : petit plat carré, vide ou garni de soupe
@@ -51,7 +58,28 @@ export class Vue {
   eclabousse(x, y, n, f, c) { if (this.calme) return; for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = (60 + Math.random() * 130) * f; this.gouttes.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90 * f, r: 1.4 + Math.random() * 2.6, t: 0, c: c || (i % 3 ? this.soupe.base : this.soupe.clair) }); } }
   /** Le bol se vide : le niveau est fini. */
   sert() { this.fini = this.t; this.but = 0; const m = this.cases; m.forEach(c => { c.saut = 1 + (c.x + c.y) * .1; }); if (!this.calme) { const { x, y, r } = this.z.bol; for (let i = 0; i < 46; i++) { const a = Math.random() * TAU, v = 160 + Math.random() * 330; this.gouttes.push({ x: x + Math.cos(a) * r * .5, y: y + Math.sin(a) * r * .5, vx: Math.cos(a) * v * .7, vy: Math.sin(a) * v - 260, r: 5 + Math.random() * 6, t: -.1 * Math.random(), herbe: i % 4, w: Math.random() * 9 - 4, a }); } } }
+  vit(dt) { // ressorts, bonds, clins d'œil, regard qui suit le doigt
+    const b = this.z.bol, but = this.doigt && this.trait.length ? this.doigt : null, k = Math.min(1, dt * 9); this.regard[0] += ((but ? but[0] : b.x) - this.regard[0]) * k; this.regard[1] += ((but ? but[1] : b.y) - this.regard[1]) * k;
+    this.convives.forEach((c, i) => {
+      if (c.dans > 0) { c.dans -= dt; if (c.dans <= 0) { const [x, y] = this.bord(c, 14); this.eclabousse(x, y, 9, .8, '#fffdf4'); this.surConvive?.(i); } }
+      if (c.la && c.dans <= 0) { c.v += ((1 - c.p) * 210 - c.v * 13) * dt; c.p += c.v * dt; }
+      if (c.bond && (c.attente -= dt) <= 0) { c.bond = false; c.saut = 1; } if (c.saut > 0) c.saut = Math.max(0, c.saut - dt * 2.1); else if (this.fini && !this.calme && c.la) { c.saut = 1; c.force = .8 + i % 2 * .3; }
+      c.cil -= dt; if (c.cil < -.13) c.cil = 1.8 + Math.random() * 3.4;
+    });
+  }
+  bord(c, plus = 0) { const { x, y, r } = this.z.bol; return [x + Math.cos(c.a) * (r + plus), y + Math.sin(c.a) * (r + plus)]; }
+  tablee() { // derrière le bol, donc découpés par son bord ; seules les mains passent devant
+    const { g, z } = this, { x, y, r } = z.bol, h = this.hc, k = h / 100, vus = this.convives.filter(c => c.p > .01); if (!vus.length) return;
+    const pose = (c, f) => { const [cx, cy] = this.bord(c), s = Math.sin(c.saut * Math.PI) * (c.force || 1), a = (c.a + Math.PI / 2) * .8 + (this.calme ? 0 : Math.sin(this.t * 1.7 + c.a * 5) * .035 + Math.sin(c.saut * TAU) * .09); g.save(); g.translate(cx, cy); g.rotate(a); f(c, s, .99 - Math.min(1.2, c.p)); g.restore(); };
+    g.save(); g.beginPath(); g.rect(0, 0, z.W, z.H); g.arc(x, y, r - .5, 0, TAU, true); g.clip();
+    for (const c of vus) pose(c, (c, s, bas) => {
+      g.translate(0, (bas * 118 - s * 15) * k); g.scale(1 - s * .05, 1 + s * .08); g.fillStyle = '#0a14281f'; g.beginPath(); g.ellipse(h * .07, -h * .32, h * .46, h * .5, 0, 0, TAU); g.fill();
+      g.drawImage(c.cv, -h * .85, -h * 1.25, h * 1.7, h * 1.7); const [ox, oy] = this.bord(c, h * .4), dx = this.regard[0] - ox, dy = this.regard[1] - oy, L = Math.hypot(dx, dy) || 1, a = -(c.a + Math.PI / 2) * .8, ux = dx / L, uy = dy / L; g.scale(k, k); visage(g, c.nom, ux * Math.cos(a) - uy * Math.sin(a), ux * Math.sin(a) + uy * Math.cos(a), c.cil < 0 || this.secousse > .25, this.secousse > .25 ? 0 : Math.max(s, this.fini ? .6 : 0));
+    }); g.restore();
+    for (const c of vus) if (c.p > .55) pose(c, (c, s) => { const m = CONVIVES[c.nom][3], q = clamp((c.p - .55) * 3); for (const e of [-1, 1]) { g.fillStyle = '#1d162633'; g.beginPath(); g.ellipse(e * h * .3 + 1, h * .035 + 2 - s * h * .3, h * .085 * q, h * .07 * q, 0, 0, TAU); g.fill(); g.fillStyle = m; g.strokeStyle = '#1d162699'; g.lineWidth = h * .022; g.beginPath(); g.ellipse(e * h * (.3 + s * .12), h * .02 - s * h * .3, h * .085 * q, h * .072 * q, 0, 0, TAU); g.fill(); g.stroke(); } });
+  }
   avance(dt) {
+    this.vit(dt);
     this.t += dt; const { bol } = this; if (!this.calme) { bol.avance(); if (Math.random() < dt * .8 && this.but) bol.touche(Math.random() * 1.3 - .65, Math.random() * 1.3 - .65, .07, 1.6); }
     this.niveau += clamp(this.but - this.niveau, -dt * 1.15, dt * 1.5); this.secousse = Math.max(0, this.secousse - dt * 2.6);
     for (const c of this.cases) { if (c.t < 1) c.t = Math.min(1, c.t + dt * 3); if (c.saut > 0) c.saut = Math.max(0, c.saut - dt * 2.4); if (c.pleint != null) { c.pleint += dt * 3.4; if (c.pleint >= 1) { c.pleint = null; c.plein = 1; } } }
@@ -63,9 +91,10 @@ export class Vue {
     for (const v of this.vols) { v.t += dt; if (v.t >= v.dur && !v.fait) { v.fait = true; v.pose(); } } this.vols = this.vols.filter(v => !v.fait);
     for (const p of this.gouttes) { p.t += dt; if (p.t < 0) continue; p.vy += 640 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.herbe != null) p.a += p.w * dt; } this.gouttes = this.gouttes.filter(p => p.t < (p.herbe != null ? 1.8 : .55));
   }
-  get vif() { return this.trait.length || this.vols.length || this.gouttes.length || this.bol.max > .02 || this.niveau !== this.but || this.secousse > 0 || this.demo || this.lettres.some(l => l.t < 1 || l.m != null || l.haut > .01) || this.cases.some(c => c.t < 1 || c.saut > 0 || c.pleint != null); }
+  get vif() { return this.trait.length || this.vols.length || this.gouttes.length || this.bol.max > .02 || this.niveau !== this.but || this.secousse > 0 || this.demo || this.convives.some(c => c.la && (c.dans > 0 || Math.abs(c.v) > .02 || c.saut > 0 || c.bond)) || this.lettres.some(l => l.t < 1 || l.m != null || l.haut > .01) || this.cases.some(c => c.t < 1 || c.saut > 0 || c.pleint != null); }
   dessine() {
     const { g, z, d, u } = this; if (!z || !this.N) return; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, z.W, z.H); const { x, y } = z.bol, R = this.R;
+    this.tablee();
     // Grille
     for (const c of this.cases) {
       if (c.t <= 0) continue; const e = rebond(clamp(c.t)), s = c.saut > 0 && c.saut <= 1 ? Math.sin(c.saut * Math.PI) : 0, [cx, cy] = this.centre(c.k), w = u * e * (1 + s * .1), yy = cy - s * u * .16;

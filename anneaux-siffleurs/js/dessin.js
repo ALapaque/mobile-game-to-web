@@ -1,6 +1,5 @@
 // Dessins calculés sur l'appareil. Unité : l'écart entre deux anneaux voisins. s = cette unité en pixels.
 export const R = .37, T = .152, LINK = 1 - 2 * R, HEAD = .25, TEETH = 12, RAD = Math.PI / 180;
-export const SAND = ['#eeb296', '#d98f74', '#fbd3bb'];
 export const SNAKES = [
   { n: 'corail', a: '#ef3e36', b: '#fff1d6', c: '#2a1226', k: 'bagues' }, { n: 'vert', a: '#2fae5b', b: '#d8f06a', c: '#0f5a3a', k: 'losanges' },
   { n: 'bleu', a: '#2b6fe0', b: '#9fe3ff', c: '#173480', k: 'zigzag' }, { n: 'jaune', a: '#ffc21f', b: '#6b2d10', c: '#fff0ad', k: 'taches' },
@@ -11,11 +10,13 @@ export const SNAKES = [
 export function canvas(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return [c, c.getContext('2d')]; }
 let memo = new Map(), size = 0;
 export const forget = s => { if (s !== size) { memo = new Map(); size = s; } };
-const once = (key, make) => { let v = memo.get(key); if (!v) memo.set(key, v = make()); return v; };
+// Les images d'un niveau fini sont rendues tout de suite : l'iPhone limite la mémoire des canvas
+export const purge = () => { for (const [k, v] of memo) if (/^(ring|plante|petit)/.test(k)) { for (const c of [v].flat()) for (const i of c.img ? [c.img, c.shade] : [c]) i.width = i.height = 0; memo.delete(k); } };
+export const once = (key, make) => { let v = memo.get(key); if (!v) memo.set(key, v = make()); return v; };
 
 /* ---------- le corps : une bande droite, découpée en tranches le long d'un chemin ---------- */
 function strip(k, s) {
-  return once(`strip${k}`, () => {
+  return once(`strip${k}-${Math.round(s)}`, () => {
     const p = SNAKES[k], L = 2.4, [c, g] = canvas(L * s, T * s), h = T * s, u = .11 * s; g.fillStyle = p.a; g.fillRect(0, 0, c.width, h);
     for (let i = 0, x = 0; x < c.width; i++, x += u) {
       g.fillStyle = p.b;
@@ -49,7 +50,7 @@ export function body(g, k, s, len, at, eggs, fine = .02) {
   }
 }
 export function head(g, k, s, shut) {
-  const im = once(`head${k}${shut ? 1 : 0}`, () => {
+  const im = once(`head${k}${shut ? 'o' : ''}-${Math.round(s)}`, () => {
     const p = SNAKES[k], [c, g] = canvas(.42 * s, .36 * s), light = p.a === '#f6efe2'; g.translate(.09 * s, .18 * s); g.scale(s, s);
     const shape = () => { g.beginPath(); g.moveTo(-.05, -.055); g.bezierCurveTo(.02, -.075, .03, -.122, .1, -.118); g.bezierCurveTo(.17, -.112, .245, -.07, .25, 0); g.bezierCurveTo(.245, .07, .17, .112, .1, .118); g.bezierCurveTo(.03, .122, .02, .075, -.05, .055); g.closePath(); };
     shape(); g.fillStyle = p.a; g.fill(); g.save(); g.clip();
@@ -113,12 +114,12 @@ export const clip = (s, hot) => once(`clip${hot ? 1 : 0}`, () => {
 export const drawClip = (g, s, x, y, a, hot, k = 1) => { g.save(); g.translate(x, y); g.rotate(a); g.scale(k, k); g.drawImage(clip(s, hot), -.17 * s, -.17 * s); g.restore(); };
 
 /* ---------- le sable ---------- */
-export function sand(c, dpr, seats, s) {
-  const g = c.getContext('2d'), W = c.width, H = c.height; g.fillStyle = SAND[0]; g.fillRect(0, 0, W, H);
+export function sand(c, dpr, seats, s, [base, low, high]) {
+  const g = c.getContext('2d'), W = c.width, H = c.height; g.fillStyle = base; g.fillRect(0, 0, W, H);
   // Rides du vent
-  const gap = 17 * dpr; g.lineCap = 'round'; for (const [f, o, w] of [['#fbd3bb88', 1.8, 2.4], ['#d98f7455', 0, 2.2]]) { g.strokeStyle = f; g.lineWidth = w * dpr; for (let y = -40 * dpr, i = 0; y < H + 40 * dpr; y += gap, i++) { g.beginPath(); for (let x = -9 * dpr; x <= W + 9 * dpr; x += 9 * dpr) g.lineTo(x, y + o * dpr + Math.sin(x / dpr / 62 + i * .16) * 9 * dpr + Math.sin(x / dpr / 23 + i * .5) * 2 * dpr); g.stroke(); } }
+  const gap = 17 * dpr; g.lineCap = 'round'; for (const [f, o, w] of [[high + '88', 1.8, 2.4], [low + '55', 0, 2.2]]) { g.strokeStyle = f; g.lineWidth = w * dpr; for (let y = -40 * dpr, i = 0; y < H + 40 * dpr; y += gap, i++) { g.beginPath(); for (let x = -9 * dpr; x <= W + 9 * dpr; x += 9 * dpr) g.lineTo(x, y + o * dpr + Math.sin(x / dpr / 62 + i * .16) * 9 * dpr + Math.sin(x / dpr / 23 + i * .5) * 2 * dpr); g.stroke(); } }
   const [n, q] = canvas(192, 192), d = q.createImageData(192, 192); let z = 9; for (let i = 0; i < d.data.length; i += 4) { z = (z * 1103515245 + 12345) & 0x7fffffff; const v = (z >> 12) % 100; d.data.set(v < 50 ? [120, 40, 40, v * .5] : [255, 240, 220, (v - 50) * .7], i); } q.putImageData(d, 0, 0);
   g.save(); g.scale(dpr, dpr); g.fillStyle = g.createPattern(n, 'repeat'); g.fillRect(0, 0, W / dpr, H / dpr); g.restore();
   // Le creux laissé par chaque serpent enroulé
-  for (const [x, y] of seats) { g.lineWidth = T * 1.45 * s; g.strokeStyle = '#fbd3bbaa'; g.beginPath(); g.arc(x + .012 * s, y + .02 * s, R * s, 0, 7); g.stroke(); g.lineWidth = T * 1.15 * s; g.strokeStyle = '#d6896f'; g.beginPath(); g.arc(x, y, R * s, 0, 7); g.stroke(); g.lineWidth = T * .7 * s; g.strokeStyle = '#df987d'; g.beginPath(); g.arc(x + .01 * s, y + .015 * s, R * s, 0, 7); g.stroke(); }
+  for (const [x, y] of seats) { g.lineWidth = T * 1.45 * s; g.strokeStyle = high + 'aa'; g.beginPath(); g.arc(x + .012 * s, y + .02 * s, R * s, 0, 7); g.stroke(); g.lineWidth = T * 1.15 * s; g.strokeStyle = low; g.beginPath(); g.arc(x, y, R * s, 0, 7); g.stroke(); g.lineWidth = T * .7 * s; g.strokeStyle = base + '55'; g.beginPath(); g.arc(x + .01 * s, y + .015 * s, R * s, 0, 7); g.stroke(); }
 }

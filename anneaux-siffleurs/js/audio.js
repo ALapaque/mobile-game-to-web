@@ -1,5 +1,5 @@
 // Bruitages : enregistrements CC0 et sons calculés, voir sounds/CREDITS.md.
-const VOL = { cran: .22, ouvre: .7, note: .45, file: .5, siffle: .75, bute: .5, coupe: .75, reveil: .45, gagne: .75, perdu: .6 }, buf = {}; let ac, on = true;
+const VOL = { cran: .22, ouvre: .7, note: .45, file: .5, pousse: .45, eclot: .6, siffle: .75, bute: .5, coupe: .75, reveil: .45, gagne: .75, perdu: .6 }, buf = {}; let ac, on = true;
 export const enable = v => { on = v; };
 export function wake() {
   if (!on) return;

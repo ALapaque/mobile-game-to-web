@@ -1,5 +1,5 @@
 // Règles de la course, sans affichage. s : position sur la route (m), d : distance parcourue par Filou.
-import { LANE, ROOF, RAMP, UNIT, SPEED, JUMP, ROLL, CHASE, GRACE, FLY, POWERS, power } from './data.js';
+import { LANE, ROOF, RAMP, UNIT, SPEED, JUMP, ROLL, CHASE, GRACE, FLY, LIFE, POWERS, power } from './data.js';
 
 export const laneX = l => (l - 1) * LANE;
 const BOX = { bas: [0, .9], mi: [.72, 1.12], haut: [1.02, 3.4] };      // bas : sauter ; mi : sauter ou rouler ; haut : rouler
@@ -10,7 +10,7 @@ export function newRun(o = {}) {
     seed: (o.seed || Math.floor(Math.random() * 2e9)) % 2147483646 + 1, mult: o.mult || 1, up: o.up || {}, t: 0, d: 0, v: SPEED.start, score: 0, phase: 'run', endT: 0, by: '',
     lane: 1, from: 1, x: 0, y: 0, vy: 0, air: false, airT: 0, roll: 0, want: 0, dive: false, chase: 0, grace: 0, fly: 0, revives: 0, floor: 0,
     on: Object.fromEntries(POWERS.map(p => [p.id, 0])), stats: { pieces: 0, metres: 0, sauts: 0, roulades: 0, bonus: 0, toits: 0, points: 0 },
-    obs: [], coins: [], items: [], fx: [], next: 46, item: 190, tip: 0,
+    obs: [], coins: [], items: [], fx: [], next: 46, item: 190, tip: 0, life: 0, level: 0, row: -1,
   };
   if (o.learn) {                                                        // première course : un geste à la fois
     G.obs.push(ob('char', 1, 42, UNIT)); for (const l of [0, 1, 2]) G.obs.push(ob('bas', l, 84, .7), ob('haut', l, 122, .5));
@@ -74,10 +74,14 @@ function floorAt(G) {
     if (G.d > o.s - .35 && G.d < o.s + o.len + .25) f = Math.max(f, ROOF); else if (o.ramp && G.d > o.s - RAMP && G.d <= o.s) f = Math.max(f, ROOF * (G.d - o.s + RAMP) / RAMP);
   } return f;
 }
+// Chaque rangée passée, bonus ou série de pièces fait surgir un peu plus de décor.
+function bloom(G, n) {
+  G.life = Math.max(0, Math.min(LIFE.steps * LIFE.need, G.life + n)); const l = Math.floor(G.life / LIFE.need + 1e-6), up = l > G.level, had = G.level; G.level = l; if (n > 0) G.fx.push({ k: 'bravo', up, l }); else if (l < had) G.fx.push({ k: 'fane' });
+}
 function stumble(G, back) {
   if (back) { const l = G.from; G.from = G.lane; G.lane = l; }
   if (G.grace > 0) return; G.grace = .35;
-  if (G.chase > 0) return die(G, 'oie'); G.chase = CHASE; G.fx.push({ k: 'bump' });
+  if (G.chase > 0) return die(G, 'oie'); G.chase = CHASE; G.fx.push({ k: 'bump' }); bloom(G, -LIFE.lose);
 }
 function die(G, by) { G.phase = 'over'; G.by = by; G.endT = 0; G.fx.push({ k: 'die', by }); }
 function smash(G, o) { G.obs.splice(G.obs.indexOf(o), 1); G.fx.push({ k: 'smash', o }); }
@@ -132,16 +136,17 @@ export function step(G, dt) {
   for (const c of G.coins) {
     if (c.got || c.s > G.d + 14) continue; const ds = c.s - G.d;
     if (mag && ds < 11 && Math.abs(c.y - cy) < 5) { const k = Math.min(1, dt * (6 + (11 - ds) * 1.5)); c.x += (G.x - c.x) * k; c.y += (cy - c.y) * k; c.s += (G.d + .3 - c.s) * k * .5; }
-    if (Math.abs(c.s - G.d) < .75 && Math.abs(c.x - G.x) < .95 && Math.abs(c.y - cy) < 1.05) { c.got = 1; S.pieces++; G.fx.push({ k: 'coin', x: c.x, y: c.y }); }
+    if (Math.abs(c.s - G.d) < .75 && Math.abs(c.x - G.x) < .95 && Math.abs(c.y - cy) < 1.05) { c.got = 1; S.pieces++; G.fx.push({ k: 'coin', x: c.x, y: c.y }); if (S.pieces % 10 === 0) bloom(G, 1); }
   }
   for (const i of G.items) if (!i.got && Math.abs(i.s - G.d) < .9 && Math.abs(i.x - G.x) < 1 && Math.abs(i.y - cy) < 1.5) { i.got = 1; take(G, i.k); }
+  for (const o of G.obs) if (!o.past && o.s + o.len < G.d - .6) { o.past = 1; if (Math.abs(o.s - G.row) > 1.5) { G.row = o.s; bloom(G, 1); } }
   const old = o => o.s + (o.len || 0) < G.d - 9; if (G.obs.length && G.obs.some(old)) G.obs = G.obs.filter(o => !old(o));
   if (G.coins.length && (G.coins[0].got || old(G.coins[0]))) G.coins = G.coins.filter(c => !c.got && !old(c)); if (G.items.length && (G.items[0].got || old(G.items[0]))) G.items = G.items.filter(c => !c.got && !old(c));
   if (G.learn?.length && G.d > G.learn[0][0]) G.fx.push({ k: 'tip', id: G.learn.shift()[1] });
   fill(G);
 }
 function take(G, id) {
-  const T = power(id).time(G.up[id] || 0); G.stats.bonus++; G.fx.push({ k: 'power', id });
+  const T = power(id).time(G.up[id] || 0); G.stats.bonus++; bloom(G, 2); G.fx.push({ k: 'power', id });
   if (id !== 'volant') { G.on[id] = T; return; }
   G.on.volant = G.fly = T; G.air = true; G.roll = 0; let l = G.lane; const n = Math.floor(G.v * T / 1.7);
   for (let i = 8, x = laneX(l); i < n; i++) { if (i % 11 === 0) l = l === 1 ? pick(G, [0, 2]) : 1; x += Math.max(-.8, Math.min(.8, laneX(l) - x)); G.coins.push({ x, y: FLY + .75, s: G.d + i * 1.7, got: 0 }); }

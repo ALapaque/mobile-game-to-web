@@ -77,6 +77,8 @@ gt = lambda ms, at, d=.5, g=.5: [N('acoustic_guitar_steel', m, d, g, at + i * .0
 B['done'] = [mix(*gt((57, 64, 69, 73), 0, .2), N('clarinet', 76, .1, .7, 0), N('clarinet', 81, .1, .7, .13), N('clarinet', 85, .35, .8, .26), *gt((57, 64, 69, 73, 76), .26, .9))]
 B['record'] = [mix(*[N('accordion', m, d, .7, a) for m, a, d in ((69, 0, .12), (73, .14, .12), (76, .28, .12), (81, .42, .2), (78, .66, .12), (81, .8, .9))], *gt((57, 64, 69, 73), 0, .3), *gt((50, 57, 62, 66), .42, .3), *gt((57, 64, 69, 73, 76), .8, 1.2), S(OG + 'applause-1', 2.2, 1, at=.7, g=.25, fade=.6))]
 B['lost'] = [mix(*[N('clarinet', m, d, .8, a) for m, a, d in ((76, 0, .22), (75, .26, .22), (74, .52, .22), (73, .78, .7))], *gt((52, 59, 62, 68), 0, .3, .4), N('acoustic_bass', 45, .8, .9, 1.45), *gt((57, 60, 66, 69), 1.45, .9))]
+B['surgit'] = [mix(S(RP + 'bookFlip2', .4, 1.1, g=.6), S(OG + 'pop-3', .15, 1, at=.1, g=.6), *[N('acoustic_guitar_steel', m, .5, .6, .1 + i * .055) for i, m in enumerate((69, 73, 76, 81))])]
+B['foule'] = [mix(S(OG + 'applause-1', 2.4, 1.05, g=.8, fade=.6), *[N('accordion', m, d, .5, a) for m, a, d in ((69, 0, .1), (73, .12, .1), (76, .24, .1), (81, .36, .5))], S(FS + 'duck-1', .3, 1, at=.7, g=.3), S(FS + 'rooster-2', 1.2, 1.1, at=.5, g=.3))]
 B['rooster'] = [mix(S(FS + 'rooster-1', 2, 1, fade=.3))]
 B['gull'] = [mix(S(OG + 'seagull-1', 1.8, 1, fade=.4), S(OG + 'ocean_wave-1', 2.6, 1, g=.35, fade=.5, attack=.3))]
 B['cricket'] = [mix(S(OG + 'crickets-2', 2.4, 1.1, fade=.4, attack=.1), S(FS + 'bee-1', 1.4, 1, at=.3, g=.4, attack=.15))]

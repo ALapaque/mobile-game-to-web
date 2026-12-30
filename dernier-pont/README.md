@@ -4,6 +4,8 @@ Jeu mobile en 3D, jouable dans le navigateur et installable en PWA. On fait glis
 
 Le jeu se complique par étapes, décrites dans `STEPS` (`js/data.js`) : trois voies au niveau 6, barrages au 8, panneaux mobiles au 11, panneaux mystère au 14, doubles portiques au 17. Chaque nouveauté est annoncée une fois, au menu et au départ.
 
+Le pont reprend vie quand on joue bien : chaque bon panneau fait surgir un élément de plus sur les trottoirs et autour (fleurs, foule, marchés, montgolfières, baleines…), un mauvais en retire, et la victoire les lève tous. Le compte se fait dans `cheerOn` (`js/view.js`), le décor dans `feast` (`js/scenery.js`).
+
 ## Se repérer
 
 | Fichier | Rôle |

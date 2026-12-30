@@ -1,5 +1,5 @@
 // Bruitages : enregistrements CC0, voir sounds/CREDITS.md.
-const VOL = { pose1: .55, pose2: .55, pose3: .55, prise: .3, refus: .35, casse1: .6, casse2: .6, note: .5, or: .4, gagne: .7, perdu: .55 }, buf = {};
+const VOL = { pose1: .55, pose2: .55, pose3: .55, prise: .3, refus: .35, casse1: .6, casse2: .6, note: .5, or: .4, surgit: .5, gagne: .7, perdu: .55 }, buf = {};
 let ac, out, on = true, loading;
 export const enable = v => { on = v; };
 // Décodés avant le premier toucher, pour que la première pose s'entende déjà

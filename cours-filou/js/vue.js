@@ -40,6 +40,7 @@ export function createView(canvas) {
     if (e.k === 'saved') { V.shake = .7; burst(x, y + 1.4, 0, 14, [0xc9d2dc, 0xe2362c, 0xffffff]); ringOf(12, a => glow.emit(x, y + 1, 0, { c: 0xbfe4ff, vx: Math.cos(a) * 5, vy: Math.sin(a) * 5, s0: .7, s1: .1, life: .5, stay: 1 })); }
     if (e.k === 'power') { ringOf(20, (a, i) => glow.emit(x + Math.cos(a) * .7, y + .3 + i * .07, Math.sin(a) * .7, { c: TINT[e.id], vx: Math.cos(a) * 1.5, vy: 3, vz: Math.sin(a) * 1.5, s0: .6, s1: .1, life: .7, stay: 1 })); }
     if (e.k === 'die') { V.shake = 1; burst(x, y + .8, -.4, 16, [0xf07a24, 0xffffff, 0xe2362c, 0xd99441], .8); ringOf(12, a => dust.emit(x, y + .4, 0, { c: 0xf3e4c8, vx: Math.cos(a) * 3, vy: 1 + Math.random(), vz: Math.sin(a) * 3, s0: .4, s1: 1.7, life: .8, a: .6 })); if (e.by === 'oie') ringOf(16, a => dust.emit(x, y + 1, .4, { c: 0xffffff, vx: Math.cos(a) * 2, vy: 2 + Math.random() * 2, vz: Math.sin(a) * 2, g: 5, s0: .2, s1: .2, life: 1.2, a: .95 })); }
+    if (e.k === 'bravo') { world.bravo(); if (e.up) { const n = e.l === 7 ? 26 : 10; for (const s of [-1, 1]) for (let i = 0; i < n / 2; i++) glow.emit(s * (3.9 + Math.random() * 1.5), .3 + Math.random(), -5 - Math.random() * 16, { c: [0xffd75a, 0xff7ab0, 0x5fe0ff][i % 3], vy: 3 + Math.random() * 4, vx: -s * Math.random(), g: 4, s0: .55, s1: .1, life: 1, a: .95 }); if (e.l === 7) for (const s of [-1, 1]) burst(s * 4.4, 1.5, -11, 24, [0xffc22e, 0xe2432f, 0x2c9fb5, 0xffffff, 0xff7ab0], 1.1); } else if (e.l === 7) for (const s of [-1, 1]) burst(s * 4.4, 1.2, -12, 6, [0xffc22e, 0xe2432f, 0x2c9fb5, 0xffffff], .9); }
     if (e.k === 'dress') { V.cheer = 1.3; ringOf(26, (a, i) => glow.emit(Math.cos(a) * .8, .2 + i * .07, Math.sin(a) * .8, { c: [0xffd75a, 0xff7ab0, 0x5fe0ff][i % 3], vy: 1.5, vx: Math.cos(a), s0: .5, s1: .1, life: .9, stay: 1 })); burst(0, 1.2, 0, 18, [0xffc22e, 0xe2432f, 0x2c9fb5, 0xffffff], .7); }
   }
 
@@ -60,7 +61,7 @@ export function createView(canvas) {
     V.t += dt; U.uTime.value = V.t; const menu = scr === 'menu', over = G.phase === 'over', roll = V.last !== undefined && G.d >= V.last ? G.d - V.last : 0; V.last = G.d; V.dd = roll;
     const M = world.mood(G.d); scene.fog.color.copy(M.hor); hemi.color.copy(M.sky); hemi.groundColor.copy(M.floor); hemi.intensity = M.hemi; sun.color.copy(M.sun); sun.intensity = M.sunP; U.uRim.value.copy(M.rim); U.uSunC.value.copy(M.sun).multiplyScalar(.5 + M.sunP * .16);
     V.bend += ((menu ? 0 : Math.sin(G.d * .0052) * .00115 + Math.sin(G.d * .0021 + 1) * .0007) - V.bend) * Math.min(1, dt * 1.5); U.uBend.value.set(V.bend, .00105);
-    glow.start(); dust.start(); for (const k in B) B[k].start(); world.draw(G.d, glow, dt); obstacles(G); const boom = world.fireworks(dt, M.night > .7);
+    glow.start(); dust.start(); for (const k in B) B[k].start(); if (menu) world.showAll(); else if (scr !== 'warm') world.show(G.level); world.draw(G.d, glow, dt, G.v); obstacles(G); const boom = world.fireworks(dt, M.night > .7);
 
     /* Filou */
     const fly = G.fly > 0, tx = laneX(G.lane), vx = Math.abs(tx - G.x) > .02 ? Math.sign(tx - G.x) * 13 : 0, mode = menu ? 'repos' : over ? 'chute' : fly ? 'vol' : G.roll > 0 ? 'roulade' : G.air ? 'saut' : 'course';

@@ -1,6 +1,6 @@
 # Cours, Filou !
 
-Course sans fin en 3D sur trois voies. Filou le renard file dans quatre quartiers (village, port, lavandes, fête de nuit), poursuivi par l'oie du garde champêtre. On glisse le doigt pour changer de voie, sauter ou rouler. Les pièces paient des bonus plus longs et des tenues ; trois défis à la fois font monter le multiplicateur de points.
+Course sans fin en 3D sur trois voies. Filou le renard file dans quatre quartiers (village, port, lavandes, fête de nuit), poursuivi par l'oie du garde champêtre. On glisse le doigt pour changer de voie, sauter ou rouler. Chaque rangée passée fait surgir un peu plus de décor (`LIFE` dans `js/data.js`, `rise` dans `js/monde.js`) : guirlandes, fleurs, spectateurs, terrasses, ballons, puis arches. Trébucher en replie une partie. Rien ne bouge sur la chaussée. Les pièces paient des bonus plus longs et des tenues ; trois défis à la fois font monter le multiplicateur de points.
 
 | Fichier | Rôle |
 | --- | --- |

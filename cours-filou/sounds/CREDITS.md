@@ -12,6 +12,7 @@ Réunis dans le paquet npm `game-sound-effects` 0.2.6, puis coupés et mélangé
 | freesound/duck-3 | Freesound |
 | freesound/firework-1 | Freesound |
 | freesound/rooster-1 | Freesound |
+| freesound/rooster-2 | Freesound |
 | impact-sounds/footstep_carpet_001 | Kenney, kenney.nl |
 | impact-sounds/footstep_concrete_000 | Kenney, kenney.nl |
 | impact-sounds/footstep_concrete_001 | Kenney, kenney.nl |
@@ -52,6 +53,7 @@ Réunis dans le paquet npm `game-sound-effects` 0.2.6, puis coupés et mélangé
 | opengameart/magic-4 | OpenGameArt |
 | opengameart/ocean_wave-1 | OpenGameArt |
 | opengameart/pop-2 | OpenGameArt |
+| opengameart/pop-3 | OpenGameArt |
 | opengameart/seagull-1 | OpenGameArt |
 | opengameart/spring-2 | OpenGameArt |
 | opengameart/whoosh-1 | OpenGameArt |
@@ -60,6 +62,7 @@ Réunis dans le paquet npm `game-sound-effects` 0.2.6, puis coupés et mélangé
 | opengameart/wind-2 | OpenGameArt |
 | opengameart/wing_flap-1 | OpenGameArt |
 | opengameart/zipper-1 | OpenGameArt |
+| rpg-audio/bookFlip2 | Kenney, kenney.nl |
 | rpg-audio/cloth1 | Kenney, kenney.nl |
 | rpg-audio/cloth2 | Kenney, kenney.nl |
 | rpg-audio/cloth3 | Kenney, kenney.nl |

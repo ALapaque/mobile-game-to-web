@@ -1,5 +1,5 @@
 // Bruitages : enregistrements CC0, voir sounds/CREDITS.md.
-const VOL = { volet: .5, loquet: .5, miaou1: .7, miaou2: .7, miaou3: .7, feulement: .8, gagne: .7, perdu: .6 }, buf = {}; let ac, on = true;
+const VOL = { volet: .5, loquet: .5, miaou1: .7, miaou2: .7, miaou3: .7, feulement: .8, gagne: .7, perdu: .6, surgit: .4 }, buf = {}; let ac, on = true;
 export const enable = v => { on = v; };
 export function wake() {
   if (!on) return;
