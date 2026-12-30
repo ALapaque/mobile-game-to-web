@@ -72,7 +72,7 @@ function release(a, b) {
   const c = g.cells[a], r = drop(g.cells, a, b); sold = null; if (!r) { at(els[a], a); if (a !== b) { play('refus'); bump(els[b], 'non'); if (isBox(g.cells[b])) say('Fusionne juste à côté du carton pour l’ouvrir.'); else if (isDust(g.cells[b])) say(`Apporte ${name(g.cells[b]).toLowerCase()} pour libérer l’objet.`); } return paint(); }
   if (r.t === 'merge') {
     els[a].remove(); els[a] = null; make(b, 'saut'); const L = lvl(g.cells[b]); play('fusion', { rate: .9 + L * .06 }); note(L, .03); note(L + 2, .11); if (L > 4) note(L + 4, .19); navigator.vibrate?.(12); burst(...mid(b), 8 + L * 3, .7 + L * .08); sel = b; known(b);
-    r.opened.forEach((i, k) => setTimeout(() => { unbox(i); paint(); }, 120 + k * 70)); if (r.opened.length) persist();
+    r.opened.forEach(i => unbox(i));
   } else { const e = els[a]; els[a] = els[b]; els[b] = e; at(e, b); if (els[a]) at(els[a], a); play('pose', { vol: r.t === 'swap' ? 1 : .8 }); sel = b; }
   done();
 }
@@ -133,7 +133,7 @@ const busy = new Set(); let owed = 0;   // clients en train d'être servis, et p
 function raise(all) { const n = all ? pops.length : 1 + Math.round((pops.length - 1) * g.served / PER); let up = 0; pops.forEach((p, i) => { if (i < n && !p.classList.contains('up')) up++; p.classList.toggle('up', i < n); }); return up; }
 
 /* ---------- Bric la pie ---------- */
-let flying = 0, pos = [0, 0], chain = Promise.resolve(); const B = $('bric'); B.innerHTML = bric();
+let flying = 0, pos = [0, 0]; const B = $('bric'); B.innerHTML = bric();
 function seat() { pos = [perch[0], perch[1]]; B.style.transform = `translate(${pos[0]}px,${pos[1]}px)`; }
 function hopTo(x, y, ms, load) {
   const [a, b] = pos, dir = x < a - 4 ? -1 : 1, up = Math.min(90, 30 + Math.hypot(x - a, y - b) * .16), fr = [...Array(13)].map((_, i) => { const t = i / 12, e = t * t * (3 - 2 * t); return [a + (x - a) * e, b + (y - b) * e - Math.sin(t * Math.PI) * up]; }); pos = [x, y];
@@ -141,13 +141,12 @@ function hopTo(x, y, ms, load) {
 }
 const ghost = (c, [x, y]) => { const e = document.createElement('div'); e.className = 'vole'; e.style.width = u + 'px'; e.innerHTML = `<img src="${pic(art(c))}" alt="">`; e.style.transform = `translate(${x - u / 2}px,${y - u / 2}px)`; app.append(e); return e; };
 function carry(go, tx, ty) {
-  if (calm.matches) return Promise.resolve(); const f = perch[2], gs = go.map(([c, m]) => ghost(c, m)), job = chain.then(async () => {
-    flying++; B.classList.add('vol'); play('ailes'); const [x, y] = go[0][1]; await hopTo(x - f * .5, y - f * .62 - u * .5, 300); play('cui', { vol: .8 });
-    // Les autres objets suivent la pie
-    gs.slice(1).forEach((e, k) => { const [x, y] = go[k + 1][1]; e.animate([{ transform: `translate(${x - u / 2}px,${y - u / 2}px)` }, { transform: `translate(${(x + tx) / 2 - u / 2}px,${(y + ty) / 2 - u * 1.6}px) scale(1.15)`, offset: .5 }, { transform: `translate(${tx - u / 2}px,${ty - u / 2}px) scale(.7)` }], { duration: 420, delay: 60 * k, fill: 'forwards', easing: 'ease-in-out' }); });
-    await hopTo(tx - f * .5, ty - f * .62 - u * .5, 420, gs[0]); gs.forEach(e => e.remove()); go.forEach(([, , s]) => { if (s) s.className = 'donne'; });
-  });
-  chain = job.then(async () => { await hopTo(perch[0], perch[1], 340); if (!--flying) { B.classList.remove('vol'); seat(); } }); return job;
+  if (calm.matches) return Promise.resolve(); const f = perch[2], gs = go.map(([c, m]) => ghost(c, m)), end = () => { gs.forEach(e => e.remove()); go.forEach(([, , s]) => { if (s) s.className = 'donne'; }); };
+  const alone = k => { const [x, y] = go[k][1]; return gs[k].animate([{ transform: `translate(${x - u / 2}px,${y - u / 2}px)` }, { transform: `translate(${(x + tx) / 2 - u / 2}px,${(y + ty) / 2 - u * 1.6}px) scale(1.15)`, offset: .5 }, { transform: `translate(${tx - u / 2}px,${ty - u / 2}px) scale(.7)` }], { duration: 420, delay: 60 * k, fill: 'forwards', easing: 'ease-in-out' }).finished.catch(() => { }); };
+  // La pie est déjà partie : les objets y vont tout seuls. Sinon elle porte le premier et les autres la suivent.
+  if (flying) { play('ailes', { rate: 1.3 }); return Promise.all(go.map((_, k) => alone(k))).then(end); }
+  flying = 1; B.classList.add('vol'); play('ailes'); const [x, y] = go[0][1], job = hopTo(x - f * .5, y - f * .62 - u * .5, 300).then(() => { play('cui', { vol: .8 }); go.slice(1).forEach((_, k) => alone(k + 1)); return hopTo(tx - f * .5, ty - f * .62 - u * .5, 420, gs[0]); }).then(end);
+  job.then(() => hopTo(perch[0], perch[1], 340)).then(() => { flying = 0; B.classList.remove('vol'); seat(); }); return job;
 }
 
 /* ---------- éclats, papier, pièces ---------- */
