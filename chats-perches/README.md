@@ -8,6 +8,7 @@ Puzzle de logique : un chat par couleur, par ligne et par colonne, et deux chats
 | `js/niveaux.js` | Les 150 niveaux, écrits par `tools/niveaux.mjs` |
 | `js/main.js` | Affichage, toucher, indices, réglages |
 | `js/chat.js` | Dessins des chats |
+| `js/toits.js` | Le décor des toits : un quartier tous les dix niveaux, neuf pièces chacun |
 | `js/save.js`, `js/audio.js` | Progression locale, sons |
 | `tools/niveaux.mjs` | Refait les niveaux (environ une minute) : solution unique, trouvable sans deviner |
 
