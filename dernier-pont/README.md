@@ -1,6 +1,8 @@
 # Dernier Pont
 
-Jeu mobile en 3D, jouable dans le navigateur et installable en PWA. On fait glisser une escouade sur un pont à deux voies, on choisit les panneaux de bonus, on abat les zombies puis le boss du niveau. Il y a 20 boss, un par niveau, chacun avec ses attaques ; ils reviennent ensuite, plus résistants. L'argent gagné paie les améliorations : soldats et arme de départ, dégâts, gilets, frappes aériennes et butin.
+Jeu mobile en 3D, jouable dans le navigateur et installable en PWA. On fait glisser une escouade sur un pont, on choisit les panneaux de bonus, on abat les zombies puis le boss du niveau. Il y a 20 boss, un par niveau, chacun avec ses attaques ; ils reviennent ensuite, plus résistants. L'argent gagné paie les améliorations : soldats et arme de départ, dégâts, gilets, frappes aériennes et butin.
+
+Le jeu se complique par étapes, décrites dans `STEPS` (`js/data.js`) : trois voies au niveau 6, barrages au 8, panneaux mobiles au 11, panneaux mystère au 14, doubles portiques au 17. Chaque nouveauté est annoncée une fois, au menu et au départ.
 
 ## Se repérer
 

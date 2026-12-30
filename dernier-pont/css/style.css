@@ -30,6 +30,8 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 h1{font:400 clamp(30px,9.6vw,46px)/1 Bungee,Impact,sans-serif}
 .sign p{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;margin-top:7px;font-size:21px}
 .sign b{font-weight:800}
+.sign #news{width:max-content;max-width:100%;margin:9px auto 0;padding:3px 12px;border-radius:8px;background:#ffc61a;color:#1b1530;font-weight:800;font-size:19px}
+.sign #news[hidden]{display:none}
 .dock{margin-top:auto;display:grid;gap:12px}
 #shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #shop button{display:grid;justify-items:center;align-content:space-between;gap:3px;min-height:112px;padding:9px 5px 6px;border-radius:14px;background:var(--paper);box-shadow:0 4px 0 #c9a98a;transition:transform .08s}
@@ -71,7 +73,7 @@ h1{font:400 clamp(30px,9.6vw,46px)/1 Bungee,Impact,sans-serif}
 #toast .big{padding:13px 26px;font-size:1.22em;border-width:4px;box-shadow:0 0 0 5px #e07a00,0 0 60px 14px #ffb03a;animation:stamp 1.7s forwards}
 @keyframes stamp{0%{transform:scale(2.6) rotate(-9deg);opacity:0}14%{transform:scale(.92) rotate(1deg);opacity:1}20%,82%{transform:none;opacity:1}100%{transform:scale(.7);opacity:0}}
 @keyframes toast{0%{transform:scale(.6);opacity:0}12%{transform:scale(1.08);opacity:1}20%,75%{transform:none;opacity:1}100%{transform:translateY(-16px);opacity:0}}
-#hint{margin-top:auto;width:auto;padding:10px 18px;border-radius:12px;background:var(--ink);color:#fff;font-size:21px;font-weight:800;transition:opacity .4s}
+#hint{text-align:center;margin-top:auto;width:auto;padding:10px 18px;border-radius:12px;background:var(--ink);color:#fff;font-size:21px;font-weight:800;transition:opacity .4s}
 #hint.off{opacity:0}
 .foot{margin-top:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 #gun{display:grid;gap:5px;justify-items:start;color:#fff}

@@ -293,5 +293,10 @@ export function depthMaterial() {
   return m;
 }
 
+// barrage qui ferme une voie : blocs de béton rayés, poutre à pointes et deux feux
+export const wall = () => build([...[-.86, .86].flatMap(x => [{ g: rbox(1.62, .34, .74, .06), p: [x, .17, 0], c: 0xb9b4ae }, { g: rbox(1.56, .62, .36, .07), p: [x, .6, 0], c: 0xd2cdc6 }]),
+  ...Array.from({ length: 8 }, (_, i) => ({ g: box(.21, .34, .02), p: [-1.47 + i * .42, .62, .185], r: [0, 0, -.45], c: i % 2 ? 0xffffff : 0xd8342a })),
+  { g: cyl(.07, .07, 3.4, 10), p: [0, 1.02, 0], r: [0, 0, 1.571], c: 0x6a4a34 }, ...Array.from({ length: 11 }, (_, i) => ({ g: cyl(0, .06, .5, 7), p: [-1.55 + i * .31, 1.2, .14], r: [.75, 0, i % 2 ? .25 : -.25], c: 0xc6ced8, m: .9 })),
+  ...[-1.62, 1.62].flatMap(x => [{ g: cyl(.05, .05, .5, 8), p: [x, 1.1, 0], c: 0x3a4152, m: .6 }, { g: ball(.12, 10, 8), p: [x, 1.42, 0], c: 0xff8a1e }])]);
 export const keg = () => build([{ g: cyl(.8, .8, 2, 22), p: [0, 0, 0], r: [0, 0, 1.571], c: 0xd8342a, m: .45 }, ...[-.98, -.35, .35, .98].map(x => ({ g: ring(.81, .06), p: [x, 0, 0], r: [0, 1.571, 0], c: 0x8f1c1a, m: .5 })), { g: cyl(.815, .815, .5, 22), p: [0, 0, 0], r: [0, 0, 1.571], c: 0xffc61a }, ...[-1.01, 1.01].map(x => ({ g: cyl(.2, .2, .04, 12), p: [x, .35, 0], r: [0, 0, 1.571], c: 0xb9c1cc, m: 1 }))]);
 export const snowball = () => build([{ g: ball(.95, 18, 13), p: [0, 0, 0], c: 0xf4fbff }, ...Array.from({ length: 14 }, (_, i) => { const y = 1 - (i + .5) / 7, q = Math.sqrt(1 - y * y), a = i * 2.4; return { g: ball(.26, 9, 7), p: [Math.cos(a) * q * .8, y * .8, Math.sin(a) * q * .8], c: i % 2 ? 0xd8ecf8 : 0xffffff }; })]);

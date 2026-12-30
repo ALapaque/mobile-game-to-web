@@ -1,5 +1,19 @@
 // Toutes les valeurs d'équilibrage du jeu sont ici.
-export const ROAD = 4.5;            // demi-largeur de la route
+export let LANES = 2, ROAD = 4.5, LW = 4.5;   // nombre de voies, demi-largeur de la route, largeur d'une voie
+export const setLanes = n => { LANES = n; ROAD = n > 2 ? 5.4 : 4.5; LW = ROAD * 2 / n; };
+export const laneX = i => (i - (LANES - 1) / 2) * LW;
+export const laneAt = x => Math.max(0, Math.min(LANES - 1, Math.floor((x + ROAD) / LW)));
+
+// Le jeu se complique par étapes : chacune reste active pour tous les niveaux suivants.
+export const STEPS = [
+  { level: 6,  id: 'lanes',   name: 'Trois voies',        hint: 'Le pont a trois voies. Glisse pour choisir la tienne' },
+  { level: 8,  id: 'walls',   name: 'Barrages',           hint: 'Des barrages ferment des voies. Passe par l’ouverture' },
+  { level: 11, id: 'slide',   name: 'Panneaux mobiles',   hint: 'Des panneaux échangent leur place. Attends avant de choisir' },
+  { level: 14, id: 'mystery', name: 'Panneaux mystère',   hint: 'Un panneau « ? » se dévoile au dernier moment' },
+  { level: 17, id: 'double',  name: 'Doubles portiques',  hint: 'Deux rangées de panneaux se suivent. Prépare le coup d’après' },
+];
+export const has = (L, id) => L >= STEPS.find(s => s.id === id).level;
+export const lanesFor = L => has(L, 'lanes') ? 3 : 2;
 export const MAX_SHOWN = 70;        // soldats dessinés (au-delà, seul le compteur monte)
 export const MAX_SQUAD = 9999;      // garde-fou pour l’affichage, loin au-dessus des pics observés (environ 800)
 export const SPEED = 6;             // vitesse d'avancée de l'escouade
@@ -30,7 +44,7 @@ export const BOSSES = [
   { id: 'docker',   name: 'Le Docker',    cry: ['Beast', 0.9], moves: ['roll', 'roll', 'slam'], hint: 'Il fait rouler des barils. Glisse-toi entre eux.' },
 
   { id: 'spectre',  name: 'Le Spectre',   blink: true, cry: ['Ghost', 1], moves: ['spit', 'slam'], style: 'ghost', hint: 'Il disparaît et change de voie. Ne le perds pas de vue.' },
-  { id: 'mariee',   name: 'La Mariée', fem: true, cry: ['Scream', 1.12], moves: ['double'], hint: 'Elle frappe une voie, puis l’autre. Change deux fois.' },
+  { id: 'mariee',   name: 'La Mariée', fem: true, cry: ['Scream', 1.12], moves: ['double'], hint: 'Elle frappe ta voie, puis toutes les autres. Sors, puis reviens.' },
   { id: 'savant',   name: 'Le Savant fou', cry: ['Laugh', 1.15], moves: ['beam'], hint: 'Son rayon te suit. Ne t’arrête jamais.' },
   { id: 'clown',    name: 'Le Clown',     cry: ['Laugh', 1.35], moves: ['rain', 'runners'], style: 'candy', hint: 'Il jongle avec des bombes. Vise les trous entre les cercles.' },
   { id: 'comte',    name: 'Le Comte',     blink: true, drain: true, hp: .9, cry: ['Laugh', 0.8], moves: ['slam', 'runners', 'spit'], style: 'blood', hint: 'Il se soigne quand il te touche. Esquive tout.' },

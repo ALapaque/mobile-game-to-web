@@ -1,9 +1,9 @@
 // Le pont et ce qui l'entoure : route, trottoirs, tours, câbles, épaves, mer, îlots et ciel.
 import * as T from '../vendor/three.module.min.js';
 import * as M from './models.js';
-import { ROAD } from './data.js';
+import { ROAD, LANES, LW } from './data.js';
 
-export const WALK = 1.7, EDGE = ROAD + .15 + WALK;               // largeur du trottoir, position du garde-corps
+const WALK = 1.7, edge = () => ROAD + .15 + WALK;                 // largeur du trottoir, position du garde-corps
 const SIDES = [-1, 1];
 const hash = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 const seeded = s => () => (s = s * 16807 % 2147483647) / 2147483647;
@@ -20,9 +20,10 @@ function paintRoad(c, w, h, bump) {                               // 9,6 m × 20
   if (!bump) for (const [x0, bend] of [[.2, 60], [.31, 60], [.7, -90], [.81, -90]]) { c.strokeStyle = 'rgba(40,32,40,.2)'; c.lineWidth = 24 * U; c.beginPath(); c.moveTo(x0 * w, h * .12); c.bezierCurveTo(x0 * w, h * .4, x0 * w + bend * U, h * .5, x0 * w + bend * U, h * .85); c.stroke(); }
   // marquage usé
   const paint = (col, x, y, a, b) => { c.fillStyle = bump ? '#c8c8c8' : col; c.fillRect(x, y, a, b); for (let i = 0; i < a * b / (330 * U * U); i++) { c.fillStyle = g(bump ? 130 : 120, .25 + R() * .5); const s = (2 + R() * 6) * U; c.fillRect(x + R() * a, y + R() * b, s, s); } };
-  for (let y = h * .04; y < h; y += h / 4) paint('#fffaf0', w / 2 - 17 * U, y, 34 * U, h * .125);
+  const at = x => w * (.5 + x / (ROAD * 2 + .6)), lanes = [...Array(LANES).keys()];
+  for (const i of lanes.slice(1)) for (let y = h * .04; y < h; y += h / 4) paint('#fffaf0', at(i * LW - ROAD) - 17 * U, y, 34 * U, h * .125);
   paint('#ffc93a', 40 * U, 0, 20 * U, h); paint('#ffc93a', w - 60 * U, 0, 20 * U, h);
-  c.fillStyle = bump ? '#c8c8c8' : 'rgba(255,250,240,.8)'; for (const x of [.265, .735]) { const X = x * w, Y = h * .52; c.beginPath(); c.moveTo(X - 13 * U, Y + 150 * U); c.lineTo(X - 13 * U, Y + 20 * U); c.lineTo(X - 46 * U, Y + 20 * U); c.lineTo(X, Y - 80 * U); c.lineTo(X + 46 * U, Y + 20 * U); c.lineTo(X + 13 * U, Y + 20 * U); c.lineTo(X + 13 * U, Y + 150 * U); c.fill(); }
+  c.fillStyle = bump ? '#c8c8c8' : 'rgba(255,250,240,.8)'; for (const i of lanes) { const X = at((i + .5) * LW - ROAD), Y = h * .52; c.beginPath(); c.moveTo(X - 13 * U, Y + 150 * U); c.lineTo(X - 13 * U, Y + 20 * U); c.lineTo(X - 46 * U, Y + 20 * U); c.lineTo(X, Y - 80 * U); c.lineTo(X + 46 * U, Y + 20 * U); c.lineTo(X + 13 * U, Y + 20 * U); c.lineTo(X + 13 * U, Y + 150 * U); c.fill(); }
   // fissures ramifiées
   const crack = (x, y, a, n, lw) => { c.lineWidth = lw; c.beginPath(); c.moveTo(x, y); for (let i = 0; i < n; i++) { a += R() * 1.1 - .55; x += Math.cos(a) * 24 * U; y += Math.sin(a) * 24 * U; c.lineTo(x, y); if (R() < .22 && n > 4) { c.stroke(); crack(x, y, a + (R() < .5 ? 1 : -1), Math.floor(n / 2), lw * .6); c.lineWidth = lw; c.beginPath(); c.moveTo(x, y); } } c.stroke(); };
   c.strokeStyle = bump ? '#111' : 'rgba(42,30,40,.62)'; for (let i = 0; i < 9; i++) crack(R() * w, h * (.1 + R() * .8), R() * 6.28, 10, 4.5 * U);
@@ -36,16 +37,17 @@ export function splat(c, x, y, r, col, R = Math.random) { c.fillStyle = col; c.b
 export function createScenery(scene, Batch, mat, glow, smoke, renderer) {
   const time = M.uniforms.uTime, steel = new T.Color();
   const small = Math.min(screen.width, screen.height) < 500 ? .75 : 1, tw = 1024 * small, th = 2048 * small;
+  let laid = LANES; const kerbs = [];
   const roadTex = canvasTex(tw, th, (c, w, h) => paintRoad(c, w, h, false)), bump = canvasTex(tw / 2, th / 2, (c, w, h) => paintRoad(c, w, h, true), false);
   for (const t of [roadTex, bump]) { t.wrapT = T.RepeatWrapping; t.repeat.y = 6; }
-  const road = new T.Mesh(new T.PlaneGeometry(ROAD * 2 + .6, 120).rotateX(-Math.PI / 2), new T.MeshLambertMaterial({ map: roadTex, bumpMap: bump, bumpScale: 2.2 })); road.position.z = -45; road.receiveShadow = true; scene.add(road);
+  const road = new T.Mesh(new T.PlaneGeometry(1, 120).rotateX(-Math.PI / 2), new T.MeshLambertMaterial({ map: roadTex, bumpMap: bump, bumpScale: 2.2 })); road.position.z = -45; road.receiveShadow = true; scene.add(road);
   const slabTex = canvasTex(128, 256, (c, w, h) => { const R = seeded(5); c.fillStyle = '#d8d1c7'; c.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(${R() < .5 ? '70,55,60' : '255,255,255'},${R() * .16})`; c.fillRect(R() * w, R() * h, 2, 2); } c.fillStyle = 'rgba(70,52,60,.55)'; c.fillRect(0, 0, w, 3); c.fillRect(0, h / 2, w, 3); c.fillRect(w / 2, 0, 3, h / 2); });
   slabTex.wrapS = slabTex.wrapT = T.RepeatWrapping; slabTex.repeat.set(1, 60);
   const slab = new T.MeshLambertMaterial({ map: slabTex }), curb = new T.MeshLambertMaterial({ color: 0xf0e8da });
   for (const s of [-1, 1]) {
     const w = new T.Mesh(new T.PlaneGeometry(WALK, 120).rotateX(-Math.PI / 2), slab); w.position.set(s * (ROAD + .3 + WALK / 2), .17, -45); w.receiveShadow = true;
-    const k = new T.Mesh(M.box(.22, .34, 120), curb); k.position.set(s * (ROAD + .28), .02, -45); k.receiveShadow = true;
-    const u = new T.Mesh(M.box(.6, 2.4, 120), new T.MeshLambertMaterial({ color: 0x8d8078 })); u.position.set(s * (EDGE - .1), -1.12, -45); scene.add(w, k, u);
+    kerbs.push([w, s, .3 + WALK / 2]); const k = new T.Mesh(M.box(.22, .34, 120), curb); k.position.set(s * (ROAD + .28), .02, -45); kerbs.push([k, s, .28]); k.receiveShadow = true;
+    const u = new T.Mesh(M.box(.6, 2.4, 120), new T.MeshLambertMaterial({ color: 0x8d8078 })); u.position.set(s * (ROAD + 1.75), -1.12, -45); kerbs.push([u, s, 1.75]); scene.add(w, k, u);
   }
   const B = {
     rail: new Batch(M.railing(), 72), tower: new Batch(M.tower(), 5), lamp: new Batch(M.lamp(), 14), cable: new Batch(M.build([{ g: M.cyl(.035, .035, 1, 6), p: [0, 0, 0], c: 0xffffff }]), 260),
@@ -95,15 +97,21 @@ export function createScenery(scene, Batch, mat, glow, smoke, renderer) {
     c.globalAlpha = 1; const f = c.createLinearGradient(0, hz - 60, 0, hz); f.addColorStop(0, hex(t.fog) + '00'); f.addColorStop(1, hex(t.fog)); c.fillStyle = f; c.fillRect(0, hz - 60, W, 66); skyT.needsUpdate = true;
   }
 
+  // Passage de deux à trois voies : la route s'élargit et son marquage est repeint, toujours depuis le menu.
+  function lanes() {
+    road.scale.x = ROAD * 2 + .6; for (const [m, s, x] of kerbs) m.position.x = s * (ROAD + x); if (laid === LANES) return; laid = LANES;
+    for (const [t, b] of [[roadTex, false], [bump, true]]) { paintRoad(t.image.getContext('2d'), t.image.width, t.image.height, b); t.needsUpdate = true; }
+  }
   let T0 = null;
   return {
+    lanes,
     theme(t) { if (T0 === t) return; T0 = t; road.material.color.set(t.road).multiplyScalar(2.2); slab.color.set(t.road).lerp(new T.Color(0xffffff), .45).multiplyScalar(1.15); steel.set(t.steel); seaU.sea.value.set(t.sea); seaU.fogC.value.set(t.fog); seaU.glow.value.set(t.glow); paintSky(t); },
     draw(dist, detail) {
       roadTex.offset.y = bump.offset.y = dist / 20 % 1; slabTex.offset.y = dist / 2 % 1; seaU.d.value = dist;
-      for (const k in B) B[k].start();
+      for (const k in B) B[k].start(); const EDGE = edge(), wide = EDGE / 6.35;
       const { r, g, b } = steel, each = (sp, off, far, near, f) => { for (let i = Math.ceil((dist - near - off) / sp); i * sp + off < dist + far; i++) f(i, dist - i * sp - off); };
       each(2.5, 0, 82, 9, (i, z) => { for (const s of SIDES) B.rail.add(s * EDGE, .15, z, 1, 1, 1, 0, r, g, b); });
-      each(48, 22, 100, 14, (i, z) => { B.tower.add(0, 0, z, 1, 1, 1, 0, r, g, b); if (Math.sin(time.value * 3) > 0) for (const s of SIDES) glow.add(s * 7.5, 27.8, z, 2.6, 0xff3020, .8); });
+      each(48, 22, 100, 14, (i, z) => { B.tower.add(0, 0, z, wide, 1, 1, 0, r, g, b); if (Math.sin(time.value * 3) > 0) for (const s of SIDES) glow.add(s * 7.5 * wide, 27.8, z, 2.6, 0xff3020, .8); });
       const high = w => { const u = ((w - 22) % 48 + 48) % 48 / 48; return 2.3 + (2 * u - 1) ** 2 * 22; };
       each(3, 0, 78, 9, (i, z) => { const h = high(i * 3), k = high(i * 3 - 3), len = Math.hypot(3, h - k); for (const s of SIDES) { const x = s * (EDGE + .45); B.cable.add(x, h / 2, z, 1, h, 1, 0, r, g, b); B.cable.add(x, (h + k) / 2, z + 1.5, 4.4, len + .12, 4.4, 0, r, g, b, 0, 0, Math.atan2(3, k - h)); B.cable.add(x, h, z, 6.5, .3, 6.5, 0, r * .7, g * .7, b * .7); } });
       each(16, 7, 78, 8, (i, z) => { const s = i % 2 ? 1 : -1, x = s * (EDGE - .35), ok = hash(i, 9) > .25 && (hash(i, 8) > .3 || Math.sin(time.value * 23 + i) > -.3); B.lamp.add(x, .17, z, 1, 1, 1, s > 0 ? Math.PI : 0); if (ok) { glow.add(x - s * 1.2, 5.42, z, 1.9, 0xffdf9a, .9); if (T0.night) glow.add(x - s * 1.2, 3.5, z, 6, 0xffd58a, .22); } });

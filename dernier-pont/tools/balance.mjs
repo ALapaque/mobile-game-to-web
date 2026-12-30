@@ -2,7 +2,7 @@
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { availableParallelism } from 'node:os';
 import { newRun, step, strike, gateGood } from '../js/sim.js';
-import { UPGRADES, ROAD } from '../js/data.js';
+import { UPGRADES, ROAD, LANES, laneX, laneAt } from '../js/data.js';
 const score = (G, g) => ({ add: g.v, mul: G.n * (g.v - 1), div: -G.n / 2, gun: G.n * .8 + 5, dmg: G.n * .22, rate: G.n * .22 })[g.kind];
 export function play(L, up, skill = .8) {
   const G = newRun(L, up); let think = 0;
@@ -10,11 +10,13 @@ export function play(L, up, skill = .8) {
     if ((think -= 1 / 60) < 0) {
       think = .25 + (1 - skill) * .5;
       const g = G.gates.find(g => !g.used && g.z > -26), c = G.crates.find(c => c.z > -30);
-      const lane = G.hazards.find(h => h.k === 'lane'), acid = G.hazards.filter(h => h.k !== 'lane' && h.k !== 'bomb' && Math.abs(h.x - G.x) < 2.4 && (h.k !== 'roll' || h.z < 1)).sort((a, b) => a.t - b.t)[0];
-      if (lane && Math.random() < skill) G.tx = -lane.side * 4.2;
+      const free = bad => { const at = laneAt(G.x), ok = [...Array(LANES).keys()].filter(i => !bad.includes(i)).sort((a, b) => Math.abs(a - at) - Math.abs(b - at)); return laneX(ok[0] ?? at); };
+      const lane = G.hazards.filter(h => h.k === 'lane').sort((a, b) => a.t - b.t), wall = G.walls.filter(w => w.z < 0).sort((a, b) => b.z - a.z), acid = G.hazards.filter(h => h.k !== 'lane' && h.k !== 'bomb' && Math.abs(h.x - G.x) < 2.4 && (h.k !== 'roll' || h.z < 1)).sort((a, b) => a.t - b.t)[0];
+      if (lane.length && Math.random() < skill) G.tx = free(lane.filter(h => h.t < lane[0].t + .3).map(h => h.lane));
+      else if (wall[0]?.z > -14 && Math.random() < .5 + skill / 2) G.tx = free(wall.filter(w => w.z > wall[0].z - 1).map(w => laneAt(w.x)));
       else if (acid && Math.random() < skill) G.tx = acid.x > .8 || (acid.x > -.8 && G.x < acid.x) ? acid.x - 3 : acid.x + 3;
-      else if (g) { const a = score(G, g) > score(G, g.pair) ? g : g.pair; G.tx = (Math.random() < .5 + skill / 2 ? a : a.pair).x; }
-      else if (c) G.tx = c.z > -4 ? -c.x : c.x;
+      else if (g) { const v = o => o.mask ? 0 : score(G, o), row = [...g.row].sort((a, b) => v(b) - v(a)); G.tx = laneX((o => o.to ?? o.lane)(Math.random() < .5 + skill / 2 ? row[0] : row[1])); }
+      else if (c) G.tx = c.z > -4 ? free([laneAt(c.x)]) : c.x;
       else if (G.zombies.length) { const near = G.zombies.reduce((a, b) => b.z > a.z ? b : a); G.tx = near.x; }
       else if (G.boss) G.tx = G.boss.x;
       if ((G.boss && G.boss.z > -20) || G.zombies.filter(z => z.z > -14).length > G.n) strike(G);
