@@ -4,7 +4,7 @@ const CACHE = 'jeux-1';
 const under = (dir, files) => files.map(f => dir + f);
 const FILES = [
   './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'js/decor.js', 'css/installer.css', 'js/installer.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
-  ...under('images/decor/', ['pont', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon'].map(f => f + '.webp')),
+  ...under('images/decor/', ['pont', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier'].map(f => f + '.webp')),
   ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
   ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/text.js', 'js/sounds.js', 'js/save.js', 'js/audio.js',
@@ -46,6 +46,10 @@ const FILES = [
   ...under('bouillon-de-mots/', ['', 'css/style.css', 'fonts/fredoka.woff2',
     'js/audio.js', 'js/bol.js', 'js/convives.js', 'js/cuisine.js', 'js/main.js', 'js/mots.js', 'js/niveaux.js', 'js/regles.js', 'js/save.js', 'js/vue.js',
     'sounds/bonus.mp3', 'sounds/deja.mp3', 'sounds/gagne.mp3', 'sounds/goutte.mp3', 'sounds/indice.mp3', 'sounds/melange.mp3', 'sounds/mot.mp3', 'sounds/musique.mp3', 'sounds/note.mp3', 'sounds/pose.mp3', 'sounds/rate.mp3', 'sounds/surgit.mp3']),
+  'images/panier-perce.jpg',
+  ...under('panier-perce/', ['', 'css/style.css', 'fonts/anybody.woff2',
+    'js/main.js', 'js/regles.js', 'js/niveaux.js', 'js/decor.js', 'js/ballons.js', 'js/vue.js', 'js/save.js', 'js/audio.js',
+    'sounds/filet.mp3', 'sounds/rebond.mp3', 'sounds/arceau.mp3', 'sounds/planche.mp3', 'sounds/barre.mp3', 'sounds/tire.mp3', 'sounds/dechire.mp3', 'sounds/surgit.mp3', 'sounds/plume.mp3', 'sounds/note.mp3', 'sounds/pigeon.mp3', 'sounds/vol.mp3', 'sounds/gagne.mp3', 'sounds/perdu.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 

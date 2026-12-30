@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Panier Percé</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un jeu de basket au doigt : tire de panier en panier et grimpe la façade jusqu’au panier doré.">
+<meta name="theme-color" content="#2a62d8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" class="title">
+  <canvas id="jeu" tabindex="0" role="application" aria-label="Terrain. Flèches gauche et droite pour viser, haut et bas pour la force, Espace pour tirer."></canvas>
+  <header id="hud">
+    <button id="menu" class="round" aria-label="Retour au menu"><svg viewBox="0 0 24 24"><path d="M14.500 5L7.500 12l7 7"/></svg></button>
+    <div id="mid"><p id="main"></p><p id="spare" role="img"></p></div>
+    <div id="cote"><button class="round reglages" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button><p><svg viewBox="-14 -16 26 35" aria-hidden="true"><path d="M-9 12C-8 2-4-10 9-14C12-2 6 8-5 9ZM-9 12L-12 17"/></svg><span id="plumes" aria-label="plumes"></span></p></div>
+  </header>
+  <section id="title">
+    <nav><a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a><button class="round reglages" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></nav>
+    <h1><span>Panier</span><span>Percé</span></h1>
+    <div id="choix"><button id="go-level" class="big"><b></b><span></span></button><button id="go-free" class="big alt"><b></b><span></span></button><button id="go-balls" class="big alt"><b>Ballons</b></button></div>
+  </section>
+  <p id="tip" hidden></p>
+  <section id="end" hidden><h2></h2><p id="end-text"></p><button id="end-go" class="big"></button><button id="end-menu" class="plain">Menu</button></section>
+  <p id="say" role="status"></p>
+</div>
+<dialog id="settings">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <p>Pose ton doigt n’importe où, tire en arrière et lâche. Chaque panier te rapproche du panier doré. Une ficelle, c’est un panier sans toucher l’arceau : trois de suite font revenir un pigeon. Quand le ballon tombe, un pigeon te le rapporte, mais tu n’en as que trois.</p>
+  <button id="restart" class="plain">Recommencer</button>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button class="big close">Fermer</button>
+</dialog>
+<dialog id="shop">
+  <h2>Ballons</h2><p id="purse"></p>
+  <div id="balls"></div>
+  <button class="big close">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
