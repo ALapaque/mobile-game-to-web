@@ -1,0 +1,75 @@
+:root{color-scheme:light;--ink:#2b1216;--ivoire:#fffaf0;--or:#ffc928;--croc:#4fae3a;--rouge:#d8283c}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overscroll-behavior:none}
+body{position:fixed;inset:0;overflow:hidden;background:var(--ink);color:var(--ink);font:650 17px/1.35 "Albert Sans","Trebuchet MS",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--rouge);outline-offset:2px}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1;text-wrap:balance}
+header{position:absolute;z-index:12;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));pointer-events:none}
+header>*{pointer-events:auto}
+.rond{width:46px;height:46px;border-radius:50%;background:var(--ivoire);border:3px solid var(--ink);display:grid;place-items:center;color:var(--ink)}
+.rond svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.grand{display:block;width:100%;min-height:56px;padding:8px 18px 10px;border-radius:16px;background:var(--or);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font:400 21px/1.1 Caprasimo,Georgia,serif;transition:transform .08s,box-shadow .08s}
+.grand:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.autre{min-height:50px;padding:6px 16px;border-radius:14px;border:3px solid var(--ink);background:var(--ivoire);font-weight:750}
+.autre:active{background:#ffe9b0}
+
+/* La boîte de chocolats */
+#boite{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:var(--ink)}
+#boite>header{position:fixed}
+#une{position:relative;background:var(--rouge);padding:calc(max(8px,env(safe-area-inset-top)) + 20px) 20px 26px;display:grid;justify-items:center;overflow:hidden}
+#vedette{height:min(34vh,270px);transform-origin:50% 100%;animation:leve .8s cubic-bezier(.3,1.7,.5,1) both}#vedette svg{height:100%;display:block}
+@keyframes leve{from{transform:perspective(700px) rotateX(-90deg)}}
+h1{font-size:clamp(42px,13.5vw,68px);color:var(--ivoire);margin:14px 0 18px;letter-spacing:-.01em;white-space:nowrap}
+#go{max-width:420px}
+#go small{display:block;font:650 15px/1.2 "Albert Sans",sans-serif;margin-top:3px}
+.lieu{position:relative}
+.lieu .bandeau{position:relative;height:150px;border-block:4px solid var(--ink)}
+.lieu .bandeau .scene{inset:0}
+.lieu h2{position:absolute;z-index:9;left:16px;bottom:-15px;background:var(--ivoire);border:3px solid var(--ink);border-radius:12px;padding:6px 14px 8px;font-size:22px}
+.lieu ul{list-style:none;padding:34px 14px 34px;display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;max-width:640px;margin:auto}
+.lieu li{display:grid}
+.choco{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;text-align:center;gap:3px;padding:0 2px}
+.choco .caissette{position:relative;width:min(31vw,132px);aspect-ratio:1;margin-bottom:6px;transition:transform .12s}
+.choco:active .caissette{transform:scale(.94)}
+.caissette svg{position:absolute;inset:0;width:100%;height:100%}.caissette .bon{inset:17%;width:66%;height:66%}
+.choco b{font:400 19px/1.08 Caprasimo,Georgia,serif;text-wrap:balance}
+.choco span{font-size:14px;line-height:1.2}
+.choco i{display:flex;gap:2px;height:22px;align-self:end}.choco i svg{width:22px;height:22px}
+.choco[disabled]{cursor:default}.choco[disabled] .bon{display:none}.choco[disabled] b,.choco[disabled] span{opacity:.62}
+
+/* Le jeu */
+#jeu{position:absolute;inset:0;overflow:hidden;touch-action:none;background:var(--ink)}
+#ciel{left:0;top:0;width:100%}
+#score{position:absolute;z-index:3;text-align:center;pointer-events:none;font:400 34px/1 Caprasimo,Georgia,serif;color:var(--ivoire);letter-spacing:.05em;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;font-variant-numeric:tabular-nums}
+#rampe{position:absolute;left:0;width:100%;height:14px;background:#7a4326;border-block:3px solid var(--ink);z-index:9}
+#rampe i{display:block;height:100%;background:var(--or);transform-origin:0 0;transform:scaleX(0)}
+#piste{position:absolute;left:0;touch-action:none}
+#titre{position:absolute;z-index:4;left:0;width:100%;padding:16px 18px;display:grid;justify-items:center;gap:4px;text-align:center;pointer-events:none;transition:opacity .25s,transform .25s}
+#titre.parti{opacity:0;transform:translateY(-16px)}
+#carton{background:var(--ivoire);border:3px solid var(--ink);border-radius:16px;padding:10px 18px 11px;display:grid;gap:4px}
+#titre h2{font-size:clamp(25px,7.4vw,36px)}
+#aide:not(:empty){margin-top:8px;max-width:330px;background:var(--ivoire);border:3px solid var(--ink);border-radius:14px;padding:9px 14px;font-size:16px}
+#vitesses{display:flex;gap:8px;margin-top:8px;pointer-events:auto}#titre.parti #vitesses{pointer-events:none}
+#vitesses button{min-height:44px;padding:0 13px;border:3px solid var(--ink);border-radius:12px;background:var(--ivoire);font-weight:750}#vitesses [aria-pressed=true]{background:var(--ink);color:var(--or)}
+#fiche{position:absolute;z-index:14;inset:auto 0 0;margin:auto;max-width:560px;background:var(--ivoire);border:4px solid var(--ink);border-bottom:0;border-radius:26px 26px 0 0;padding:22px 20px max(20px,calc(env(safe-area-inset-bottom) + 8px));display:grid;gap:9px;text-align:center;justify-items:center;animation:monte .45s cubic-bezier(.3,1.35,.5,1) both}
+@keyframes monte{from{transform:translateY(100%)}}
+#fiche::after{content:"";position:absolute;inset:100% 0 -60px;background:var(--ivoire)}
+#fiche p{text-wrap:balance}
+#fiche h2{font-size:clamp(30px,9vw,40px)}
+#etoiles{display:flex;gap:6px;margin-top:-58px}#etoiles:empty{display:none}#etoiles svg{width:78px;height:78px}#etoiles svg:nth-child(2){width:94px;height:94px;margin-top:-16px}
+#etoiles .gagne{animation:toc .5s calc(.25s + var(--i)*.18s) cubic-bezier(.3,1.9,.5,1) both}@keyframes toc{from{transform:scale(0) rotate(-70deg)}}
+#choix{width:100%;display:grid;gap:10px;margin-top:8px}#choix .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog{position:fixed;inset:auto 0 0;margin:auto auto 0;width:100%;max-width:560px;max-height:92%;overflow:auto;padding:24px 22px max(22px,env(safe-area-inset-bottom));border:4px solid var(--ink);border-bottom:0;border-radius:26px 26px 0 0;background:var(--ivoire);color:var(--ink);touch-action:pan-y}
+dialog[open]{display:grid;gap:14px}dialog::backdrop{background:#2b1216b3}
+dialog h2{font-size:34px}
+dialog label{display:flex;justify-content:space-between;align-items:center;min-height:46px;font-size:20px;cursor:pointer}
+dialog input{appearance:none;-webkit-appearance:none;flex:none;width:60px;height:36px;border-radius:18px;border:3px solid var(--ink);background:#cbb8a4;position:relative;cursor:pointer;margin:0}
+dialog input::after{content:"";position:absolute;inset:3px auto 3px 3px;width:24px;border-radius:50%;background:var(--ink);transition:transform .15s}
+dialog input:checked{background:var(--croc)}dialog input:checked::after{transform:translateX(24px)}
+.lien{min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:4px}
+/* Écran large ou couché : la scène à gauche, la piste à droite */
+@media (min-width:700px){.lieu ul{grid-template-columns:repeat(4,1fr);max-width:900px}.choco .caissette{width:120px}.lieu .bandeau{height:200px}}
+@media (orientation:landscape) and (max-height:560px){#une{padding-top:14px}#vedette{height:44vh}h1{margin:6px 0 10px;font-size:44px}#fiche{padding-top:14px;gap:5px}#etoiles{margin-top:-30px}#etoiles svg{width:54px;height:54px}#etoiles svg:nth-child(2){width:62px;height:62px;margin-top:-8px}}
+@media (prefers-reduced-motion:reduce){#vedette,#fiche,#etoiles .gagne{animation:none}}

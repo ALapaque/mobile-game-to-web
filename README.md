@@ -25,6 +25,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`pied-de-poule/`](pied-de-poule/README.md) | Pied de Poule : foot en 3D, on trace sa frappe au doigt |
 | [`tohu-bahut/`](tohu-bahut/README.md) | Tohu-Bahut : boîte à musique, 16 objets qui chantent et 3 ambiances |
 | [`bouquet-final/`](bouquet-final/README.md) | Bouquet Final : poker à combos, 8 soirs de fête, 40 cartes bonus |
+| [`croque-notes/`](croque-notes/README.md) | Croque-Notes : piano en rythme, 16 morceaux et un crocodile |
 
 La racine contient la page d'accueil (`index.html`, `css/`, `js/`, `images/`, `icons/`) et ce que les jeux partagent : `manifest.webmanifest` et `sw.js`.
 

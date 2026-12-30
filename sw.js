@@ -80,6 +80,8 @@ const FILES = [
   ...under('bouquet-final/', ['', 'css/fete.css', 'css/style.css', 'fonts/ranchers.woff2', 'fonts/signika.woff2',
     'js/main.js', 'js/regles.js', 'js/partie.js', 'js/dessins.js', 'js/decor.js', 'js/feux.js', 'js/save.js', 'js/audio.js',
     'sounds/boum.mp3', 'sounds/caisse.mp3', 'sounds/compte.mp3', 'sounds/crepite.mp3', 'sounds/fois.mp3', 'sounds/foule.mp3', 'sounds/gagne.mp3', 'sounds/glisse.mp3', 'sounds/gros.mp3', 'sounds/melange.mp3', 'sounds/multi.mp3', 'sounds/perdu.mp3', 'sounds/pose.mp3', 'sounds/prend.mp3', 'sounds/refus.mp3', 'sounds/siffle.mp3', 'sounds/surgit.mp3']),
+  ...under('croque-notes/', ['', 'css/scene.css', 'css/style.css', 'fonts/caprasimo.woff2', 'fonts/albert-sans.woff2',
+    'js/main.js', 'js/morceaux.js', 'js/partition.js', 'js/piste.js', 'js/scene.js', 'js/audio.js', 'js/sons.js', 'js/save.js', 'sounds/orchestre.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 
