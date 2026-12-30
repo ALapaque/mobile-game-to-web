@@ -1,21 +1,29 @@
-// Jeu hors ligne : tout est mis en cache à l'installation.
-// Le réseau passe d'abord pour les fichiers du jeu, donc un nouveau déploiement arrive sans rien changer ici.
-const CACHE = 'dernier-pont-4';
-const FILES = ['./', 'manifest.webmanifest', 'css/style.css',
-  'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/text.js', 'js/sounds.js', 'sounds/effets.mp3', 'sounds/musique.mp3', 'sounds/boss.mp3', 'js/save.js', 'js/audio.js',
-  'vendor/three.module.min.js', 'vendor/three.core.min.js',
-  'fonts/bungee.woff2', 'fonts/barlow-600.woff2', 'fonts/barlow-800.woff2',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-180.png'];
-const STABLE = /\/(vendor|fonts|icons)\//;
+// Jeux hors ligne : tout est mis en cache à l'installation.
+// Le réseau passe d'abord pour les fichiers des jeux, donc un nouveau déploiement arrive sans rien changer ici.
+const CACHE = 'jeux-1';
+const under = (dir, files) => files.map(f => dir + f);
+const FILES = [
+  './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'images/dernier-pont.jpg',
+  ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
+  ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
+    'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/text.js', 'js/sounds.js', 'js/save.js', 'js/audio.js',
+    'sounds/effets.mp3', 'sounds/musique.mp3', 'sounds/boss.mp3', 'vendor/three.module.min.js', 'vendor/three.core.min.js',
+    'fonts/bungee.woff2', 'fonts/barlow-600.woff2', 'fonts/barlow-800.woff2']),
+  ...under('chats-perches/', ['', 'css/style.css', 'fonts/grandstander.woff2',
+    'js/main.js', 'js/regles.js', 'js/niveaux.js', 'js/save.js', 'js/chat.js', 'js/audio.js',
+    'sounds/volet.mp3', 'sounds/loquet.mp3', 'sounds/miaou1.mp3', 'sounds/miaou2.mp3', 'sounds/miaou3.mp3', 'sounds/feulement.mp3', 'sounds/gagne.mp3', 'sounds/perdu.mp3']),
+];
+const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dernier-pont-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => OURS.test(k) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 
-async function fresh(req, key) {
-  const c = await caches.open(CACHE), old = await c.match(key, { ignoreSearch: true });
-  if (old && STABLE.test(new URL(req.url).pathname)) return old;
+async function fresh(req, key, page) {
+  const c = await caches.open(CACHE), old = await c.match(key);
+  if (old && STABLE.test(key)) return old;
   const net = fetch(req).then(r => { if (r.ok) c.put(key, r.clone()); return r; });
-  if (!old) return net;
+  // Page inconnue et pas de réseau : retour au choix du jeu
+  if (!old) return page ? net.catch(async e => { if (await c.match('./')) return Response.redirect('./'); throw e; }) : net;
   net.catch(() => { });
   // Réseau lent ou absent : on n'attend pas plus de 2,5 s
   return Promise.race([net.then(r => r.ok ? r : old), new Promise(ok => setTimeout(() => ok(old), 2500))]).catch(() => old);
@@ -23,5 +31,5 @@ async function fresh(req, key) {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  e.respondWith(fresh(e.request, e.request.mode === 'navigate' ? './' : u.origin + u.pathname));
+  e.respondWith(fresh(e.request, u.origin + u.pathname, e.request.mode === 'navigate'));
 });

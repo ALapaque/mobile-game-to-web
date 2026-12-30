@@ -14,18 +14,16 @@ h1,h2,p,dl,dd{margin:0}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:var(--top) max(12px,env(safe-area-inset-right)) var(--bot) max(12px,env(safe-area-inset-left));pointer-events:none}
 .screen>*{width:100%;max-width:480px}
 body[data-screen=menu] #menu,body[data-screen=hud] #hud,body[data-screen=paused] #paused,body[data-screen=end] #end,body[data-screen=settings] #settings{display:flex}
-button,label{pointer-events:auto}
+button,label,a{pointer-events:auto}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
 
 .bar{display:flex;align-items:center;gap:10px}
 .money{display:flex;align-items:center;gap:7px;height:44px;padding:0 14px 0 9px;border-radius:12px;background:var(--ink);color:#fff;font:400 18px/1 Bungee,sans-serif}
 .coin{width:24px;height:24px;border-radius:50%;background:var(--yellow);border:4px double #a85f00}
 .round{width:48px;height:48px;flex:none;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;padding:0}
-#menu .round{margin-left:auto}#install:not([hidden])~.round{margin-left:0}
-#install{margin-left:auto}
+#open-settings{margin-left:auto}
 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.small{height:44px;padding:0 16px;border-radius:12px;background:var(--paper);font-weight:800;font-size:19px}
 
 /* Panneau autoroutier */
 .sign{margin-top:14px;padding:14px 18px 12px;border-radius:16px;background:var(--blue);color:#fff;border:4px solid #fff;outline:4px solid var(--blue);text-align:center;width:calc(100% - 8px)}
