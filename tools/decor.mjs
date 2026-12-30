@@ -1,0 +1,47 @@
+// Fabrique images/decor/*.webp et js/decor.js : le décor qui se lève sur les affiches de l'accueil, tiré des dessins de chaque jeu.
+//   npx http-server . -p 8080 -c-1   puis   node tools/decor.mjs   (demande Playwright)
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const ROOT = process.env.SITE || 'http://localhost:8080/', DIR = new URL('../', import.meta.url);
+const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }), p = await b.newPage({ serviceWorkers: 'block' });
+p.on('pageerror', e => { console.error(e); process.exitCode = 1; });
+await p.goto(ROOT + 'compte-de-fees/fonts/OFL.txt');
+const out = await p.evaluate(async root => {
+  const H = 340, GAP = 6, cv = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.ceil(w), height: Math.ceil(h) });
+  // Certains modules gardent leurs dessins pour eux : on lit le texte jusqu'au premier accès à la page.
+  const inner = async (path, until, names) => { let s = await (await fetch(root + path)).text(); if (until) s = s.slice(0, s.indexOf(until)); s = s.replace(/^import .*audio.*$/gm, '').replace(/from '\.\//g, `from '${root}${path.replace(/[^/]*$/, '')}`); return import(URL.createObjectURL(new Blob([s + `\nexport const LU = { ${names} };`], { type: 'text/javascript' }))).then(m => m.LU); };
+  /** Rogne le vide autour du dessin, puis le met à la hauteur voulue. */
+  const trim = (c, h = H) => { const g = c.getContext('2d'), { width: w, height } = c, d = g.getImageData(0, 0, w, height).data; let x0 = w, x1 = 0, y0 = height, y1 = 0; for (let y = 0; y < height; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 12) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } const W = x1 - x0 + 1, K = y1 - y0 + 1, o = cv(W * h / K, h), q = o.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, x0, y0, W, K, 0, 0, o.width, h); return o; };
+  const svg = async (s, css = '') => { const t = document.createElement('div'); t.innerHTML = s; const e = t.firstElementChild, box = e.getAttribute('viewBox').split(/[ ,]+/).map(Number), k = 640 / box[3], pad = 40, w = box[2] * k; e.setAttribute('width', w); e.setAttribute('height', 640); e.style.aspectRatio = ''; e.insertAdjacentHTML('afterbegin', `<style>${css}</style>`); s = new XMLSerializer().serializeToString(e); const im = new Image(); im.src = 'data:image/svg+xml,' + encodeURIComponent(s); await im.decode(); const c = cv(w + 2 * pad, 640 + 2 * pad); c.getContext('2d').drawImage(im, pad, pad, w, 640); return trim(c); };
+  const T = await import(root + 'dernier-pont/vendor/three.module.min.js'), R = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); R.setSize(700, 700);
+  const solid = (geos, ry = 0, up = .22) => { const s = new T.Scene(), m = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), o = new T.Group(); for (const [g, pos = [0, 0, 0], rot = 0] of geos) { const e = new T.Mesh(g, m); e.position.set(...pos); e.rotation.y = rot; o.add(e); } o.rotation.y = ry; s.add(o, new T.HemisphereLight(0xffffff, 0xb08a78, 2.4)); const l = new T.DirectionalLight(0xfff0d8, 2.6); l.position.set(3, 5, 6); s.add(l); const bb = new T.Box3().setFromObject(o), c = bb.getCenter(new T.Vector3()), r = bb.getSize(new T.Vector3()).length() / 2, cam = new T.PerspectiveCamera(20, 1, .1, 500); cam.position.set(c.x, c.y + r * 5.900 * up, c.z + r * 5.900); cam.lookAt(c); R.setClearColor(0, 0); R.render(s, cam); const k = cv(700, 700); k.getContext('2d').drawImage(R.domElement, 0, 0); return trim(k); };
+
+  const M = await import(root + 'dernier-pont/js/models.js'), F = await import(root + 'cours-filou/js/decor.js');
+  const carreaux = await inner('casse-carreaux/js/decor.js', 'const host =', 'ART'), sirops = await inner('bar-a-sirops/js/decor.js', '', 'ART'), pre = await inner('drole-de-mouton/js/pre.js', 'const decor =', 'ART');
+  const gelees = await import(root + 'gelees-pressees/js/decor.js'), carpe = await import(root + 'carpe-duo/js/jardin.js'), epi = await import(root + 'quatre-epingles/jeu/decor.js'), bouillon = await import(root + 'bouillon-de-mots/js/convives.js'), sable = await import(root + 'anneaux-siffleurs/js/jardin.js');
+  const VARS = '--mur:#fff6e4;--mur2:#ecd9b8;--toit:#e8443f;--toit2:#bf2f3b;--feuille:#6fbf3a;--feuille2:#3f8f3c;--bois:#7a4a2f;--paille:#ffcf3a;--paille2:#d99a1e;--lampe:#5b4a78';
+  const flat = a => Array.isArray(a) ? a[0] : a, sirop = (k, c, l, d) => svg(sirops.ART[k](), `.c{fill:${c}}.l{fill:${l}}.d{fill:${d}}.tc{stroke:${c}}.tl{stroke:${l}}.td{stroke:${d}}`);
+  const mouton = k => svg(`<svg viewBox="${pre.ART[k][0]}" style="${VARS}">${pre.ART[k][1]}</svg>`), flore = k => svg(`<svg viewBox="0 0 100 100">${carpe.FLORE[k][0]}</svg>`);
+  const plante = (d, k) => { const s = 420, c = cv(s, s), g = c.getContext('2d'); g.translate(s / 2, s / 2); sable.plant(g, { d, k, t: 9, a: 0, w: 0, jump: 0 }, s * .94); return trim(c, 240); };
+  const convive = n => { const c = bouillon.croquis(n, 380), g = c.getContext('2d'); g.setTransform(3.8, 0, 0, 3.8, 0, 0); g.translate(85, 125); bouillon.visage(g, n, 0, .2, false, true); return trim(c, 260); };
+  const G = gelees.ART, piece = async a => { const im = new Image(); im.src = epi.piece(a).url; await im.decode(); const c = cv(im.width, im.height); c.getContext('2d').drawImage(im, 0, 0); return trim(c); };
+  const sets = {
+    pont: [solid([[M.walkers[0]()]], .35), solid([[M.brute()]], -.35), solid([[M.walkers[2]()]], -.3), solid([[M.runner()]], .3)],
+    carreaux: await Promise.all(['maison', 'oranger', 'eglise', 'tram', 'soleil', 'hirondelles'].map(k => svg(flat(carreaux.ART[k])))),
+    gelees: await Promise.all([svg(G.sucette()), svg(G.cupcake()), svg(G.sucette('#8b38cf', '#ffd0f5')), svg(G.canne()), svg(G.ballon())]),
+    mouton: await Promise.all(['ferme', 'moulin', 'pommier', 'ballon', 'epouvantail'].map(mouton)),
+    sirops: await Promise.all([sirop('palmier', '#3aa655', '#7fd08a', '#1f7a3c'), sirop('phare', '#e8344a', '#ff9aa5', '#a81f34'), sirop('parasol', '#ff8a1f', '#ffd9a0', '#c95f0a'), sirop('ballon', '#2c7be0', '#a9d0ff', '#1b52a0'), sirop('mouette', '#6b7f93', '#c7d3de', '#45566a')]),
+    carpes: await Promise.all(['torii', 'cerisier', 'lanterne', 'grenouille', 'grue'].map(flore)),
+    filou: [solid([[F.cypress()]]), solid([[F.mill()], [F.sails(), [0, 6, 2.4]]], -.35, .1), solid([[F.sunflower()]], .15), solid([[F.poppy()]]), solid([[F.dolphin()]], -1.1)],
+    anneaux: [plante(0, 1), plante(0, 0), plante(0, 5), plante(0, 2), plante(1, 0)],
+    epingles: await Promise.all([['mannequin'], ['bobine'], ['machine'], ['^papillon'], ['bobine', 0, 0, '#2c8577']].map(piece)),
+    bouillon: ['betterave', 'mais', 'citrouille', 'champignon'].map(convive),
+  };
+  const res = {};
+  for (const [id, list] of Object.entries(sets)) { const h = Math.max(...list.map(c => c.height)), w = list.reduce((s, c) => s + c.width + GAP, -GAP), c = cv(w, h), g = c.getContext('2d'); let x = 0; const at = list.map(q => { g.drawImage(q, x, h - q.height); const r = [x, q.width, q.height]; x += q.width + GAP; return r; }); res[id] = { url: c.toDataURL('image/webp', .86), w, h, at }; }
+  return res;
+}, ROOT);
+let js = "// Écrit par tools/decor.mjs : place de chaque dessin dans images/decor/*.webp. [largeur, hauteur, [x, largeur, hauteur] de chacun]\nexport const DECOR = {\n", sum = 0;
+for (const [id, { url, w, h, at }] of Object.entries(out)) { const d = Buffer.from(url.split(',')[1], 'base64'); sum += d.length; writeFileSync(new URL(`images/decor/${id}.webp`, DIR), d); js += `  ${id}: ${JSON.stringify([w, h, at])},\n`; console.log(id, w + '×' + h, Math.round(d.length / 1024) + ' Ko'); }
+writeFileSync(new URL('js/decor.js', DIR), js + '};\n'); console.log(Math.round(sum / 1024) + ' Ko'); await b.close();

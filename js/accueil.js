@@ -3,6 +3,7 @@ import { bake, mortar, wallColor } from '../casse-carreaux/js/carreaux.js';
 import { mouton } from '../drole-de-mouton/js/dessins.js';
 import { CHAPTERS, scene, fairy } from '../compte-de-fees/js/decor.js';
 import './installer.js';
+import { DECOR } from './decor.js';
 const $ = id => document.getElementById(id);
 const level = key => { try { return Math.max(1, Math.floor(JSON.parse(localStorage.getItem(key))?.level) || 1); } catch { return 1; } };
 function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre au ${word} ${l}` : 'Jouer'; } }
@@ -13,7 +14,7 @@ progress(); troupeau(); course(); addEventListener('pageshow', () => { progress(
 // La façade de l'affiche : mur, encadrement, ombre
 const W = { r: ['#e2573d', '#f6c0b4', '#8c3f36'], j: ['#f0b429', '#fbe2a6', '#957b2c'], b: ['#55a9e0', '#bfdff4', '#3c7199'], v: ['#86b84f', '#cfe3b7', '#597a45'], c: ['#f4e4c3', '#fdf8ec', '#978f7f'] };
 const MAP = ['rrjjj', 'rbbjv', 'cbbvv'], HOME = { '1,3': 0, '2,1': 3, '1,0': 4, '0,4': 2 }, SHUT = ['0,1', '0,2', '1,1', '2,2', '1,4', '2,3'];
-$('facade').innerHTML = MAP.map((l, y) => [...l].map((k, x) => { const at = `${y},${x}`, [w, f, d] = W[k], h = HOME[at]; return `<span class="${h != null ? 'home' : SHUT.includes(at) ? 'shut' : ''}" style="--w:${w};--f:${f};--d:${d}"><i></i>${h != null ? cat(h) : ''}</span>`; }).join('')).join('');
+$('facade').innerHTML = MAP.map((l, y) => [...l].map((k, x) => { const at = `${y},${x}`, [w, f, d] = W[k], h = HOME[at]; return `<span class="${h != null ? 'home' : SHUT.includes(at) ? 'shut' : ''}" style="--w:${w};--f:${f};--d:${d};--w8:${(.08 * (x + y)).toFixed(2)}s"><i></i>${h != null ? cat(h) : ''}</span>`; }).join('')).join('');
 
 // L'affiche de Casse-Carreaux : un mur de faïence dont une ligne vole en éclats
 function tiles() {
@@ -27,7 +28,31 @@ tiles(); let sized; addEventListener('resize', () => { clearTimeout(sized); size
 // Le pré de Drôle de Mouton, où l'un des moutons a une drôle de queue
 $('pre').innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 70C70 0 150 10 220 60S350 90 400 30V300H0Z" fill="#8fc93f"/><path d="M0 120C110 70 260 80 400 115V300H0Z" fill="#23713f"/></svg>` + [1, 0, 3, 9].map((k, i) => mouton(k, i === 3 ? 'loup' : '')).join('');
 
-// Le livre animé de Compte de Fées, qui se déplie quand on arrive dessus
-{ const l = document.querySelector('#comptes .livre'); l.innerHTML = scene(CHAPTERS[0]) + `<span class="fee">${fairy()}</span>`; new IntersectionObserver(([e]) => l.querySelectorAll('.pop').forEach((p, i) => { p.style.transitionDelay = i * .07 + 's'; p.classList.toggle('up', e.isIntersecting); }), { threshold: .25 }).observe(l); }
+// Le livre animé de Compte de Fées
+{ const l = document.querySelector('#comptes .livre'); l.innerHTML = scene(CHAPTERS[0]) + `<span class="fee">${fairy()}</span>`; l.querySelectorAll('.pop').forEach((p, i) => { p.style.transitionDelay = i * .07 + 's'; }); }
+
+/* ---------- le décor se lève au défilement ---------- */
+// Sur chaque affiche : [dessin dans images/decor, x %, hauteur %, distance du bas %, façon d'arriver]. « ciel » descend d'en haut, « fleur » s'ouvre à plat.
+const LEVER = {
+  pont: [[0, 10, 34, 40], [1, 88, 40, 38], [3, 27, 25, 44], [2, 71, 24, 44]],
+  carreaux: [[2, 82, 38, 43], [0, 14, 34, 43], [4, 62, 20, 72, 'ciel'], [3, 44, 20, 43], [1, 97, 32, 42], [5, 30, 11, 78, 'ciel']],
+  gelees: [[0, 7, 38, 42], [1, 88, 32, 41], [4, 66, 26, 66, 'ciel'], [2, 70, 34, 43], [3, 98, 40, 43]],
+  mouton: [[0, 20, 30, 53], [1, 84, 36, 55], [2, 56, 29, 56], [3, 38, 21, 72, 'ciel']],
+  sirops: [[0, 8, 44, 42], [1, 91, 42, 42], [2, 71, 27, 42], [4, 34, 12, 76, 'ciel']],
+  carpes: [[1, 13, 40, 43], [3, 38, 17, 44], [0, 86, 30, 43], [4, 60, 28, 44], [2, 71, 14, 43]],
+  filou: [[0, 5, 46, 42], [1, 86, 44, 42], [2, 17, 28, 42], [3, 70, 20, 42]],
+  anneaux: [[1, 8, 23, 47, 'fleur'], [0, 91, 22, 46, 'fleur'], [4, 88, 15, 74, 'fleur'], [2, 30, 17, 76, 'fleur'], [3, 60, 18, 44, 'fleur']],
+  epingles: [[0, 12, 44, 45], [2, 86, 25, 46], [1, 30, 19, 47], [3, 33, 15, 72, 'ciel'], [4, 66, 16, 47]],
+  bouillon: [[2, 87, 25, 41], [0, 10, 24, 41], [1, 97, 27, 52], [3, 3, 23, 55]],
+};
+for (const [id, set] of Object.entries(LEVER)) {
+  const [w, h, at] = DECOR[id], box = document.createElement('span'); box.className = 'lever'; box.ariaHidden = true;
+  box.innerHTML = set.map(([k, x, tall, y, how = ''], i) => { const [px, pw, ph] = at[k], dy = h > ph ? 100 : 0; return `<span class="${how}" style="left:${x}%;bottom:${y}%;height:${tall}%;aspect-ratio:${pw}/${ph};--i:${i}"><i style="background-size:${w / pw * 100}% ${h / ph * 100}%;background-position:${w > pw ? px / (w - pw) * 100 : 0}% ${dy}%"></i></span>`; }).join('');
+  const a = $(id), under = a.querySelector('#pre'); under ? under.firstElementChild.after(box) : a.lastElementChild.before(box);
+}
+// Levé quand l'affiche est à moitié là, replié quand elle est repartie : l'animation rejoue à chaque passage.
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio > .45) e.target.classList.add('vu'); else if (e.intersectionRatio < .06) e.target.classList.remove('vu'); else return; if (e.target.id === 'comptes') e.target.querySelectorAll('.pop').forEach(p => p.classList.toggle('up', e.target.classList.contains('vu'))); }), { threshold: [0, .05, .46] });
+const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; near.unobserve(e.target); e.target.style.setProperty('--decor', `url(${new URL(`images/decor/${e.target.id}.webp`, location.href)})`); }), { rootMargin: '900px 0px' });
+document.querySelectorAll('main a').forEach(a => { seen.observe(a); if (LEVER[a.id]) near.observe(a); });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
