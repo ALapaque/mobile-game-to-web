@@ -28,6 +28,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`croque-notes/`](croque-notes/README.md) | Croque-Notes : piano en rythme, 16 morceaux et un crocodile |
 | [`saute-mesure/`](saute-mesure/README.md) | Saute-Mesure : course en rythme, 6 morceaux joués par une fanfare |
 | [`vent-de-fronde/`](vent-de-fronde/README.md) | Vent de Fronde : lance-pierre, des fromages contre des rats, 60 niveaux |
+| [`poule-mouillee/`](poule-mouillee/README.md) | Poule Mouillée : une poule traverse la route, mises fictives et coefficients |
 
 La racine contient la page d'accueil (`index.html`, `css/`, `js/`, `images/`, `icons/`) et ce que les jeux partagent : `manifest.webmanifest` et `sw.js`.
 
