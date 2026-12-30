@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bouquet Final</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un poker à combos les soirs de fête : chaque main tire un feu d’artifice, et 40 cartes bonus font exploser le score.">
+<meta name="theme-color" content="#2b3f7a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="stylesheet" href="css/fete.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="ciel" class="fete" aria-hidden="true"></div>
+  <i id="lueur" aria-hidden="true"></i>
+  <div id="nappe" aria-hidden="true"></div>
+  <canvas id="feux" aria-hidden="true"></canvas>
+  <header>
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+    <button id="titre"><b></b><span></span></button>
+    <p id="tickets" aria-label="Tickets"><span></span></p>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <div id="meche" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path id="corde"/><path id="tresse"/><path id="cendre"/></svg><i id="etincelle"><svg viewBox="0 0 40 40"></svg></i><span id="bout"></span></div>
+  <div id="infos"><p>Score <b id="score">0</b></p><p>Objectif <b id="goal">0</b></p></div>
+  <div id="bonus" role="group" aria-label="Tes cartes bonus"></div>
+  <p id="mot" role="status"></p>
+  <div id="table"><p id="nom"></p><div id="calc"><b id="points">0</b><i>×</i><b id="multi">0</b></div><b id="total" hidden></b></div>
+  <div id="cartes" role="group" aria-label="Ta main"></div>
+  <div id="barre"><div role="group" aria-label="Trier la main"><button data-sort="rang">Rang</button><button data-sort="famille">Famille</button></div><button id="open-combos">Combinaisons</button></div>
+  <div id="actions"><button id="toss">Défausser<span></span></button><button id="fire">Feu !<span></span></button></div>
+  <section id="panneau" hidden></section>
+  <div id="bulle" hidden></div>
+</div>
+<dialog id="settings">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <p>Choisis de 1 à 5 cartes et tire une combinaison de poker. Chaque tir rapporte Points × Multi. Atteins l’objectif avant d’épuiser tes tirs. Une défausse remplace les cartes choisies.</p>
+  <p>Entre deux manches, dépense tes tickets au stand : les cartes bonus agissent toutes seules, de gauche à droite, les fusées améliorent une combinaison, les retouches changent les cartes de ton jeu. Les tickets se gagnent seulement en jouant.</p>
+  <p>Chaque soir a trois manches. La troisième, le grand soir, a sa météo. Le bouquet final se tire au soir 8.</p>
+  <button id="open-collection" class="plain">Mes cartes bonus</button>
+  <button id="quit" class="plain">Abandonner la partie</button>
+  <button id="wipe" class="plain">Effacer mes records</button>
+  <button class="grand" data-close>Fermer</button>
+</dialog>
+<dialog id="combos"><h2>Combinaisons</h2><div id="liste"></div><button class="grand" data-close>Fermer</button></dialog>
+<dialog id="collection"><h2>Mes cartes bonus</h2><p id="detail"></p><div id="album"></div><button class="grand" data-close>Fermer</button></dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
