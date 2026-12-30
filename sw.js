@@ -6,7 +6,7 @@ const CACHE = 'jeux-' + (BUILD ? BUILD.version : 'dev'), HASHES = 'empreintes.js
 const under = (dir, files) => files.map(f => dir + f);
 const FILES = [
   './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'js/decor.js', 'css/installer.css', 'js/installer.js', 'js/rideau.js', 'js/maj.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
-  ...under('images/decor/', ['pont', 'mesure', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut', 'fete', 'fronde'].map(f => f + '.webp')),
+  ...under('images/decor/', ['pont', 'mesure', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut', 'fete', 'fronde', 'pignon'].map(f => f + '.webp')),
   ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
   ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/text.js', 'js/sounds.js', 'js/save.js', 'js/audio.js',
@@ -92,6 +92,10 @@ const FILES = [
   ...under('vent-de-fronde/', ['', 'css/style.css', 'fonts/rozha.woff2', 'fonts/alegreya-700.woff2', 'vendor/planck.min.js',
     'js/main.js', 'js/regles.js', 'js/niveaux.js', 'js/solutions.js', 'js/dessins.js', 'js/decor.js', 'js/save.js', 'js/audio.js',
     'sounds/tend.mp3', 'sounds/lache.mp3', 'sounds/bois.mp3', 'sounds/bois2.mp3', 'sounds/pierre.mp3', 'sounds/verre.mp3', 'sounds/sol.mp3', 'sounds/boum.mp3', 'sounds/rat.mp3', 'sounds/ouste.mp3', 'sounds/coupe.mp3', 'sounds/fonce.mp3', 'sounds/surgit.mp3', 'sounds/note.mp3', 'sounds/saute.mp3', 'sounds/gagne.mp3', 'sounds/perdu.mp3', 'sounds/musique.mp3']),
+  'images/pignon-sur-rue.jpg',
+  ...under('pignon-sur-rue/', ['', 'css/style.css', 'fonts/gorditas.woff2', 'fonts/overlock-700.woff2', 'fonts/overlock-900.woff2',
+    'js/main.js', 'js/regles.js', 'js/quartiers.js', 'js/dessins.js', 'js/vue.js', 'js/save.js', 'js/audio.js',
+    'sounds/ancre.mp3', 'sounds/caisse.mp3', 'sounds/cloche.mp3', 'sounds/gagne.mp3', 'sounds/grince.mp3', 'sounds/grue.mp3', 'sounds/jeton.mp3', 'sounds/lache.mp3', 'sounds/marteau.mp3', 'sounds/musique.mp3', 'sounds/note.mp3', 'sounds/parapluie.mp3', 'sounds/perdu.mp3', 'sounds/pose.mp3', 'sounds/surgit.mp3', 'sounds/toit.mp3', 'sounds/tombe.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 
