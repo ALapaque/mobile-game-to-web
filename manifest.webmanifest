@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Salle de jeux",
   "short_name": "Salle de jeux",
-  "description": "Des jeux pour mobile, à lancer d'un doigt, même hors ligne : Dernier Pont, Chats Perchés, Casse-Carreaux et Drôle de Mouton.",
+  "description": "Des jeux pour mobile, à lancer d'un doigt, même hors ligne : Dernier Pont, Chats Perchés, Casse-Carreaux, Drôle de Mouton et Carpe Duo.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
