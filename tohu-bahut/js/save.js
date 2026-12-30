@@ -1,6 +1,6 @@
 // Ce que le jeu garde dans le navigateur : l'ambiance, la scène, les secrets trouvés et les morceaux enregistrés.
 import { lireEtat, VIDE } from './moteur.js';
-const KEY = 'bric-a-broc.v1', PAS_MAX = 6000, EV_MAX = 300;
+const KEY = 'tohu-bahut.v1', PAS_MAX = 6000, EV_MAX = 300;
 export const save = { amb: 0, etat: VIDE, secrets: [], morceaux: [], vu: false };
 const int = (v, a, b) => Number.isFinite(+v) ? Math.min(b, Math.max(a, Math.floor(+v))) : a;
 /** Un morceau : { n: nom, a: ambiance, l: longueur en pas, e: [[pas, état]…] } */

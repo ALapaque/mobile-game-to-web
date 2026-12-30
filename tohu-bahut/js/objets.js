@@ -33,4 +33,4 @@ export const GESTE = {
   theiere: g => `translateY(-13px) rotate(${g * 10}deg)`, arrosoir: () => 'rotate(-13deg) scale(1.060)', gramophone: () => 'scale(1.110)', boule: g => `rotate(${g * 40}deg)`, poupee: g => `translateY(-13px) rotate(${g * 6}deg)`, portrait: g => `rotate(${g * 7}deg) translateY(-3px)`, nain: g => `rotate(${g * 7}deg) translateY(-6px)`, coucou: () => 'translateY(-26px) scale(1.150)',
 };
 let id = 0;
-export const objet = nom => { const k = 'broc' + id++; return `<svg class="objet o-${nom}" viewBox="0 0 120 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${DESSIN[nom]().replace(/CLIP/g, k)}</svg>`; };
+export const objet = nom => { const k = 'bahut' + id++; return `<svg class="objet o-${nom}" viewBox="0 0 120 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${DESSIN[nom]().replace(/CLIP/g, k)}</svg>`; };
