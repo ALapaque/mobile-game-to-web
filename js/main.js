@@ -81,6 +81,7 @@ function events() {
     if (e.k === 'boom' && e.r > 1) play('boom');
     if (e.k === 'slam' || e.k === 'crash') { play('slam'); buzz(70); }
     if (e.k === 'splat') play('sdie');
+    if (e.k === 'guard') play('shield'); if (e.k === 'wind') play('jet');
     if (e.k === 'boss') { play('boss'); buzz([80, 60, 80]); $('boss-bar').hidden = false; text('boss-label', bossName(G.level)); text('boss-hint', G.boss.hint); $('boss-hint').style.opacity = 1; }
     if (e.k === 'bossdie') { play('boom'); play('won'); flash('#ffe08a'); hold(.45, .45); buzz([60, 40, 160]); }
     if (e.k === 'lost') { play('lost'); buzz(200); }

@@ -10,9 +10,9 @@ export function play(L, up, skill = .8) {
     if ((think -= 1 / 60) < 0) {
       think = .25 + (1 - skill) * .5;
       const g = G.gates.find(g => !g.used && g.z > -26), c = G.crates.find(c => c.z > -30);
-      const lane = G.hazards.find(h => h.k === 'lane'), acid = G.hazards.find(h => h.k === 'acid');
-      if (lane && Math.random() < skill) G.tx = -lane.side * 2.3;
-      else if (acid && Math.random() < skill) G.tx = acid.x > 0 ? acid.x - 3.4 : acid.x + 3.4;
+      const lane = G.hazards.find(h => h.k === 'lane'), acid = G.hazards.filter(h => h.k !== 'lane' && h.k !== 'bomb' && Math.abs(h.x - G.x) < 2.4 && (h.k !== 'roll' || h.z < 1)).sort((a, b) => a.t - b.t)[0];
+      if (lane && Math.random() < skill) G.tx = -lane.side * 4.2;
+      else if (acid && Math.random() < skill) G.tx = acid.x > .8 || (acid.x > -.8 && G.x < acid.x) ? acid.x - 3 : acid.x + 3;
       else if (g) { const a = score(G, g) > score(G, g.pair) ? g : g.pair; G.tx = (Math.random() < .5 + skill / 2 ? a : a.pair).x; }
       else if (c) G.tx = c.z > -4 ? -c.x : c.x;
       else if (G.zombies.length) { const near = G.zombies.reduce((a, b) => b.z > a.z ? b : a); G.tx = near.x; }

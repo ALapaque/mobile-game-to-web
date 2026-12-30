@@ -20,11 +20,32 @@ export const ZOMBIES = {
   brute:  { hp: 11,  v: .7,  r: .85, hit: 5, coin: 8, scale: 1.75 },
 };
 
+// Un boss par niveau, puis on recommence au 21. moves : attaques jouées tour à tour (voir MOVES dans sim.js),
+// hp : multiplicateur de vie, blink : change de voie, drain : se soigne quand il touche. Les niveaux 5, 10, 15 et 20 sont géants.
 export const BOSSES = [
-  { id: 'colosse',  name: 'Le Colosse',   hint: 'Il frappe une voie entière. Change de voie quand elle rougit.' },
-  { id: 'cracheuse', name: 'La Cracheuse', fem: true, hint: 'Elle vise ta position. Reste en mouvement.' },
-  { id: 'boucher',  name: 'Le Boucher',   hint: 'Il charge tout droit. Écarte-toi de sa voie.' },
-  { id: 'reine',    name: 'La Reine', fem: true, hint: 'Elle appelle sa horde sans arrêt. Nettoie avant de viser.' },
+  { id: 'colosse',  name: 'Le Colosse',   moves: ['slamPlus'], hint: 'Il frappe une voie entière. Change de voie quand elle rougit.' },
+  { id: 'cracheuse', name: 'La Cracheuse', fem: true, moves: ['spit'], hint: 'Elle vise ta position. Reste en mouvement.' },
+  { id: 'boucher',  name: 'Le Boucher',   moves: ['charge'], hint: 'Il charge tout droit. Écarte-toi de sa voie.' },
+  { id: 'reine',    name: 'La Reine', fem: true, moves: ['court'], hint: 'Elle appelle sa horde sans arrêt. Nettoie avant de viser.' },
+  { id: 'docker',   name: 'Le Docker',    moves: ['roll', 'roll', 'slam'], hint: 'Il fait rouler des barils. Glisse-toi entre eux.' },
+
+  { id: 'spectre',  name: 'Le Spectre',   blink: true, moves: ['spit', 'slam'], style: 'ghost', hint: 'Il disparaît et change de voie. Ne le perds pas de vue.' },
+  { id: 'mariee',   name: 'La Mariée', fem: true, moves: ['double'], hint: 'Elle frappe une voie, puis l’autre. Change deux fois.' },
+  { id: 'savant',   name: 'Le Savant fou', moves: ['beam'], hint: 'Son rayon te suit. Ne t’arrête jamais.' },
+  { id: 'clown',    name: 'Le Clown',     moves: ['rain', 'runners'], style: 'candy', hint: 'Il jongle avec des bombes. Vise les trous entre les cercles.' },
+  { id: 'comte',    name: 'Le Comte',     blink: true, drain: true, hp: .9, moves: ['slam', 'runners', 'spit'], style: 'blood', hint: 'Il se soigne quand il te touche. Esquive tout.' },
+
+  { id: 'yeti',     name: 'Le Yéti',      moves: ['roll', 'jump'], style: 'ice', hint: 'Évite ses boules de neige, puis quitte le cercle quand il saute.' },
+  { id: 'sorciere', name: 'La Sorcière des glaces', fem: true, moves: ['spit', 'rain'], style: 'ice', hint: 'Sa glace te ralentit. Garde de la distance.' },
+  { id: 'viking',   name: 'Le Viking',    hp: .85, moves: ['guard', 'charge', 'slam'], hint: 'Son bouclier arrête tes balles. Garde ta frappe pour après.' },
+  { id: 'catcheur', name: 'Le Catcheur',  moves: ['jump', 'jump', 'charge'], hint: 'Il te saute dessus. Sors du cercle.' },
+  { id: 'blizzard', name: 'Le Roi du blizzard', hp: .9, moves: ['wind', 'roll', 'wind', 'spit'], style: 'ice', hint: 'Son souffle te pousse vers la voie rouge. Glisse à fond de l’autre côté.' },
+
+  { id: 'chimiste', name: 'Le Chimiste',  hp: .75, moves: ['puddles'], hint: 'Ses flaques restent au sol. Garde-toi une issue.' },
+  { id: 'infirmiere', name: 'L’Infirmière', fem: true, hp: .8, moves: ['patients', 'spit', 'spit'], style: 'blood', hint: 'Ses patients la protègent. Abats-les d’abord.' },
+  { id: 'artificier', name: 'L’Artificier', moves: ['barrage', 'rain'], style: 'fire', hint: 'Ses obus balaient la route. Passe derrière la vague.' },
+  { id: 'cyborg',   name: 'Le Cyborg',    hp: .85, moves: ['beam', 'guard', 'double'], hint: 'Laser, blindage, double frappe : attends que son armure tombe.' },
+  { id: 'empereur', name: 'L’Empereur',   hp: .9, moves: ['slam', 'beam', 'roll', 'jump', 'runners', 'barrage'], style: 'fire', hint: 'Il connaît toutes les attaques. Regarde bien le sol.' },
 ];
 
 export const THEMES = [
@@ -47,6 +68,6 @@ export const bossFor = L => BOSSES[(L - 1) % BOSSES.length];
 export const isBig = L => L % 5 === 0;
 export const themeFor = L => THEMES[Math.floor((L - 1) / 5) % THEMES.length];
 export const zombieHp = L => 1.6 * 1.2 ** (L - 1);
-export const bossHp = L => (1100 + 420 * L) * 1.17 ** (L - 1) * (isBig(L) ? 1.5 : 1);
+export const bossHp = L => (1100 + 420 * L) * 1.17 ** (L - 1) * (isBig(L) ? 1.5 : 1) * (bossFor(L).hp || 1);
 export const levelReward = L => Math.round((60 + 25 * L) * (isBig(L) ? 2 : 1));
 export const bossName = L => bossFor(L).name + (isBig(L) ? (bossFor(L).fem ? ' géante' : ' géant') : '');

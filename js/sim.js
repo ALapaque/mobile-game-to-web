@@ -127,7 +127,7 @@ function killZombie(G, z, how) {
   G.coins += ZOMBIES[z.type].coin * G.loot * (1 + G.level * .06);
   G.fx.push({ k: 'zdie', x: z.x, z: z.z, type: z.type, ph: z.ph, big: z.type === 'brute', how });
 }
-function hurt(G, o, d) { o.hp -= d; o.flash = 1; }
+function hurt(G, o, d) { if (o.guard > 0) d *= .12; o.hp -= d; o.flash = 1; }
 
 export function lose(G, k, x, z) {
   if (G.shield > 0) { G.fx.push({ k: 'block', x, z }); return; }
@@ -184,46 +184,83 @@ function takeGate(G, g) {
 function spawnBoss(G) {
   const B = bossFor(G.level), hp = bossHp(G.level);
   G.phase = 'boss';
-  G.boss = { ...B, big: isBig(G.level), x: 0, z: -40, home: -15, hp, max: hp, r: isBig(G.level) ? 2.1 : 1.7, t: 0, cd: 2.4, flash: 0, act: null, swing: 0 };
+  G.boss = { ...B, big: isBig(G.level), x: 0, z: -40, home: -15, hp, max: hp, r: isBig(G.level) ? 2.1 : 1.7, t: 0, cd: 2.4, flash: 0, act: null, swing: 0, y: 0, guard: 0, turn: 0, later: [], side: 1, hop: 2 };
   G.fx.push({ k: 'boss' });
 }
+const laneOf = x => x < 0 ? -1 : 1;
+// perte en proportion de l'escouade ; certains boss se soignent quand ils touchent
+function bite(G, k, share, x, z) { const n = G.n, b = G.boss; lose(G, k + Math.ceil(G.n * share), x, z); if (b?.drain && G.n < n) { b.hp = Math.min(b.max, b.hp + b.max * .035); G.fx.push({ k: 'drain', x, z, to: [b.x, b.z] }); } }
+const lane = (G, side, t = 1.15, soft) => G.hazards.push({ k: 'lane', side, t, soft });
+const lob = (G, x, z, t, r = 1.5, o) => G.hazards.push({ k: 'acid', x: clamp(x, -3.7, 3.7), z, t, t0: t, r, from: [G.boss.x, G.boss.z], style: G.boss.style, ...o });
+const pack = (G, n, type, o) => { for (let i = 0; i < n; i++) { zombie(G, type, rnd(-4, 4), G.boss.z - rnd(0, 4)); Object.assign(G.zombies[G.zombies.length - 1], o); } };
+const after = (b, t, f) => b.later.push({ t, f });
+// Une attaque = une fonction. b.cd peut être rallongé quand l'attaque prend du temps.
+const MOVES = {
+  slam: G => lane(G, laneOf(G.x)),
+  slamPlus(G) { lane(G, laneOf(G.x)); if (Math.random() < .4) pack(G, 4 + G.level / 3, 'walker'); },
+  spit(G, b) { for (let i = 0; i < (b.big ? 5 : 3); i++) lob(G, G.x + (i ? rnd(-3.2, 3.2) : 0), rnd(-1, 1), 1.05 + i * .28); },
+  charge(G, b, q) { b.act = { x: laneOf(G.x) * ROAD / 2, wait: 1.1, t: 0 }; lane(G, laneOf(G.x), 1.1, true); b.cd = 1.8 * q; },
+  court(G) { for (let i = 0; i < 5 + G.level * .5; i++) pack(G, 1, Math.random() < .35 ? 'runner' : 'walker'); if (Math.random() < .5) lane(G, laneOf(G.x)); },
+  runners: G => pack(G, 4 + Math.min(10, G.level * .4), 'runner'),
+  roll(G, b) { const o = Math.random() < .5 ? -1 : 1; [[0, G.x], [.55, -o * 2.6], [1.1, o * 2.6]].forEach(([t, x]) => after(b, t, () => G.hazards.push({ k: 'roll', x: clamp(x, -3.5, 3.5), z: b.z + 2, v: 11, r: 1, t: 9, style: b.style }))); b.cd += .8; },
+  double(G, b) { const s = laneOf(G.x); lane(G, s, 1.05); after(b, .85, () => lane(G, -s, 1)); b.cd += .6; },
+  beam(G, b) { G.hazards.push({ k: 'beam', x: b.x > G.x ? 3.6 : -3.6, t: 3.6, live: -.9, tick: 0 }); b.cd += 2.4; },
+  rain(G, b) { lob(G, G.x, 0, 1.1, 1.3); for (let i = 0; i < 5; i++) lob(G, -3.6 + i * 1.8, rnd(-1.6, 1.4), 1.2 + rnd(0, .9), 1.05); b.cd += .3; },
+  jump(G, b) { b.act = { k: 'jump', x: clamp(G.x, -3, 3), from: b.x, wait: 1.2, t: 0 }; G.hazards.push({ k: 'acid', x: b.act.x, z: 0, t: 1.2, t0: 1.2, r: 2, big: true }); },
+  guard(G, b) { b.guard = 2.8; G.fx.push({ k: 'guard' }); },
+  wind(G, b) { const s = -laneOf(G.x); G.wind = { side: s, t: 2.3 }; after(b, .55, () => lane(G, s, 1.5)); b.cd += .9; G.fx.push({ k: 'wind', side: s }); },
+  puddles(G, b) { for (let i = 0; i < 3; i++) lob(G, i ? rnd(-3.6, 3.6) : G.x, rnd(-.6, .6), 1.05 + i * .25, 1.15, { stay: 2.5 }); },
+  patients(G, b) { pack(G, 5 + Math.min(6, G.level * .2), 'walker', { ward: true }); b.guard = 6; b.ward = true; G.fx.push({ k: 'guard' }); },
+  barrage(G, b) { const o = laneOf(-G.x); for (let i = 0; i < 6; i++) lob(G, o * (3.7 - i * 1.5), 0, .95 + i * .24, 1.05); b.cd += .7; },
+};
 function stepBoss(G, dt) {
   const b = G.boss; b.t += dt; b.flash = Math.max(0, b.flash - dt * 8); b.swing = Math.max(0, b.swing - dt * 2);
-  const mad = b.t > 38, laneOf = x => x < 0 ? -1 : 1;
-  if (b.act) {                                    // charge du Boucher
+  b.guard = Math.max(0, b.guard - dt); if (b.ward && !G.zombies.some(z => z.ward)) { b.ward = false; b.guard = 0; }
+  for (const q of b.later) if ((q.t -= dt) <= 0) { q.dead = true; q.f(); } compact(b.later);
+  const mad = b.t > 38;
+  if (b.act?.k === 'jump') {                      // saut sur l'escouade, puis retour à sa place
+    const a = b.act; a.t += dt; const u = a.t / a.wait;
+    if (u < 1) { const v = Math.max(0, (u - .25) / .75); b.y = Math.sin(v * Math.PI) * 5; b.x = a.from + (a.x - a.from) * v; b.z += (b.home + (-3.4 - b.home) * v - b.z) * Math.min(1, dt * 14); return; }
+    b.y = 0; if (a.t > a.wait + .35) { b.z -= 13 * dt; if (b.z <= b.home) { b.z = b.home; b.act = null; } }
+    return;
+  }
+  if (b.act) {                                    // charge tout droit
     const a = b.act; a.t += dt;
     if (a.t < a.wait) b.x += (a.x - b.x) * Math.min(1, dt * 5);
     else if (!a.back) {
       b.z += 24 * dt;
-      if (!a.hit && b.z > -1.5 && Math.abs(G.x - b.x) < 2.1) { a.hit = true; lose(G, 2 + Math.ceil(G.n * .28), G.x, 0); G.fx.push({ k: 'slam', x: b.x, z: 0 }); }
+      if (!a.hit && b.z > -1.5 && Math.abs(G.x - b.x) < 2.1) { a.hit = true; bite(G, 2, .28, G.x, 0); G.fx.push({ k: 'slam', x: b.x, z: 0 }); }
       if (b.z > 5) a.back = true;
     } else { b.z -= 13 * dt; if (b.z <= b.home) { b.z = b.home; b.act = null; } }
     return;
   }
   const home = mad ? Math.min(-4, b.home + (b.t - 38) * .8) : b.home;
   if (b.z < home) { b.z = Math.min(home, b.z + (b.z < -20 ? 9 : 3) * dt); if (b.z < b.home) return; }
-  b.x += (Math.sin(b.t * .7) * 2 - b.x) * dt * 1.5;
+  if (b.blink) { if ((b.hop -= dt) <= 0) { b.hop = rnd(2, 3.2); b.side = -b.side; G.fx.push({ k: 'blink', x: b.x, z: b.z, to: b.side * 2.3 }); b.x = b.side * 2.3; } }
+  else b.x += (Math.sin(b.t * .7) * 2 - b.x) * dt * 1.5;
   b.cd -= dt;
   if (b.cd > 0) return;
   const quick = mad ? .55 : 1; b.cd = (b.big ? 2.7 : 3.2) * quick; b.swing = 1;
-  const slam = side => G.hazards.push({ k: 'lane', side, t: 1.15 });
-  if (b.id === 'colosse') { slam(laneOf(G.x)); if (Math.random() < .4) for (let i = 0; i < 4 + G.level / 3; i++) zombie(G, 'walker', rnd(-4, 4), b.z - rnd(0, 3)); }
-  if (b.id === 'cracheuse') for (let i = 0; i < (b.big ? 5 : 3); i++) G.hazards.push({ k: 'acid', x: clamp(G.x + (i ? rnd(-3.2, 3.2) : 0), -3.6, 3.6), z: rnd(-1, 1), t: 1.05 + i * .28, t0: 1.05 + i * .28, r: 1.5, from: [b.x, b.z] });
-  if (b.id === 'boucher') { b.act = { x: laneOf(G.x) * ROAD / 2, wait: 1.1, t: 0 }; G.hazards.push({ k: 'lane', side: laneOf(G.x), t: 1.1, soft: true }); b.cd = 1.8 * quick; }
-  if (b.id === 'reine') {
-    for (let i = 0; i < 5 + G.level * .5; i++) zombie(G, Math.random() < .35 ? 'runner' : 'walker', rnd(-4, 4), b.z - rnd(0, 4));
-    if (Math.random() < .5) slam(laneOf(G.x));
-  }
+  MOVES[b.moves[b.turn++ % b.moves.length]](G, b, quick);
 }
 
 function stepHazards(G, dt) {
+  const R = radius(G);
   for (const h of G.hazards) {
-    h.t -= dt; if (h.t > 0) continue;
+    h.t -= dt;
+    if (h.k === 'roll') { h.z += h.v * dt; if (h.z > 9) h.dead = true; else if (!h.dead && Math.abs(h.z) < 1.1 && Math.abs(h.x - G.x) < h.r + R * .3) { h.dead = true; G.fx.push({ k: 'crash', x: h.x, z: h.z, style: h.style }); bite(G, 1, .15, h.x, 0); } continue; }
+    if (h.k === 'beam') { h.live += dt; if (h.t <= 0) h.dead = true; if (h.live < 0) continue; h.x += clamp(G.x - h.x, -2.3 * dt, 2.3 * dt); h.tick -= dt; if (h.tick <= 0 && Math.abs(h.x - G.x) < .35 + R * .3) { h.tick = .32; bite(G, 0, .055, h.x, 0); } continue; }
+    if (h.k === 'puddle') { if (h.t <= 0) h.dead = true; h.tick -= dt; if (h.tick <= 0 && Math.hypot(h.x - G.x, h.z) < h.r + R * .3) { h.tick = .5; bite(G, 0, .03, h.x, h.z); } continue; }
+    if (h.t > 0) continue;
     h.dead = true;
     if (h.k === 'bomb') { boom(G, h.x, h.z, h.r, dps(G) * .5 + hpNow(G) * 4); for (const b of G.barrels) if (Math.hypot(b.x - h.x, b.z - h.z) < h.r) explodeBarrel(G, b); }
     if (h.soft) continue;
-    if (h.k === 'lane') { G.fx.push({ k: 'slam', x: h.side * ROAD / 2, z: -1 }); if (G.x * h.side >= 0) lose(G, 2 + Math.ceil(G.n * .24), G.x, 0); }
-    if (h.k === 'acid') { G.fx.push({ k: 'splat', x: h.x, z: h.z }); if (Math.hypot(h.x - G.x, h.z) < h.r + radius(G) * .4) lose(G, 1 + Math.ceil(G.n * .13), h.x, h.z); }
+    if (h.k === 'lane') { G.fx.push({ k: 'slam', x: h.side * ROAD / 2, z: -1 }); if (G.x * h.side >= 0) bite(G, 2, .24, G.x, 0); }
+    if (h.k === 'acid') {
+      G.fx.push({ k: h.big ? 'slam' : 'splat', x: h.x, z: h.z, style: h.style });
+      if (Math.hypot(h.x - G.x, h.z) < h.r + R * .4) { bite(G, 1, h.big ? .24 : .13, h.x, h.z); if (h.style === 'ice') G.slow = 1.6; }
+      if (h.stay) G.hazards.push({ k: 'puddle', x: h.x, z: h.z, r: h.r, t: h.stay, tick: .4 });
+    }
   }
 }
 
@@ -288,7 +325,8 @@ export function step(G, dt) {
     stepHazards(G, 0); return;
   }
   const lim = ROAD - Math.min(radius(G) * .85, 2.2);
-  G.x += clamp(clamp(G.tx, -lim, lim) - G.x, -17 * dt, 17 * dt);
+  const push = G.wind && (G.wind.t -= dt) > 0 ? G.wind.side * 2 : 0, fast = G.slow > 0 ? 5 : 17; G.slow = Math.max(0, (G.slow || 0) - dt);
+  G.x += clamp(clamp(G.tx + push, -lim, lim) - G.x, -fast * dt, fast * dt);
   G.rage = Math.max(0, G.rage - dt); G.shield = Math.max(0, G.shield - dt); G.strikeCd = Math.max(0, G.strikeCd - dt);
   const v = G.phase === 'run' ? SPEED : 0;
   G.dist += v * dt;
@@ -339,7 +377,7 @@ export function step(G, dt) {
     if (G.boss.hp <= 0) {
       G.phase = 'won'; G.endT = 0; G.fx.push({ k: 'bossdie', id: G.boss.id, big: G.boss.big, x: G.boss.x, z: G.boss.z });
       for (const z of G.zombies) killZombie(G, z, 'boom');
-      G.boss = null; G.hazards = []; G.reward = Math.round(levelReward(G.level) * G.loot);
+      G.boss = null; G.hazards = []; G.wind = null; G.slow = 0; G.reward = Math.round(levelReward(G.level) * G.loot);
     }
   }
   stepHazards(G, dt);
