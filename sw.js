@@ -3,7 +3,7 @@
 const CACHE = 'jeux-1';
 const under = (dir, files) => files.map(f => dir + f);
 const FILES = [
-  './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg',
+  './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
   ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
   ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/text.js', 'js/sounds.js', 'js/save.js', 'js/audio.js',
@@ -19,6 +19,9 @@ const FILES = [
     'js/main.js', 'js/regles.js', 'js/niveaux.js', 'js/dessin.js', 'js/save.js', 'js/audio.js',
     'sounds/prend.mp3', 'sounds/choc.mp3', 'sounds/sort.mp3', 'sounds/note.mp3', 'sounds/craque.mp3', 'sounds/miam.mp3', 'sounds/tic.mp3', 'sounds/gagne.mp3', 'sounds/perdu.mp3']),
   ...under('drole-de-mouton/', ['', 'css/style.css', 'fonts/chango.woff2', 'fonts/gabarito.woff2', 'js/main.js', 'js/regles.js', 'js/mots.js', 'js/dessins.js', 'js/save.js', 'js/audio.js', 'sounds/bele1.mp3', 'sounds/bele2.mp3', 'sounds/bele3.mp3', 'sounds/ciseaux.mp3', 'sounds/cloche.mp3', 'sounds/debut.mp3', 'sounds/gagne.mp3', 'sounds/grillons.mp3', 'sounds/laine.mp3', 'sounds/loup.mp3', 'sounds/oiseaux.mp3', 'sounds/pop.mp3', 'sounds/rate.mp3', 'sounds/renard.mp3', 'sounds/roulement.mp3', 'sounds/tambour.mp3', 'sounds/touche.mp3']),
+  ...under('bar-a-sirops/', ['', 'css/style.css', 'fonts/shrikhand.woff2', 'fonts/bricolage.woff2',
+    'js/main.js', 'js/regles.js', 'js/niveaux.js', 'js/dessin.js', 'js/save.js', 'js/audio.js',
+    'sounds/verse.mp3', 'sounds/verre.mp3', 'sounds/glacons.mp3', 'sounds/bulle.mp3', 'sounds/bouchon.mp3', 'sounds/servi.mp3', 'sounds/gagne.mp3', 'sounds/non.mp3']),
   'images/carpe-duo.jpg',
   ...under('carpe-duo/', ['', 'css/style.css', 'fonts/kaisei-decol-700.woff2', 'fonts/zen-maru-700.woff2',
     'js/main.js', 'js/regles.js', 'js/figures.js', 'js/dessins.js', 'js/carpes.js', 'js/etang.js', 'js/table.js', 'js/save.js', 'js/audio.js',
