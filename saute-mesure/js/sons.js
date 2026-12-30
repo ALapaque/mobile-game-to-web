@@ -1,0 +1,2 @@
+// Écrit par tools/sons.py : place et durée (s) de chaque bruitage dans sounds/effets.mp3, après le repère.
+export const SONS = {"saut": [0, 0.16], "pose": [0.22, 0.16], "pile": [0.44, 0.5807], "cloche": [1.0807, 1.0807], "peau": [2.2214, 0.9], "porte": [3.1814, 1.2], "note": [4.4414, 1.1607], "surgit": [5.6621, 0.3], "crac": [6.0221, 0.8], "clic": [6.8821, 0.12], "page": [7.0621, 0.25], "non": [7.3721, 0.4315], "reprise": [7.8635, 0.28], "gagne": [8.2035, 3.7], "tenue": [11.9635, 0.8432]};

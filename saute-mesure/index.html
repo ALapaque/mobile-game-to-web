@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Saute-Mesure</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Une course en rythme : fais sauter le tambour sur la musique de la fanfare.">
+<meta name="theme-color" content="#1c1230">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="menu">
+<canvas id="scene" role="img" aria-label="Le tambour court sur un clavier de piano"></canvas>
+
+<header id="haut">
+  <a class="rond" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4.5l8 7M6.5 10v9.5h11V10"/></svg></a>
+  <h1>Saute-<br>Mesure</h1>
+  <button class="rond" id="reglages-ouvre" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+</header>
+<section id="carte" aria-live="polite">
+  <div id="choix">
+    <button class="rond" id="avant" aria-label="Morceau précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><h2 id="nom"></h2><p id="genre"></p></div>
+    <button class="rond" id="apres" aria-label="Morceau suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <p id="bilan"></p>
+  <div id="modes">
+    <button id="concert"><b>Concert</b><span></span></button>
+    <button id="repet"><b>Répétition</b><span></span></button>
+  </div>
+  <button id="loge-ouvre"><i></i><span>La loge</span><b id="total"></b></button>
+</section>
+
+<div id="hud"><button class="rond" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button><div id="barre"><i></i></div><b id="pct">0 %</b></div>
+<p id="aide" role="status"></p><p id="mot" aria-hidden="true"></p>
+
+<div id="fin" hidden><h2></h2><p></p><div id="notes"></div><button class="grand" id="suite"></button><div class="deux"><button id="encore">Rejouer</button><button id="retour">Morceaux</button></div></div>
+
+<dialog id="arret"><h2>Pause</h2><button class="grand" id="reprend">Reprendre</button><button id="recommence">Recommencer</button><button id="change"></button><button id="quitte">Changer de morceau</button></dialog>
+<dialog id="loge"><h2>La loge</h2><p>Les notes d’or ouvrent de nouvelles tenues. Il y en a trois par morceau.</p><div id="tenues"></div><button class="grand" data-ferme>Fermer</button></dialog>
+<dialog id="reglages">
+  <h2>Réglages</h2>
+  <label>Musique <input type="checkbox" id="set-music"></label>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <label class="ligne">Retard du son <output id="decal-out"></output><input type="range" id="decal" min="-200" max="400" step="10"></label>
+  <p>Avec un casque Bluetooth, le son arrive en retard : augmente ce réglage jusqu’à ce que les sauts tombent sur la musique.</p>
+  <button id="efface">Effacer ma progression</button>
+  <button class="grand" data-ferme>Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
