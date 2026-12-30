@@ -1,4 +1,5 @@
 // Fabrique images/decor/*.webp et js/decor.js : le décor qui se lève sur les affiches de l'accueil, tiré des dessins de chaque jeu.
+//   Des noms d'affiches en plus, comme « node tools/decor.mjs broc », ne refont que celles-là.
 //   npx http-server . -p 8080 -c-1   puis   node tools/decor.mjs   (demande Playwright)
 import { createRequire } from 'node:module';
 import { writeFileSync } from 'node:fs';
@@ -20,6 +21,8 @@ const out = await p.evaluate(async root => {
   const M = await import(root + 'dernier-pont/js/models.js'), F = await import(root + 'cours-filou/js/decor.js');
   const carreaux = await inner('casse-carreaux/js/decor.js', 'const host =', 'ART'), sirops = await inner('bar-a-sirops/js/decor.js', '', 'ART'), pre = await inner('drole-de-mouton/js/pre.js', 'const decor =', 'ART');
   const gelees = await import(root + 'gelees-pressees/js/decor.js'), carpe = await import(root + 'carpe-duo/js/jardin.js'), epi = await import(root + 'quatre-epingles/jeu/decor.js'), bouillon = await import(root + 'bouillon-de-mots/js/convives.js'), panier = await import(root + 'panier-perce/js/decor.js'), rangement = await import(root + 'sacre-bazar/js/decor.js'), rangeables = await import(root + 'sacre-bazar/js/objets.js'), sable = await import(root + 'anneaux-siffleurs/js/jardin.js');
+  const stand = await import(root + 'bric-et-broc/js/decor.js'), brocante = await import(root + 'bric-et-broc/js/objets.js');
+  const reunion = await import(root + 'reunion-de-famille/js/decor.js');
   const fete = (await import(root + 'bouquet-final/js/decor.js')).ART;
   const VARS = '--mur:#fff6e4;--mur2:#ecd9b8;--toit:#e8443f;--toit2:#bf2f3b;--feuille:#6fbf3a;--feuille2:#3f8f3c;--bois:#7a4a2f;--paille:#ffcf3a;--paille2:#d99a1e;--lampe:#5b4a78';
   const flat = a => Array.isArray(a) ? a[0] : a, sirop = (k, c, l, d) => svg(sirops.ART[k](), `.c{fill:${c}}.l{fill:${l}}.d{fill:${d}}.tc{stroke:${c}}.tl{stroke:${l}}.td{stroke:${d}}`);
@@ -40,12 +43,15 @@ const out = await p.evaluate(async root => {
     bouillon: ['betterave', 'mais', 'citrouille', 'champignon'].map(convive),
     panier: await Promise.all([svg(panier.ART.velo(panier.FLOORS[0].c)), svg(panier.ART.etage({ ...panier.FLOORS[1].c, b: '#143785', a: '#ff86ae', l: '#fff4d9' })), svg(panier.pigeon()), svg(panier.ART.montgolfiere({ ...panier.FLOORS[0].c, a: '#ffd23c' }))]),
     bazar: await Promise.all([svg(rangement.assis()), svg(rangeables.objet('ours', 0)), svg(rangement.ART.lampe()), svg(rangement.ART.avion())]),
+    broc: await Promise.all([svg(stand.broc()), svg(brocante.svg(stand.GENS.souris(), 100, 104)), ...['jukebox', 'theiere', 'lustre'].map(k => svg(brocante.svg(brocante.ART[k]()))), svg(stand.bric(), '.pliee{display:none}')]),
+    famille: await Promise.all([...[0, 1, 3, 7, 5].map(i => svg(reunion.convive(reunion.CHAPTERS[0].set[i][0]).replace('0 0 120 162', '0 -8 120 170'), '.bras{display:none}')), svg(reunion.LIEU.lampions())]),
     fete: await Promise.all([svg(fete.roue()), svg(fete.kiosque()), svg(fete.montgolfiere())]),
   };
   const res = {};
   for (const [id, list] of Object.entries(sets)) { const h = Math.max(...list.map(c => c.height)), w = list.reduce((s, c) => s + c.width + GAP, -GAP), c = cv(w, h), g = c.getContext('2d'); let x = 0; const at = list.map(q => { g.drawImage(q, x, h - q.height); const r = [x, q.width, q.height]; x += q.width + GAP; return r; }); res[id] = { url: c.toDataURL('image/webp', .86), w, h, at }; }
   return res;
 }, ROOT);
+const only = process.argv.slice(2), old = only.length ? (await import('../js/decor.js')).DECOR : {}; for (const id in out) if (only.length && !only.includes(id) && old[id]) out[id] = { keep: old[id] };
 let js = "// Écrit par tools/decor.mjs : place de chaque dessin dans images/decor/*.webp. [largeur, hauteur, [x, largeur, hauteur] de chacun]\nexport const DECOR = {\n", sum = 0;
-for (const [id, { url, w, h, at }] of Object.entries(out)) { const d = Buffer.from(url.split(',')[1], 'base64'); sum += d.length; writeFileSync(new URL(`images/decor/${id}.webp`, DIR), d); js += `  ${id}: ${JSON.stringify([w, h, at])},\n`; console.log(id, w + '×' + h, Math.round(d.length / 1024) + ' Ko'); }
+for (const [id, { url, w, h, at, keep }] of Object.entries(out)) { if (keep) { js += `  ${id}: ${JSON.stringify(keep)},\n`; continue; } const d = Buffer.from(url.split(',')[1], 'base64'); sum += d.length; writeFileSync(new URL(`images/decor/${id}.webp`, DIR), d); js += `  ${id}: ${JSON.stringify([w, h, at])},\n`; console.log(id, w + '×' + h, Math.round(d.length / 1024) + ' Ko'); }
 writeFileSync(new URL('js/decor.js', DIR), js + '};\n'); console.log(Math.round(sum / 1024) + ' Ko'); await b.close();
