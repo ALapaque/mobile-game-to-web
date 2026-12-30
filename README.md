@@ -31,9 +31,19 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 
 La racine contient la page d'accueil (`index.html`, `css/`, `js/`, `images/`, `icons/`) et ce que les jeux partagent : `manifest.webmanifest` et `sw.js`.
 
-## Déployer sur Vercel
+## Publier une version
 
-Importer le dépôt, laisser « Other » comme framework, puis déployer. `vercel.json` contient la commande de build : `tools/version.mjs` écrit dans `sw.js` l'empreinte du site et de ses fichiers. Tout changement prépare ainsi une nouvelle version sur le téléphone, et `js/maj.js` propose au joueur de l'activer.
+Le site en ligne ne change que lorsqu'une version est publiée. Vercel ne déploie que la branche `production` ; les autres branches, `main` comprise, ne déclenchent aucun déploiement.
+
+1. Chaque fusion dans `main` met à jour la pré-release en cours dans les [releases GitHub](https://github.com/ALapaque/mobile-game-to-web/releases) : une seule à la fois (`v1`, puis `v2`…), avec la liste de ce qui a changé depuis la dernière version publiée.
+2. Pour publier, ouvrir cette pré-release, cliquer sur le crayon, décocher « Set as a pre-release », cocher « Set as the latest release », puis « Update release ». La branche `production` avance alors jusqu'à cette version et Vercel la met en ligne.
+3. La fusion suivante dans `main` ouvre la pré-release d'après.
+
+Ne jamais pousser à la main sur `production`, et ne publier que si le propriétaire du site le demande. Tout est dans `.github/workflows/releases.yml`, qui vérifie aussi sur chaque pull request que les fichiers annoncés dans `sw.js` existent.
+
+### Réglages Vercel
+
+Importer le dépôt, laisser « Other » comme framework, et choisir `production` comme branche de production (Settings, Environments, Production, Branch Tracking). `vercel.json` contient la commande de build : `tools/version.mjs` écrit dans `sw.js` l'empreinte du site et de ses fichiers. Chaque version publiée se prépare ainsi sur le téléphone, et `js/maj.js` propose au joueur de l'activer.
 
 ## Lancer en local
 
@@ -47,6 +57,6 @@ Ouvrir ensuite http://localhost:8080. Ne pas lancer `tools/version.mjs` dans le 
 
 1. Créer son dossier, avec un `index.html` qui pointe vers `../manifest.webmanifest`, enregistre `../sw.js`, charge `../js/maj.js` (popup de mise à jour) et a un lien de retour vers `../`. Mettre `<script src="../js/rideau.js"></script>` dans le `<head>`, avant la feuille de style : c'est l'écran de chargement. Il se lève après `load` ; si le jeu prépare encore sa scène, garder un élément `#load` dans la page et le retirer une fois prêt.
 2. Ajouter son affiche dans `index.html`, avec sa catégorie dans `data-rayon` et à côté des jeux de la même catégorie, puis dans `css/accueil.css`, et dans `js/accueil.js` la clé de sa progression et le décor qui se lève au défilement (`LEVER`). La couleur de l'écran de chargement est le fond de l'affiche, ou son attribut `data-fond`. Les dessins de ce décor sont fabriqués par `tools/decor.mjs` (ajouter son id pour ne refaire que les siens).
-3. Ajouter ses fichiers à la liste `FILES` de `sw.js`. Un fichier oublié ne marche pas hors ligne ; un nom faux fait échouer le déploiement.
+3. Ajouter ses fichiers à la liste `FILES` de `sw.js`. Un fichier oublié ne marche pas hors ligne ; un nom faux fait échouer la vérification de la pull request.
 
 Catégories (`data-rayon`) : `tete` casse-tête, `mots` mots et calcul, `action` action et sport, `musique`, `casino` cartes et mises fictives, `amis` à plusieurs, `detente`. Un jeu peut en avoir deux, séparées par une espace (`casino amis`). Sans catégorie, il n'apparaît que dans « Tous ». Une catégorie de plus est un bouton de plus dans `#rayons`.
