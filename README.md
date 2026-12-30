@@ -14,6 +14,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`cours-filou/`](cours-filou/README.md) | Cours, Filou ! : course sans fin en 3D, trois voies |
 | [`anneaux-siffleurs/`](anneaux-siffleurs/README.md) | Anneaux Siffleurs : serpents à tourner pour les libérer, 120 niveaux |
 | [`quatre-epingles/`](quatre-epingles/README.md) | Quatre Épingles : puzzle de couture, sans fin |
+| [`compte-de-fees/`](compte-de-fees/README.md) | Compte de Fées : mots croisés de calculs, 200 niveaux |
 | [`bouillon-de-mots/`](bouillon-de-mots/README.md) | Bouillon de Mots : jeu de lettres et grille de mots, 200 niveaux |
 
 La racine contient la page d'accueil (`index.html`, `css/`, `js/`, `images/`, `icons/`) et ce que les jeux partagent : `manifest.webmanifest` et `sw.js`.
