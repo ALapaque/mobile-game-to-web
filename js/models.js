@@ -181,7 +181,13 @@ export const islet = () => { const a = [{ g: new T.DodecahedronGeometry(5, 1), p
 export const boat = () => build([{ g: rbox(2.2, 1.3, 7, .4), p: [0, .3, 0], c: 0xc8452f }, { g: rbox(2.3, .3, 7.1, .12), p: [0, 1, 0], c: 0xf4efe6 }, { g: rbox(1.7, 1.5, 2, .12), p: [0, 1.8, -1.6], c: 0xf4efe6 }, { g: box(1.74, .5, 1.6), p: [0, 2.1, -1.6], c: 0x2a3040 }, { g: cyl(.3, .35, 1.4, 12), p: [0, 3, -2], c: 0xc8452f }, { g: cyl(.05, .07, 3.6, 6), p: [0, 2.6, 1], c: 0x6b4327 }, { g: rbox(1.2, .7, 1.2, .08), p: [.1, 1.4, 2], c: 0x3f7fa8 }]);
 
 /* ---------- matière commune ---------- */
-export const uniforms = { uTime: { value: 0 }, uSun: { value: new T.Vector3(0, 1, 0) }, uRim: { value: new T.Color() }, uSunC: { value: new T.Color() } };
+// Bruit doux précalculé : une lecture de texture au lieu de dizaines de calculs par pixel.
+export const noise = (() => {
+  const N = 256, C = 64, g = new Float32Array(C * C * 4).map(Math.random), d = new Uint8Array(N * N * 4), e = t => t * t * (3 - 2 * t);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const X = x * C / N, Y = y * C / N, i = Math.floor(X), j = Math.floor(Y), u = e(X - i), v = e(Y - j), i1 = (i + 1) % C, j1 = (j + 1) % C; for (let k = 0; k < 4; k++) d[(y * N + x) * 4 + k] = 255 * ((g[(j * C + i) * 4 + k] * (1 - u) + g[(j * C + i1) * 4 + k] * u) * (1 - v) + (g[(j1 * C + i) * 4 + k] * (1 - u) + g[(j1 * C + i1) * 4 + k] * u) * v); }
+  const t = new T.DataTexture(d, N, N); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
+})();
+export const uniforms = { uNoise: { value: noise }, uTime: { value: 0 }, uSun: { value: new T.Vector3(0, 1, 0) }, uRim: { value: new T.Color() }, uSunC: { value: new T.Color() } };
 const WALK = `attribute vec4 limb; attribute vec2 phase; uniform float uTime;
   vec3 turn(vec3 v, float a){ float c = cos(a), q = sin(a); return vec3(v.x, v.y * c - v.z * q, v.y * q + v.z * c); }
   void walk(inout vec3 v, bool dir){ if (limb.y == 0.) return; float t = uTime * phase.y + phase.x, go = step(.001, phase.y);
@@ -195,11 +201,9 @@ export function material() {
     Object.assign(s.uniforms, uniforms);
     s.vertexShader = WALK + 'attribute float gloss; varying float vGloss; varying vec3 vObj;\n' + s.vertexShader
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nwalk(objectNormal, true); vGloss = gloss; vObj = position;').replace('#include <begin_vertex>', MOVE);
-    s.fragmentShader = `uniform vec3 uSun, uRim, uSunC; varying float vGloss; varying vec3 vObj;
-      float h3(vec3 p){ p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
-      float n3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y), mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+    s.fragmentShader = `uniform vec3 uSun, uRim, uSunC; uniform sampler2D uNoise; varying float vGloss; varying vec3 vObj;
       ` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-        diffuseColor.rgb *= mix(.80 + .34 * n3(vObj * 9.), 1., vGloss * .6) * (.93 + .14 * n3(vObj * 38.));      // usure et grain
+        vec2 nq = vObj.xy + vObj.z * vec2(.73, .41); diffuseColor.rgb *= mix(.80 + .34 * texture2D(uNoise, nq * .14).r, 1., vGloss * .6) * (.93 + .14 * texture2D(uNoise, nq * .6).g);      // usure et grain
         diffuseColor.rgb *= mix(.62, 1., smoothstep(-.05, .6, vObj.y));                                           // pieds dans l'ombre`)
       .replace('#include <opaque_fragment>', `vec3 V = normalize(vViewPosition); float up = max(0., dot(normal, normalize(uSun + V)));
         outgoingLight += uSunC * vGloss * (pow(up, 46.) * .9 + pow(up, 9.) * .13);

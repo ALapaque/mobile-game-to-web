@@ -10,7 +10,7 @@ function load() {
     const d = JSON.parse(localStorage.getItem(KEY)) || {};
     s.level = int(d.level, 1, 9999); s.coins = int(d.coins, 0, 1e12);
     for (const u of UPGRADES) s.up[u.id] = int(d.up?.[u.id], 0, u.max);
-    s.sound = d.sound !== false; s.vibe = d.vibe !== false; s.light = !!d.light; s.seen = !!d.seen;
+    s.sound = d.sound !== false; s.vibe = d.vibe !== false; s.light = !!d.light; s.ratio = +d.ratio || 0; s.seen = !!d.seen;
   } catch { /* stockage indisponible ou abîmé : nouvelle partie */ }
   return s;
 }
