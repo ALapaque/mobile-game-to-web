@@ -2,6 +2,8 @@
 @font-face{font-family:"Barlow Condensed";font-weight:800;src:url(../dernier-pont/fonts/barlow-800.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Grandstander;font-weight:100 900;src:url(../chats-perches/fonts/grandstander.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Bricolage;font-weight:200 800;src:url(../casse-carreaux/fonts/bricolage.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Chango;src:url(../drole-de-mouton/fonts/chango.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Gabarito;font-weight:400 900;src:url(../drole-de-mouton/fonts/gabarito.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--night:#17344a;--ink:#1b1530;--slant:clamp(34px,11vw,70px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -39,12 +41,23 @@ b{display:inline-block;margin-top:5px;padding:12px 20px 11px;border-radius:14px;
 #chats h2{font-weight:900;font-size:clamp(36px,11vw,56px)}
 #chats p{font-size:18px;font-weight:600}
 #chats b{background:#ffd35c;color:#2d2208;font-weight:800;padding:14px 20px 9px}
-#carreaux{background:#0f514e;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Bricolage,"Trebuchet MS",sans-serif;font-weight:600}
+#carreaux{background:#0f514e;padding:0 18px calc(var(--slant) + 16px);font-family:Bricolage,"Trebuchet MS",sans-serif;font-weight:600}
 #carreaux canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 #carreaux::after{content:"";position:absolute;inset:34% 0 0;z-index:-1;background:linear-gradient(#0f514e00,#0f514eeb 42%)}
 #carreaux h2{font-weight:800;font-size:clamp(34px,10.500vw,54px);letter-spacing:-.04em}
 #carreaux p{font-size:18px}
 #carreaux b{background:#fbf1dc;color:#2a1a08;font-weight:800}
+#mouton{flex-direction:column;align-items:stretch;background:#ffd54a;padding:var(--slant) 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Gabarito,"Trebuchet MS",sans-serif;font-weight:700}
+#mouton:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
+#pre{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-end;margin-bottom:6px}
+#pre>svg:first-child{position:absolute;inset:auto 0 0;width:100%;height:78%;z-index:-1}
+#pre .mouton{flex:0 1 25%;height:92%;max-height:170px;min-width:0;margin:0 -1%}
+#pre .mouton:nth-child(odd){transform:translateY(-14%)}
+.queue{transform-box:fill-box;transform-origin:20% 90%;animation:queue 1.600s ease-in-out infinite alternate}
+@keyframes queue{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+#mouton h2{font-family:Chango,Impact,sans-serif;font-size:clamp(25px,8vw,44px)}
+#mouton p{font-size:18px}
+#mouton b{background:#e0245e;font-weight:800}
 #ios-tip{padding:14px 20px max(18px,env(safe-area-inset-bottom));background:var(--ink);text-align:center;font-size:18px}
-@media (min-width:760px){main{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(380px,1fr)}main a+a{margin:0;clip-path:none}main a:last-child:nth-child(odd){grid-column:1/-1}#pont,#carreaux{padding-bottom:30px}#chats{padding-bottom:30px}h2{font-size:46px!important}}
-@media (prefers-reduced-motion:reduce){.eyes{animation:none}main a>div{transition:none}}
+@media (min-width:760px){main{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(380px,1fr)}main a+a{margin:0;clip-path:none}main a:last-child:nth-child(odd){grid-column:1/-1}#pont,#carreaux,#mouton{padding-bottom:30px!important}#chats{padding-bottom:30px}h2{font-size:46px!important}}
+@media (prefers-reduced-motion:reduce){.eyes,.queue{animation:none}main a>div{transition:none}}
