@@ -25,7 +25,13 @@ function crete(k, x) {
 // Dessin, colline (-1 : dans le ciel), x en %, hauteur en % de l'écran. Dans l'ordre où ils poussent.
 const PLAN = [['ferme', 0, 15, 10.5], ['moulin', 0, 87, 20], ['tournesols', 2, 8, 9.5], ['barriere', 2, 89, 5], ['ballon', -1, 13, 12.5], ['pommier', 0, 53, 12], ['meule', 1, 11, 5.5], ['epouvantail', 1, 92, 12], ['champignons', 2, 70, 4.6]];
 export const TOUT = PLAN.length;
-const decor = document.getElementById('decor'), ciel = decor.querySelector('.ciel'), calme = matchMedia('(prefers-reduced-motion: reduce)'), els = [];
+const decor = document.getElementById('decor');
+// Page d'une version précédente encore en cache (réseau lent) : on y remet les collines, pour que le jeu démarre quand même.
+if (!decor.querySelector('.ciel')) {
+  decor.querySelector('svg')?.remove();
+  decor.insertAdjacentHTML('beforeend', '<div class="ciel"></div>' + CRETES.map((c, i) => `<svg class="colline" viewBox="0 0 400 300" preserveAspectRatio="none"><path class="c${i + 1}" d="M${c[0]}C${c.slice(1).join(' ')}V300H0Z"/></svg>`).join(''));
+}
+const ciel = decor.querySelector('.ciel'), calme = matchMedia('(prefers-reduced-motion: reduce)'), els = [];
 const plans = decor.querySelectorAll('.colline');
 PLAN.forEach(([n, k, x, h], i) => {
   const e = document.createElement('span'); e.className = 'pousse' + (k < 0 ? ' vole' : ''); e.innerHTML = `<svg viewBox="${ART[n][0]}">${ART[n][1]}</svg>`;
