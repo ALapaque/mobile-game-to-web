@@ -6,7 +6,7 @@ const ease = t => 1 - (1 - t) ** 3, clamp = t => Math.max(0, Math.min(1, t)), in
 const PETALS = ['#f7a8bf', '#fbd0db', '#f07fa2', '#ffe3ea'];
 
 export function table(cv) {
-  const g = cv.getContext('2d'), fx = [], bits = [], pops = []; let W = 1, H = 1, dpr = 1, u = 40, tw, th, ox, oy, x0, y0, S = {}, dirty = true, now = 0, game = null, sel = -1, hint = [], isDim = () => false, anim = [], sorted = [];
+  const g = cv.getContext('2d'), fx = [], bits = [], pops = [], seeds = []; let W = 1, H = 1, dpr = 1, u = 40, tw, th, ox, oy, x0, y0, S = {}, dirty = true, now = 0, game = null, sel = -1, hint = [], isDim = () => false, anim = [], sorted = [];
   const sprite = (w, h, paint, pad = 0) => { const c = document.createElement('canvas'); c.width = Math.ceil((w + pad * 2) * dpr); c.height = Math.ceil((h + pad * 2) * dpr); const k = c.getContext('2d'); k.scale(dpr, dpr); k.translate(pad, pad); paint(k); return { c, w: c.width / dpr, h: c.height / dpr, pad }; };
   const round = (k, x, y, w, h, r) => { k.beginPath(); k.moveTo(x + r, y); k.arcTo(x + w, y, x + w, y + h, r); k.arcTo(x + w, y + h, x, y + h, r); k.arcTo(x, y + h, x, y, r); k.arcTo(x, y, x + w, y, r); k.closePath(); };
 
@@ -54,6 +54,7 @@ export function table(cv) {
       if (lit) { g.globalAlpha = i === sel ? 1 : .55 + .45 * Math.sin(now * 5); draw(S.glow, x, y); g.globalAlpha = 1; }
     }
     for (const f of fx) flight(f);
+    for (const s of seeds) for (let n = 0; n < 4; n++) { const q = clamp((s.t - n * .022) / .42); if (!q) continue; const e = q * q * (3 - 2 * q), m = 1 - e; g.globalAlpha = 1 - n * .24; g.fillStyle = n ? '#ffd86b' : '#fffbe6'; g.beginPath(); g.arc(m * m * s.x + 2 * m * e * s.cx + e * e * s.X, m * m * s.y + 2 * m * e * s.cy + e * e * s.Y, s.r * (1 - n * .2), 0, 7); g.fill(); } g.globalAlpha = 1;
     for (const b of bits) { g.save(); g.globalAlpha = clamp((b.d - b.t) * 1.6); g.translate(b.x, b.y); g.rotate(b.r); g.scale(b.k * Math.cos(b.t * b.w), b.k); draw(b.s, -8, -6); g.restore(); }
     for (const p of pops) { const t = p.t / 1.1; g.save(); g.globalAlpha = t > .6 ? (1 - t) / .4 : 1; g.translate(p.x, p.y - ease(t) * 34); const k = back(clamp(t * 5)); g.scale(k, k); g.font = `700 ${p.size}px "Kaisei Decol",serif`; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 7; g.strokeStyle = '#0b3a44'; g.strokeText(p.text, 0, 0); g.fillStyle = '#ffd86b'; g.fillText(p.text, 0, 0); g.restore(); }
   }
@@ -70,14 +71,17 @@ export function table(cv) {
     for (let i = fx.length - 1; i >= 0; i--) { const f = fx[i], q = now - f.t; if (!f.done && q >= CLAP) { f.done = true; f.clap(); burst(f.x, f.y); } if (q > CLAP + .05 + DIVE) { fx.splice(i, 1); f.end(); } }
     for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.t += dt; const q = Math.exp(-dt * 2.6); b.vx *= q; b.vy = b.vy * q + 26 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt; if (b.t > b.d) bits.splice(i, 1); }
     for (let i = pops.length - 1; i >= 0; i--) if ((pops[i].t += dt) > 1.1) pops.splice(i, 1);
-    const busy = fx.length || bits.length || pops.length || hint.length || anim.some(Boolean); if (dirty || busy) { render(); dirty = busy; }
+    for (let i = seeds.length - 1; i >= 0; i--) if ((seeds[i].t += dt) > .46) seeds.splice(i, 1);
+    const busy = seeds.length || fx.length || bits.length || pops.length || hint.length || anim.some(Boolean); if (dirty || busy) { render(); dirty = busy; }
   }
   return {
     resize, fit, hit, center, frame, burst, redraw: () => { dirty = true; }, get size() { return [tw, th]; },
-    set(gm, dim) { game = gm; isDim = dim; anim = gm.pos.map(() => null); fx.length = bits.length = pops.length = 0; sel = -1; hint = []; this.sort(); fit(); },
+    set(gm, dim) { game = gm; isDim = dim; anim = gm.pos.map(() => null); fx.length = bits.length = pops.length = seeds.length = 0; sel = -1; hint = []; this.sort(); fit(); },
     sort() { sorted = game.pos.map((_, i) => i).sort((a, b) => { const p = game.pos[a], q = game.pos[b]; return p[2] - q[2] || p[1] - q[1] || p[0] - q[0]; }); dirty = true; },
     select(i) { sel = i; dirty = true; }, hint(l) { hint = l; dirty = true; },
     pop(text, x, y, size = 30) { pops.length = 0; pops.push({ text, x: Math.max(60, Math.min(W - 60, x)), y: Math.max(90, y), size, t: 0 }); dirty = true; },
+    // Des étincelles filent de la paire vers l'endroit où quelque chose va surgir
+    seeds(x, y, X, Y) { for (let i = 0; i < 9; i++) seeds.push({ x, y, X: X + (Math.random() - .5) * 22, Y: Y - Math.random() * 26, cx: (x + X) / 2 + (Math.random() - .5) * 150, cy: Math.min(y, Y) - 20 - Math.random() * 90, t: -i * .018, r: 2 + Math.random() * 2.6 }); dirty = true; },
     shake(l, d = .4) { for (const i of l) anim[i] = { t: now, d, f: t => ({ x: Math.sin(t * 22) * 4 * (1 - t) }) }; dirty = true; },
     fly(a, b, clap, end) {
       if (center(a)[0] > center(b)[0]) [a, b] = [b, a]; const [ax, ay] = center(a), [bx, by] = center(b), m = u * 1.5; const x = Math.max(m, Math.min(W - m, (ax + bx) / 2)), y = (ay + by) / 2;
