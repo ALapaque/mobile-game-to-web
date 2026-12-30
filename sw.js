@@ -1,9 +1,11 @@
 // Jeux hors ligne : tout est mis en cache à l'installation.
-// Le réseau passe d'abord pour les fichiers des jeux, donc un nouveau déploiement arrive sans rien changer ici.
-const CACHE = 'jeux-1';
+// Au déploiement, tools/version.mjs remplace null par { version, files: { fichier: empreinte } }. Tout changement du site donne donc
+// un nouveau sw.js. Il prépare son propre cache pendant qu'on joue, puis attend que le joueur accepte (js/maj.js) ou ferme l'app.
+const BUILD = null;
+const CACHE = 'jeux-' + (BUILD ? BUILD.version : 'dev'), HASHES = 'empreintes.json';
 const under = (dir, files) => files.map(f => dir + f);
 const FILES = [
-  './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'js/decor.js', 'css/installer.css', 'js/installer.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
+  './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'js/decor.js', 'css/installer.css', 'js/installer.js', 'js/rideau.js', 'js/maj.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
   ...under('images/decor/', ['pont', 'mesure', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut', 'fete', 'fronde'].map(f => f + '.webp')),
   ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
   ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
@@ -93,13 +95,33 @@ const FILES = [
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
+const sum = async r => [...new Uint8Array(await crypto.subtle.digest('SHA-256', await r.arrayBuffer()))].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
+async function fill() {
+  const c = await caches.open(CACHE), olds = [];
+  for (const k of await caches.keys()) if (OURS.test(k) && k !== CACHE) { const o = await caches.open(k), h = await o.match(HASHES); if (h) olds.push([o, await h.json()]); }
+  const todo = [...new Set(FILES)];
+  const one = async f => {
+    const want = BUILD?.files[f];
+    if (want && await c.match(f)) return;                                   // déjà là : une installation interrompue reprend où elle en était
+    for (const [o, h] of olds) if (want && h[f] === want) { const r = await o.match(f); if (r) return c.put(f, r); }
+    const r = await fetch(new Request(f, { cache: BUILD ? 'no-cache' : 'reload' }));
+    // Un fichier d'un autre déploiement est refusé : on ne mélange jamais deux versions d'un jeu
+    if (!r.ok || (want && await sum(r.clone()) !== want)) throw new Error('fichier inattendu : ' + f);
+    await c.put(f, r);
+  };
+  // Quatre à la fois, pour laisser du réseau et du processeur au jeu en cours
+  await Promise.all(Array.from({ length: 4 }, async () => { while (todo.length) await one(todo.shift()); }));
+  if (BUILD) await c.put(HASHES, new Response(JSON.stringify(BUILD.files)));
+}
+self.addEventListener('install', e => { e.waitUntil(fill()); });
+self.addEventListener('message', e => { if (e.data === 'maj') self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => OURS.test(k) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 
 async function fresh(req, key, page) {
   const c = await caches.open(CACHE), old = await c.match(key);
-  if (old && STABLE.test(key)) return old;
-  const net = fetch(req).then(r => { if (r.ok) c.put(key, r.clone()); return r; });
+  // En ligne, le cache contient une version complète et vérifiée : il répond tout de suite, sans attendre le réseau. Le popup de maj.js apporte la suivante.
+  if (old && (BUILD || STABLE.test(key))) return old;
+  const net = fetch(req).then(r => { if (r.ok && !BUILD) c.put(key, r.clone()); return r; });
   // Page inconnue et pas de réseau : retour au choix du jeu
   if (!old) return page ? net.catch(async e => { if (await c.match('./')) return Response.redirect('./'); throw e; }) : net;
   net.catch(() => { });
