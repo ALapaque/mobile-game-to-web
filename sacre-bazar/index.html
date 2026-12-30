@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sacré Bazar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Bazar le raton laveur a tout fait tomber : remets chaque objet à sa place et la pièce reprend vie.">
+<meta name="theme-color" content="#f7c65b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="mur" aria-hidden="true"></div>
+  <div id="penombre" aria-hidden="true"></div>
+  <div id="sol" aria-hidden="true"></div>
+  <div id="tapis" aria-hidden="true"></div>
+  <div id="decor" aria-hidden="true"></div>
+  <div id="meuble" role="group" aria-label="Étagères"></div>
+  <div id="objets" role="group" aria-label="Objets à ranger"></div>
+  <div id="etiquettes" aria-hidden="true"></div>
+  <div id="bazar" aria-hidden="true"></div>
+  <canvas id="poussiere" aria-hidden="true"></canvas>
+  <p id="say" role="status"></p>
+  <header>
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+    <div id="titre"><h1 id="level">Niveau 1</h1><p id="piece"></p></div>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <div id="tools"><button id="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.500 15Q5 12.500 5 9a7 7 0 0 1 14 0q0 3.500-3.500 6Z"/></svg><span>Indice</span></button></div>
+  <div id="fin" hidden><p></p><button id="next" class="grand">Pièce suivante</button></div>
+  <p id="couche">Redresse ton téléphone, Bazar a le vertige.</p>
+  <div id="porte" hidden><i></i><div><b></b><span></span></div></div>
+</div>
+<dialog id="settings">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <p>Fais glisser chaque objet sur une étagère qui l’accepte. Tu peux aussi toucher l’objet, puis l’étagère. Un objet rangé se reprend à tout moment.</p>
+  <ul id="legende"></ul>
+  <p>Tout doit tenir : si un objet n’a plus de place, déplaces-en d’autres. Chaque pièce peut toujours se ranger.</p>
+  <button id="restart" class="plain">Recommencer cette pièce</button>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button id="close" class="grand">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
