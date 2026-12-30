@@ -4,7 +4,10 @@
 :root{color-scheme:light;--blue:#0b57d8;--deep:#08368a;--ink:#1b1530;--red:#d3222f;--yellow:#ffc61a;--paper:#fffaf0;--top:max(12px,env(safe-area-inset-top));--bot:max(14px,env(safe-area-inset-bottom))}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{height:100%;overscroll-behavior:none}
+html,body{height:100%;overscroll-behavior:none;touch-action:none}
+body{position:fixed;inset:0}
+body *{touch-action:none}
+.card,.card *{touch-action:pan-y}
 body{margin:0;overflow:hidden;background:#f6a869;color:var(--ink);font:600 18px/1.25 "Barlow Condensed",sans-serif-condensed,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 h1,h2,p,dl,dd{margin:0}
 #game{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -12,7 +15,7 @@ h1,h2,p,dl,dd{margin:0}
 .screen>*{width:100%;max-width:480px}
 body[data-screen=menu] #menu,body[data-screen=hud] #hud,body[data-screen=paused] #paused,body[data-screen=end] #end,body[data-screen=settings] #settings{display:flex}
 button,label{pointer-events:auto}
-button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
 
 .bar{display:flex;align-items:center;gap:10px}
@@ -85,7 +88,7 @@ h1{font:400 clamp(30px,9.6vw,46px)/1 Bungee,Impact,sans-serif}
 #strike:disabled{background:#6f6678;cursor:default}
 
 .modal{justify-content:center;background:#1b153099}
-.card{max-width:390px!important;max-height:100%;overflow:auto;padding:24px 20px 26px;border-radius:20px;background:var(--paper);display:grid;gap:14px;text-align:center;pointer-events:auto}
+.card{max-width:390px!important;max-height:100%;overflow:auto;overscroll-behavior:contain;padding:24px 20px 26px;border-radius:20px;background:var(--paper);display:grid;gap:14px;text-align:center;pointer-events:auto}
 h2{font:400 34px/1.05 Bungee,Impact,sans-serif}
 .lost h2{color:var(--red)}.won h2{color:var(--blue)}
 .card p{font-size:20px}

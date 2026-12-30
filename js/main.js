@@ -115,16 +115,30 @@ function finish() {
 }
 
 /* ---------- commandes ---------- */
-const cv = $('game'), keys = new Set(); let drag = null;
-cv.addEventListener('pointerdown', e => { if (screen !== 'hud' || drag) return; wake(); drag = { id: e.pointerId, x: e.clientX, from: G.tx }; try { cv.setPointerCapture(e.pointerId); } catch { /* pointeur déjà levé */ } });
-cv.addEventListener('pointermove', e => {
-  if (!drag || drag.id !== e.pointerId) return;
-  const unit = ROAD * 2 / Math.min(innerWidth, innerHeight * .7);
+const cv = $('game'), keys = new Set(); let drag = null, slid = 0;
+// Le dernier doigt posé commande, où qu'il soit sur l'écran ; un doigt oublié ou un geste interrompu ne bloque jamais l'escouade.
+const grab = e => { drag = { id: e.pointerId, x: e.clientX, from: G.tx, far: 0 }; };
+addEventListener('pointerdown', e => { if (screen !== 'hud' || e.target.closest?.('#pause')) return; wake(); grab(e); });
+addEventListener('pointermove', e => {
+  if (screen !== 'hud' || (e.pointerType === 'mouse' && !e.buttons)) return;
+  if (!drag) grab(e); if (drag.id !== e.pointerId) return;
+  const unit = ROAD * 2 / Math.min(cv.clientWidth, cv.clientHeight * .7);
+  drag.far = Math.max(drag.far, Math.abs(e.clientX - drag.x)); if (drag.far > 14) slid = performance.now();
+  if (e.target.closest?.('#strike') && drag.far <= 14) return;             // un simple appui sur Frappe ne déplace pas l'escouade
   G.tx = Math.max(-ROAD, Math.min(ROAD, drag.from + (e.clientX - drag.x) * unit * 1.25));
   if (Math.abs(G.tx) === ROAD) { drag.from = G.tx; drag.x = e.clientX; }   // le doigt reprend tout de suite dans l'autre sens
-  if (Math.abs(e.clientX - drag.x) > 12) $('hint').classList.add('off');
+  if (drag.far > 12) $('hint').classList.add('off');
 });
-for (const k of ['pointerup', 'pointercancel']) cv.addEventListener(k, e => { if (drag?.id === e.pointerId) drag = null; });
+for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { if (drag?.id === e.pointerId) drag = null; });
+// iPhone : ni zoom à deux doigts, ni double appui, ni défilement de la page, même quand touch-action est ignoré.
+const stop = e => { if (e.cancelable) e.preventDefault(); }, hard = { passive: false };
+for (const k of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) document.addEventListener(k, stop, hard);
+cv.addEventListener('touchstart', stop, hard);
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !e.target.closest?.('.card')) stop(e); }, hard);
+let tapped = 0; document.addEventListener('touchend', e => { const n = e.timeStamp; if (n - tapped < 350 && !e.target.closest?.('button,label,input')) stop(e); tapped = n; }, hard);
+// Si la page est quand même agrandie, on la remet à sa taille.
+const vp = document.querySelector('meta[name=viewport]'), size = vp.content;
+window.visualViewport?.addEventListener('resize', () => { if (visualViewport.scale > 1.01) { vp.content = size.replace('initial-scale=1,', 'initial-scale=1.0001,'); requestAnimationFrame(() => { vp.content = size; scrollTo(0, 0); }); } });
 addEventListener('keydown', e => {
   if (screen === 'hud') {
     if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
@@ -140,9 +154,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { pau
 addEventListener('blur', () => keys.clear());
 addEventListener('pointerup', wake); document.addEventListener('click', e => { const b = e.target.closest?.('button'); if (b && !b.id.startsWith('up-') && b.id !== 'strike') play('click'); });
 document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('gesturestart', e => e.preventDefault());
 
-$('play').onclick = start; $('pause').onclick = pause; $('resume').onclick = resume; $('strike').onclick = e => { doStrike(); e.currentTarget.blur(); };
+$('play').onclick = start; $('pause').onclick = pause; $('resume').onclick = resume; $('strike').onclick = e => { if (performance.now() - slid > 250) doStrike(); e.currentTarget.blur(); };
 $('quit').onclick = () => { bank(); menu(); }; $('end-go').onclick = () => { wake(); menu(); };
 $('open-settings').onclick = () => { $('set-sound').checked = save.sound; $('set-music').checked = save.music; $('set-vibe').checked = save.vibe; $('set-rich').checked = view.quality !== 'légère'; text('wipe', 'Effacer ma progression'); delete $('wipe').dataset.sure; go('settings'); };
 $('close-settings').onclick = menu;
