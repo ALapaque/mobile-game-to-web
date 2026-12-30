@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Salle de jeux",
   "short_name": "Salle de jeux",
-  "description": "Des jeux pour mobile, à lancer d'un doigt, même hors ligne : Dernier Pont et Chats Perchés.",
+  "description": "Des jeux pour mobile, à lancer d'un doigt, même hors ligne : Dernier Pont, Chats Perchés et Casse-Carreaux.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

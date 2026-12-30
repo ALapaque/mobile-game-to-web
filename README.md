@@ -6,6 +6,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | --- | --- |
 | [`dernier-pont/`](dernier-pont/README.md) | Dernier Pont : tir contre des zombies, en 3D |
 | [`chats-perches/`](chats-perches/README.md) | Chats Perchés : puzzle de logique, 150 niveaux |
+| [`casse-carreaux/`](casse-carreaux/README.md) | Casse-Carreaux : puzzle de blocs, sans fin ou par chantiers |
 
 La racine contient la page d'accueil (`index.html`, `css/`, `js/`, `images/`, `icons/`) et ce que les jeux partagent : `manifest.webmanifest` et `sw.js`.
 
