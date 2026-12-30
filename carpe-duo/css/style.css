@@ -1,0 +1,66 @@
+@font-face{font-family:"Kaisei Decol";font-weight:700;src:url(../fonts/kaisei-decol-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Zen Maru Gothic";font-weight:700;src:url(../fonts/zen-maru-700.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--water:#0f4d50;--deep:#0b3a44;--step:#17606a;--ivory:#fdf6e2;--soft:#b8dcd3;--gold:#ffd86b;--red:#d2472f}
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overscroll-behavior:none;touch-action:none}
+body{position:fixed;inset:0;overflow:hidden;background:var(--water);color:var(--ivory);font:700 17px/1.35 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Trebuchet MS",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#area:focus-visible{outline:0}
+#pond,#tiles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;height:100%;max-width:620px;margin:auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between}
+#head{text-align:center}
+h1,h2,h3{font-family:"Kaisei Decol",Georgia,serif;font-weight:700}
+h1{font-size:28px;line-height:1.05}
+#figure{font-size:15px;line-height:1.2;color:var(--soft)}
+.round{width:46px;height:46px;border-radius:50%;background:var(--deep);color:var(--ivory);display:grid;place-items:center;padding:0;flex:none}
+svg{fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.round svg{width:25px;height:25px}
+#state{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;font-variant-numeric:tabular-nums}
+#left,#open-kois{height:44px;display:flex;align-items:center;border-radius:22px;background:var(--deep);padding:0 16px;font-size:17px}
+#open-kois{gap:8px;padding:0 16px 0 10px}#koi-icon{width:63px;height:28px}
+#area{flex:1;min-height:0;margin:10px 0 6px;touch-action:none;outline-offset:-2px}
+footer{margin-top:auto;display:flex;flex-direction:column;align-items:center}
+#say{min-height:30px;padding:3px 14px;margin-bottom:8px;border-radius:15px;text-align:center;text-wrap:balance;transition:background .2s}
+#say:not(:empty){background:var(--deep)}
+#tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+#tools button{position:relative;height:62px;border-radius:18px;background:var(--deep);font-size:15px;line-height:1;display:grid;justify-items:center;align-content:center;gap:5px;padding:0;transition:transform .12s,background .2s}
+#tools svg{width:25px;height:25px}
+#tools button:active,.main:active{transform:scale(.96)}
+#tools button:disabled{color:#7fa9a8}
+#tools b{position:absolute;top:7px;left:calc(50% + 14px);min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#33260a;font-size:14px;line-height:20px}
+#tools button:disabled b{background:#3c6a70;color:var(--ivory)}
+#tools .call{background:var(--red);animation:call 1.1s ease-in-out infinite}
+@keyframes call{50%{transform:scale(1.050)}}
+.main{width:100%;min-height:58px;border-radius:18px;background:var(--gold);color:#33260a;font-size:20px;transition:transform .12s}
+
+/* Niveau réussi : l'étang se découvre */
+#won{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(max(10px,env(safe-area-inset-top)) + 128px);text-align:center;pointer-events:none}
+#won h2{font-size:clamp(38px,11.500vw,58px);line-height:1;animation:rise .7s cubic-bezier(.2,1.300,.4,1) both;text-shadow:0 3px 0 var(--deep)}
+#newcomer{margin-top:22px;width:min(320px,84vw);padding:14px 18px 18px;border-radius:26px;background:var(--ivory);color:#17393f;animation:rise .7s .5s cubic-bezier(.2,1.300,.4,1) both}
+#new-koi{display:block;width:100%;height:auto;animation:sway 3.500s ease-in-out infinite}
+#newcomer h3{font-size:29px;line-height:1.1}
+#feed{margin-top:18px;padding:4px 14px;border-radius:15px;background:var(--deep);animation:rise .6s 1s both}
+@keyframes rise{from{transform:translateY(34px) scale(.92);opacity:0}}
+@keyframes sway{0%,100%{transform:rotate(-2.500deg)}50%{transform:rotate(2.500deg) translateX(5px)}}
+
+dialog{width:min(100%,560px);max-width:none;max-height:88%;margin:auto auto 0;padding:22px 20px max(20px,env(safe-area-inset-bottom));border:0;border-radius:28px 28px 0 0;background:var(--deep);color:var(--ivory);overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+dialog[open]{animation:sheet .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes sheet{from{transform:translateY(60%);opacity:.3}}
+dialog::backdrop{background:#04201fa6}
+dialog h2{font-size:28px;margin-bottom:8px}
+dialog label{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px}
+dialog p{margin:10px 0 14px;color:var(--soft)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:54px;height:32px;border-radius:16px;background:#3c6a70;position:relative;cursor:pointer;transition:background .2s}
+input[type=checkbox]::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--ivory);transition:transform .2s}
+input:checked{background:var(--red)}input:checked::after{transform:translateX(22px)}
+.plain{display:block;width:100%;min-height:50px;margin-bottom:8px;border-radius:16px;background:var(--step)}
+#koi-list{list-style:none;padding:0;margin-bottom:14px}
+#koi-list li{display:grid;grid-template-columns:118px 1fr;gap:2px 14px;align-items:center;padding:9px 0}
+#koi-list canvas{width:118px;height:52px;grid-row:span 2}
+#koi-list h3{font-size:21px;line-height:1.1;align-self:end}#koi-list p{margin:0;font-size:15px;line-height:1.25;align-self:start}
+#koi-list .far canvas{filter:brightness(0);opacity:.35}#koi-list .far h3{color:var(--soft)}
+@media (max-height:640px){#won{padding-top:112px}#new-koi{width:70%;margin:auto}h1{font-size:23px}#state{margin-top:2px}#tools button{height:54px}#area{margin:4px 0}}
+@media (prefers-reduced-motion:reduce){#won *,#tools .call,dialog[open]{animation:none}}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carpe Duo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un mahjong en paires : retire les tuiles identiques et peuple ton étang de carpes koï.">
+<meta name="theme-color" content="#0f4d50">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="pond" aria-hidden="true"></canvas>
+<canvas id="tiles" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+    <div id="head"><h1 id="level">Niveau 1</h1><p id="figure"></p></div>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <div id="state"><p id="left"></p><button id="open-kois"><canvas id="koi-icon" width="144" height="64" aria-hidden="true"></canvas><span id="koi-count"></span></button></div>
+  <div id="area" tabindex="0" role="application" aria-label="Tuiles. Flèches pour choisir une tuile libre, Entrée pour la prendre."></div>
+  <section id="won" hidden>
+    <h2 id="won-title"></h2>
+    <div id="newcomer" hidden><canvas id="new-koi" width="640" height="280" aria-hidden="true"></canvas><h3 id="new-name"></h3><p id="new-text"></p></div>
+    <p id="feed">Touche l’eau pour nourrir tes carpes.</p>
+  </section>
+  <footer>
+    <p id="say" role="status"></p>
+    <div id="tools">
+      <button id="undo"><svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4.500 10H14a5.500 5.500 0 0 1 0 11h-3"/></svg>Annuler</button>
+      <button id="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6.500 6.500 0 0 0-4 11.500c.8.700 1 1.500 1 2h6c0-.500.200-1.300 1-2A6.500 6.500 0 0 0 12 3Z"/></svg>Indice<b></b></button>
+      <button id="mix"><svg viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.500-1.600 4.800-3.500M13.500 9.800C14.800 8.200 16.200 7 18 7h3M18.500 4L21.500 7l-3 3M18.500 14l3 3-3 3"/></svg>Mélanger<b></b></button>
+    </div>
+    <button id="next" class="main" hidden>Niveau suivant</button>
+  </footer>
+</main>
+<dialog id="settings">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <label>Musique <input type="checkbox" id="set-music"></label>
+  <label>Assombrir les tuiles coincées <input type="checkbox" id="set-dim"></label>
+  <p>Touche deux tuiles identiques pour les retirer. Une tuile se prend si rien n’est posé dessus et si son côté gauche ou droit est dégagé.</p>
+  <button id="restart" class="plain">Recommencer ce niveau</button>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button class="main" data-close>Fermer</button>
+</dialog>
+<dialog id="kois">
+  <h2>Mes carpes</h2>
+  <ul id="koi-list"></ul>
+  <button class="main" data-close>Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
