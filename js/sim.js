@@ -21,7 +21,7 @@ export function newRun(level, up) {
     zombies: [], bullets: [], gates: [], crates: [], barrels: [], items: [], hazards: [], boss: null, fx: [],
     script: [], next: 0, endT: 0, reward: 0,
   };
-  G.best = G.n;
+  G.best = G.n; G.base = { dmg: G.dmgMul, rate: G.rateMul };
   buildScript(G);
   return G;
 }
@@ -173,7 +173,7 @@ function takeGate(G, g) {
   if (g.kind === 'gun') G.weapon = Math.max(G.weapon, g.v);
   if (g.kind === 'dmg') G.dmgMul *= 1 + g.v / 100;
   if (g.kind === 'rate') G.rateMul *= 1 + g.v / 100;
-  G.fx.push({ k: 'gate', good: gateGood(g), text: gateText(g).join(' ').trim(), gun: g.kind === 'gun', d });
+  G.fx.push({ k: 'gate', good: gateGood(g), text: gateText(g).join(' ').trim(), gun: g.kind === 'gun', d, kind: g.kind, v: g.v, x: g.x });
 }
 
 /* ---------- boss ---------- */
@@ -310,8 +310,8 @@ export function step(G, dt) {
     c.z += v * dt; c.flash = Math.max(0, c.flash - dt * 8);
     if (c.hp <= 0 && !c.dead) {
       c.dead = true;
-      if (c.gun >= 0) { const up = c.gun > G.weapon; G.weapon = Math.max(G.weapon, c.gun); if (!up) G.dmgMul *= 1.15; G.fx.push({ k: 'loot', x: c.x, z: c.z, gun: up, text: up ? WEAPONS[c.gun].name : '+15% dégâts' }); }
-      else { setCount(G, G.n + c.n); G.fx.push({ k: 'loot', x: c.x, z: c.z, text: `+${c.n} soldats` }); }
+      if (c.gun >= 0) { const up = c.gun > G.weapon; G.weapon = Math.max(G.weapon, c.gun); if (!up) G.dmgMul *= 1.15; G.fx.push({ k: 'loot', x: c.x, z: c.z, gun: up, w: G.weapon, text: up ? WEAPONS[c.gun].name : '+15% dégâts' }); }
+      else { setCount(G, G.n + c.n); G.fx.push({ k: 'loot', x: c.x, z: c.z, n: c.n, text: `+${c.n} soldats` }); }
     } else if (!c.dead && c.z > -R - .8 && c.z < 1) {
       if (Math.abs(G.x - c.x) < 1.5 + rx * .6) { c.dead = true; G.fx.push({ k: 'crash', x: c.x, z: c.z }); lose(G, 2 + Math.ceil(G.n * .2), c.x, c.z); if (G.phase === 'lost') return; }
     } else if (c.z > 9) c.dead = true;
@@ -325,7 +325,7 @@ export function step(G, dt) {
       if (i.kind === 'shield') { G.shield = 6; text = 'Bouclier'; }
       if (i.kind === 'strike') { G.strikes++; text = '+1 frappe'; }
       if (i.kind === 'cash') { const c = 25 + 8 * G.level; G.coins += c * G.loot; text = 'Magot'; }
-      G.fx.push({ k: 'item', kind: i.kind, text });
+      G.fx.push({ k: 'item', kind: i.kind, text, x: i.x });
     } else if (i.z > 9) i.dead = true;
   }
   if (G.boss) {

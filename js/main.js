@@ -3,9 +3,10 @@ import { UPGRADES, WEAPONS, bossName, themeFor, ROAD } from './data.js';
 import { createView } from './view.js';
 import { save, persist, wipe } from './save.js';
 import { play, wake, sleep } from './audio.js';
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = id => document.getElementById(id), fmt = n => Math.floor(n).toLocaleString('fr-FR');
-let view, G, screen = 'menu', back = 'menu', last = 0, acc = 0, paid = false;
+let slow = 0, slowK = 1, view, G, screen = 'menu', back = 'menu', last = 0, acc = 0, paid = false;
 
 try { view = createView($('game'), save.light ? 'légère' : 'haute'); } catch (e) {
   console.error(e); $('menu').style.display = 'none'; $('fatal').hidden = false;
@@ -14,6 +15,18 @@ try { view = createView($('game'), save.light ? 'légère' : 'haute'); } catch (
 }
 const go = s => { screen = s; document.body.dataset.screen = s; };
 const text = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
+function anim(e, frames, o) { return e.animate && !calm() ? e.animate(frames, { duration: 400, easing: 'cubic-bezier(.2,.9,.3,1.2)', ...o }) : null; }
+const flash = c => { const f = $('flash'); f.style.color = c; anim(f, [{ opacity: .95 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' }); };
+const hold = (t, k) => { if (!calm()) { slow = t; slowK = k; } };          // bref ralenti sur les grands moments
+function roll(id, from, to, ms, sign = '') {                              // compteur qui défile
+  const e = $(id), t0 = performance.now(), key = e.dataset.roll = String(t0); if (calm() || from === to) { e.textContent = sign + fmt(to); return; }
+  (function f(n) { if (e.dataset.roll !== key) return; const u = Math.min(1, (n - t0) / ms); e.textContent = sign + fmt(from + (to - from) * (1 - (1 - u) ** 3)); if (sign && u < 1) play('tick', u); if (u < 1) requestAnimationFrame(f); })(t0);
+}
+function flyCoins(from, to, n = 7) {
+  if (calm()) return; const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  for (let i = 0; i < n; i++) { const c = document.createElement('i'); c.className = 'coin fly'; document.body.append(c); const x = a.x + a.width / 2 - 12, y = a.y + a.height / 2 - 12, X = b.x + b.width / 2 - 12, Y = b.y + b.height / 2 - 12, k = (Math.random() - .5) * 150;
+    c.animate([{ transform: `translate(${x}px,${y}px) scale(.6)` }, { transform: `translate(${(x + X) / 2 + k}px,${(y + Y) / 2 - 30}px) scale(1.25)`, offset: .5 }, { transform: `translate(${X}px,${Y}px) scale(.5)` }], { duration: 420, delay: i * 35, easing: 'ease-in', fill: 'both' }).onfinish = () => c.remove(); }
+}
 const buzz = p => { if (save.vibe) navigator.vibrate?.(p); };
 
 /* ---------- menu et atelier ---------- */
@@ -27,41 +40,49 @@ $('shop').append(...UPGRADES.map(u => {
   b.onclick = () => {
     const l = save.up[u.id], c = u.cost(l); wake();
     if (l >= u.max || save.coins < c) return play('bad');
-    save.coins -= c; save.up[u.id]++; persist(); play('coin'); buzz(12);
-    G = newRun(save.level, save.up); shop(); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    const had = save.coins; save.coins -= c; save.up[u.id]++; persist(); buzz([12, 30, 25]);
+    G = newRun(save.level, save.up); view.fx({ k: 'buy', id: u.id, w: save.up.weapon }); shop(); roll('coins', had, save.coins, 450); flyCoins($('coins'), b);
+    play('coin'); setTimeout(() => play({ squad: 'land', weapon: 'whoosh', armor: 'shield', strike: 'jet', loot: 'coin' }[u.id] || 'power'), 230); if (u.id === 'weapon') setTimeout(() => play('slot'), 950); else setTimeout(() => play('good'), 420);
+    b.classList.remove('bought'); void b.offsetWidth; b.classList.add('bought');
+    const gain = document.createElement('em'); gain.textContent = { squad: '+1', damage: '+12 %', armor: '+5 %', strike: '+1', loot: '+10 %' }[u.id] || 'Nouveau'; b.append(gain); setTimeout(() => gain.remove(), 950);
   };
   return b;
 }));
 function shop() {
-  text('coins', fmt(save.coins));
+  delete $('coins').dataset.roll; text('coins', fmt(save.coins));
   for (const u of UPGRADES) {
     const l = save.up[u.id], max = l >= u.max, b = $('up-' + u.id), poor = !max && save.coins < u.cost(l), s = b.children[2];
     b.children[1].textContent = u.show(l); s.textContent = max ? 'Max' : fmt(u.cost(l));
     if (!max) { const i = document.createElement('i'); i.className = 'coin'; s.prepend(i); }
-    b.classList.toggle('poor', poor); b.classList.toggle('max', max); b.setAttribute('aria-disabled', poor || max);
+    b.classList.toggle('poor', poor); b.classList.toggle('max', max); b.classList.toggle('can', !poor && !max); b.setAttribute('aria-disabled', poor || max);
   }
 }
 
 /* ---------- partie ---------- */
 function start() {
   wake(); G = newRun(save.level, save.up); view.reset(save.level); paid = false; acc = 0; go('hud');
-  $('toast').textContent = ''; $('boss-bar').hidden = true; $('hint').classList.remove('off');
+  slow = 0; $('toast').textContent = ''; $('boss-bar').hidden = true; $('hint').classList.remove('off');
 }
-function toast(t, cls) { const s = document.createElement('span'); s.textContent = t; s.className = cls || ''; $('toast').replaceChildren(s); }
+function toast(t, cls, top) { const s = document.createElement('span'); s.className = cls || ''; if (top) { const m = document.createElement('small'); m.textContent = top; s.append(m); } s.append(t); $('toast').replaceChildren(s); }
+const bump = id => anim($(id), [{ transform: 'scale(1)' }, { transform: 'scale(1.35) rotate(-4deg)' }, { transform: 'scale(1)' }]);
+function weapon(name) { play('whoosh'); setTimeout(() => play('slot'), 880); toast(name, 'gun big', 'Nouvelle arme'); flash('#ffb03a'); hold(.4, .3); buzz([20, 40, 60]); setTimeout(() => bump('gun-name'), 900); }
 function events() {
   for (const e of G.fx) {
     view.fx(e);
     if (e.k === 'shot') play('shot', e.w);
     if (e.k === 'zdie') play('zdie');
     if (e.k === 'sdie') { play('sdie'); buzz(Math.min(60, 12 * e.n)); }
-    if (e.k === 'gate') { play(e.gun ? 'gun' : e.good ? 'good' : 'bad'); toast(e.text, e.gun ? 'gun' : e.good ? '' : 'bad'); }
-    if (e.k === 'loot') { play(e.gun ? 'gun' : 'good'); toast(e.text, e.gun ? 'gun' : ''); buzz(25); }
-    if (e.k === 'item') { play('good'); toast(e.text); }
+    if (e.k === 'gate') {
+      if (e.gun) weapon(e.text); else { play(e.good ? (e.kind === 'dmg' || e.kind === 'rate' ? 'power' : 'good') : 'bad'); toast(e.text, !e.good ? 'bad' : e.kind === 'dmg' || e.kind === 'rate' ? 'gun' : ''); flash(!e.good ? '#ff2438' : e.kind === 'add' || e.kind === 'mul' ? '#4f9dff' : '#ff9a1e'); buzz(e.good ? 20 : [40, 30, 60]); if (e.d > 0) for (let i = 0; i < Math.min(8, e.d); i++) setTimeout(() => play('land'), 380 + i * 60); if (e.kind === 'mul') hold(.22, .35); }
+    }
+    if (e.k === 'loot') { if (e.gun) weapon(e.text); else { play('power'); toast(e.text, e.n ? '' : 'gun'); flash('#ffc61a'); hold(.15, .4); } buzz(35); }
+    if (e.k === 'item') { play({ rage: 'rage', shield: 'shield', cash: 'coin' }[e.kind] || 'power'); toast(e.text, e.kind === 'rage' ? 'bad' : e.kind === 'cash' ? 'gun' : ''); flash({ rage: '#ff3d1e', shield: '#57b6ff', cash: '#ffc61a' }[e.kind] || '#fff'); buzz(25); if (e.kind === 'strike') bump('strike'); if (e.kind === 'cash') bump('run-coins'); }
+    if (e.k === 'strike') { play('jet'); }
     if (e.k === 'boom' && e.r > 1) play('boom');
     if (e.k === 'slam' || e.k === 'crash') { play('slam'); buzz(70); }
     if (e.k === 'splat') play('sdie');
     if (e.k === 'boss') { play('boss'); buzz([80, 60, 80]); $('boss-bar').hidden = false; text('boss-label', bossName(G.level)); text('boss-hint', G.boss.hint); $('boss-hint').style.opacity = 1; }
-    if (e.k === 'bossdie') { play('boom'); play('won'); buzz([60, 40, 160]); }
+    if (e.k === 'bossdie') { play('boom'); play('won'); flash('#ffe08a'); hold(.7, .3); buzz([60, 40, 160]); }
     if (e.k === 'lost') { play('lost'); buzz(200); }
   }
   G.fx.length = 0;
@@ -70,8 +91,9 @@ function hud() {
   text('run-coins', fmt(G.coins)); text('gun-name', WEAPONS[G.weapon].name);
   text('track-text', G.phase === 'run' ? `Niveau ${G.level}` : 'Boss'); $('track-fill').style.transform = `scaleX(${Math.min(1, G.dist / G.length)})`;
   text('strike-n', String(G.strikes)); $('strike').disabled = !G.strikes || G.strikeCd > 0 || G.phase === 'won' || G.phase === 'lost';
-  const b = [G.rage > 0 && ['rage', `Rage ${Math.ceil(G.rage)} s`], G.shield > 0 && ['shield', `Bouclier ${Math.ceil(G.shield)} s`]].filter(Boolean), key = b.join();
-  if ($('boosts').dataset.k !== key) { $('boosts').dataset.k = key; $('boosts').replaceChildren(...b.map(([c, t]) => { const e = document.createElement('em'); e.className = c; e.textContent = t; return e; })); }
+  const up = (a, b) => Math.round((a / b - 1) * 100), dm = up(G.dmgMul, G.base.dmg), rt = up(G.rateMul, G.base.rate);
+  const b = [dm > 0 && ['power', `Dégâts +${dm} %`], rt > 0 && ['power', `Cadence +${rt} %`], G.rage > 0 && ['rage', `Rage ${Math.ceil(G.rage)} s`], G.shield > 0 && ['shield', `Bouclier ${Math.ceil(G.shield)} s`]].filter(Boolean), key = b.join();
+  if ($('boosts').dataset.k !== key) { $('boosts').dataset.k = key; $('boosts').replaceChildren(...b.map(([c, t]) => { const e = document.createElement('em'); e.className = c; e.textContent = t; if (!($('boosts').dataset.seen || '').includes(t.replace(/\d+ s/, ''))) anim(e, [{ transform: 'scale(0)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }]); return e; })); $('boosts').dataset.seen = key; }
   if (G.boss) { $('boss-fill').style.transform = `scaleX(${Math.max(0, G.boss.hp / G.boss.max)})`; if (G.boss.t > 6) $('boss-hint').style.opacity = 0; }
   else if (G.phase !== 'boss') $('boss-bar').hidden = true;
 }
@@ -86,6 +108,9 @@ function finish() {
   text('end-text', won ? `Il restait ${G.n} soldat${G.n > 1 ? 's' : ''} debout.` : 'Tu gardes tes pièces : renforce-toi et recommence.');
   $('end-rows').replaceChildren(row('Zombies abattus', fmt(G.kills)), row('Pièces ramassées', fmt(G.coins)), ...(won ? [row('Prime du boss', fmt(G.reward))] : []), row('Total', '+' + fmt(Math.floor(G.coins) + G.reward)));
   text('end-go', won ? 'Continuer' : 'Améliorer'); go('end');
+  const sum = $('end-rows').lastChild.lastChild; sum.id = 'end-sum'; const rows = [...$('end-rows').children]; rows.forEach((d, i) => anim(d, [{ opacity: 0, transform: 'translateX(-24px)' }, { opacity: 1, transform: 'none' }], { delay: 260 + i * 130, duration: 300, fill: 'backwards' }));
+  anim($('end-title'), [{ opacity: 0, transform: 'scale(2.4) rotate(-7deg)' }, { opacity: 1, transform: 'scale(.94) rotate(1deg)', offset: .7 }, { transform: 'none' }], { duration: 480 });
+  const tot = Math.floor(G.coins) + G.reward; sum.textContent = '+0'; setTimeout(() => { if (screen === 'end') { roll('end-sum', 0, tot, 900, '+'); setTimeout(() => { bump('end-sum'); play('coin'); }, calm() ? 0 : 920); } }, calm() ? 0 : 320 + rows.length * 130);
 }
 
 /* ---------- commandes ---------- */
@@ -140,7 +165,7 @@ function frame(now) {
   if (screen === 'hud') {
     const dir = (keys.has('arrowright') || keys.has('d') ? 1 : 0) - (keys.has('arrowleft') || keys.has('q') || keys.has('a') ? 1 : 0);
     if (dir) { G.tx = Math.max(-ROAD, Math.min(ROAD, G.tx + dir * 13 * dt)); $('hint').classList.add('off'); }
-    acc += dt; while (acc >= DT) { step(G, DT); acc -= DT; }
+    slow = Math.max(0, slow - dt); acc += dt * (slow > 0 ? slowK : 1); while (acc >= DT) { step(G, DT); acc -= DT; }
     if (G.t > 5) $('hint').classList.add('off');
     if (G.phase === 'won' || G.phase === 'lost') { bank(); if (G.endT > (G.phase === 'won' ? 2 : 1.4)) finish(); }
     events(); hud(); view.watch(dt);

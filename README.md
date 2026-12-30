@@ -23,6 +23,7 @@ Ouvrir ensuite http://localhost:8080. Un simple double-clic sur `index.html` ne 
 | `js/view.js` | Affichage, animations et effets |
 | `js/models.js` | Soldats, zombies, boss, armes et objets en 3D |
 | `js/scenery.js`, `js/particles.js` | Pont, mer, ciel ; feu, fumée et lueurs |
+| `js/feedback.js` | Animations des bonus, des armes et des achats |
 | `js/main.js` | Menus, commandes, boucle de jeu |
 | `js/save.js`, `js/audio.js` | Progression locale, sons générés |
 | `sw.js`, `manifest.webmanifest` | Installation et jeu hors ligne |
