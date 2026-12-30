@@ -14,6 +14,8 @@ function course() { let b; try { b = Math.floor(JSON.parse(localStorage.getItem(
 function nuage() { let n; try { n = JSON.parse(localStorage.getItem('petit-nuage.v1'))?.nom; } catch { } $('nuage').querySelector('[data-go]').textContent = typeof n === 'string' && n ? `Retrouver ${n.slice(0, 12)}` : 'Jouer'; }
 nuage(); addEventListener('pageshow', nuage);
 progress(); troupeau(); fete(); course(); addEventListener('pageshow', () => { progress(); troupeau(); fete(); course(); });
+function bahut() { let n = 0; try { n = JSON.parse(localStorage.getItem('tohu-bahut.v1'))?.secrets?.length || 0; } catch { } $('bahut').querySelector('[data-go]').textContent = n > 0 && n < 9 ? `Reprendre, ${n} secret${n > 1 ? 's' : ''} sur 9` : 'Jouer'; }
+bahut(); addEventListener('pageshow', bahut);
 
 // La façade de l'affiche : mur, encadrement, ombre
 const W = { r: ['#e2573d', '#f6c0b4', '#8c3f36'], j: ['#f0b429', '#fbe2a6', '#957b2c'], b: ['#55a9e0', '#bfdff4', '#3c7199'], v: ['#86b84f', '#cfe3b7', '#597a45'], c: ['#f4e4c3', '#fdf8ec', '#978f7f'] };
@@ -50,6 +52,7 @@ const LEVER = {
   filou: [[0, 5, 46, 42], [1, 86, 44, 42], [2, 17, 28, 42], [3, 70, 20, 42]],
   anneaux: [[1, 8, 23, 47, 'fleur'], [0, 91, 22, 46, 'fleur'], [4, 88, 15, 74, 'fleur'], [2, 30, 17, 76, 'fleur'], [3, 60, 18, 44, 'fleur']],
   epingles: [[0, 12, 44, 45], [2, 86, 25, 46], [1, 30, 19, 47], [3, 33, 15, 72, 'ciel'], [4, 66, 16, 47]],
+  bahut: [[1, 14, 25, 48], [0, 37, 32, 48], [2, 62, 25, 48], [3, 85, 30, 48]],
   bouillon: [[2, 87, 25, 41], [0, 10, 24, 41], [1, 97, 27, 52], [3, 3, 23, 55]],
   panier: [[1, 9, 38, 42], [0, 83, 27, 42], [2, 62, 15, 42], [3, 93, 30, 68, 'ciel']],
   bazar: [[1, 12, 26, 42], [0, 79, 42, 42], [2, 34, 25, 42], [3, 50, 30, 70, 'ciel']],

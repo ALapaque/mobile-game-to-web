@@ -23,6 +23,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`reunion-de-famille/`](reunion-de-famille/README.md) | Réunion de Famille : solitaire de mots à regrouper, 200 niveaux |
 | [`petit-nuage/`](petit-nuage/README.md) | Petit Nuage : un petit compagnon à nourrir, laver, habiller et faire jouer |
 | [`pied-de-poule/`](pied-de-poule/README.md) | Pied de Poule : foot en 3D, on trace sa frappe au doigt |
+| [`tohu-bahut/`](tohu-bahut/README.md) | Tohu-Bahut : boîte à musique, 16 objets qui chantent et 3 ambiances |
 
 La racine contient la page d'accueil (`index.html`, `css/`, `js/`, `images/`, `icons/`) et ce que les jeux partagent : `manifest.webmanifest` et `sw.js`.
 
@@ -41,7 +42,7 @@ Ouvrir ensuite http://localhost:8080.
 ## Ajouter un jeu
 
 1. Créer son dossier, avec un `index.html` qui pointe vers `../manifest.webmanifest`, enregistre `../sw.js` et a un lien de retour vers `../`.
-2. Ajouter son affiche dans `index.html` et `css/accueil.css`, et dans `js/accueil.js` la clé de sa progression et le décor qui se lève au défilement (`LEVER`). Les dessins de ce décor sont fabriqués par `tools/decor.mjs`.
+2. Ajouter son affiche dans `index.html` et `css/accueil.css`, et dans `js/accueil.js` la clé de sa progression et le décor qui se lève au défilement (`LEVER`). Les dessins de ce décor sont fabriqués par `tools/decor.mjs` (ajouter son id pour ne refaire que les siens).
 3. Ajouter ses fichiers à la liste `FILES` de `sw.js`. Un fichier oublié ne marche pas hors ligne ; un nom faux empêche toute l'installation.
 
 Si un fichier de `vendor/`, `fonts/` ou `icons/` change, augmenter aussi le numéro de `CACHE` dans `sw.js`.
