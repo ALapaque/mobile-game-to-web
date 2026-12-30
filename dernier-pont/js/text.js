@@ -12,11 +12,11 @@ export function createText(scene) {
   function paint() {
     c.clearRect(0, 0, S, S); cells = {}; let x = 4, y = 4, row = 0; c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
     const cell = (key, w, h, f, adv = w) => { w = Math.ceil(w); if (x + w > S - 4) { x = 4; y += row + 6; row = 0; } f(x, y); cells[key] = [x / S, 1 - (y + h) / S, w / S, h / S, w, h, adv]; x += w + 6; row = Math.max(row, h); };
-    for (const [k, a, b] of [['bad', '#e5303e', '#9c1622'], ['power', '#f58a0b', '#b85a00'], ['good', '#1f6bf0', '#0a3fa6']]) cell(k, 330, 166, (x, y) => {
+    for (const [k, a, b] of [['bad', '#e5303e', '#9c1622'], ['power', '#f58a0b', '#b85a00'], ['good', '#1f6bf0', '#0a3fa6'], ['mystery', '#8a3fe0', '#5217a0']]) cell(k, 330, 166, (x, y) => {
       const w = 330, h = 166, g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, a); g.addColorStop(1, b); c.save(); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x, y, w, h, 20); c.fill(); c.fillStyle = g; c.beginPath(); c.roundRect(x + 7, y + 7, w - 14, h - 14, 14); c.fill(); c.clip();
       c.fillStyle = 'rgba(255,255,255,.08)'; for (let i = -h; i < w; i += 30) { c.beginPath(); c.moveTo(x + i, y + h); c.lineTo(x + i + h, y); c.lineTo(x + i + h + 13, y); c.lineTo(x + i + 13, y + h); c.fill(); } c.fillStyle = 'rgba(255,255,255,.13)'; c.fillRect(x, y, w, h * .3);
       for (const px of [19, w - 19]) for (const py of [19, h - 19]) { c.fillStyle = '#e8edf5'; c.beginPath(); c.arc(x + px, y + py, 4.5, 0, 7); c.fill(); } c.restore(); });
-    for (const ch of '0123456789+−×÷%') {
+    for (const ch of '0123456789+−×÷%?') {
       c.font = `84px ${FONT}`; const w = c.measureText(ch).width;
       cell('o' + ch, w + 24, 104, (x, y) => { c.font = `84px ${FONT}`; c.lineWidth = 18; c.strokeStyle = '#1b1530'; c.strokeText(ch, x + 12, y + 56); c.fillStyle = '#fff'; c.fillText(ch, x + 12, y + 56); }, w);
       cell('p' + ch, w + 12, 104, (x, y) => { c.font = `84px ${FONT}`; c.fillStyle = 'rgba(10,10,40,.45)'; c.fillText(ch, x + 6, y + 60); c.fillStyle = '#fff'; c.fillText(ch, x + 4, y + 55); }, w);

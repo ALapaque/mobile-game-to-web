@@ -6,7 +6,7 @@ import { createFeedback, COLORS } from './feedback.js';
 import { createScenery, canvasTex, splat } from './scenery.js';
 import { createText } from './text.js';
 import { SX, SZ, radius, gateGood, gateText } from './sim.js';
-import { ROAD, MAX_SHOWN, WEAPONS, ZOMBIES, bossFor, isBig, themeFor } from './data.js';
+import { ROAD, LW, laneX, MAX_SHOWN, WEAPONS, ZOMBIES, bossFor, isBig, themeFor } from './data.js';
 
 const time = M.uniforms.uTime, dummy = new T.Object3D(), col = new T.Color();
 const SIDES = [-1, 1], reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -70,11 +70,11 @@ export function createView(canvas, quality = 'haute') {
     coin: new Batch(M.build([{ g: M.cyl(.2, .2, .05, 20), p: [0, 0, 0], r: [1.571, 0, 0], c: 0xffc61a, m: 1 }, { g: M.ring(.19, .025), p: [0, 0, 0], c: 0xffdf6a, m: 1 }, { g: M.box(.06, .2, .07), p: [0, 0, 0], c: 0xd98a00, m: 1 }]), 64),
   };
   Object.assign(B, {                              // panneaux et dangers : des lots aussi, rien n'est créé en cours de partie
-    back: new Batch(M.rbox(ROAD - .26, 2.18, .12, .05), 14, new T.MeshLambertMaterial({ color: 0xdfe4ec }), false).shadow(),
-    lane: new Batch(new T.PlaneGeometry(ROAD, 24).rotateX(-Math.PI / 2), 4, flat(0xff1f2e, { transparent: true, depthWrite: false, fog: false }), false),
+    back: new Batch(M.rbox(4.24, 2.18, .12, .05), 18, new T.MeshLambertMaterial({ color: 0xdfe4ec }), false).shadow(),
+    lane: new Batch(new T.PlaneGeometry(1, 24).rotateX(-Math.PI / 2), 4, flat(0xff1f2e, { transparent: true, depthWrite: false, fog: false }), false),
     pool: new Batch(disc, 12, flat(0xffffff, { transparent: true, depthWrite: false, fog: false }), false),
     laser: new Batch(new T.PlaneGeometry(1, 24).rotateX(-Math.PI / 2), 2, flat(0xffffff, { transparent: true, opacity: .8, depthWrite: false, fog: false }), false),
-    keg: new Batch(M.keg(), 8).shadow(), snowball: new Batch(M.snowball(), 8).shadow(),
+    wall: new Batch(M.wall(), 8).shadow(), keg: new Batch(M.keg(), 8).shadow(), snowball: new Batch(M.snowball(), 8).shadow(),
     guard: new Batch(M.ball(1, 26, 18), 1, flat(0x5ac8ff, { transparent: true, opacity: .3, depthWrite: false, fog: false }), false),
   });
   const STYLE = { ice: [0x1f9be0, 0xd8f6ff], fire: [0xff6a1e, 0x3a3f4c], ghost: [0xd06bff, 0xd8e0ff], blood: [0xe0203a, 0xb0142c], candy: [0xff4fa8, 0xff4fa8] }, ACID = [0xb7e000, 0xd4ea4e], hue = h => STYLE[h.style] || ACID;
@@ -89,22 +89,24 @@ export function createView(canvas, quality = 'haute') {
   const MN = 90, moteP = new Float32Array(MN * 3).map((_, i) => i % 3 === 0 ? Math.random() * 26 - 13 : i % 3 === 1 ? Math.random() * 11 : Math.random() * 46 - 38); let moteDir = 1, moteC = 0xffffff;
 
   /* ---- panneaux de bonus ---- */
-  const text = createText(scene), kindOf = g => !gateGood(g) ? 'bad' : g.kind === 'gun' || g.kind === 'dmg' || g.kind === 'rate' ? 'power' : 'good', TINT = { bad: 0xe5303e, power: 0xf58a0b, good: 0x1f6bf0 };
-  const PW = ROAD - .34, panelH = 2.1;
+  const text = createText(scene), kindOf = g => g.mask ? 'mystery' : !gateGood(g) ? 'bad' : g.kind === 'gun' || g.kind === 'dmg' || g.kind === 'rate' ? 'power' : 'good', TINT = { bad: 0xe5303e, power: 0xf58a0b, good: 0x1f6bf0, mystery: 0x8a3fe0 };
+  // Les panneaux sont construits pour une voie de 4,5 m, puis réduits à la largeur réelle.
+  const pw = () => LW - .34, panelH = 2.1;
   const poleGeo = M.build([{ g: M.cyl(.07, .07, 3.5, 10), p: [0, 1.75, 0], c: 0xffffff, m: .8 }, { g: M.rbox(.34, .24, .34, .04), p: [0, .12, 0], c: 0x4a5060 }, ...[-.12, .12].map(x => ({ g: M.ball(.04, 7, 5), p: [x, .25, .1], c: 0xc6ced8 })), { g: M.cyl(.1, .1, .08, 10), p: [0, 3.5, 0], c: 0xffc61a }]);
-  const beamGeo = M.build([...[3.12, 3.44].map(y => ({ g: M.cyl(.045, .045, ROAD - .1, 8), p: [0, y, 0], r: [0, 0, 1.571], c: 0xffffff })), ...Array.from({ length: 9 }, (_, i) => ({ g: M.cyl(.028, .028, .52, 6), p: [(i - 4) * .47, 3.28, 0], r: [0, 0, i % 2 ? .9 : -.9], c: 0xdfe4ec }))]);
-  const strip = canvasTex(64, 128, c => { const g = c.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#000'); g.addColorStop(.5, '#fff'); g.addColorStop(1, '#000'); c.fillStyle = g; c.fillRect(0, 0, 64, 128); }, false), stripGeo = new T.PlaneGeometry(ROAD - .3, 2.6).rotateX(-Math.PI / 2);
-  B.pole = new Batch(poleGeo, 28).shadow(); B.beam = new Batch(beamGeo, 14).shadow();
-  B.strip = new Batch(stripGeo, 14, flat(0xffffff, { alphaMap: strip, transparent: true, opacity: .75, depthWrite: false }), false);
+  const beamGeo = M.build([...[3.12, 3.44].map(y => ({ g: M.cyl(.045, .045, 4.4, 8), p: [0, y, 0], r: [0, 0, 1.571], c: 0xffffff })), ...Array.from({ length: 9 }, (_, i) => ({ g: M.cyl(.028, .028, .52, 6), p: [(i - 4) * .47, 3.28, 0], r: [0, 0, i % 2 ? .9 : -.9], c: 0xdfe4ec }))]);
+  const strip = canvasTex(64, 128, c => { const g = c.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#000'); g.addColorStop(.5, '#fff'); g.addColorStop(1, '#000'); c.fillStyle = g; c.fillRect(0, 0, 64, 128); }, false), stripGeo = new T.PlaneGeometry(4.2, 2.6).rotateX(-Math.PI / 2);
+  B.pole = new Batch(poleGeo, 36).shadow(); B.beam = new Batch(beamGeo, 18).shadow();
+  B.strip = new Batch(stripGeo, 18, flat(0xffffff, { alphaMap: strip, transparent: true, opacity: .75, depthWrite: false }), false);
   function drawGateSign(g) {                     // un panneau = quelques rectangles pris dans l'image des textes
-    for (const s of SIDES) B.pole.add(g.x + s * (ROAD / 2 - .09), 0, g.z - .12); B.beam.add(g.x, 0, g.z - .12);
+    const PW = pw(), w = LW / 4.5; for (const s of SIDES) B.pole.add(g.x0 + s * (LW / 2 - .09), 0, g.z - .12); B.beam.add(g.x0, 0, g.z - .12, w, 1, 1);
     if (g.taken) return; const fold = g.used ? Math.max(0, 1 - g.z * .4) : 1; if (!fold) return;
-    const k = 1 + g.hot * .05, y = 1.9, kind = kindOf(g), S = text.signs, z = g.z + .08; B.back.add(g.x, y, g.z, k, k * fold, k);
+    const k = 1 + g.hot * .05, y = 1.9, kind = kindOf(g), S = text.signs, z = g.z + .08 + (g.dz || 0); B.back.add(g.x, y, z - .08, k * w, k * fold, k);
     S.quad(kind, g.x, y, z, 0, 0, PW * k, panelH * k * fold, 0xffffff, 1);
-    const t = g.label && g.shownV === g.v ? g.label : (g.shownV = g.v, g.label = gateText(g)); if (t[0]) { if (fold === 1) S.str('p', t[0], g.x, y, z + .02, .22 * k, 1.35 * k, 0xffffff, 1, PW - .5); S.word(t[1], g.x, y, z + .02, -.64 * k * fold, .62 * k, fold, PW - .5); } else S.word(t[1], g.x, y, z + .02, -.62 * k * fold, .62 * k, fold, PW - .4);
-    if (g.used) return; const c = TINT[kind]; col.set(c); B.strip.add(g.x, .035, g.z, 1, 1, 1, 0, col.r, col.g, col.b); for (const s of SIDES) glow.add(g.x + s * (ROAD / 2 - .09), 3.62, g.z, .9 + g.hot * .5, c, .9);
+    if (g.mask) S.str('p', '?', g.x, y, z + .02, 0, 1.8 * k, 0xffffff, 1);
+    else { const t = g.label && g.shownV === g.v ? g.label : (g.shownV = g.v, g.label = gateText(g)); if (t[0]) { if (fold === 1) S.str('p', t[0], g.x, y, z + .02, .22 * k, 1.35 * k, 0xffffff, 1, PW - .5); S.word(t[1], g.x, y, z + .02, -.64 * k * fold, .62 * k, fold, PW - .5); } else S.word(t[1], g.x, y, z + .02, -.62 * k * fold, .62 * k, fold, PW - .4); }
+    if (g.used) return; const c = TINT[kind]; col.set(c); B.strip.add(g.x, .035, g.z, w, 1, 1, 0, col.r, col.g, col.b); for (const s of SIDES) glow.add(g.x0 + s * (LW / 2 - .09), 3.62, g.z, .9 + g.hot * .5, c, .9);
     if (g.hot > .8 && Math.random() < .3) glow.emit(g.x + (Math.random() - .5) * 3, 1 + Math.random() * 1.8, g.z + .3, { vy: 1.5, life: .4, s0: .5, s1: .1, c: 0xffffff, a: .8 });
-    if (g.kind === 'gun') guns[g.v].add(g.x, 2.15, g.z + .5, 2.5, 2.5, 2.5, 1.571);
+    if (g.kind === 'gun' && !g.mask) guns[g.v].add(g.x, 2.15, z + .42, 2.5 * w, 2.5 * w, 2.5 * w, 1.571);
   }
   const label = (t, x, y, z, color = 0xffffff, size = 1, a = 1) => text.over.str('o', t, x, y, z, 0, 1.08 * size, color, a, 0);
 
@@ -161,10 +163,11 @@ export function createView(canvas, quality = 'haute') {
     if (e.k === 'wind') wind = { t: 2.3, side: e.side };
     if (e.k === 'loot') { dust(e.x, e.z, 9, 0xd9b88c, 1.4); glow.emit(e.x, 1.6, e.z, { life: .4, s0: 2, s1: 7, c: 0xffd23a, a: .9 }); spray(e.x, .8, e.z, 26, 0xc07a3a, 1.4); spray(e.x, 1.2, e.z, 12, 0xffd23a, 1.2); party.shatter(e.x, .7, e.z, 2.4, 1.2, 0xc88444, 26); party.ring(e.x, e.z, 3.4, COLORS.gun);
       if (e.gun) newGun(e.w, e.x, 2.3, e.z); else if (e.n) reward('squad', e.n); else reward('dmg'); }
-    if (e.k === 'crash') { dust(e.x, e.z, 9, 0xd9b88c, 1.4); spray(e.x, .8, e.z, 24, 0xc07a3a, 1.4); shake = .45; }
+    if (e.k === 'reveal') { party.shatter(e.x, 1.9, e.z + .3, pw(), 2, 0x8a3fe0, 16); glow.emit(e.x, 1.9, e.z + .6, { life: .35, s0: 2, s1: 6, c: e.good ? 0x9fd0ff : 0xff6a70, a: .9 }); }
+    if (e.k === 'crash') { dust(e.x, e.z, 9, 0xd9b88c, 1.4); spray(e.x, .8, e.z, 24, e.wall ? 0xcbb9a8 : 0xc07a3a, 1.4); shake = .45; }
     if (e.k === 'gate') {
       lunge = 1; const kind = e.kind === 'add' || e.kind === 'mul' || e.kind === 'div' ? 'squad' : e.kind;
-      party.shatter(e.x, 1.9, .1, PW, 2, e.good ? kind === 'squad' ? 0x1f6bf0 : 0xf58a0b : 0xd3222f);
+      party.shatter(e.x, 1.9, .1, pw(), 2, e.good ? kind === 'squad' ? 0x1f6bf0 : 0xf58a0b : 0xd3222f);
       if (!e.good) { party.ring(lastX, 0, radius({ n: e.d < 0 ? 40 : 10 }), COLORS.bad); shake = Math.max(shake, .4); plus = { t: 0, text: '\u2212' + Math.abs(e.d), c: 0xff6a70 }; for (let i = 0; i < Math.min(14, -e.d); i++) { const a = Math.random() * 6.28, d = Math.random() * 2; spray(lastX + Math.cos(a) * d, .8, Math.sin(a) * d, 3, 0x2f6ff0, 1.3); smoke.emit(lastX + Math.cos(a) * d, .6, Math.sin(a) * d, { vy: 1.5, life: .7, s0: .4, s1: 1.4, c: 0xc0303c, a: .55 }); } }
       else if (e.gun) newGun(e.v, e.x, 2.2, .3); else reward(kind, e.d);
     }
@@ -180,10 +183,10 @@ export function createView(canvas, quality = 'haute') {
     scene.fog.color.set(t.fog); scene.background.set(t.fog); land.theme(t); moteC = t.mote; moteDir = t.name.includes('Givre') ? -1.6 : 1;
     hemi.color.set(t.sky); hemi.groundColor.set(t.ground); sun.color.set(t.sun); M.uniforms.uSunC.value.set(t.sun); M.uniforms.uRim.value.set(t.glow);
   }
-  function reset(level) { theme(level); frame = 0; bits.length = bodies.length = coins.length = pop.length = stains.length = shells.length = 0; glow.clear(); smoke.clear(); party.clear(); first = true; cheer = swapT = 9; plus = null; armorT = punch = 0; bossFall = wind = null; bossOf(bossFor(level).id); boomPool.forEach(b => b.visible = false); shake = 0; }
+  function reset(level) { theme(level); land.lanes(); if (W) resize(); frame = 0; bits.length = bodies.length = coins.length = pop.length = stains.length = shells.length = 0; glow.clear(); smoke.clear(); party.clear(); first = true; cheer = swapT = 9; plus = null; armorT = punch = 0; bossFall = wind = null; bossOf(bossFor(level).id); boomPool.forEach(b => b.visible = false); shake = 0; }
 
   let W = 0, H = 0, frame = 0, ratio = 1, sign, dock; const best = () => Math.min(devicePixelRatio || 1, 2);
-  function resize() { W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); cam.aspect = W / Math.max(1, H); const h = 2 * Math.atan(5.75 / 17.5); cam.fov = Math.min(84, Math.max(54, T.MathUtils.radToDeg(2 * Math.atan(Math.tan(h / 2) / cam.aspect)))); cam.updateProjectionMatrix(); frame = 0; }
+  function resize() { W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); cam.aspect = W / Math.max(1, H); const h = 2 * Math.atan((ROAD + 1.25) / 17.5); cam.fov = Math.min(90, Math.max(54, T.MathUtils.radToDeg(2 * Math.atan(Math.tan(h / 2) / cam.aspect)))); cam.updateProjectionMatrix(); frame = 0; }
   // Couper les ombres sans toucher aux réglages des matières : sinon tout serait recompilé, donc figé.
   function setQuality(q, start) { quality = q; rich = q !== 'légère'; ratio = rich ? Math.min(best(), start || 2) : 1; scene.traverse(o => { if (o.castShadow) o.userData.cast = true; if (o.userData.cast) o.castShadow = rich; }); if (rich || start !== undefined) sun.castShadow = rich; renderer.shadowMap.autoUpdate = rich; renderer.shadowMap.needsUpdate = true; tune = { t: 0, n: 0, tries: 0, last: 0 }; resize(); }
   // Netteté adaptée au téléphone : on baisse par paliers tant que cela rend le jeu plus fluide.
@@ -244,6 +247,7 @@ export function createView(canvas, quality = 'haute') {
       else for (let i = -1; i < 2; i++) B.soldier.add(c.x + i * .7, 1.3, c.z, 1, 1, 1, 0);
       glow.add(c.x, 2.4, c.z - .3, 3.4, c.gun >= 0 ? 0xffb03a : 0x5aa0ff, .55); if (c.z > -48) label(String(Math.ceil(Math.max(0, c.hp))), c.x, .75, c.z + .9);
     }
+    for (const w of G.walls) { B.wall.add(w.x, 0, w.z); B.shadow.add(w.x + .15, .02, w.z, 3, 1, .9); if (Math.sin(time.value * 9) > 0) for (const s of SIDES) glow.add(w.x + s * 1.62, 1.42, w.z + .1, 1.1, 0xff7a1e, .9); }
     for (const b of G.barrels) { const f = 1 + b.flash; if (Math.sin(time.value * 9 + b.x) > 0) glow.add(b.x, 1.2, b.z, .8, 0xff3a20, .7); B.barrel.add(b.x, 0, b.z, 1, 1, 1, 0, f, f, f); B.shadow.add(b.x + .15, .02, b.z, 1.1, 1, 1); }
     const heat = Math.min(2.1, 1 + (G.dmgMul / G.base.dmg - 1) * .9); B.bullet.mesh.material.color.set(0xfff6c8).lerp(HOT, Math.min(1, (heat - 1) * 1.1 + (G.rage > 0 ? .5 : 0)));   // plus de dégâts : balles plus grosses et plus chaudes
     for (const b of G.bullets) b.splash ? (B.rocket.add(b.x, .75, b.z), glow.add(b.x, .75, b.z + .45, 1.1, 0xff9a3a, 1), Math.random() < .5 && smoke.emit(b.x, .75, b.z + .6, { life: .5, s0: .25, s1: .8, c: 0xd8d0d0, a: .45 })) : B.bullet.add(b.x, .75, b.z, heat, heat, Math.min(1.3, Math.abs(b.vz) / 30), Math.atan2(-b.vx, -b.vz));
@@ -275,7 +279,7 @@ export function createView(canvas, quality = 'haute') {
       if (h.k === 'bomb') { B.bomb.add(h.x, h.t * 26, h.z); glow.add(h.x, h.t * 26 + 1.4, h.z, 1.6, 0xff8a2a, .9); continue; }
       if (h.k === 'roll') { const ice = h.style === 'ice'; (ice ? B.snowball : B.keg).add(h.x, ice ? .95 : .8, h.z, 1, 1, 1, 0, 1, 1, 1, 0, 0, h.z * 1.1); B.shadow.add(h.x + .15, .03, h.z, 2, 1, 1.6); if (Math.random() < .4) smoke.emit(h.x + Math.random() - .5, .2, h.z - .8, { vy: .8, life: .5, s0: .4, s1: 1.2, c: ice ? 0xffffff : 0xd8c4ae, a: .4 }); continue; }
       if (h.k === 'beam') { const on = h.live >= 0, w = on ? .75 + Math.sin(time.value * 40) * .12 : .16; B.laser.add(h.x, .06, -6, w, 1, 1, 0, 1, .12, .16); if (on) { for (let i = 0; i < 9; i++) glow.add(h.x, .3, -13 + i * 1.9, 1.5, 0xff3a4a, .7); if (Math.random() < .6) glow.emit(h.x, .2, Math.random() * 4 - 3, { vx: Math.random() * 4 - 2, vy: 3, life: .3, s0: .5, s1: .1, c: 0xffd0a0, a: 1 }); } if (b) glow.add(b.x, 2.7, b.z + 1.5, on ? 2.4 : 1.2 + (h.live + .9), 0xff3a4a, 1); continue; }
-      const pulse = .3 + .28 * Math.abs(Math.sin(h.t * 11)); if (h.k === 'lane') { B.lane.mesh.material.opacity = pulse; B.lane.add(h.side * ROAD / 2, .04, -6); } else { B.pool.mesh.material.opacity = pulse; col.set(h.big ? 0xff1f2e : hue(h)[0]); B.pool.add(h.x, .05, h.z, h.r * 2, 1, h.r * 2, 0, col.r, col.g, col.b); }
+      const pulse = .3 + .28 * Math.abs(Math.sin(h.t * 11)); if (h.k === 'lane') { B.lane.mesh.material.opacity = pulse; B.lane.add(laneX(h.lane), .04, -6, LW, 1, 1); } else { B.pool.mesh.material.opacity = pulse; col.set(h.big ? 0xff1f2e : hue(h)[0]); B.pool.add(h.x, .05, h.z, h.r * 2, 1, h.r * 2, 0, col.r, col.g, col.b); }
       if (h.k === 'acid' && !h.big) { const u = 1 - h.t / h.t0; if (u > .05) B.acid.add(h.from[0] + (h.x - h.from[0]) * u, 3 * (1 - u) + Math.sin(u * Math.PI) * 5, h.from[1] + (h.z - h.from[1]) * u, 1, 1, 1, 0, col.set(hue(h)[1]).r, col.g, col.b); }
     }
 
