@@ -37,6 +37,9 @@ const out = await p.evaluate(async root => {
   // La tour de Pignon sur Rue, un peu de travers, et la grue qui livre l'étage suivant
   const penche = () => svg(`<svg viewBox="0 0 150 390">${va('translate(9 304)', rue.boutique(place.f[1]))}${[[24, 242, 3, 0], [17, 180, 0, 3], [29, 118, 4, 5]].map(([x, y, v, c]) => va(`translate(${x} ${y})`, rue.etage(v, place.f[c]))).join('')}${va('translate(23 25)', rue.pignon(0, place.f[0]))}</svg>`);
   const livre = () => svg(`<svg viewBox="0 0 210 240"><path d="M112 134L62 174M112 134L156 170" stroke="#2b2740" stroke-width="3" fill="none"/>${va('translate(59 172) rotate(-3)', rue.etage(2, place.f[3]))}${va('translate(106 82)', rue.GRUE.corps)}${va('translate(104 74) scale(1 -1.1)', rue.GRUE.aile)}</svg>`);
+  const pluvieuse = await import(root + 'poule-mouillee/js/dessins.js'), temps = pluvieuse.DECOR;
+  // La poule sous son parapluie : les deux dessins du jeu, l'un dans l'autre
+  const abritee = () => `<svg viewBox="0 -70 230 240"><g transform="translate(20 -62) rotate(9 100 95)">${pluvieuse.parapluie()}</g><g transform="translate(45 -35)">${pluvieuse.poule('fete').replace('<svg ', '<svg x="0" y="0" ')}</g></svg>`;
   const VARS = '--mur:#fff6e4;--mur2:#ecd9b8;--toit:#e8443f;--toit2:#bf2f3b;--feuille:#6fbf3a;--feuille2:#3f8f3c;--bois:#7a4a2f;--paille:#ffcf3a;--paille2:#d99a1e;--lampe:#5b4a78';
   const flat = a => Array.isArray(a) ? a[0] : a, sirop = (k, c, l, d) => svg(sirops.ART[k](), `.c{fill:${c}}.l{fill:${l}}.d{fill:${d}}.tc{stroke:${c}}.tl{stroke:${l}}.td{stroke:${d}}`);
   const mouton = k => svg(`<svg viewBox="${pre.ART[k][0]}" style="${VARS}">${pre.ART[k][1]}</svg>`), flore = k => svg(`<svg viewBox="0 0 100 100">${carpe.FLORE[k][0]}</svg>`);
@@ -65,6 +68,7 @@ const out = await p.evaluate(async root => {
     broc: await Promise.all([svg(stand.broc()), svg(brocante.svg(stand.GENS.souris(), 100, 104)), ...['jukebox', 'theiere', 'lustre'].map(k => svg(brocante.svg(brocante.ART[k]()))), svg(stand.bric(), '.pliee{display:none}')]),
     famille: await Promise.all([...[0, 1, 3, 7, 5].map(i => svg(reunion.convive(reunion.CHAPTERS[0].set[i][0]).replace('0 0 120 162', '0 -8 120 170'), '.bras{display:none}')), svg(reunion.LIEU.lampions())]),
     nuage: await Promise.all(['fauteuil', 'lampadaire', 'gramophone', 'cerfvolant'].map(k => svg(nuage.ART[k]()))),
+    poule: await Promise.all([svg(temps.immeuble()), svg(temps.cinema()), svg(temps.grenouille()), svg(temps.nuage('#c9a0c0', '#93699c', '#8fd0ee')), svg(temps.tour()), svg(abritee()), svg(pluvieuse.VEHICULES.auto('#36b8b0', '#1d8088', 'cochon'))]),
     fete: await Promise.all([svg(fete.roue()), svg(fete.kiosque()), svg(fete.montgolfiere())]),
   };
   const res = {};
