@@ -1,0 +1,19 @@
+#popup{position:fixed;z-index:20;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:420px;margin:auto;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:16px;border-radius:22px;background:#fff6e2;color:#1b1530;box-shadow:0 0 0 3px #1b1530,0 10px 0 3px #1b153066;font:800 20px/1.2 "Barlow Condensed",sans-serif;animation:popup .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes popup{from{transform:translateY(130%)}}
+#popup img{border-radius:15px}
+#popup h2{font:inherit;font-size:25px!important;line-height:1.05}
+#popup p,#popup h2,#popup li{text-wrap:balance}
+#popup p{margin-top:4px;font-size:19px;color:#5a4f6b}
+#popup ol{grid-column:1/-1;margin:0;padding:0;list-style:none;counter-reset:pas;display:grid;gap:10px}
+#popup li{counter-increment:pas;display:flex;gap:12px;align-items:flex-start;line-height:28px}
+#popup li::before{content:counter(pas);flex:none;width:28px;border-radius:9px;background:#1b1530;color:#ffc61a;text-align:center}
+#popup li svg{width:24px;height:24px;margin-left:3px;vertical-align:-5px;color:#0a6fd6}
+#popup li span{min-width:0}
+#popup small{display:block;font-size:17px;line-height:1.15;color:#5a4f6b}
+#popup button{min-height:48px;padding:0 16px;border:0;border-radius:14px;background:#ffc61a;color:inherit;font:inherit;cursor:pointer}
+#popup ol+button{grid-column:1/-1}
+#popup button:active{transform:scale(.97)}
+#popup button:focus-visible{outline:3px solid #0a6fd6;outline-offset:2px}
+#popup .choix{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+#popup .choix [data-non]{background:none;box-shadow:inset 0 0 0 2px #1b153040}
+@media (prefers-reduced-motion:reduce){#popup{animation:none}}
