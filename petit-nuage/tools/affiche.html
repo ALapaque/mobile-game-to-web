@@ -1,0 +1,7 @@
+<!-- L'image de l'accueil : ouvrir à 900 x 860 et enregistrer dans images/petit-nuage.jpg -->
+<body style="margin:0"><canvas id=c width=900 height=860></canvas><script type=module>
+import {Nuage} from '../js/nuage.js';import {sprite} from '../js/dessins.js';const g=c.getContext('2d');let q=g.createLinearGradient(0,0,0,600);q.addColorStop(0,'#2552e0');q.addColorStop(1,'#7fb0ff');g.fillStyle=q;g.fillRect(0,0,900,860);
+const pn=await sprite('petitnuage',300);g.globalAlpha=.9;for(const [x,y,w] of [[40,90,190],[690,60,230],[-60,330,210],[760,330,200]])g.drawImage(pn,x,y,w,w*.47);g.globalAlpha=1;
+['#ff5d6c','#ff9d2e','#ffd84d','#4fc27e','#4ea3f5','#a06be8'].forEach((k,i)=>{g.strokeStyle=k;g.lineWidth=27;g.beginPath();g.arc(450,470,350-i*26,Math.PI,2*Math.PI);g.stroke()});
+g.fillStyle='#ffffff';g.fillRect(0,540,900,330);for(const [x,y,w] of [[-40,410,260],[90,445,260],[660,410,280],[540,450,260],[300,475,300]])g.drawImage(pn,x,y,w,w*.47);q=g.createLinearGradient(0,470,0,640);q.addColorStop(0,'#dfeaff00');q.addColorStop(.6,'#dfeaff');g.fillStyle=q;g.fillRect(0,470,900,400);
+const n=new Nuage();n.img.pompon=await sprite('pompon',500);n.wear={tete:'pompon'};n.happy=9;for(let i=0;i<60;i++){n.update(.03);const t=document.createElement('canvas').getContext('2d');n.draw(t,0,0,20,1)}n.draw(g,450,350,205,1);document.title='ok'</script>

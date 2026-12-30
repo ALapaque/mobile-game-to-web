@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pied de Poule</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Du foot de basse-cour en 3D : trace ta frappe au doigt, le ballon suit ton trait jusqu’à la lucarne.">
+<meta name="theme-color" content="#1d1b22">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/bowlby.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="menu">
+<canvas id="game" aria-label="Le terrain de foot"></canvas>
+<canvas id="trait" aria-hidden="true"></canvas>
+
+<section id="menu" class="screen">
+  <header class="bar">
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4.5l8 7M6.5 10v9.5h11V10"/></svg></a>
+    <p class="money"><i class="corn"></i><span data-coins>0</span></p>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  </header>
+  <h1><span>Pied</span> <span>de Poule</span></h1>
+  <div class="dock">
+    <button id="play" class="ticket"><small id="cup"></small><b id="rival"></b><span class="go">Jouer le match <i id="match-n"></i></span></button>
+    <nav><button id="play-free"><b>Tirs au but</b><span id="best">Sans fin</span></button><button id="open-shop"><b>Vestiaire</b><span>Maillots, ballons</span></button></nav>
+  </div>
+</section>
+
+<section id="hud" class="screen">
+  <header class="bar">
+    <button id="pause" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div id="score" role="status"></div>
+    <p class="money"><i class="corn"></i><span id="run-coins">0</span></p>
+  </header>
+  <div id="pips" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
+  <p id="tip"></p>
+</section>
+
+<section id="end" class="screen modal"><div class="card" id="end-card">
+  <h2 id="end-title"></h2>
+  <p id="end-score"></p>
+  <p id="end-text"></p>
+  <ul id="end-list"></ul>
+  <button id="end-go" class="go"></button>
+  <button id="end-menu" class="plain">Retour au poulailler</button>
+</div></section>
+
+<section id="paused" class="screen modal"><div class="card">
+  <h2>Mi-temps</h2>
+  <button id="resume" class="go">Reprendre</button>
+  <button id="quit" class="plain">Quitter le match</button>
+</div></section>
+
+<section id="shop" class="screen">
+  <header class="bar"><button class="round" data-close aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M14.5 5L7.5 12l7 7"/></svg></button><p class="money"><i class="corn"></i><span data-coins>0</span></p></header>
+  <div class="dock">
+    <div class="tabs" role="tablist"><button id="tab-j" role="tab">Maillots</button><button id="tab-b" role="tab">Ballons</button></div>
+    <ul id="goods"></ul>
+    <button id="buy" class="go"></button>
+  </div>
+</section>
+
+<section id="settings" class="screen modal"><div class="card">
+  <h2>Réglages</h2>
+  <label class="row">Bruitages <input type="checkbox" id="set-sound"></label>
+  <label class="row">Musique <input type="checkbox" id="set-music"></label>
+  <label class="row">Vibrations <input type="checkbox" id="set-vibe"></label>
+  <label class="row">Graphismes détaillés <input type="checkbox" id="set-rich"></label>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button class="go" data-close>Fermer</button>
+</div></section>
+
+<p id="load">Les poules lacent leurs crampons…</p>
+<p id="fatal" hidden>Ce navigateur ne peut pas afficher la 3D (WebGL). Essaie avec une version récente de Safari, Chrome ou Firefox.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
