@@ -9,6 +9,7 @@ Jeu de lettres : on relie du doigt les pâtes alphabet d'un bol de soupe pour tr
 | `js/mots.js` | Les mots acceptés en bonus, écrits par le même outil |
 | `js/bol.js` | La surface de la soupe : ondes et reflets |
 | `js/cuisine.js` | Les vingt soupes, leurs garnitures, les lettres en pâte |
+| `js/convives.js` | Les légumes et la souris qui surgissent autour du bol, mot après mot |
 | `js/vue.js` | Mise en page et dessin, sur canvas |
 | `js/main.js` | Partie, toucher, réglages, carnet de soupes |
 | `js/save.js`, `js/audio.js` | Progression locale, sons |

@@ -1,5 +1,5 @@
 // Bruitages et musique : enregistrements CC0, assemblés par tools/sons.py (voir sounds/CREDITS.md).
-const VOL = { note: .55, goutte: .5, pose: .3, mot: .7, bonus: .6, deja: .5, rate: .6, melange: .6, indice: .5, gagne: .85 }, buf = {}, DEBUT = .1, FIN = 37.02307692;
+const VOL = { note: .55, goutte: .5, pose: .3, mot: .7, bonus: .6, deja: .5, rate: .6, melange: .6, surgit: .5, indice: .5, gagne: .85 }, buf = {}, DEBUT = .1, FIN = 37.02307692;
 let ac, on = true, tune = true, music, src, out;
 export const enable = (s, m) => { on = s; tune = m; if (ac) tune ? start() : stop(); };
 const load = k => fetch(`sounds/${k}.mp3`).then(r => r.arrayBuffer()).then(d => new Promise((ok, ko) => { const p = ac.decodeAudioData(d, ok, ko); p?.catch?.(() => { }); })).catch(() => null);

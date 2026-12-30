@@ -38,6 +38,7 @@ write('bonus', mix(1.3, [(0, .5, sfx('opengameart/bubbles-2')), (.05, .5, n(GLO,
 write('deja', mix(.45, [(0, 1, n(MAR, 67, .4)), (.11, 1, n(MAR, 67, .4))]), .6)
 write('rate', mix(.7, [(0, 1, n(MAR, 57, .5)), (.13, 1, n(MAR, 53, .5)), (0, .6, n(PIZ, 57, .5)), (.13, .6, n(PIZ, 53, .5))]), .7)
 write('melange', mix(1.1, [(0, .7, sfx('opengameart/splash-1')), (.05, .5, sfx('freesound/porcelain-5', 1.3)), (.25, .4, sfx('freesound/porcelain-1', 1.5)), (.3, .5, sfx('opengameart/splash-2'))]), .6)
+write('surgit', mix(.6, [(0, .7, sfx('opengameart/bubbles-5', 1.1)), (0, .6, n(PIZ, 67, .3)), (.07, .8, n(PIZ, 74, .5)), (.07, .45, n(MAR, 74, .5))]), .65)
 write('indice', mix(1.4, [(i * .06, .5, n(GLO, m)) for i, m in enumerate([84, 88, 91, 96])]), .5)
 write('gagne', mix(3.6, [(t, .8, n(MAR, m)) for t, m in [(0, 67), (.14, 72), (.28, 76), (.42, 79), (.7, 76), (.84, 79), (.98, 84), (.98, 76)]] + [(t, .7, n(BAS, m)) for t, m in [(0, 36), (.42, 43), (.98, 36)]] + [(.98, .5, n(PIZ, m)) for m in (60, 64, 67, 72)] + [(.98 + i * .07, .25, n(GLO, m)) for i, m in enumerate([84, 88, 91, 96, 100])]))
 # Musique : un air de cuisine en do, marimba et cordes pincées, légèrement balancé

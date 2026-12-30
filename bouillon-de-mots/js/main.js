@@ -17,10 +17,11 @@ function ouvre(arrive = true) {
   N = lire(save.level); fini = false; choix = []; essais = 0; if (!save.game || save.game.level !== save.level) save.game = { level: save.level, found: [], shown: [], bonus: [] }; game = save.game;
   game.found = game.found.filter(i => i < N.words.length); game.shown = game.shown.filter(k => N.cells.has(k)); game.bonus = [...new Set(game.bonus)];
   const s = soupe(save.level); $('niveau').textContent = `Niveau ${save.level}`; $('soupe').textContent = SOUPES[s].nom; $('servi').hidden = true; for (const k of ['melange', 'indice']) $(k).hidden = false;
-  ordre = [...N.letters].map((_, i) => i); if (save.level > TOTAL) alea(ordre); place(); V.charge(N, etat(), SOUPES[s], ordre, arrive); dernier = performance.now(); bourse(); dit('');
+  ordre = [...N.letters].map((_, i) => i); if (save.level > TOTAL) alea(ordre); place(); V.charge(N, etat(), SOUPES[s], ordre, arrive); V.mots = game.found.length; dernier = performance.now(); bourse(); dit('');
   if (save.level === 1 && !game.found.length) dit('Relie les lettres pour former un mot', 'dit'); if (game.found.length === N.words.length) gagne(); persist(); va();
 }
-const etat = () => ({ vues: vues(N, game), trouvees: new Set(game.found.flatMap(i => N.words[i].cells)) });
+const convives = () => 1 + Math.round(6 * game.found.length / N.words.length);
+const etat = () => ({ debout: convives(), vues: vues(N, game), trouvees: new Set(game.found.flatMap(i => N.words[i].cells)) });
 function place() {
   const b = $('bol').getBoundingClientRect(), g = $('grille').getBoundingClientRect(), W = innerWidth, H = innerHeight, x = b.x + b.width / 2, y = b.y + b.height / 2; V.zones({ W, H, grille: { x: g.x, y: g.y + 4, w: g.width, h: g.height - 4 }, bol: { x, y, r: b.width / 2 } });
   $('servi').style.cssText = `left:${x}px;top:${y}px;width:${b.width * .78}px`; const p = $('bourse'); p.style.top = `${$('mot').getBoundingClientRect().y + 5}px`;
@@ -37,7 +38,7 @@ function valide() {
   const l = choix, n = forme(); choix = []; V.doigt = null; if (!l.length) return; if (l.length < 3) { V.trait = []; dit(l.length === 2 ? 'Trois lettres au moins' : '', 'dit', 1100); return; }
   const r = juger(N, game, n);
   if (r.sort === 'trouve') { trouve(r.i, l); dit(r.mot.toUpperCase(), 'bon', 1300); }
-  else if (r.sort === 'bonus') { game.bonus.push(n); save.coins += 2; dernier = performance.now(); persist(); play('bonus'); bourse(1); dit(`${r.mot} : +2`, 'plus', 1400); }
+  else if (r.sort === 'bonus') { game.bonus.push(n); save.coins += 2; dernier = performance.now(); persist(); V.joie(0, .6); play('bonus'); bourse(1); dit(`${r.mot} : +2`, 'plus', 1400); }
   else if (r.sort === 'deja') { play('deja'); if (r.i >= 0) V.signale(N.words[r.i].cells); dit('Déjà trouvé', 'dit', 1100); }
   else { play('rate'); V.secousse = 1; const t = l; setTimeout(() => { if (V.trait === t) V.trait = []; }, 330); V.trait = t; dit(n.toUpperCase(), 'non', 700); return; }
   V.trait = [];
@@ -48,7 +49,8 @@ function trouve(i, l) {
 /** Les mots complétés par croisement comptent aussi. */
 function suites() {
   for (const i of complets(N, game)) { game.found.push(i); V.envoie(N.words[i].cells, [], () => { }); }
-  persist(); aide(); if (game.found.length === N.words.length) { const l = save.level; setTimeout(() => { if (save.level === l) gagne(); }, 900); fini = true; }
+  if (game.found.length > V.mots) { V.debout(convives(), .42); V.joie(.42); } V.mots = game.found.length;
+  persist(); aide(); if (game.found.length === N.words.length) { const l = save.level; setTimeout(() => { if (save.level === l) gagne(); }, 1150); fini = true; }
 }
 function gagne() {
   fini = true; play('gagne'); V.sert(); V.trait = []; dit(''); const chap = save.level % PAR_SOUPE === 0, gain = chap ? 20 : 5, s = SOUPES[soupe(save.level)]; for (const k of ['melange', 'indice']) $(k).hidden = true;
@@ -95,7 +97,7 @@ document.addEventListener('contextmenu', stop);
 let large = 0; new ResizeObserver(() => { cancelAnimationFrame(large); large = requestAnimationFrame(() => { if (N) { place(); V.dessine(); } }); }).observe(document.body);
 
 /* ---------- animation : pleine vitesse quand ça bouge, 30 images par seconde au repos ---------- */
-let raf = 0, avant = 0, reste = 0; V.surPlouf = i => play('goutte', .8 + i * .07);
+let raf = 0, avant = 0, reste = 0; V.surConvive = i => play('surgit', .85 + i * .06); V.surPlouf = i => play('goutte', .8 + i * .07);
 function image(t) {
   raf = requestAnimationFrame(image); const dt = Math.min(.05, (t - avant) / 1000); if (!V.vif && dt < .03 && t > avant) return; avant = t; if (document.querySelector('dialog[open]')) return;
   if (save.level === 1 && !fini && doigt == null && !choix.length && !game.found.length && performance.now() - dernier > 2200) demo(); else if (V.demo) { V.demo = null; if (!choix.length) V.trait = []; }
