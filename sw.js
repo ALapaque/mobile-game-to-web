@@ -4,7 +4,7 @@ const CACHE = 'jeux-1';
 const under = (dir, files) => files.map(f => dir + f);
 const FILES = [
   './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'js/decor.js', 'css/installer.css', 'js/installer.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
-  ...under('images/decor/', ['pont', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'fete'].map(f => f + '.webp')),
+  ...under('images/decor/', ['pont', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut', 'fete'].map(f => f + '.webp')),
   ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
   ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/text.js', 'js/sounds.js', 'js/save.js', 'js/audio.js',
@@ -72,6 +72,10 @@ const FILES = [
   ...under('pied-de-poule/', ['', 'css/style.css', 'fonts/asap-700.woff2', 'fonts/asap-800.woff2', 'fonts/bowlby.woff2',
     'js/audio.js', 'js/forme.js', 'js/lieux.js', 'js/main.js', 'js/matchs.js', 'js/poules.js', 'js/regles.js', 'js/save.js', 'js/sounds.js', 'js/vue.js',
     'sounds/effets.mp3', 'sounds/marche.mp3', 'sounds/theme.mp3']),
+  'images/tohu-bahut.jpg',
+  ...under('tohu-bahut/', ['', 'css/style.css', 'fonts/caprasimo.woff2', 'fonts/figtree.woff2',
+    'js/main.js', 'js/moteur.js', 'js/musique.js', 'js/banque.js', 'js/objets.js', 'js/decor.js', 'js/secrets.js', 'js/save.js',
+    ...['valise', 'seau', 'reveil', 'livre', 'bonbonne', 'machine', 'radio', 'lampe', 'theiere', 'arrosoir', 'gramophone', 'boule', 'poupee', 'portrait', 'nain', 'coucou'].map(f => `sounds/${f}.mp3`)]),
   'images/bouquet-final.jpg',
   ...under('bouquet-final/', ['', 'css/fete.css', 'css/style.css', 'fonts/ranchers.woff2', 'fonts/signika.woff2',
     'js/main.js', 'js/regles.js', 'js/partie.js', 'js/dessins.js', 'js/decor.js', 'js/feux.js', 'js/save.js', 'js/audio.js',
