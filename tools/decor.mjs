@@ -27,6 +27,7 @@ const out = await p.evaluate(async root => {
   const foot = await import(root + 'pied-de-poule/js/poules.js'), { TEAMS } = await import(root + 'pied-de-poule/js/matchs.js');
   const bete = id => new T.Mesh(foot.beast(TEAMS.find(t => t.id === id)), new T.MeshLambertMaterial({ vertexColors: true }));
   const balle = () => new T.Mesh(new T.SphereGeometry(1, 40, 28), new T.MeshLambertMaterial({ map: foot.ballSkin('cuir') }));
+  const bahut = await import(root + 'tohu-bahut/js/objets.js');
   const VARS = '--mur:#fff6e4;--mur2:#ecd9b8;--toit:#e8443f;--toit2:#bf2f3b;--feuille:#6fbf3a;--feuille2:#3f8f3c;--bois:#7a4a2f;--paille:#ffcf3a;--paille2:#d99a1e;--lampe:#5b4a78';
   const flat = a => Array.isArray(a) ? a[0] : a, sirop = (k, c, l, d) => svg(sirops.ART[k](), `.c{fill:${c}}.l{fill:${l}}.d{fill:${d}}.tc{stroke:${c}}.tl{stroke:${l}}.td{stroke:${d}}`);
   const mouton = k => svg(`<svg viewBox="${pre.ART[k][0]}" style="${VARS}">${pre.ART[k][1]}</svg>`), flore = k => svg(`<svg viewBox="0 0 100 100">${carpe.FLORE[k][0]}</svg>`);
@@ -44,6 +45,7 @@ const out = await p.evaluate(async root => {
     anneaux: [plante(0, 1), plante(0, 0), plante(0, 5), plante(0, 2), plante(1, 0)],
     epingles: await Promise.all([['mannequin'], ['bobine'], ['machine'], ['^papillon'], ['bobine', 0, 0, '#2c8577']].map(piece)),
     foot: [solid([[bete('mouton')]], -.3), solid([[bete('cochon')]], .2), solid([[bete('grenouille')]], -.25), solid([[balle()]], .5)],
+    bahut: await Promise.all(['gramophone', 'valise', 'theiere', 'poupee', 'reveil'].map(k => svg(bahut.objet(k), '.bouche{transform:scaleY(.8)}'))),
     bouillon: ['betterave', 'mais', 'citrouille', 'champignon'].map(convive),
     panier: await Promise.all([svg(panier.ART.velo(panier.FLOORS[0].c)), svg(panier.ART.etage({ ...panier.FLOORS[1].c, b: '#143785', a: '#ff86ae', l: '#fff4d9' })), svg(panier.pigeon()), svg(panier.ART.montgolfiere({ ...panier.FLOORS[0].c, a: '#ffd23c' }))]),
     bazar: await Promise.all([svg(rangement.assis()), svg(rangeables.objet('ours', 0)), svg(rangement.ART.lampe()), svg(rangement.ART.avion())]),
