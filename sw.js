@@ -41,6 +41,10 @@ const FILES = [
   ...under('compte-de-fees/', ['', 'css/livre.css', 'css/style.css', 'fonts/grenze-gotisch.woff2', 'fonts/grenze-600.woff2',
     'js/main.js', 'js/regles.js', 'js/niveaux.js', 'js/decor.js', 'js/save.js', 'js/audio.js',
     'sounds/prend.mp3', 'sounds/pose.mp3', 'sounds/rend.mp3', 'sounds/faux.mp3', 'sounds/note.mp3', 'sounds/surgit.mp3', 'sounds/fee.mp3', 'sounds/gagne.mp3', 'sounds/page.mp3']),
+  'images/bouillon-de-mots.jpg',
+  ...under('bouillon-de-mots/', ['', 'css/style.css', 'fonts/fredoka.woff2',
+    'js/audio.js', 'js/bol.js', 'js/cuisine.js', 'js/main.js', 'js/mots.js', 'js/niveaux.js', 'js/regles.js', 'js/save.js', 'js/vue.js',
+    'sounds/bonus.mp3', 'sounds/deja.mp3', 'sounds/gagne.mp3', 'sounds/goutte.mp3', 'sounds/indice.mp3', 'sounds/melange.mp3', 'sounds/mot.mp3', 'sounds/musique.mp3', 'sounds/note.mp3', 'sounds/pose.mp3', 'sounds/rate.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 

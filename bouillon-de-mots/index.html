@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bouillon de Mots</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un jeu de lettres : relie les pâtes alphabet dans la soupe pour trouver les mots de la grille.">
+<meta name="theme-color" content="#17263a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="fond" aria-hidden="true"></canvas><canvas id="jeu" role="img" aria-label="La grille et le bol de lettres"></canvas>
+<header>
+  <a class="rond" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+  <button id="carnet-ouvre" aria-label="Carnet de soupes"><b id="niveau">Niveau 1</b><span id="soupe"></span></button>
+  <button id="reglages-ouvre" class="rond" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+</header>
+<main id="zone"><div id="grille"></div><p id="mot" role="status"></p><div id="bol"></div></main>
+<button id="melange" class="outil" aria-label="Mélanger les lettres"><svg viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 0 1-13 5.100M4.500 12a7.500 7.500 0 0 1 13-5.100M17.800 3v4.200h-4.200M6.200 21v-4.200h4.200"/></svg></button>
+<button id="indice" class="outil" aria-label="Indice"><svg viewBox="0 0 24 24"><path d="M9 17.500c0-2.500-3-3.500-3-7.500a6 6 0 0 1 12 0c0 4-3 5-3 7.500ZM10 21h4"/></svg><span id="prix">15</span></button>
+<div id="bourse" aria-label="Croûtons"><i></i><span id="coins">0</span></div>
+<div id="servi" hidden><p id="bravo"></p><button id="suite">Niveau suivant</button></div>
+<dialog id="carnet"><h2>Carnet de soupes</h2><p id="compte"></p><div id="recettes"></div><button class="grand" data-ferme>Fermer</button></dialog>
+<dialog id="reglages">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <label>Musique <input type="checkbox" id="set-music"></label>
+  <p>Glisse le doigt d’une lettre à l’autre pour former un mot de la grille. Les accents sont ajoutés tout seuls.</p>
+  <p>Un mot juste qui n’est pas dans la grille rapporte 2 croûtons. Un indice coûte 15 croûtons et dévoile une lettre. Touche d’abord une case vide pour choisir laquelle.</p>
+  <button id="efface" class="lien">Effacer ma progression</button>
+  <button class="grand" data-ferme>Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
