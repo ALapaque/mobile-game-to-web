@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Poule Mouillée</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Fais traverser la route à une poule en ciré : le coefficient monte à chaque voie, encaisse avant de te faire arroser. Avec des grains fictifs, sans argent réel.">
+<meta name="theme-color" content="#8fc4cb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<script src="../js/rideau.js"></script>
+<link rel="preload" href="fonts/titan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <h1 class="cache">Poule Mouillée</h1>
+  <span id="load" hidden></span>
+  <canvas id="jeu" aria-hidden="true"></canvas>
+  <header>
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+    <p id="bourse"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2C22 8 24 26 12 26S2 8 12 2Z" fill="#ffc81f"/><path d="M12 2C2 8 0 26 12 26 6 20 7 10 12 2Z" fill="#e89a0c"/></svg><b id="grains">0</b><span class="cache"> grains</span></p>
+    <button id="open-hats" class="round" aria-label="Chapeaux"><svg viewBox="0 0 24 24"><path d="M6 15.500C6 9 8 5.500 12 5.500s6 3.500 6 10M2.500 18.500c1-2.500 4-3 9.500-3s8.500.5 9.500 3"/></svg></button>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <p id="say" role="status"><b></b><span></span></p>
+  <section id="tableau" aria-label="Commandes">
+    <div id="miser">
+      <div id="meteos" role="group" aria-label="Temps qu’il fait"></div>
+      <p id="risque"></p>
+      <div id="mise"><button id="moins" class="pas" aria-label="Miser moins">−</button><p><small>Mise</small><b id="montant">20</b></p><button id="plus" class="pas" aria-label="Miser plus">+</button><button id="tout" class="pas large">Tout</button></div>
+      <button id="go" class="grand">Traverser</button>
+    </div>
+    <div id="courir" hidden>
+      <p id="info"></p>
+      <button id="encaisser" class="grand clair"><small>Encaisser</small><b></b></button>
+      <button id="avancer" class="grand"><small>Avancer</small><b></b></button>
+    </div>
+  </section>
+</div>
+<dialog id="hats" aria-labelledby="hats-titre"><h2 id="hats-titre">Chapeaux</h2><p>Ils ne changent rien aux chances, seulement à l’allure.</p><div id="rayon"></div><button class="grand ferme">Fermer</button></dialog>
+<dialog id="settings" aria-labelledby="reglages-titre">
+  <h2 id="reglages-titre">Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <label>Musique <input type="checkbox" id="set-music"></label>
+  <p>Mise des grains, traverse voie par voie et encaisse quand tu veux. Si une voiture arrose la poule, la mise est perdue.</p>
+  <p>Chaque voie est tirée au sort à part, avec le risque affiché. Plus il pleut, plus c’est risqué et plus ça rapporte. En moyenne, on ne gagne ni ne perd.</p>
+  <p>Les grains sont fictifs : rien ne s’achète et rien ne se gagne pour de vrai.</p>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button class="grand ferme">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="../js/maj.js"></script>
+</body>
+</html>
