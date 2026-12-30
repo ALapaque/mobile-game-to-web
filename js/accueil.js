@@ -18,6 +18,8 @@ progress(); troupeau(); fete(); course(); addEventListener('pageshow', () => { p
 function bahut() { let n = 0; try { n = JSON.parse(localStorage.getItem('tohu-bahut.v1'))?.secrets?.length || 0; } catch { } $('bahut').querySelector('[data-go]').textContent = n > 0 && n < 9 ? `Reprendre, ${n} secret${n > 1 ? 's' : ''} sur 9` : 'Jouer'; }
 bahut(); addEventListener('pageshow', bahut);
 
+function artifice() { let g; try { g = JSON.parse(localStorage.getItem('bouquet-final.v1'))?.g; } catch { } $('fete').querySelector('[data-go]').textContent = g?.soir > 0 && g.phase !== 'perdu' ? `Reprendre au soir ${Math.floor(g.soir)}` : 'Jouer'; }
+artifice(); addEventListener('pageshow', artifice);
 // La façade de l'affiche : mur, encadrement, ombre
 const W = { r: ['#e2573d', '#f6c0b4', '#8c3f36'], j: ['#f0b429', '#fbe2a6', '#957b2c'], b: ['#55a9e0', '#bfdff4', '#3c7199'], v: ['#86b84f', '#cfe3b7', '#597a45'], c: ['#f4e4c3', '#fdf8ec', '#978f7f'] };
 const MAP = ['rrjjj', 'rbbjv', 'cbbvv'], HOME = { '1,3': 0, '2,1': 3, '1,0': 4, '0,4': 2 }, SHUT = ['0,1', '0,2', '1,1', '2,2', '1,4', '2,3'];
@@ -64,6 +66,7 @@ const LEVER = {
   famille: [[1, 29, 37, 48], [0, 51, 43, 48], [2, 73, 40, 48], [3, 9, 41, 48], [4, 94, 35, 48], [5, 64, 12, 87, 'ciel']],
   nuage: [[0, 87, 28, 41], [2, 11, 32, 42], [1, 71, 38, 43], [3, 26, 28, 62, 'ciel']],
   foot: [[0, 9, 30, 42], [1, 90, 31, 42], [2, 28, 25, 42], [3, 47, 11, 42]],
+  fete: [[1, 7, 30, 43], [0, 96, 40, 43], [2, 73, 24, 71, 'ciel']],
 };
 for (const [id, set] of Object.entries(LEVER)) {
   const [w, h, at] = DECOR[id], box = document.createElement('span'); box.className = 'lever'; box.ariaHidden = true;

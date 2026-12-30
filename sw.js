@@ -4,7 +4,7 @@ const CACHE = 'jeux-1';
 const under = (dir, files) => files.map(f => dir + f);
 const FILES = [
   './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'js/decor.js', 'css/installer.css', 'js/installer.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
-  ...under('images/decor/', ['pont', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut'].map(f => f + '.webp')),
+  ...under('images/decor/', ['pont', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut', 'fete'].map(f => f + '.webp')),
   ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
   ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/text.js', 'js/sounds.js', 'js/save.js', 'js/audio.js',
@@ -76,6 +76,10 @@ const FILES = [
   ...under('tohu-bahut/', ['', 'css/style.css', 'fonts/caprasimo.woff2', 'fonts/figtree.woff2',
     'js/main.js', 'js/moteur.js', 'js/musique.js', 'js/banque.js', 'js/objets.js', 'js/decor.js', 'js/secrets.js', 'js/save.js',
     ...['valise', 'seau', 'reveil', 'livre', 'bonbonne', 'machine', 'radio', 'lampe', 'theiere', 'arrosoir', 'gramophone', 'boule', 'poupee', 'portrait', 'nain', 'coucou'].map(f => `sounds/${f}.mp3`)]),
+  'images/bouquet-final.jpg',
+  ...under('bouquet-final/', ['', 'css/fete.css', 'css/style.css', 'fonts/ranchers.woff2', 'fonts/signika.woff2',
+    'js/main.js', 'js/regles.js', 'js/partie.js', 'js/dessins.js', 'js/decor.js', 'js/feux.js', 'js/save.js', 'js/audio.js',
+    'sounds/boum.mp3', 'sounds/caisse.mp3', 'sounds/compte.mp3', 'sounds/crepite.mp3', 'sounds/fois.mp3', 'sounds/foule.mp3', 'sounds/gagne.mp3', 'sounds/glisse.mp3', 'sounds/gros.mp3', 'sounds/melange.mp3', 'sounds/multi.mp3', 'sounds/perdu.mp3', 'sounds/pose.mp3', 'sounds/prend.mp3', 'sounds/refus.mp3', 'sounds/siffle.mp3', 'sounds/surgit.mp3']),
   ...under('croque-notes/', ['', 'css/scene.css', 'css/style.css', 'fonts/caprasimo.woff2', 'fonts/albert-sans.woff2',
     'js/main.js', 'js/morceaux.js', 'js/partition.js', 'js/piste.js', 'js/scene.js', 'js/audio.js', 'js/sons.js', 'js/save.js', 'sounds/orchestre.mp3']),
 ];

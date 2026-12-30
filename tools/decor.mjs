@@ -28,6 +28,7 @@ const out = await p.evaluate(async root => {
   const bete = id => new T.Mesh(foot.beast(TEAMS.find(t => t.id === id)), new T.MeshLambertMaterial({ vertexColors: true }));
   const balle = () => new T.Mesh(new T.SphereGeometry(1, 40, 28), new T.MeshLambertMaterial({ map: foot.ballSkin('cuir') }));
   const bahut = await import(root + 'tohu-bahut/js/objets.js');
+  const fete = (await import(root + 'bouquet-final/js/decor.js')).ART;
   const VARS = '--mur:#fff6e4;--mur2:#ecd9b8;--toit:#e8443f;--toit2:#bf2f3b;--feuille:#6fbf3a;--feuille2:#3f8f3c;--bois:#7a4a2f;--paille:#ffcf3a;--paille2:#d99a1e;--lampe:#5b4a78';
   const flat = a => Array.isArray(a) ? a[0] : a, sirop = (k, c, l, d) => svg(sirops.ART[k](), `.c{fill:${c}}.l{fill:${l}}.d{fill:${d}}.tc{stroke:${c}}.tl{stroke:${l}}.td{stroke:${d}}`);
   const mouton = k => svg(`<svg viewBox="${pre.ART[k][0]}" style="${VARS}">${pre.ART[k][1]}</svg>`), flore = k => svg(`<svg viewBox="0 0 100 100">${carpe.FLORE[k][0]}</svg>`);
@@ -52,6 +53,7 @@ const out = await p.evaluate(async root => {
     broc: await Promise.all([svg(stand.broc()), svg(brocante.svg(stand.GENS.souris(), 100, 104)), ...['jukebox', 'theiere', 'lustre'].map(k => svg(brocante.svg(brocante.ART[k]()))), svg(stand.bric(), '.pliee{display:none}')]),
     famille: await Promise.all([...[0, 1, 3, 7, 5].map(i => svg(reunion.convive(reunion.CHAPTERS[0].set[i][0]).replace('0 0 120 162', '0 -8 120 170'), '.bras{display:none}')), svg(reunion.LIEU.lampions())]),
     nuage: await Promise.all(['fauteuil', 'lampadaire', 'gramophone', 'cerfvolant'].map(k => svg(nuage.ART[k]()))),
+    fete: await Promise.all([svg(fete.roue()), svg(fete.kiosque()), svg(fete.montgolfiere())]),
   };
   const res = {};
   for (const [id, list] of Object.entries(sets)) { const h = Math.max(...list.map(c => c.height)), w = list.reduce((s, c) => s + c.width + GAP, -GAP), c = cv(w, h), g = c.getContext('2d'); let x = 0; const at = list.map(q => { g.drawImage(q, x, h - q.height); const r = [x, q.width, q.height]; x += q.width + GAP; return r; }); res[id] = { url: c.toDataURL('image/webp', .86), w, h, at }; }
