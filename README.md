@@ -17,6 +17,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`compte-de-fees/`](compte-de-fees/README.md) | Compte de Fées : mots croisés de calculs, 200 niveaux |
 | [`bouillon-de-mots/`](bouillon-de-mots/README.md) | Bouillon de Mots : jeu de lettres et grille de mots, 200 niveaux |
 | [`panier-perce/`](panier-perce/README.md) | Panier Percé : basket au doigt, de panier en panier, 200 niveaux vérifiés puis sans limite |
+| [`sacre-bazar/`](sacre-bazar/README.md) | Sacré Bazar : jeu de rangement, sept pièces, sans fin |
 | [`bouquet-final/`](bouquet-final/README.md) | Bouquet Final : poker à combos, 8 soirs de fête, 40 cartes bonus |
 
 La racine contient la page d'accueil (`index.html`, `css/`, `js/`, `images/`, `icons/`) et ce que les jeux partagent : `manifest.webmanifest` et `sw.js`.
