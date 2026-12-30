@@ -1,7 +1,7 @@
 // Toutes les valeurs d'équilibrage du jeu sont ici.
 export const ROAD = 4.5;            // demi-largeur de la route
 export const MAX_SHOWN = 70;        // soldats dessinés (au-delà, seul le compteur monte)
-export const MAX_SQUAD = 250;
+export const MAX_SQUAD = 9999;      // garde-fou pour l’affichage, loin au-dessus des pics observés (environ 800)
 export const SPEED = 6;             // vitesse d'avancée de l'escouade
 
 // dmg : dégâts par balle, rate : tirs par seconde, n : balles par tir
