@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Croque-Notes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un jeu de piano en rythme : croque les chocolats qui tombent pour jouer 16 morceaux avec un crocodile et son orchestre.">
+<meta name="theme-color" content="#2b1216">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/scene.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="boite">
+  <header>
+    <a class="rond" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+    <button id="open-settings" class="rond" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <div id="une"><div id="vedette" aria-hidden="true"></div><h1>Croque-Notes</h1><button id="go" class="grand"></button></div>
+  <main id="programme"></main>
+</div>
+<div id="jeu" hidden>
+  <div id="ciel" class="scene" aria-hidden="true"></div>
+  <header>
+    <button id="menu" class="rond" aria-label="Choisir un morceau"><svg viewBox="0 0 24 24"><path d="M14.500 5L7.500 12l7 7"/></svg></button>
+    <button id="pause" class="rond" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8.500 6v12M15.500 6v12"/></svg></button>
+  </header>
+  <div id="rampe" aria-hidden="true"><i></i></div>
+  <canvas id="piste" role="application" aria-label="Quatre voies. Touches D, F, J et K au clavier."></canvas>
+  <output id="score" aria-label="Score"></output>
+  <div id="titre"><div id="carton"><h2></h2><p></p></div><div id="vitesses" role="group" aria-label="Vitesse"></div><p id="aide"></p></div>
+  <section id="fiche" hidden aria-live="polite"><div id="etoiles"></div><h2></h2><p></p><div id="choix"></div></section>
+</div>
+<dialog id="settings">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <p>Touche chaque chocolat quand il arrive sur les pointillés. Garde le doigt appuyé sur les longues barres au caramel. Un chocolat oublié ou une touche dans le vide arrête la musique.</p>
+  <p>Trois vitesses, trois étoiles : quand un morceau est réussi, rejoue-le en bis, un peu plus vite.</p>
+  <button id="wipe" class="lien">Effacer ma progression</button>
+  <button id="close" class="grand">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

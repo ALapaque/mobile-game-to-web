@@ -2,11 +2,12 @@ import { cat } from '../chats-perches/js/chat.js';
 import { bake, mortar, wallColor } from '../casse-carreaux/js/carreaux.js';
 import { mouton } from '../drole-de-mouton/js/dessins.js';
 import { CHAPTERS, scene, fairy } from '../compte-de-fees/js/decor.js';
+import { LIEUX, scene as kiosque } from '../croque-notes/js/scene.js';
 import './installer.js';
 import { DECOR } from './decor.js';
 const $ = id => document.getElementById(id);
 const level = key => { try { const d = JSON.parse(localStorage.getItem(key)); return Math.max(1, Math.floor(d?.last === 'free' ? 1 : d?.level) || 1); } catch { return 1; } };
-function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1'], ['bazar', 'sacre-bazar.v1'], ['panier', 'panier-perce.v1'], ['broc', 'bric-et-broc.v1']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre au ${word} ${l}` : 'Jouer'; } }
+function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1'], ['croque', 'croque-notes.v1', 'morceau'], ['bazar', 'sacre-bazar.v1'], ['panier', 'panier-perce.v1'], ['broc', 'bric-et-broc.v1']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre au ${word} ${l}` : 'Jouer'; } }
 function troupeau() { let p; try { p = JSON.parse(localStorage.getItem('drole-de-mouton.v1'))?.partie; } catch { } $('mouton').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
 function course() { let b; try { b = Math.floor(JSON.parse(localStorage.getItem('cours-filou.v1'))?.best); } catch { } $('filou').querySelector('[data-go]').textContent = b > 0 ? `Battre ${b.toLocaleString('fr-FR')} points` : 'Jouer'; }
 progress(); troupeau(); course(); addEventListener('pageshow', () => { progress(); troupeau(); course(); });
@@ -31,6 +32,9 @@ $('pre').innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="none"><pat
 // Le livre animé de Compte de Fées
 { const l = document.querySelector('#comptes .livre'); l.innerHTML = scene(CHAPTERS[0]) + `<span class="fee">${fairy()}</span>`; l.querySelectorAll('.pop').forEach((p, i) => { p.style.transitionDelay = i * .07 + 's'; }); }
 
+// Le crocodile de Croque-Notes et son orchestre, qui se lèvent au défilement
+{ const l = document.querySelector('#croque .scene'); l.innerHTML = kiosque(LIEUX.kiosque); l.querySelectorAll('.pop').forEach((p, i) => { p.style.transitionDelay = i * .07 + 's'; }); }
+
 /* ---------- le décor se lève au défilement ---------- */
 // Sur chaque affiche : [dessin dans images/decor, x %, hauteur %, distance du bas %, façon d'arriver]. « ciel » descend d'en haut, « fleur » s'ouvre à plat.
 const LEVER = {
@@ -54,7 +58,7 @@ for (const [id, set] of Object.entries(LEVER)) {
   const a = $(id), under = a.querySelector('#pre'); under ? under.firstElementChild.after(box) : a.lastElementChild.before(box);
 }
 // Levé quand l'affiche est à moitié là, replié quand elle est repartie : l'animation rejoue à chaque passage.
-const seen = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio > .45) e.target.classList.add('vu'); else if (e.intersectionRatio < .06) e.target.classList.remove('vu'); else return; if (e.target.id === 'comptes') e.target.querySelectorAll('.pop').forEach(p => p.classList.toggle('up', e.target.classList.contains('vu'))); }), { threshold: [0, .05, .46] });
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio > .45) e.target.classList.add('vu'); else if (e.intersectionRatio < .06) e.target.classList.remove('vu'); else return; e.target.querySelectorAll('.pop').forEach(p => p.classList.toggle('up', e.target.classList.contains('vu'))); }), { threshold: [0, .05, .46] });
 const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; near.unobserve(e.target); e.target.style.setProperty('--decor', `url(${new URL(`images/decor/${e.target.id}.webp`, location.href)})`); }), { rootMargin: '900px 0px' });
 document.querySelectorAll('main a').forEach(a => { seen.observe(a); if (LEVER[a.id]) near.observe(a); });
 

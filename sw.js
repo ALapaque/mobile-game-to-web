@@ -58,6 +58,8 @@ const FILES = [
   ...under('bric-et-broc/', ['', 'css/style.css', 'fonts/caprasimo.woff2', 'fonts/rethink-700.woff2',
     'js/audio.js', 'js/decor.js', 'js/main.js', 'js/objets.js', 'js/regles.js', 'js/save.js',
     'sounds/ailes.mp3', 'sounds/carton.mp3', 'sounds/colle.mp3', 'sounds/cui.mp3', 'sounds/fusion.mp3', 'sounds/gagne.mp3', 'sounds/merci.mp3', 'sounds/note.mp3', 'sounds/pose.mp3', 'sounds/prend.mp3', 'sounds/refus.mp3', 'sounds/rideau.mp3', 'sounds/sort.mp3', 'sounds/surgit.mp3', 'sounds/vend.mp3']),
+  ...under('croque-notes/', ['', 'css/scene.css', 'css/style.css', 'fonts/caprasimo.woff2', 'fonts/albert-sans.woff2',
+    'js/main.js', 'js/morceaux.js', 'js/partition.js', 'js/piste.js', 'js/scene.js', 'js/audio.js', 'js/sons.js', 'js/save.js', 'sounds/orchestre.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 
