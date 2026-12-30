@@ -6,7 +6,7 @@ import { play, wake, sleep, music, groans } from './audio.js';
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = id => document.getElementById(id), fmt = n => Math.floor(n).toLocaleString('fr-FR');
-let slow = 0, slowK = 1, view, G, screen = 'menu', back = 'menu', last = 0, paid = false;
+let combo = 0, slow = 0, slowK = 1, view, G, screen = 'menu', back = 'menu', last = 0, paid = false;
 
 setLanes(lanesFor(save.level));
 try { view = createView($('game'), save.light ? 'légère' : 'haute'); } catch (e) {
@@ -64,7 +64,7 @@ function shop() {
 
 /* ---------- partie ---------- */
 function start() {
-  wake(); G = newRun(save.level, save.up); view.reset(save.level); paid = false; go('hud');
+  wake(); G = newRun(save.level, save.up); view.reset(save.level); paid = false; combo = 0; go('hud');
   slow = 0; $('toast').textContent = ''; $('boss-bar').hidden = true; $('hint').classList.remove('off');
   const s = news(); text('hint', s ? s.hint : 'Glisse le doigt pour choisir ta voie');
   if (s) { save.step = STEPS.indexOf(s) + 1; persist(); toast(s.name, 'gun big', 'Nouveau'); play('good'); }
@@ -81,6 +81,7 @@ function events() {
     if (e.k === 'gate') {
       if (e.gun) weapon(e.text); else { play(e.good ? (e.kind === 'dmg' || e.kind === 'rate' ? 'power' : 'good') : 'bad'); toast(e.text, !e.good ? 'bad' : e.kind === 'dmg' || e.kind === 'rate' ? 'gun' : ''); flash(!e.good ? '#ff2438' : e.kind === 'add' || e.kind === 'mul' ? '#4f9dff' : '#ff9a1e'); buzz(e.good ? 20 : [40, 30, 60]); if (e.d > 0) for (let i = 0; i < Math.min(8, e.d); i++) setTimeout(() => play('land'), 380 + i * 60);  }
     }
+    if ((e.k === 'gate' && e.good) || e.k === 'loot') { const n = combo++; for (let i = 0; i < 3; i++) setTimeout(() => play('tick', 0, .8 + Math.min(n, 8) * .07 + i * .16), 400 + i * 90); } if (e.k === 'gate' && !e.good) combo = 0;
     if (e.k === 'loot') { if (e.gun) weapon(e.text); else { play('power'); toast(e.text, e.n ? '' : 'gun'); flash('#ffc61a'); } buzz(35); }
     if (e.k === 'item') { play({ rage: 'rage', shield: 'shield', cash: 'coin' }[e.kind] || 'power'); toast(e.text, e.kind === 'rage' ? 'bad' : e.kind === 'cash' ? 'gun' : ''); flash({ rage: '#ff3d1e', shield: '#57b6ff', cash: '#ffc61a' }[e.kind] || '#fff'); buzz(25); if (e.kind === 'strike') bump('strike'); if (e.kind === 'cash') bump('run-coins'); }
     if (e.k === 'reveal') play(e.good ? 'slot' : 'bad', e.x);
@@ -186,7 +187,7 @@ function frame(now) {
     if (dir) { G.tx = Math.max(-ROAD, Math.min(ROAD, G.tx + dir * 13 * dt)); $('hint').classList.add('off'); }
     slow = Math.max(0, slow - dt); const d = dt * (slow > 0 ? slowK : 1), n = Math.ceil(d / .02); for (let i = 0; i < n; i++) step(G, d / n);
     if (G.t > 5) $('hint').classList.add('off');
-    if (G.phase === 'won' || G.phase === 'lost') { bank(); if (G.endT > (G.phase === 'won' ? 2 : 1.4)) finish(); }
+    if (G.phase === 'won' || G.phase === 'lost') { bank(); if (G.endT > (G.phase === 'won' ? 3 : 1.4)) finish(); }
     events(); hud(); if (G.phase === 'run' || G.phase === 'boss') groans(G.zombies); view.watch(raw);
   }
   view.draw(G, screen === 'paused' ? 0 : dt, screen === 'menu' || screen === 'settings');
