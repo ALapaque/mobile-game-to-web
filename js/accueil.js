@@ -28,7 +28,7 @@ $('facade').innerHTML = MAP.map((l, y) => [...l].map((k, x) => { const at = `${y
 
 // L'affiche de Casse-Carreaux : un mur de faïence dont une ligne vole en éclats
 function tiles() {
-  const c = document.querySelector('#carreaux canvas'), r = c.getBoundingClientRect(), d = Math.min(3, devicePixelRatio || 1), g = c.getContext('2d'); c.width = r.width * d; c.height = r.height * d; g.scale(d, d);
+  const c = document.querySelector('#carreaux canvas'), r = c.getBoundingClientRect(); if (!r.width) return; const d = Math.min(3, devicePixelRatio || 1), g = c.getContext('2d'); c.width = r.width * d; c.height = r.height * d; g.scale(d, d);
   const s = r.width / Math.max(6, Math.round(r.width / 90)), art = bake(s * d), row = Math.floor(r.height / s * .3); g.fillStyle = '#dccbad'; g.fillRect(0, 0, r.width, r.height);
   for (let y = 0; y * s < r.height; y++) for (let x = 0; x * s < r.width - 1; x++) y === row ? mortar(g, x * s, y * s, s) : g.drawImage(art.tile[wallColor(x, y)], x * s, y * s, s, s);
   for (let x = 0; x * s < r.width - 1; x++) for (const [k, p] of art.shards[wallColor(x, row)][x % 2].entries()) { const a = x * 7.3 + k * 2.9; g.save(); g.translate((x + p.x) * s + Math.sin(a) * s * .3, (row + p.y + .12) * s + Math.cos(a * 1.7) * s * .4); g.rotate(Math.sin(a * 2.3) * 1.1); g.drawImage(p.img, -p.w * s / 2, -p.h * s / 2, p.w * s, p.h * s); g.restore(); }
@@ -94,5 +94,31 @@ document.querySelector('main').addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault(); Rideau.ouvre(a, sauteur(a.id));
 });
+
+/* ---------- les catégories ---------- */
+// La barre du bas choisit les affiches montrées ; les autres attendent dans #reserve. « Reprendre » garde les derniers jeux ouverts et ceux déjà commencés.
+const main = document.querySelector('main'), bar = $('rayons'), RECENTS = 'salle-de-jeux.recents', ICI = 'salle-de-jeux.ici';
+if (bar) {
+  const posters = [...main.children], tab = k => bar.querySelector(`[data-va="${k}"]`);
+  const read = (store, key) => { try { return JSON.parse(store.getItem(key)); } catch { } }, write = (store, key, v) => { try { store.setItem(key, JSON.stringify(v)); } catch { } };
+  const recents = () => { const l = read(localStorage, RECENTS); return Array.isArray(l) ? l : []; };
+  const started = () => { const last = recents().map(id => posters.find(a => a.id === id)).filter(Boolean); return [...new Set([...last, ...posters.filter(a => a.querySelector('[data-go]').textContent !== 'Jouer')])].slice(0, 6); };
+  let here;
+  const show = k => {
+    const mine = started(); tab('reprendre').hidden = !mine.length;
+    if (!tab(k) || tab(k).hidden) k = 'tous';
+    const list = k === 'reprendre' ? mine : k === 'tous' ? posters : posters.filter(a => a.dataset.rayon?.split(' ').includes(k));
+    $('reserve').append(...posters.filter(a => !list.includes(a))); main.append(...list); main.dataset.montre = here = k;
+    for (const b of bar.children) b.toggleAttribute('aria-current', b.dataset.va === k);
+    const b = tab(k); bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    tiles();
+  };
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show(b.dataset.va); write(sessionStorage, ICI, { va: here }); scrollTo(0, 0); });
+  main.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; write(localStorage, RECENTS, [a.id, ...recents().filter(id => id !== a.id)].slice(0, 6)); write(sessionStorage, ICI, { va: here, jeu: a.id }); });
+  // De retour d'un jeu : la même catégorie, à la hauteur de ce jeu. À l'ouverture de l'app : « Reprendre ».
+  const back = read(sessionStorage, ICI); show(back?.va || 'reprendre');
+  if (back?.jeu && here !== 'reprendre' && main.contains($(back.jeu))) $(back.jeu).scrollIntoView({ block: 'center' });
+  addEventListener('pageshow', e => { if (e.persisted && here === 'reprendre') { show(here); scrollTo(0, 0); } });
+}
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
