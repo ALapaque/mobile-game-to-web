@@ -26,6 +26,10 @@ const FILES = [
   ...under('carpe-duo/', ['', 'css/style.css', 'fonts/kaisei-decol-700.woff2', 'fonts/zen-maru-700.woff2',
     'js/main.js', 'js/regles.js', 'js/figures.js', 'js/dessins.js', 'js/carpes.js', 'js/etang.js', 'js/table.js', 'js/save.js', 'js/audio.js',
     'sounds/prend.mp3', 'sounds/clac.mp3', 'sounds/coince.mp3', 'sounds/melange.mp3', 'sounds/pose.mp3', 'sounds/retour.mp3', 'sounds/plouf.mp3', 'sounds/miam.mp3', 'sounds/harpe.mp3', 'sounds/gagne.mp3', 'sounds/arrive.mp3', 'sounds/musique.mp3']),
+  'images/cours-filou.jpg',
+  ...under('cours-filou/', ['', 'css/style.css', 'fonts/shrikhand.woff2', 'fonts/sansita-700.woff2', 'fonts/sansita-800.woff2',
+    'js/main.js', 'js/sim.js', 'js/data.js', 'js/forme.js', 'js/filou.js', 'js/decor.js', 'js/monde.js', 'js/vue.js', 'js/save.js', 'js/audio.js', 'js/sounds.js',
+    'sounds/effets.mp3', 'sounds/pompe.mp3', 'sounds/theme.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 
