@@ -1,15 +1,19 @@
 import { cat } from '../chats-perches/js/chat.js';
 import { bake, mortar, wallColor } from '../casse-carreaux/js/carreaux.js';
 import { mouton } from '../drole-de-mouton/js/dessins.js';
+import { dessin, village, quille, chien } from '../nom-dune-quille/js/dessins.js';
 import { CHAPTERS, scene, fairy } from '../compte-de-fees/js/decor.js';
 import './installer.js';
 import { DECOR } from './decor.js';
 const $ = id => document.getElementById(id);
 const level = key => { try { const d = JSON.parse(localStorage.getItem(key)); return Math.max(1, Math.floor(d?.last === 'free' ? 1 : d?.level) || 1); } catch { return 1; } };
-function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1'], ['bazar', 'sacre-bazar.v1'], ['panier', 'panier-perce.v1'], ['broc', 'bric-et-broc.v1'], ['famille', 'reunion-de-famille.v1']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre au ${word} ${l}` : 'Jouer'; } }
+function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1'], ['bazar', 'sacre-bazar.v1'], ['panier', 'panier-perce.v1'], ['broc', 'bric-et-broc.v1'], ['famille', 'reunion-de-famille.v1'], ['foot', 'pied-de-poule.v1', 'match']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre au ${word} ${l}` : 'Jouer'; } }
 function troupeau() { let p; try { p = JSON.parse(localStorage.getItem('drole-de-mouton.v1'))?.partie; } catch { } $('mouton').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
+function fete() { let p; try { p = JSON.parse(localStorage.getItem('nom-dune-quille.v1'))?.partie; } catch { } $('quilles').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
 function course() { let b; try { b = Math.floor(JSON.parse(localStorage.getItem('cours-filou.v1'))?.best); } catch { } $('filou').querySelector('[data-go]').textContent = b > 0 ? `Battre ${b.toLocaleString('fr-FR')} points` : 'Jouer'; }
-progress(); troupeau(); course(); addEventListener('pageshow', () => { progress(); troupeau(); course(); });
+function nuage() { let n; try { n = JSON.parse(localStorage.getItem('petit-nuage.v1'))?.nom; } catch { } $('nuage').querySelector('[data-go]').textContent = typeof n === 'string' && n ? `Retrouver ${n.slice(0, 12)}` : 'Jouer'; }
+nuage(); addEventListener('pageshow', nuage);
+progress(); troupeau(); fete(); course(); addEventListener('pageshow', () => { progress(); troupeau(); fete(); course(); });
 function bahut() { let n = 0; try { n = JSON.parse(localStorage.getItem('tohu-bahut.v1'))?.secrets?.length || 0; } catch { } $('bahut').querySelector('[data-go]').textContent = n > 0 && n < 9 ? `Reprendre, ${n} secret${n > 1 ? 's' : ''} sur 9` : 'Jouer'; }
 bahut(); addEventListener('pageshow', bahut);
 
@@ -29,6 +33,9 @@ tiles(); let sized; addEventListener('resize', () => { clearTimeout(sized); size
 
 // Le pré de Drôle de Mouton, où l'un des moutons a une drôle de queue
 $('pre').innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 70C70 0 150 10 220 60S350 90 400 30V300H0Z" fill="#8fc93f"/><path d="M0 120C110 70 260 80 400 115V300H0Z" fill="#23713f"/></svg>` + [1, 0, 3, 9].map((k, i) => mouton(k, i === 3 ? 'loup' : '')).join('');
+
+// La fête de Nom d'une Quille : ses baraques sont dessinées par le jeu, sans image à part
+$('jeu-quilles').innerHTML = village + `<span class="lever">${[['roue', 80, 74, 0], ['chapiteau', 54, 44, 0], ['frites', 97, 44, 0], ['kiosque', 28, 44, 0], ['platane', 7, 56, 0], ['lampions', 36, 20, 56, 'ciel']].map(([k, x, h, y, how = ''], i) => `<span class="${how}" style="left:${x}%;bottom:${y}%;height:${h}%;--i:${i}"><i>${dessin(k)}</i></span>`).join('')}</span><span class="rang">${chien()}${[0, 4, 1, 3, 2].map(k => quille(k)).join('')}</span>`;
 
 // Le livre animé de Compte de Fées
 { const l = document.querySelector('#comptes .livre'); l.innerHTML = scene(CHAPTERS[0]) + `<span class="fee">${fairy()}</span>`; l.querySelectorAll('.pop').forEach((p, i) => { p.style.transitionDelay = i * .07 + 's'; }); }
@@ -51,6 +58,8 @@ const LEVER = {
   bazar: [[1, 12, 26, 42], [0, 79, 42, 42], [2, 34, 25, 42], [3, 50, 30, 70, 'ciel']],
   broc: [[0, 16, 29, 52], [1, 49, 27, 52], [2, 86, 31, 52], [3, 67, 16, 52], [5, 33, 15, 75, 'ciel'], [4, 64, 17, 77, 'ciel']],
   famille: [[1, 29, 37, 48], [0, 51, 43, 48], [2, 73, 40, 48], [3, 9, 41, 48], [4, 94, 35, 48], [5, 64, 12, 87, 'ciel']],
+  nuage: [[0, 87, 28, 41], [2, 11, 32, 42], [1, 71, 38, 43], [3, 26, 28, 62, 'ciel']],
+  foot: [[0, 9, 30, 42], [1, 90, 31, 42], [2, 28, 25, 42], [3, 47, 11, 42]],
 };
 for (const [id, set] of Object.entries(LEVER)) {
   const [w, h, at] = DECOR[id], box = document.createElement('span'); box.className = 'lever'; box.ariaHidden = true;

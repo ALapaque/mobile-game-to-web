@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nom d’une Quille !</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un quiz en équipes sur un seul téléphone : neuf réponses à trouver en une minute, neuf quilles à faire tomber.">
+<meta name="theme-color" content="#93a5ff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/londrina-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/signika.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="decor" aria-hidden="true"></div>
+<header>
+  <a class="rond" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+  <output id="chrono" hidden></output>
+  <button id="ouvrir" class="rond" aria-label="Règles et réglages"><svg viewBox="0 0 24 24"><path d="M8.500 9.200C8.500 4.500 15.800 4.600 15.700 9.100 15.600 12 12 12 12 15"/><path d="M12 19.300v.1"/></svg></button>
+</header>
+<main id="ecran"></main>
+<div id="pause" hidden><b>En pause</b><button class="gros" id="reprendre">Reprendre</button></div>
+<div id="debout">Tourne le téléphone pour jouer</div>
+<dialog id="reglages">
+  <h2>Comment jouer</h2>
+  <ol>
+    <li><b>Une équipe lit.</b> Elle tient le téléphone et lit la question à voix haute, sans montrer l’écran.</li>
+    <li><b>L’autre répond.</b> Elle a une minute pour trouver neuf réponses. À chaque bonne réponse, le lecteur touche la quille, et elle tombe.</li>
+    <li><b>Gare au chien.</b> Une dixième réponse est un piège. Si l’équipe la dit, Cornichon déboule dans les quilles.</li>
+  </ol>
+  <p>Une quille vaut <b>1 point</b>. Les neuf quilles valent <b>3 points de plus</b>. Le chien fait perdre <b>3 points</b>. Seules les réponses écrites comptent.</p>
+  <p>Chaque équipe a trois jokers, utilisables une fois : la <b>quille d’or</b> double les points du tour, <b>autre question</b> change la question avant le départ, et <b>+20 secondes</b> rallonge le chrono.</p>
+  <label>Sons <input type="checkbox" id="son"></label>
+  <button id="arreter" class="lien">Arrêter cette partie</button>
+  <button id="fermer" class="gros">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
