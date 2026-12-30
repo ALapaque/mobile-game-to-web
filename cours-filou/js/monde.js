@@ -81,6 +81,18 @@ export function createWorld(scene) {
   const B = {}, lot = (k, f, max, o) => { B[k] = new Batch(scene, f(), max, mat, o); }, cast = { cast: true };
   D.houses.forEach((f, i) => lot('h' + i, f, 26)); lot('gate', D.gate, 2); lot('plane', D.plane, 26, cast); lot('cypress', D.cypress, 34, cast); lot('lav', D.lavender, 190); lot('lamp', D.lamp, 20, cast); lot('tub', D.tub, 24, cast); lot('bench', D.bench, 14, cast); lot('wall', D.wallet, 44);
   lot('mas', D.mas, 5); lot('mill', D.mill, 3); lot('sails', D.sails, 3); lot('boat', D.boat, 14); lot('bollard', D.bollard, 24, cast); lot('light', D.lighthouse, 2); lot('nets', D.nets, 12, cast); lot('stall', D.stall, 22, cast); lot('wheel', D.bigwheel, 2); lot('legs', D.legs, 2); lot('bunting', D.bunting, 10, cast); lot('bulbs', D.bulbs, 14); lot('laundry', D.laundry, 8, cast);
+  D.fans.forEach((f, i) => lot('fan' + i, f, 30)); lot('sunflower', D.sunflower, 46); lot('poppy', D.poppy, 46); lot('cafe', D.cafe, 14, cast); lot('balloon', D.balloon, 8); lot('arch', D.arch, 5); lot('dolphin', D.dolphin, 8);
+  /* Livre animé. La rue se dresse devant Filou, comme une page qu'on ouvre ; les étages 1 à 7 du décor s'ajoutent au fil des réussites.
+     Tout se passe sur les trottoirs ou au-dessus de la rue : la chaussée et ses obstacles ne bougent jamais. */
+  const life = { on: Array(8).fill(true), at: Array(8).fill(-9), wave: -9, now: 0, all: true }, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const spring = u => u <= 0 ? 0 : u > 1.6 ? 1 : 1 - Math.exp(-4.6 * u) * Math.cos(8.2 * u);
+  function rise(layer, s, i, far = 62) {                                  // 0 : replié, 1 : debout, un peu plus en rebondissant
+    const ahead = s - life.d, on = layer === 0 || life.on[layer]; if (state.warming || still.matches) return on || state.warming ? 1 : 0;
+    let k = 1; if (!(life.all || (layer === 0 && s < 150))) k = spring((far + hash(i, 61) * 14 - ahead) / Math.max(11, life.v * .75));
+    if (layer) { const t = life.now - life.at[layer]; k *= on ? spring((t - Math.max(0, ahead) / 75) * 1.35) : Math.max(0, 1 - t / .32); }
+    if (k > .5) { const w = (life.now - life.wave) * 80; if (w < 110) { const q = (ahead - w + 4) / 7; k += .17 * Math.exp(-q * q); } } return k;
+  }
+  const fold = (k, side) => k < .02 ? null : side * Math.min(1.5, (1 - k) * 1.5);           // couché vers l'extérieur, puis relevé
   const cur = {}; for (const k of KEYS) cur[k] = C(0); let popT = 1, popI = 0;
 
   return {
@@ -91,8 +103,13 @@ export function createWorld(scene) {
       for (const c of KEYS) cur[c].copy(A[c]).lerp(Z[c], e); for (const c of NUM) cur[c] = A[c] + (Z[c] - A[c]) * e;
       skyU.top.value.copy(cur.top); skyU.hor.value.copy(cur.hor); skyU.hill.value.copy(cur.hill); skyU.glow.value.copy(cur.glow); skyU.sunY.value = cur.sunY; seaM.uniforms.hor.value.copy(cur.hor); U.uNight.value = cur.night; return cur;
     },
+    life,
+    show(n) { life.all = false; for (let i = 1; i < 8; i++) { const on = i <= n; if (life.on[i] !== on) { life.on[i] = on; life.at[i] = life.now; } } },
+    showAll() { life.all = true; life.on.fill(true); life.at.fill(-9); life.wave = -9; },
+    bravo() { if (life.now - life.wave > .5) life.wave = life.now; },
     fireworks(dt, on) { const P = skyU.pop.value; for (const p of P) p.z += dt * .62; popT -= dt; if (on && popT < 0) { popT = .55 + Math.random() * 1.1; P[popI = (popI + 1) % 4].set((Math.random() - .5) * .75, .26 + Math.random() * .3, 0, Math.random()); return true; } },
-    draw(d, glow, dt) {
+    draw(d, glow, dt, v = 12) {
+      life.now += dt; life.d = d; life.v = v;
       for (const k in B) B[k].start(); skyU.turn.value = d * .00035; skyU.sea.value += ((zoneAt(d + 40) === 1 ? 1 : 0) - skyU.sea.value) * Math.min(1, dt * .8 + (state.warming ? 1 : 0)); seaM.uniforms.d.value = d;
       const FAR = d + 150, NEAR = d - 13, t = U.uTime.value;
       // sols : le quartier présent et le suivant
@@ -100,15 +117,25 @@ export function createWorld(scene) {
       { const g = grounds[((z0 % 4) + 4) % 4], end = zn - TILE * Math.max(0, Math.floor((zn - FAR) / TILE)); g.visible = true; g.position.z = -(end - LEN - d); g.children.forEach(c => { c.visible = true; }); if (zn < FAR) { const n = grounds[(((z0 + 1) % 4) + 4) % 4]; n.visible = true; n.position.z = -(zn - d); } }
       if (state.warming) grounds.forEach(g => { g.visible = true; });
       if (zn > NEAR && zn < FAR) B.gate.add(0, 0, d - zn);
-      const each = (sp, off, f, far = FAR) => { for (let i = Math.ceil((NEAR - off) / sp); i * sp + off < far; i++) { const s = i * sp + off, z = zoneAt(s); if (s < 60 || Math.abs(s - Math.round(s / ZONE) * ZONE) > sp * .35 + .8) f(i, d - s, s < 0 ? 0 : z); } };
-      each(7.05, 3, (i, z, q) => { for (const s of SIDES) { if (q === 2 || (q === 1 && s > 0)) continue; const k = Math.floor(hash(i, s) * 3), P = q === 1 ? PORT : WALLS; B['h' + k].add(s * (6.35 + hash(i, s + 3) * .35), .1, z, 1, .94 + hash(i, s + 7) * .2, 1, s < 0 ? 0 : Math.PI, P[Math.floor(hash(i, s + 9) * P.length)]); } });
-      each(14.1, 6.5, (i, z, q) => { const s = i % 2 ? 1 : -1;
-        if (q === 0) { if (hash(i) < .6) B.plane.add(s * 5.1, .1, z, .82, .8, .82, hash(i, 1) * 6); else B.bench.add(s * 5.2, .12, z, 1, 1, 1, s > 0 ? Math.PI : 0); B.tub.add(-s * 4.6, .13, z); if (i % 3 === 0) B.laundry.add(0, 7.3, z + 3, 1, .85, 1); else if (i % 3 === 1) B.bunting.add(0, 6.2, z, 1.12, 1, 1); }
-        if (q === 1) { B.lamp.add(-4.5, .13, z); if (i % 2) B.nets.add(-5.15, .13, z + 5, 1, 1, 1, .1); if (i % 3 === 0) B.bunting.add(.3, 5.6, z, 1.2, 1, 1); B.boat.add(8.3 + hash(i) * 1.6, -1.1 + Math.sin(t * 1.3 + i) * .09, z + hash(i, 4) * 3, .92, .92, .92, hash(i, 5) < .5 ? 0 : Math.PI, HULL[Math.floor(hash(i, 2) * 5)], Math.sin(t * .9 + i) * .03, Math.sin(t * 1.1 + i * 2) * .05); if (hash(i, 6) < .5) B.boat.add(17 + hash(i, 7) * 16, -1.1 + Math.sin(t + i) * .1, z, 1.1, 1.1, 1.1, hash(i, 8) * 6, HULL[Math.floor(hash(i, 9) * 5)], 0, Math.sin(t + i) * .06); }
-        if (q === 2) { for (const e of SIDES) { if (hash(i, e) < .75) B.cypress.add(e * (5.3 + hash(i, e + 4) * .5), 0, z + e * 2, 1, .85 + hash(i, e + 2) * .4, 1); } if (hash(i, 20) < .4) B.cypress.add(s * (13 + hash(i, 21) * 12), 0, z, 1.2, 1.3, 1.2); }
-        if (q === 3) { B.lamp.add(-s * 4.4, .13, z - 5, 1, 1, 1, s < 0 ? Math.PI : 0); B.stall.add(s * 5.15, .13, z, .95, .95, .95, s < 0 ? 0 : Math.PI); if (i % 2) B.tub.add(-s * 4.5, .13, z); B.bulbs.add(0, 5.9, z + 2, 1.1, 1, 1); } });
+      const each = (sp, off, f, far = FAR) => { for (let i = Math.ceil((NEAR - off) / sp); i * sp + off < far; i++) { const s = i * sp + off, z = zoneAt(s); if (s < 60 || Math.abs(s - Math.round(s / ZONE) * ZONE) > sp * .35 + .8) f(i, d - s, s < 0 ? 0 : z, s); } };
+      each(7.05, 3, (i, z, q, m) => { for (const s of SIDES) { if (q === 2 || (q === 1 && s > 0)) continue; const u = rise(0, m, i * 2 + s, 60), a = fold(u, s); if (a === null) continue; const k = Math.floor(hash(i, s) * 3), P = q === 1 ? PORT : WALLS; B['h' + k].add(s * (6.35 + hash(i, s + 3) * .35), .1, z, 1, (.94 + hash(i, s + 7) * .2) * (u > 1 ? 1 + (u - 1) * .6 : 1), 1, s < 0 ? 0 : Math.PI, P[Math.floor(hash(i, s + 9) * P.length)], 0, s < 0 ? -a : a); } });
+      each(14.1, 6.5, (i, z, q, m) => { const s = i % 2 ? 1 : -1, u = rise(0, m, i, 46), o = rise(1, m, i, 52), up = (1 - o) * 7;      // o : ce qui est tendu au-dessus de la rue descend du ciel
+        if (q === 0) { if (u > .02) { if (hash(i) < .6) B.plane.add(s * 5.1, .1, z, .82 * Math.min(1, u + .2), .8 * u, .82 * Math.min(1, u + .2), hash(i, 1) * 6); else B.bench.add(s * 5.2, .12, z, u, u, u, s > 0 ? Math.PI : 0); B.tub.add(-s * 4.6, .13, z, u); } if (o > .02) { if (i % 3 === 0) B.laundry.add(0, 7.3 + up, z + 3, 1, .85, 1); else if (i % 3 === 1) B.bunting.add(0, 6.2 + up, z, 1.12, 1, 1); } }
+        if (q === 1) { if (u > .02) { B.lamp.add(-4.5, .13, z, 1, u, 1); if (i % 2) B.nets.add(-5.15, .13, z + 5, u, u, u, .1); } if (o > .02 && i % 3 === 0) B.bunting.add(.3, 5.8 + up, z, 1.2, 1, 1); B.boat.add(8.3 + hash(i) * 1.6, -1.1 + Math.sin(t * 1.3 + i) * .09, z + hash(i, 4) * 3, .92, .92, .92, hash(i, 5) < .5 ? 0 : Math.PI, HULL[Math.floor(hash(i, 2) * 5)], Math.sin(t * .9 + i) * .03, Math.sin(t * 1.1 + i * 2) * .05); if (hash(i, 6) < .5) B.boat.add(17 + hash(i, 7) * 16, -1.1 + Math.sin(t + i) * .1, z, 1.1, 1.1, 1.1, hash(i, 8) * 6, HULL[Math.floor(hash(i, 9) * 5)], 0, Math.sin(t + i) * .06); }
+        if (q === 2 && u > .02) { for (const e of SIDES) { if (hash(i, e) < .75) B.cypress.add(e * (5.3 + hash(i, e + 4) * .5), 0, z + e * 2, 1, (.85 + hash(i, e + 2) * .4) * u, 1); } if (hash(i, 20) < .4) B.cypress.add(s * (13 + hash(i, 21) * 12), 0, z, 1.2, 1.3 * u, 1.2); }
+        if (q === 3) { if (u > .02) { B.lamp.add(-s * 4.4, .13, z - 5, 1, u, 1, s < 0 ? Math.PI : 0); B.stall.add(s * 5.15, .13, z, .95, .95 * u, .95, s < 0 ? 0 : Math.PI); if (i % 2) B.tub.add(-s * 4.5, .13, z, u); } if (o > .02) B.bulbs.add(0, 5.9 + up, z + 2, 1.1, 1, 1); }
+        // étage 4 : terrasses et dauphins ; étage 7 : arches de fleurs, hautes et ouvertes
+        const c = rise(4, m, i, 34); if (c > .02 && (q === 0 || (q === 1 && i % 2 === 0))) B.cafe.add(q ? -5.4 : s * 5.35, .13, z + 7, c, c, c, i);
+        if (c > .02 && q === 1 && z > -75) { const p = (t * .55 + hash(i, 40)) % 1, h = Math.sin(p * Math.PI * 2); if (p < .5) { B.dolphin.add(7.3 + hash(i, 41) * 2, -1.7 + h * 3.1, z + 6 - p * 9, 1.15 * c, 1.15 * c, 1.15 * c, Math.PI, ROW, Math.cos(p * Math.PI * 2) * .95); } }
+      });
+      // étages 2, 3, 5 : fleurs géantes, puis des spectateurs de plus en plus nombreux, qui sautent sur place
+      each(4.7, 2, (i, z, q, m) => { if (m < 6) return; for (const e of SIDES) { if (q === 1 && e > 0) continue; const n = i * 2 + e;
+        if (i % 2) { const u = rise(2, m, n, 32); if (u > .02) B[q === 2 || hash(n, 50) < .4 ? 'sunflower' : 'poppy'].add(e * 4.38, q === 2 ? 0 : .13, z, u * .95, u * (.9 + hash(n, 51) * .3), u * .95, e * -.35); }
+        else { const lay = hash(n, 52) < .45 ? 3 : 5, u = rise(lay, m, n, 28); if (u > .02) for (let j = 0; j < 2; j++) { const k = Math.floor(hash(n, 53 + j) * 3), hop = Math.abs(Math.sin(t * (6 + hash(n, 55 + j) * 2) + n + j * 1.7)) * .26; B['fan' + k].add(e * (q === 2 ? 4.95 : 4.55) + e * j * .1, (q === 2 ? .35 : .13) + hop * u, z - j * 1.05, 1.05 * u, (1 + (hop < .05 ? -.07 : .03)) * 1.05 * u, 1.05 * u, e * -.75); } } } }, d + 80);
+      each(41, 30, (i, z, q, m) => { const u = rise(6, m, i, 84); if (u > .02) { const s = i % 2 ? 1 : -1; B.balloon.add(s * (11 + hash(i, 70) * 5), -6 + u * (15 + hash(i, 71) * 5) + Math.sin(t * .8 + i) * .5, z, 1.15, 1.15, 1.15, t * .15 + i, HULL[[1, 3, 0, 4][((i % 4) + 4) % 4]], 0, Math.sin(t * .7 + i) * .04); } });
+      each(34, 21, (i, z, q, m) => { const u = rise(7, m, i, 42); if (u > .02) B.arch.add(q === 1 ? -.1 : 0, (1 - u) * 13, z); });
       each(5.6, 0, (i, z, q) => { if (q === 1) B.bollard.add(5, .12, z); if (q === 2) for (const e of SIDES) { const h = hash(Math.floor(i / 3), e + 30); if (h < .45) B.wall.add(e * 4.5, 0, z, 1, 1, .86); } });
-      each(1.9, 0, (i, z, q) => { if (q === 2) for (const e of SIDES) for (let k = 0; k < 2; k++) if (z > -72) B.lav.add(e * (5.6 + k * 2), .0, z + k * .7, 1.5, 1.35 + hash(i, k + e) * .3, 1.5, hash(i, k) * 6); }, d + 75);
+      each(1.9, 0, (i, z, q, m) => { if (q === 2) for (const e of SIDES) for (let k = 0; k < 2; k++) { const u = rise(0, m, i * 4 + k * 2 + e, 36); if (u > .02) B.lav.add(e * (5.6 + k * 2), .0, z + k * .7, 1.5, (1.35 + hash(i, k + e) * .3) * u, 1.5, hash(i, k) * 6); } }, d + 75);
       each(80, 46, (i, z, q) => { if (q === 2) { B.mas.add(-19, 0, z, 1, 1, 1, .9); B.mill.add(20, 0, z - 25); B.sails.add(18.6, 5.2, z - 23, 1, 1, 1, -.55, ROW, 0, t * .5); } if (q === 3 && i % 2) { /* la grande roue tourne derrière les toits */ B.wheel.add(-13.5, 12, z, 1, 1, 1, .35, ROW, 0, t * .25); B.legs.add(-13.5, 11, z, 1, 1, 1, .35); } if (q === 1) B.light.add(34, -1.4, z - 20, .9, .9, .9); });
     },
     end() { for (const k in B) B[k].end(); },

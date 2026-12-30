@@ -17,6 +17,7 @@ O, I = 'opengameart/', 'impact-sounds/'
 mix('prend', (0, 1, load(O + 'pop-4', r=.8)), (0, .5, load(O + 'squish-5', .16, 1.25)))
 mix('choc', (0, 1, load(I + 'impactWood_light_002', .16, .75, 1800)), (0, .5, load(O + 'squish-4', .14, 1.1, 2500)))
 mix('sort', (0, .8, load(O + 'squish-1', r=1.05)), (.13, 1, load(O + 'pop-1', r=.95)), (.17, .35, load(O + 'bubbles-3')))
+mix('surgit', (0, 1, load(O + 'pop-2', r=.8)), *[(.03 + i * .05, .5, bar(m, .5)) for i, m in enumerate((72, 79, 84))])
 mix('note', (0, 1, bar(72)))
 mix('craque', (0, 1, load(O + 'ice-4', .8)), (0, .5, load(I + 'impactGlass_light_001', .4, 1.1)))
 mix('miam', (0, 1, load(O + 'eat-1')), (.42, .6, load(O + 'squish-3', r=.9)))

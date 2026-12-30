@@ -39,10 +39,10 @@ footer{margin-top:auto;display:flex;flex-direction:column;align-items:center}
 /* Niveau réussi : l'étang se découvre */
 #won{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:calc(max(10px,env(safe-area-inset-top)) + 128px);text-align:center;pointer-events:none}
 #won h2{font-size:clamp(38px,11.500vw,58px);line-height:1;animation:rise .7s cubic-bezier(.2,1.300,.4,1) both;text-shadow:0 3px 0 var(--deep)}
-#newcomer{margin-top:22px;width:min(320px,84vw);padding:14px 18px 18px;border-radius:26px;background:var(--ivory);color:#17393f;animation:rise .7s .5s cubic-bezier(.2,1.300,.4,1) both}
+#newcomer{margin-top:22px;width:min(320px,84vw);padding:14px 18px 18px;border-radius:26px;background:var(--ivory);color:#17393f;animation:rise .7s 1.9s cubic-bezier(.2,1.300,.4,1) both}
 #new-koi{display:block;width:100%;height:auto;animation:sway 3.500s ease-in-out infinite}
 #newcomer h3{font-size:29px;line-height:1.1}
-#feed{margin-top:18px;padding:4px 14px;border-radius:15px;background:var(--deep);animation:rise .6s 1s both}
+#feed{margin-top:18px;padding:4px 14px;border-radius:15px;background:var(--deep);animation:rise .6s 2.5s both}
 @keyframes rise{from{transform:translateY(34px) scale(.92);opacity:0}}
 @keyframes sway{0%,100%{transform:rotate(-2.500deg)}50%{transform:rotate(2.500deg) translateX(5px)}}
 

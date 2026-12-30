@@ -3,6 +3,7 @@ export const LANE = 2.25, ROOF = 2.5, RAMP = 4.4, UNIT = 7;          // largeur 
 export const SPEED = { start: 11.5, max: 27, ease: 2600 };           // m/s ; ease : mètres pour approcher du maximum
 export const JUMP = { h: 1.85, spring: 3.9, slow: .66, fast: .52 };  // hauteur (m) et durée (s) au départ, à pleine vitesse
 export const ROLL = .62, CHASE = 6, GRACE = 1.6, FLY = 6.6;
+export const LIFE = { steps: 7, need: 3, lose: 8 };                    // la rue prend vie : paliers, réussites par palier, perte si l'on trébuche
 export const ZONE = 480;                                              // longueur d'un quartier
 
 const lv = (a, b) => l => a + b * l;

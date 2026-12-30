@@ -6,6 +6,7 @@ import { save, persist, wipe } from './save.js';
 import { play, wake, sleep, enable } from './audio.js';
 import { pond } from './etang.js';
 import { table, loaded } from './table.js';
+import { suite, compte, place, saison, SAISONS } from './jardin.js';
 
 const $ = id => document.getElementById(id), HINTS = 3, MIXES = 3, SCALE = [0, 2, 4, 7, 9, 12, 14, 16];
 const water = pond($('pond')), T = table($('tiles'));
@@ -16,13 +17,29 @@ const lock = s => { busy = clock() + s; };
 /* ---------- niveau ---------- */
 function open(again) {
   clearTimeout(stuckTimer); const s = save.game;
-  if (again || !s || s.pos.length % 2 || !s.on.some(Boolean)) { const d = deal(save.level, again && s ? Math.floor(Math.random() * 1e6) : 0); save.game = { level: save.level, pos: d.pos, kind: d.kind, back: d.back, on: d.pos.map(() => true), hints: HINTS, mixes: MIXES }; }
+  if (again || !s || s.pos.length % 2 || !s.on.some(Boolean)) { const d = deal(save.level, again && s ? Math.floor(Math.random() * 1e6) : 0); save.game = { level: save.level, pos: d.pos, kind: d.kind, back: d.back, on: d.pos.map(() => true), decor: [], hints: HINTS, mixes: MIXES }; }
   g = save.game; L = links(g.pos, g.on); past = []; sel = ahead = -1; over = won = false; combo = 0; persist();
   T.set(g, i => save.dim && !isFree(L, g.on, i)); lock(T.drop()); [0, .16, .34, .5].forEach((t, i) => play('pose', .92 + i * .05, .3 + t, .8));
-  $('won').hidden = $('next').hidden = true; $('tools').hidden = $('state').hidden = $('area').hidden = false; water.party(false); water.stock(mine(save.level));
-  $('level').textContent = `Niveau ${save.level}`; $('figure').textContent = FIGURES[levelInfo(save.level).fig][0];
-  say(save.level === 1 ? 'Touche deux tuiles identiques.' : levelInfo(save.level).hidden && save.level === 8 ? 'Certaines tuiles se retournent quand elles se libèrent.' : ''); draw(); layout(); check();
+  $('won').hidden = $('next').hidden = true; $('tools').hidden = $('state').hidden = $('area').hidden = false; water.party(false); water.stock(mine(save.level)); water.season(saison(save.level)); plan = suite(save.level, g.pos.length / 2);
+  $('level').textContent = `Niveau ${save.level}`; $('figure').textContent = `${FIGURES[levelInfo(save.level).fig][0]} ${SAISONS[saison(save.level)].nom}`;
+  say(save.level === 1 ? 'Touche deux tuiles identiques.' : levelInfo(save.level).hidden && save.level === 8 ? 'Certaines tuiles se retournent quand elles se libèrent.' : ''); draw(); layout(); replant(); check();
 }
+
+/* ---------- jardin ---------- */
+// Chaque paire fait surgir un morceau du jardin, posé dans l'eau que les tuiles laissent voir.
+let plan = []; const done = () => (g.pos.length - left()) / 2, spot = d => ({ k: d[0], x: d[1] * innerWidth, y: d[2] * innerHeight });
+function replant() { water.clear(); g.decor.length = Math.min(g.decor.length, compte(done(), g.pos.length / 2)); for (const d of g.decor) water.sprout(spot(d), 0, true); water.life(done() / (g.pos.length / 2), true); }
+const CRIS = { grenouille: 'coa', canard: 'coin' };
+function bloom(x, y) {
+  const all = g.pos.length / 2, n = Math.min(plan.length, compte(done(), all)); water.life(done() / all);
+  for (let j = 0; g.decor.length < n; j++) {
+    const k = plan[g.decor.length], top = $('left').getBoundingClientRect().bottom, low = $('tools').getBoundingClientRect().top; const s = place(k, g.decor.map(spot), { l: 0, r: innerWidth, t: top + 6, b: low - 8 }, water.unit, [x, y], (a, b) => T.hit(a, b) >= 0);
+    g.decor.push([k, +(s.x / innerWidth).toFixed(4), +(s.y / innerHeight).toFixed(4)]); T.seeds(x, y, s.x, s.y); water.sprout(s, .4 + j * .15); const o = g; setTimeout(() => { if (g !== o) return; play('surgit', .9 + Math.random() * .25); if (CRIS[k]) play(CRIS[k], 1, .25); }, 400 + j * 150);
+  }
+  persist0();
+}
+const persist0 = () => { if (save.game) persist(); };
+
 function draw() {
   const n = left() / 2, k = mine(save.level).length; $('left').textContent = `${n} paire${n > 1 ? 's' : ''}`; $('koi-count').textContent = `${k}/${KOIS.length}`; $('open-kois').setAttribute('aria-label', `Mes carpes : ${k} sur ${KOIS.length}`);
   $('undo').disabled = !past.length; $('hint').disabled = !g.hints; $('mix').disabled = !g.mixes; $('hint').lastChild.textContent = g.hints; $('mix').lastChild.textContent = g.mixes;
@@ -47,25 +64,27 @@ function choose(i) {
 function match(a, b) {
   past.push(snap()); const t = clock(); combo = t - lastPair < 4.5 ? combo + 1 : 1; lastPair = t; const n = combo, last = left() === 2;
   T.fly(a, b, (x, y) => {
-    play('clac', .97 + Math.random() * .06); play('harpe', 2 ** (SCALE[Math.min(n - 1, SCALE.length - 1)] / 12)); navigator.vibrate?.(12); if (n > 1) T.pop(`×${n}`, x, y - 40, 28 + Math.min(n, 8) * 2);
+    bloom(x, y); if (n % 3 === 0) water.leap(x, y); play('clac', .97 + Math.random() * .06); play('harpe', 2 ** (SCALE[Math.min(n - 1, SCALE.length - 1)] / 12)); navigator.vibrate?.(12); if (n > 1) T.pop(`×${n}`, x, y - 40, 28 + Math.min(n, 8) * 2);
   }, (x, y) => { water.ripple(x, y, 1.2); water.come(x, y); play('plouf', .92 + Math.random() * .16); if (last) win(x, y); });
   g.on[a] = g.on[b] = false; sel = -1; T.select(-1); say(''); L = links(g.pos, g.on); reveal(); T.redraw(); if (last) { won = true; save.level++; save.game = null; } persist(); draw0(last); if (!last) check();
 }
 const draw0 = last => { if (last) { $('left').textContent = '0 paire'; $('undo').disabled = $('hint').disabled = $('mix').disabled = true; } else draw(); };
 function win(x, y) {
-  const done = save.level - 1, id = KOIS.findIndex(k => k.at === done); water.party(true); water.stock(mine(save.level), id); water.come(innerWidth / 2, innerHeight * .72, 5);
+  const was = save.level - 1, id = KOIS.findIndex(k => k.at === was); water.party(true); water.stock(mine(save.level), id); water.come(innerWidth / 2, innerHeight * .72, 5);
   [[.1, .5, .3], [.35, .25, .6], [.6, .75, .55], [.9, .5, .75]].forEach(([t, a, b]) => setTimeout(() => { water.ripple(innerWidth * a, innerHeight * b, 1.3); T.burst(innerWidth * a, innerHeight * b, 10); }, t * 1000));
-  play('gagne', 1, .15); if (id > 0) play('arrive', 1, 1.1);
-  $('tools').hidden = $('state').hidden = $('area').hidden = true; $('next').hidden = $('won').hidden = false; say(''); $('won-title').textContent = ['Belle pêche !', 'Eau claire !', 'Carpe duo !'][done % 3];
+  [.5, 1, 1.5, 2.3].forEach((t, i) => setTimeout(() => { if (won) water.leap(innerWidth * (.2 + i * .2), innerHeight * .75); }, t * 1000)); if (saison(was) === 3) play('grillon', 1, .8);
+  play('gagne', 1, .15); if (id > 0) play('arrive', 1, 1.9);
+  $('tools').hidden = $('state').hidden = $('area').hidden = true; $('next').hidden = $('won').hidden = false; say(''); $('won-title').textContent = ['Belle pêche !', 'Eau claire !', 'Carpe duo !'][was % 3];
   $('newcomer').hidden = id < 0; $('feed').hidden = false; if (id >= 0) { portrait($('new-koi'), id); $('new-name').textContent = KOIS[id].name; $('new-text').textContent = KOIS[id].text; }
 }
+water.onsplash = () => play('plouf', .8, 0, .8);
 water.onbite = () => play('miam', .8 + Math.random() * .5);
 function portrait(c, id) { const k = c.getContext('2d'); k.setTransform(c.width / CW, 0, 0, c.height / CH, 0, 0); k.clearRect(0, 0, CW, CH); drawKoi(k, KOIS[id], rng(KOIS[id].seed)); }
 
 /* ---------- aides ---------- */
 $('undo').onclick = () => {
   wake(); if (!past.length || clock() < busy || won) return; const s = past.pop(), was = g.on, moved = s.pos !== g.pos || s.kind !== g.kind; Object.assign(g, s, { back: s.back.map((b, i) => b && g.back[i]) });
-  L = links(g.pos, g.on); sel = -1; T.select(-1); T.hint([]); if (moved) T.sort(); T.back(g.on.map((v, i) => i).filter(i => g.on[i] && (moved || !was[i]))); combo = 0; play('retour'); say(''); persist(); draw(); check();
+  L = links(g.pos, g.on); sel = -1; T.select(-1); T.hint([]); if (moved) T.sort(); T.back(g.on.map((v, i) => i).filter(i => g.on[i] && (moved || !was[i]))); combo = 0; play('retour'); while (g.decor.length > compte(done(), g.pos.length / 2)) water.sink(spot(g.decor.pop())); water.life(done() / (g.pos.length / 2)); say(''); persist(); draw(); check();
 };
 // Parmi les paires libres, on montre celle qui laisse le plus de chances de finir.
 $('hint').onclick = () => {

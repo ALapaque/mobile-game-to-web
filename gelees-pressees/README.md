@@ -9,6 +9,7 @@ Nouveautés au fil des niveaux : gelées à flèches (un seul axe, niveau 9), ca
 | `js/regles.js` | Règles et solveur, utilisé aussi par les indices |
 | `js/niveaux.js` | Les 120 niveaux, écrits par `tools/niveaux.mjs` |
 | `js/main.js` | Partie, toucher, animations, réglages |
+| `js/decor.js`, `css/decor.css` | Le pays des gelées : six paysages, un tous les dix niveaux, qui poussent à chaque sortie |
 | `js/dessin.js` | Gelées, caramel, chocolat, plateau et portes, calculés sur l'appareil |
 | `js/save.js`, `js/audio.js` | Progression locale, sons |
 | `tools/niveaux.mjs` | Refait les niveaux (environ deux minutes) et vérifie que chacun a une solution |

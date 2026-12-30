@@ -9,6 +9,7 @@ Mahjong en paires : on retire deux tuiles identiques, à condition que rien ne s
 | `js/dessins.js` | Les 36 dessins des tuiles, en SVG |
 | `js/table.js` | Affichage et animations des tuiles (canevas 2D) |
 | `js/etang.js` | L'étang : galets, carpes, ondes, nénuphars (WebGL, sans bibliothèque) |
+| `js/jardin.js` | Ce qui surgit de l'eau à chaque paire : dessins, quatre saisons, choix de la place |
 | `js/carpes.js` | Les 16 carpes : dessin, nom, niveau d'arrivée |
 | `js/main.js` | Partie, toucher, aides, réglages |
 | `js/save.js`, `js/audio.js` | Progression locale, sons et musique |

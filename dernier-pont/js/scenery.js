@@ -34,6 +34,11 @@ function paintRoad(c, w, h, bump) {                               // 9,6 m × 20
 }
 export function splat(c, x, y, r, col, R = Math.random) { c.fillStyle = col; c.beginPath(); for (let i = 0; i <= 26; i++) { const a = i / 26 * 6.283, k = r * (.55 + R() * .45); c.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k); } c.fill(); for (let i = 0; i < 12; i++) { const a = R() * 6.28, d = r * (1 + R() * .9); c.beginPath(); c.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d, r * (.05 + R() * .13), r * (.04 + R() * .08), a, 0, 7); c.fill(); } }
 
+// Ordre d'apparition de la fête. Sur le trottoir : TROTTOIR ; autour du pont : montgolfières (3) et baleines (6).
+const PLACES = [0, 2, 4, 1, 5, 7], N = 8, BULBS = [0xffc61a, 0xff5a7a, 0x5ab8ff, 0x8ce05a], CROWD = 3;
+const kindAt = (i, s) => (((i + (s > 0 ? 3 : 0)) % 6) + 6) % 6;                                  // chaque trottoir fait défiler les six
+const spring = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + 3.4 * (u - 1) ** 3 + 2.4 * (u - 1) ** 2;      // dépasse, puis revient
+
 export function createScenery(scene, Batch, mat, glow, smoke, renderer) {
   const time = M.uniforms.uTime, steel = new T.Color();
   const small = Math.min(screen.width, screen.height) < 500 ? .75 : 1, tw = 1024 * small, th = 2048 * small;
@@ -54,6 +59,12 @@ export function createScenery(scene, Batch, mat, glow, smoke, renderer) {
     car0: new Batch(M.car(0x3f86d8), 5), car1: new Batch(M.car(0xe9e1d2), 5), car2: new Batch(M.car(0x4b3f42, true), 5), bags: new Batch(M.sandbags(), 10), cone: new Batch(M.cone(), 26), barrier: new Batch(M.barrier(), 10), drum: new Batch(M.drum(), 8), rubble: new Batch(M.rubble(), 24),
     islet: new Batch(M.islet(), 8), boat: new Batch(M.boat(), 5),
   };
+  Object.assign(B, {
+    planter: new Batch(M.planter(), 12), flag0: new Batch(M.flag(0x2463e2), 8), flag1: new Batch(M.flag(0xe8372c), 8), tree: new Batch(M.tree(), 12), stall: new Batch(M.stall(), 12), spot: new Batch(M.spot(), 12),
+    fan0: new Batch(M.crowd(() => M.fan(0xffc61a, 0x3a4a7a, 0xf0b48c, 0x5a3a22)), 14), fan1: new Batch(M.crowd(() => M.fan(0xe8505c, 0x4a4048, 0x8a5a3c, 0x1f1a1e)), 14), fan2: new Batch(M.crowd(() => M.fan(0x46b06a, 0x2f3a52, 0xd89a6c, 0xd8b060)), 14),
+    balloon0: new Batch(M.balloon(0xe8372c, 0xfff3d8), 2), balloon1: new Batch(M.balloon(0x2463e2, 0xffc61a), 2), whale: new Batch(M.whale(), 2),
+  });
+  for (const k of ['planter', 'tree', 'stall', 'fan0', 'fan1', 'fan2']) B[k].shadow();
   for (const k of ['rail', 'lamp', 'car0', 'car1', 'car2', 'bags', 'cone', 'barrier', 'drum']) B[k].shadow();
 
   const seaU = { ns: { value: M.noise }, t: time, d: { value: 0 }, sea: { value: new T.Color() }, fogC: { value: new T.Color() }, glow: { value: new T.Color() } };
@@ -102,11 +113,39 @@ export function createScenery(scene, Batch, mat, glow, smoke, renderer) {
     road.scale.x = ROAD * 2 + .6; for (const [m, s, x] of kerbs) m.position.x = s * (ROAD + x); if (laid === LANES) return; laid = LANES;
     for (const [t, b] of [[roadTex, false], [bump, true]]) { paintRoad(t.image.getContext('2d'), t.image.width, t.image.height, b); t.needsUpdate = true; }
   }
+  /* La fête : chaque bon panneau relève un élément de plus (dépliage depuis le sol) et fait sauter les autres,
+     en une vague qui part de l'escouade vers l'horizon. Tout reste hors de la route. */
+  const on = new Uint8Array(N), since = new Float32Array(N).fill(9); let level = 0, hop = 9, joy = false, still = false;
+  const wave = z => Math.max(0, 6 - z) * .017;
+  const grown = (k, z) => { const t = since[k] - wave(z); return on[k] ? still ? 1 : spring(t / .75) : t < 0 ? 1 : Math.max(0, 1 - (t / .3) ** 2); };
+  const jolt = z => { const t = (hop - wave(z)) / .5; return still || t <= 0 || t >= 1 ? 0 : Math.sin(t * Math.PI); };
+  const starts = (k, z, dt) => { const t = since[k] - wave(z); return on[k] && t >= 0 && t < dt; };
+  function feast(dist, dt, each, EDGE, steelLight) {
+    for (let k = 0; k < N; k++) since[k] += dt; hop += dt; const now = time.value;
+    each(2.5, 1.2, 62, 5, (i, z) => { const n = ((i % N) + N) % N; if (n >= level) return; const h = jolt(z); for (const s of SIDES) glow.add(s * EDGE, 1.5 + h * .3, z, (.95 + Math.sin(now * 5 + i) * .15) * (1 + h), BULBS[n % 4], .95); });
+    each(5.5, 3, 72, 8, (i, z) => { for (const s of SIDES) {
+      const p = kindAt(i, s), k = PLACES[p], e = grown(k, z); if (e < .02) continue;
+      const x = s * (ROAD + 1.15), h = jolt(z), sy = e * (1 + h * .22), sx = Math.min(1, e * 1.4) * (1 - h * .08), rx = e < 1 ? -1.45 * (1 - e) : 0, y = .17;
+      if (starts(k, z, dt)) for (let j = 0; j < 4; j++) glow.emit(x, .6, z, { vx: Math.random() * 3 - 1.5, vy: 2 + Math.random() * 3, vz: Math.random() * 2, life: .6, s0: .7, s1: .1, c: BULBS[(i + j) & 3], a: 1 });
+      if (k === 0) B.planter.add(x, y, z, sx, sy, sx, 0, 1, 1, 1, 0, 0, rx);
+      else if (k === 1) B[i & 1 ? 'flag1' : 'flag0'].add(x + s * .25, y, z, sx, sy, sx, (s < 0 ? Math.PI : 0) + Math.sin(now * 2.4 + i) * .3, 1, 1, 1, 0, 0, rx);
+      else if (k === 4) B.tree.add(x, y, z, sx, sy, sx, i, T0.tree[0], T0.tree[1], T0.tree[2], 0, 0, rx, Math.sin(now * 1.6 + i) * .03);
+      else if (k === 5) B.stall.add(x, y, z, sx, sy, sx, -s * .55, 1, 1, 1, 0, 0, rx);
+      else if (k === 7) { B.spot.add(x, y, z, sx, sy, sx, 0, 1, 1, 1, 0, 0, rx); const a = Math.sin(now * .9 + i) * .22 + s * .28; for (let j = 0; j < 7; j++) glow.add(x + Math.sin(a) * j * 1.15, 1.2 + j * 1.1, z - j * .25, (.7 + j * .3) * e, 0xfff0b8, .7 - j * .07); }
+      else for (let j = 0; j < CROWD; j++) { const q = i * 3 + j, up = Math.abs(Math.sin(now * (joy ? 9 : 5.5) + q * 1.7)) * (joy ? .5 : .16) + h * .6; B['fan' + (q % 3 + 3) % 3].add(x + s * (j - 1) * .3, y + up * e, z + (j - 1) * .75, sx, sy, sx, -s * .9 + Math.sin(q) * .3, 1, 1, 1, 0, 0, rx, Math.sin(now * 6 + q) * .08); }
+    } });
+    const b = grown(3, -12); if (b > .01) for (const s of SIDES) { const z = -40 + s * 5; B[s < 0 ? 'balloon0' : 'balloon1'].add(s * (13 + Math.sin(now * .3 + s) * 1.2), -14 + b * 14.5 + Math.sin(now * .9 + s) * .5 + jolt(z) * 1.2, z, 1, 1, 1, now * .15, steelLight, steelLight, steelLight, 0, 0, 0, Math.sin(now * .8 + s) * .05); }
+    if (on[6]) for (const s of SIDES) { const c = 4.6, t = now + (s > 0 ? c / 2 : 0), u = (t % c) / 1.9; if (since[6] < t % c || u > 1) continue; const x = s * (EDGE + 4.6), z = -30; B.whale.add(x, -13.5 + Math.sin(u * Math.PI) * 11, z + (u - .5) * -9, 1, 1, 1, 0, 1, 1, 1, 0, 0, (.5 - u) * 2.1, 0);
+      if (u < .12 || u > .88) for (let j = 0; j < 2; j++) smoke.emit(x + Math.random() * 3 - 1.5, -10.5, z + (u < .5 ? 4.5 : -4.5), { vx: Math.random() * 4 - 2, vy: 5 + Math.random() * 4, life: .7, s0: .6, s1: 2.2, c: 0xffffff, a: .7 }); }
+  }
   let T0 = null;
   return {
+    // n : éléments levés (0 à 8) ; bond : les éléments déjà là sautent ; fete : la foule exulte
+    party(n, bond, fete, calm) { n = Math.max(0, Math.min(N, n)); level = n; joy = fete; still = calm; if (bond) hop = 0; for (let k = 0; k < N; k++) if (on[k] !== +(k < n)) { on[k] = +(k < n); since[k] = 0; } },
+    settle(n) { level = n; joy = false; hop = 9; for (let k = 0; k < N; k++) { on[k] = +(k < n); since[k] = 9; } },
     lanes,
     theme(t) { if (T0 === t) return; T0 = t; road.material.color.set(t.road).multiplyScalar(2.2); slab.color.set(t.road).lerp(new T.Color(0xffffff), .45).multiplyScalar(1.15); steel.set(t.steel); seaU.sea.value.set(t.sea); seaU.fogC.value.set(t.fog); seaU.glow.value.set(t.glow); paintSky(t); },
-    draw(dist, detail) {
+    draw(dist, detail, dt) {
       roadTex.offset.y = bump.offset.y = dist / 20 % 1; slabTex.offset.y = dist / 2 % 1; seaU.d.value = dist;
       for (const k in B) B[k].start(); const EDGE = edge(), wide = EDGE / 6.35;
       const { r, g, b } = steel, each = (sp, off, far, near, f) => { for (let i = Math.ceil((dist - near - off) / sp); i * sp + off < dist + far; i++) f(i, dist - i * sp - off); };
@@ -115,9 +154,11 @@ export function createScenery(scene, Batch, mat, glow, smoke, renderer) {
       const high = w => { const u = ((w - 22) % 48 + 48) % 48 / 48; return 2.3 + (2 * u - 1) ** 2 * 22; };
       each(3, 0, 78, 9, (i, z) => { const h = high(i * 3), k = high(i * 3 - 3), len = Math.hypot(3, h - k); for (const s of SIDES) { const x = s * (EDGE + .45); B.cable.add(x, h / 2, z, 1, h, 1, 0, r, g, b); B.cable.add(x, (h + k) / 2, z + 1.5, 4.4, len + .12, 4.4, 0, r, g, b, 0, 0, Math.atan2(3, k - h)); B.cable.add(x, h, z, 6.5, .3, 6.5, 0, r * .7, g * .7, b * .7); } });
       each(16, 7, 78, 8, (i, z) => { const s = i % 2 ? 1 : -1, x = s * (EDGE - .35), ok = hash(i, 9) > .25 && (hash(i, 8) > .3 || Math.sin(time.value * 23 + i) > -.3); B.lamp.add(x, .17, z, 1, 1, 1, s > 0 ? Math.PI : 0); if (ok) { glow.add(x - s * 1.2, 5.42, z, 1.9, 0xffdf9a, .9); if (T0.night) glow.add(x - s * 1.2, 3.5, z, 6, 0xffd58a, .22); } });
+      feast(dist, dt, each, EDGE, T0.night ? .8 : 1);
       if (!detail) return;
       // accessoires de trottoir, toujours les mêmes à un endroit donné du pont
       each(5.5, 3, 72, 8, (i, z) => { for (const s of SIDES) {
+        const taken = grown(PLACES[kindAt(i, s)], z); if (taken > .5) continue;          // l'épave s'efface quand la fête prend sa place
         const k = hash(i, s), x = s * (ROAD + 1.15), a = hash(i, s + 5) * .7 - .35, y = .17;
         if (k < .16) B['car' + Math.floor(hash(i, 3) * 3)].add(x + s * .02, y - .1, z, .8, .8, .8, a * .5 + (s > 0 ? 0 : Math.PI), 1, 1, 1);
         else if (k < .28) B.bags.add(x - s * .2, y, z, 1, 1, 1, a); else if (k < .40) B.barrier.add(x - s * .35, y, z, 1, 1, 1, a);
