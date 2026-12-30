@@ -108,6 +108,14 @@ b{display:inline-block;margin-top:5px;padding:12px 20px 11px;border-radius:14px;
 #epingles h2{font-family:Swashed,Georgia,serif;font-weight:700;font-size:clamp(36px,11.500vw,58px)}
 #epingles p{font-size:18px}
 #epingles b{background:#ffd23f;color:#1d2350}
+@font-face{font-family:Fredoka;font-weight:300 700;src:url(../bouillon-de-mots/fonts/fredoka.woff2) format("woff2");font-display:swap}
+#bouillon{background:#f59db4;color:#17263a;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Fredoka,"Arial Rounded MT Bold",sans-serif;font-weight:500}
+#bouillon:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
+#bouillon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-1}
+#bouillon::after{content:"";position:absolute;inset:46% 0 0;z-index:-1;background:linear-gradient(#f59db400,#f59db4f5 50%)}
+#bouillon h2{font-weight:700;font-size:clamp(33px,10vw,54px)}
+#bouillon p{font-size:18px}
+#bouillon b{background:#17263a;color:#fff;font-weight:600}
 #ios-tip{padding:14px 20px max(18px,env(safe-area-inset-bottom));background:var(--ink);text-align:center;font-size:18px}
-@media (min-width:760px){main{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(380px,1fr)}main a+a{margin:0;clip-path:none}main a:last-child:nth-child(odd){grid-column:1/-1}#pont,#carreaux,#gelees,#mouton,#sirops,#carpes,#filou,#anneaux,#epingles{padding-bottom:30px!important}#chats{padding-bottom:30px}h2{font-size:46px!important}}
+@media (min-width:760px){main{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(380px,1fr)}main a+a{margin:0;clip-path:none}main a:last-child:nth-child(odd){grid-column:1/-1}#pont,#carreaux,#gelees,#mouton,#sirops,#carpes,#filou,#anneaux,#epingles,#bouillon{padding-bottom:30px!important}#chats{padding-bottom:30px}h2{font-size:46px!important}}
 @media (prefers-reduced-motion:reduce){.eyes,.queue{animation:none}main a>div{transition:none}}

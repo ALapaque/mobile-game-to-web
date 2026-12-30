@@ -38,6 +38,10 @@ const FILES = [
   ...under('quatre-epingles/', ['', 'css/style.css', 'fonts/sansita-swashed-700.woff2', 'fonts/sansita-700.woff2',
     'js/main.js', 'js/regles.js', 'js/patrons.js', 'js/niveaux.js', 'js/dessin.js', 'js/save.js', 'js/audio.js',
     'sounds/pince.mp3', 'sounds/tire.mp3', 'sounds/bute.mp3', 'sounds/plante.mp3', 'sounds/bouton.mp3', 'sounds/tissu.mp3', 'sounds/cintre.mp3', 'sounds/casse.mp3', 'sounds/gagne.mp3', 'sounds/perdu.mp3']),
+  'images/bouillon-de-mots.jpg',
+  ...under('bouillon-de-mots/', ['', 'css/style.css', 'fonts/fredoka.woff2',
+    'js/audio.js', 'js/bol.js', 'js/cuisine.js', 'js/main.js', 'js/mots.js', 'js/niveaux.js', 'js/regles.js', 'js/save.js', 'js/vue.js',
+    'sounds/bonus.mp3', 'sounds/deja.mp3', 'sounds/gagne.mp3', 'sounds/goutte.mp3', 'sounds/indice.mp3', 'sounds/melange.mp3', 'sounds/mot.mp3', 'sounds/musique.mp3', 'sounds/note.mp3', 'sounds/pose.mp3', 'sounds/rate.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 
