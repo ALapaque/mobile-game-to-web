@@ -6,7 +6,7 @@ import './installer.js';
 import { DECOR } from './decor.js';
 const $ = id => document.getElementById(id);
 const level = key => { try { const d = JSON.parse(localStorage.getItem(key)); return Math.max(1, Math.floor(d?.last === 'free' ? 1 : d?.level) || 1); } catch { return 1; } };
-function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre au ${word} ${l}` : 'Jouer'; } }
+function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1'], ['panier', 'panier-perce.v1']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre au ${word} ${l}` : 'Jouer'; } }
 function troupeau() { let p; try { p = JSON.parse(localStorage.getItem('drole-de-mouton.v1'))?.partie; } catch { } $('mouton').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
 function course() { let b; try { b = Math.floor(JSON.parse(localStorage.getItem('cours-filou.v1'))?.best); } catch { } $('filou').querySelector('[data-go]').textContent = b > 0 ? `Battre ${b.toLocaleString('fr-FR')} points` : 'Jouer'; }
 progress(); troupeau(); course(); addEventListener('pageshow', () => { progress(); troupeau(); course(); });
@@ -44,6 +44,7 @@ const LEVER = {
   anneaux: [[1, 8, 23, 47, 'fleur'], [0, 91, 22, 46, 'fleur'], [4, 88, 15, 74, 'fleur'], [2, 30, 17, 76, 'fleur'], [3, 60, 18, 44, 'fleur']],
   epingles: [[0, 12, 44, 45], [2, 86, 25, 46], [1, 30, 19, 47], [3, 33, 15, 72, 'ciel'], [4, 66, 16, 47]],
   bouillon: [[2, 87, 25, 41], [0, 10, 24, 41], [1, 97, 27, 52], [3, 3, 23, 55]],
+  panier: [[1, 9, 38, 42], [0, 83, 27, 42], [2, 62, 15, 42], [3, 93, 30, 68, 'ciel']],
 };
 for (const [id, set] of Object.entries(LEVER)) {
   const [w, h, at] = DECOR[id], box = document.createElement('span'); box.className = 'lever'; box.ariaHidden = true;
