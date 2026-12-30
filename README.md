@@ -1,6 +1,6 @@
 # Dernier Pont
 
-Jeu mobile en 3D, jouable dans le navigateur et installable en PWA. On fait glisser une escouade sur un pont à deux voies, on choisit les panneaux de bonus, on abat les zombies puis le boss du niveau. L'argent gagné paie les améliorations : soldats et arme de départ, dégâts, gilets, frappes aériennes et butin.
+Jeu mobile en 3D, jouable dans le navigateur et installable en PWA. On fait glisser une escouade sur un pont à deux voies, on choisit les panneaux de bonus, on abat les zombies puis le boss du niveau. Il y a 20 boss, un par niveau, chacun avec ses attaques ; ils reviennent ensuite, plus résistants. L'argent gagné paie les améliorations : soldats et arme de départ, dégâts, gilets, frappes aériennes et butin.
 
 ## Déployer sur Vercel
 
