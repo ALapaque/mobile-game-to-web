@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>De Bric et de Broc</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Tiens un stand de brocante : fusionne deux objets pareils pour en créer un plus beau, sers les clients et redonne vie au village.">
+<meta name="theme-color" content="#9adcf0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="nappe"></div>
+  <div id="scene"><div id="decor" aria-hidden="true"></div><div id="sol" aria-hidden="true"></div></div>
+  <header>
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+    <div id="titre"><h1 id="level">Niveau 1</h1><p id="lieu"></p></div>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <div id="clients" role="group" aria-label="Clients"></div>
+  <div id="table" role="group" aria-label="Table du stand" tabindex="0"><div id="cases" aria-hidden="true"></div><div id="objets"></div></div>
+  <div id="bar">
+    <button id="broc" aria-label="Broc le blaireau : vendre l’objet choisi"></button>
+    <div id="info"><button id="fiche"><b></b><span></span></button><button id="agir" hidden></button></div>
+    <button id="shop" aria-label="L’atelier de Broc"><svg viewBox="0 0 24 24"><path d="M14.500 5.500a4.800 4.800 0 0 0-5.700 6.300L3.500 17l3.500 3.500 5.300-5.300a4.800 4.800 0 0 0 6.200-5.800l-3 3-3-.7-.7-3Z"/></svg><span id="coins">0</span></button>
+  </div>
+  <div id="fin" hidden><h2></h2><p></p><button id="next" class="grand"></button></div>
+  <p id="say" role="status"></p>
+  <div id="bric" aria-hidden="true"></div>
+  <canvas id="eclats" aria-hidden="true"></canvas>
+  <div id="rideau" hidden><i></i><b></b><span></span></div>
+</div>
+<dialog id="settings">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <p>Touche une réserve, comme la malle, pour en sortir un objet. Glisse un objet sur son jumeau : les deux n’en font plus qu’un, plus beau. Quand tu as ce qu’un client demande, touche le client.</p>
+  <p>Fusionner juste à côté d’un carton l’ouvre. Un objet sous une toile d’araignée se libère quand tu lui apportes le même. Si la place manque, glisse un objet sur Broc : il te le rachète.</p>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button class="grand" data-close>Fermer</button>
+</dialog>
+<dialog id="atelier"><h2>L’atelier de Broc</h2><p id="caisse"></p><div id="offres"></div><button class="grand" data-close>Fermer</button></dialog>
+<dialog id="album"><h2>Le catalogue</h2><div id="familles"></div><button class="grand" data-close>Fermer</button></dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
