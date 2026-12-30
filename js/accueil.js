@@ -8,7 +8,7 @@ import './installer.js';
 import { DECOR } from './decor.js';
 const $ = id => document.getElementById(id);
 const level = key => { try { const d = JSON.parse(localStorage.getItem(key)); return Math.max(1, Math.floor(d?.last === 'free' ? 1 : d?.level) || 1); } catch { return 1; } };
-function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1'], ['croque', 'croque-notes.v1', 'morceau'], ['bazar', 'sacre-bazar.v1'], ['panier', 'panier-perce.v1'], ['broc', 'bric-et-broc.v1'], ['famille', 'reunion-de-famille.v1'], ['foot', 'pied-de-poule.v1', 'match']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre au ${word} ${l}` : 'Jouer'; } }
+function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['mesure', 'saute-mesure.v1', 'morceau'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1'], ['croque', 'croque-notes.v1', 'morceau'], ['bazar', 'sacre-bazar.v1'], ['panier', 'panier-perce.v1'], ['broc', 'bric-et-broc.v1'], ['famille', 'reunion-de-famille.v1'], ['foot', 'pied-de-poule.v1', 'match']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre au ${word} ${l}` : 'Jouer'; } }
 function troupeau() { let p; try { p = JSON.parse(localStorage.getItem('drole-de-mouton.v1'))?.partie; } catch { } $('mouton').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
 function fete() { let p; try { p = JSON.parse(localStorage.getItem('nom-dune-quille.v1'))?.partie; } catch { } $('quilles').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
 function course() { let b; try { b = Math.floor(JSON.parse(localStorage.getItem('cours-filou.v1'))?.best); } catch { } $('filou').querySelector('[data-go]').textContent = b > 0 ? `Battre ${b.toLocaleString('fr-FR')} points` : 'Jouer'; }
@@ -49,6 +49,7 @@ $('jeu-quilles').innerHTML = village + `<span class="lever">${[['roue', 80, 74, 
 /* ---------- le décor se lève au défilement ---------- */
 // Sur chaque affiche : [dessin dans images/decor, x %, hauteur %, distance du bas %, façon d'arriver]. « ciel » descend d'en haut, « fleur » s'ouvre à plat.
 const LEVER = {
+  mesure: [[1, 90, 38, 45], [0, 9, 34, 45], [2, 30, 30, 45], [4, 87, 26, 74, 'ciel'], [3, 52, 21, 66, 'ciel']],
   pont: [[0, 10, 34, 40], [1, 88, 40, 38], [3, 27, 25, 44], [2, 71, 24, 44]],
   carreaux: [[2, 82, 38, 43], [0, 14, 34, 43], [4, 62, 20, 72, 'ciel'], [3, 44, 20, 43], [1, 97, 32, 42], [5, 30, 11, 78, 'ciel']],
   gelees: [[0, 7, 38, 42], [1, 88, 32, 41], [4, 66, 26, 66, 'ciel'], [2, 70, 34, 43], [3, 98, 40, 43]],

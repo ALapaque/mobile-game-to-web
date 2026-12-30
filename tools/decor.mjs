@@ -35,7 +35,9 @@ const out = await p.evaluate(async root => {
   const plante = (d, k) => { const s = 420, c = cv(s, s), g = c.getContext('2d'); g.translate(s / 2, s / 2); sable.plant(g, { d, k, t: 9, a: 0, w: 0, jump: 0 }, s * .94); return trim(c, 240); };
   const convive = n => { const c = bouillon.croquis(n, 380), g = c.getContext('2d'); g.setTransform(3.8, 0, 0, 3.8, 0, 0); g.translate(85, 125); bouillon.visage(g, n, 0, .2, false, true); return trim(c, 260); };
   const G = gelees.ART, piece = async a => { const im = new Image(); im.src = epi.piece(a).url; await im.decode(); const c = cv(im.width, im.height); c.getContext('2d').drawImage(im, 0, 0); return trim(c); };
+  const fanfare = await import(root + 'saute-mesure/js/dessins.js'), jazz = k => { const [w, h, f] = fanfare.DECOR[k]; return svg(`<svg viewBox="0 0 ${w} ${h}">${f(fanfare.TONS.defile)}</svg>`); };
   const sets = {
+    mesure: await Promise.all([jazz('trompette'), jazz('metronome'), jazz('kiosque'), svg(fanfare.coureur('tambour', 'saut')), jazz('ballon')]),
     pont: [solid([[M.walkers[0]()]], .35), solid([[M.brute()]], -.35), solid([[M.walkers[2]()]], -.3), solid([[M.runner()]], .3)],
     carreaux: await Promise.all(['maison', 'oranger', 'eglise', 'tram', 'soleil', 'hirondelles'].map(k => svg(flat(carreaux.ART[k])))),
     gelees: await Promise.all([svg(G.sucette()), svg(G.cupcake()), svg(G.sucette('#8b38cf', '#ffd0f5')), svg(G.canne()), svg(G.ballon())]),
