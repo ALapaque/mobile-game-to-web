@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Compte de Fées</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Des mots croisés de calculs dans un livre animé : place les nombres et chaque calcul juste fait surgir le décor.">
+<meta name="theme-color" content="#ffc98f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="stylesheet" href="css/livre.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="ciel" class="livre" aria-hidden="true"></div>
+  <svg id="sol" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q60-6 130 6T270 8T400 3V26H0Z"/><path d="M0 14Q60 0 130 12T270 14T400 9V26H0Z"/></svg>
+  <header>
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+    <div id="titre"><h1 id="level">Niveau 1</h1><p id="chapitre"></p></div>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <div id="grille" role="group" aria-label="Grille de calculs"></div>
+  <div id="plateau"><svg viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12V6Q50-4 100 5T200 5T300 6T400 4V12Z"/></svg></div>
+  <div id="pieces" role="group" aria-label="Nombres à placer"></div>
+  <div id="tools">
+    <button id="undo"><svg viewBox="0 0 24 24"><path d="M8 5L3.500 9.500 8 14M4 9.500h10a5.500 5.500 0 0 1 0 11h-4"/></svg>Annuler</button>
+    <button id="hint"><svg viewBox="0 0 24 24"><path d="M5 20L14.500 10.500M17 2.500l1.300 3.200 3.200 1.300-3.200 1.300L17 11.500l-1.300-3.200L12.500 7l3.200-1.300Z"/></svg><span>Indice</span></button>
+  </div>
+  <div id="fin" hidden><p></p><button id="next" class="grand">Tourner la page</button></div>
+  <p id="say" role="status"></p>
+  <div id="fee" aria-hidden="true"></div>
+  <canvas id="poussiere" aria-hidden="true"></canvas>
+  <div id="tourne" hidden><i></i><b></b><span></span></div>
+</div>
+<dialog id="settings">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <p>Place tous les nombres pour que chaque calcul soit juste, en ligne et en colonne. Touche une case puis un nombre, ou fais glisser le nombre. Touche un nombre posé pour le reprendre.</p>
+  <p>Les calculs se lisent de gauche à droite et de haut en bas. Une bande dorée est juste, une bande rose est fausse. Chaque grille n’a qu’une solution.</p>
+  <button id="restart" class="plain">Recommencer ce niveau</button>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button id="close" class="grand">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
