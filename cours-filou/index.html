@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cours, Filou !</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Aide Filou le renard à semer l’oie : saute, roule et ramasse les pièces dans les rues du Midi.">
+<meta name="theme-color" content="#4a9fdd">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="menu">
+<canvas id="game" aria-label="La course de Filou"></canvas>
+
+<section id="menu" class="screen">
+  <header class="bar">
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4.5l8 7M6.5 10v9.5h11V10"/></svg></a>
+    <p class="money"><i class="coin"></i><span data-coins>0</span></p>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  </header>
+  <div class="title"><h1>Cours,<br>Filou !</h1><p id="best"></p></div>
+  <div class="dock">
+    <nav>
+      <button id="open-goals"><b>Défis</b><span id="goal-count">0/3</span></button>
+      <button id="open-shop"><b>Bonus</b><span>Améliorer</span></button>
+      <button id="open-skins"><b>Tenues</b><span>Essayer</span></button>
+    </nav>
+    <button id="play" class="go">Courir</button>
+  </div>
+</section>
+
+<section id="hud" class="screen">
+  <header class="bar">
+    <button id="pause" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <p class="points"><span id="score">0</span><b id="run-mult">×1</b></p>
+    <p class="money"><i class="coin"></i><span id="run-coins">0</span></p>
+  </header>
+  <div id="chips"></div>
+  <div id="toast" role="status"></div>
+  <div id="tip"><svg viewBox="0 0 60 60"><path d="M30 8v44M30 8L18 20M30 8l12 12"/></svg><p id="tip-text"></p></div>
+</section>
+
+<section id="fallen" class="screen modal"><div class="card" id="revive" hidden>
+  <h2>On repart ?</h2>
+  <button id="revive-go" class="go">Reprendre <i class="coin"></i><span id="revive-cost"></span></button>
+  <div class="wait"><i id="revive-bar"></i></div>
+  <button id="revive-no" class="plain">Terminer la course</button>
+</div></section>
+
+<section id="end" class="screen modal"><div class="card" id="end-card">
+  <h2 id="end-title"></h2>
+  <p id="end-score" class="big">0</p>
+  <dl><div><dt>Distance</dt><dd id="end-dist"></dd></div><div><dt>Pièces</dt><dd id="end-coins"></dd></div><div><dt>Record</dt><dd id="end-best"></dd></div></dl>
+  <ul id="end-goals" class="goals"></ul>
+  <p id="end-all" class="all" hidden></p>
+  <button id="end-again" class="go">Recourir</button>
+  <button id="end-menu" class="plain">Retour au village</button>
+</div></section>
+
+<section id="paused" class="screen modal"><div class="card">
+  <h2>Pause</h2>
+  <button id="resume" class="go">Reprendre</button>
+  <button id="quit" class="plain">Arrêter la course</button>
+</div></section>
+
+<section id="goals" class="screen modal"><div class="card">
+  <h2>Défis <span id="mult"></span></h2>
+  <ul id="goal-list" class="goals"></ul>
+  <p id="goal-text"></p>
+  <button class="go" data-close>Fermer</button>
+</div></section>
+
+<section id="shop" class="screen modal"><div class="card">
+  <h2>Bonus</h2>
+  <p class="money"><i class="coin"></i><span data-coins>0</span></p>
+  <ul id="shop-list"></ul>
+  <button class="go" data-close>Fermer</button>
+</div></section>
+
+<section id="skins" class="screen">
+  <header class="bar"><button class="round" data-close aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M14.5 5L7.5 12l7 7"/></svg></button><p class="money"><i class="coin"></i><span data-coins>0</span></p></header>
+  <div class="dock">
+    <div class="pick"><button id="skin-prev" class="round" aria-label="Tenue précédente"><svg viewBox="0 0 24 24"><path d="M14.5 5L7.5 12l7 7"/></svg></button><h2 id="skin-name"></h2><button id="skin-next" class="round" aria-label="Tenue suivante"><svg viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
+    <div id="skin-dots" aria-hidden="true"></div>
+    <button id="skin-go" class="go"></button>
+  </div>
+</section>
+
+<section id="settings" class="screen modal"><div class="card">
+  <h2>Réglages</h2>
+  <label class="row">Bruitages <input type="checkbox" id="set-sound"></label>
+  <label class="row">Musique <input type="checkbox" id="set-music"></label>
+  <label class="row">Vibrations <input type="checkbox" id="set-vibe"></label>
+  <label class="row">Graphismes détaillés <input type="checkbox" id="set-rich"></label>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button class="go" data-close>Fermer</button>
+</div></section>
+
+<p id="load">Filou lace ses souliers…</p>
+<p id="fatal" hidden>Ce navigateur ne peut pas afficher la 3D (WebGL). Essaie avec une version récente de Safari, Chrome ou Firefox.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

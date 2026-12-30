@@ -1,5 +1,5 @@
 // Règles du jeu, sans aucun affichage : ce fichier tourne aussi dans Node (voir tools/balance.mjs).
-import { ROAD, MAX_SHOWN, MAX_SQUAD, SPEED, WEAPONS, ZOMBIES, bossFor, isBig, zombieHp, bossHp, levelReward } from './data.js';
+import { ROAD, LANES, LW, laneX, laneAt, setLanes, lanesFor, has, MAX_SHOWN, MAX_SQUAD, SPEED, WEAPONS, ZOMBIES, bossFor, isBig, zombieHp, bossHp, levelReward } from './data.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -17,12 +17,13 @@ const spare = [], grid = Array.from({ length: 40 }, () => []), NONE = [];
 const compact = (a, bin) => { let w = 0; for (let i = 0; i < a.length; i++) { const o = a[i]; if (!o.dead) a[w++] = o; else if (bin && bin.length < 900) bin.push(o); } a.length = w; };
 
 export function newRun(level, up) {
+  setLanes(lanesFor(level));
   const G = {
     level, up, t: 0, dist: 0, phase: 'run', x: 0, tx: 0,
     n: 3 + up.squad, best: 0, weapon: up.weapon, dmgMul: 1 + up.damage * .12, rateMul: 1,
     armor: up.armor * .05, loot: 1 + up.loot * .1, strikes: 1 + up.strike, strikeCd: 0,
     rage: 0, shield: 0, coins: 0, kills: 0, cd: 0,
-    zombies: [], bullets: [], gates: [], crates: [], barrels: [], items: [], hazards: [], boss: null, fx: [],
+    zombies: [], bullets: [], gates: [], walls: [], crates: [], barrels: [], items: [], hazards: [], boss: null, fx: [],
     script: [], next: 0, endT: 0, reward: 0,
   };
   G.best = G.n; G.base = { dmg: G.dmgMul, rate: G.rateMul };
@@ -38,16 +39,22 @@ function buildScript(G) {
   d += 13;
   for (let i = 0; i < parts; i++) {
     const p = i / parts, size = Math.round((13 + Math.min(L, 40) * 1.7) * (.6 + p * 1.1));
-    const mode = i === 0 ? 'wave' : i === 2 ? 'crate' : pick(['wave', 'wave', 'crate', 'rush', 'barrel']);
-    const side = pick([-1, 1]);
-    if (mode === 'wave') at('horde', { n: size, side: 0, brutes: L > 2 && Math.random() < .5 ? 1 + Math.floor(L / 8) : 0 });
-    if (mode === 'rush') at('horde', { n: Math.round(size * .8), side, run: true });
-    if (mode === 'crate') { at('crate', { side }); at('horde', { n: Math.round(size * .7), side: -side }); }
-    if (mode === 'barrel') { at('barrel', { side }); at('horde', { n: Math.round(size * 1.25), side: 0 }); }
+    const mode = i === 0 ? 'wave' : i === 2 ? 'crate' : has(L, 'walls') && (i === 1 || Math.random() < .22) ? 'wall' : pick(['wave', 'wave', 'crate', 'rush', 'barrel']);
+    const side = pick([-1, 1]), all = [...Array(LANES).keys()], lane = pick(all), rest = all.filter(k => k !== lane);
+    if (mode === 'wave') at('horde', { n: size, lanes: all, brutes: L > 2 && Math.random() < .5 ? 1 + Math.floor(L / 8) : 0 });
+    if (mode === 'rush') at('horde', { n: Math.round(size * .8), lanes: [lane], run: true });
+    if (mode === 'crate') { at('crate', { lane }); at('horde', { n: Math.round(size * .7), lanes: rest }); }
+    if (mode === 'barrel') { at('barrel', { side }); at('horde', { n: Math.round(size * 1.25), lanes: all }); }
+    if (mode === 'wall') {                        // barrage : une ou deux voies fermées, puis un second rang décalé
+      const two = has(L, 'mystery') && Math.random() < .6, shut = two ? rest : [lane], open = all.filter(k => !shut.includes(k));
+      at('wall', { shut }); at('horde', { n: Math.round(size * .75), lanes: [pick(open)] });
+      if (has(L, 'slide') && Math.random() < .6) { d += 10; at('wall', { shut: [pick(open)] }); }
+    }
     d += 11;
-    if (Math.random() < .5) at('item', { side: pick([-1, 1]) });
+    if (Math.random() < .5) at('item', { lane: pick(all) });
     d += 7;
     at('gates');
+    if (has(L, 'double') && Math.random() < .35) { d += 12; at('gates'); }
     d += 13;
   }
   G.length = d + 34;                              // le boss arrive ici
@@ -62,7 +69,7 @@ export const radius = G => .37 * Math.sqrt(Math.min(G.n, MAX_SHOWN)) + .25;
 export const dps = G => { const s = stats(G); return s.dmg * s.rate * s.w.n * power(G.n); };
 
 /* ---------- apparition des éléments ---------- */
-function gate(G, side, kind, v) { return { side, x: side * ROAD / 2, z: SPAWN, kind, v, charge: 0, step: Math.max(1, Math.round(Math.abs(v || 0) / 9)), hot: 0 }; }
+function gate(G, lane, kind, v) { return { lane, x: laneX(lane), x0: laneX(lane), z: SPAWN, kind, v, charge: 0, step: Math.max(1, Math.round(Math.abs(v || 0) / 9)), hot: 0 }; }
 
 function spawnGates(G, first) {
   const L = G.level, base = 2 + Math.min(L, 30) * .22 + G.n * .07;
@@ -71,8 +78,9 @@ function spawnGates(G, first) {
   const mul = () => ['mul', G.n < 8 && Math.random() < .3 ? 3 : 2];
   const gun = () => G.weapon < WEAPONS.length - 1 ? ['gun', G.weapon + 1] : ['dmg', 25];
   const buff = () => pick([['dmg', 20], ['rate', 20]]);
-  let a, b;
-  if (first) [a, b] = [add(), add()];
+  let a, b, row;
+  if (LANES > 2) row = trio(L, first, { add, sub, mul, gun, buff });
+  else if (first) [a, b] = [add(), add()];
   else {
     const r = Math.random();
     if (r < .24) [a, b] = [add(), sub()];
@@ -84,9 +92,21 @@ function spawnGates(G, first) {
     else [a, b] = [mul(), sub()];
   }
   if (Math.random() < .5) [a, b] = [b, a];
-  const A = gate(G, -1, ...a), B = gate(G, 1, ...b);
-  A.pair = B; B.pair = A;
-  G.gates.push(A, B);
+  row = (row || [a, b]).map((q, i) => gate(G, i, ...q));
+  for (const g of row) { g.row = row; G.gates.push(g); }
+  if (first) return;
+  if (has(L, 'slide') && Math.random() < Math.min(.6, .3 + (L - 11) * .03)) {   // deux panneaux échangent leur place en chemin
+    const i = pick([...row.keys()]), p = row[i], q = row[(i + 1) % row.length]; p.to = q.lane; q.to = p.lane; q.back = true;
+  }
+  if (has(L, 'mystery') && Math.random() < .4) pick(row).mask = true;
+}
+// Trois voies : il y a presque toujours un piège, et plus souvent deux quand le niveau monte.
+function trio(L, first, { add, sub, mul, gun, buff }) {
+  const div = () => ['div', 2], hard = Math.min(.55, .2 + (L - 6) * .025), r = Math.random();
+  const good = first ? add() : r < .14 ? mul() : r < .32 ? gun() : r < .62 ? buff() : add(), bad = () => Math.random() < .3 ? div() : sub();
+  const row = first ? [add(), add(), sub()] : [good, bad(), Math.random() < hard ? bad() : add()];
+  for (let i = row.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [row[i], row[j]] = [row[j], row[i]]; }
+  return row;
 }
 
 // Les hordes durcissent au fil du niveau, comme l'escouade grandit.
@@ -100,9 +120,9 @@ function zombie(G, type, x, z) {
 function spawnHorde(G, e) {
   const n = Math.min(e.n, 90);
   for (let i = 0; i < n; i++) {
-    const x = e.side ? e.side * rnd(.4, ROAD - .4) : rnd(-ROAD + .4, ROAD - .4);
+    const x = laneX(pick(e.lanes)) + rnd(-.5, .5) * (LW - .4);
     const run = e.run || (G.level > 3 && Math.random() < .12);
-    zombie(G, run ? 'runner' : 'walker', x, SPAWN - rnd(0, 3 + n * (e.side ? .16 : .09)) - (e.run ? 10 : 0));
+    zombie(G, run ? 'runner' : 'walker', x, SPAWN - rnd(0, 3 + n * (.045 + .23 * (1 - e.lanes.length / LANES))) - (e.run ? 10 : 0));
   }
   for (let i = 0; i < (e.brutes || 0); i++) zombie(G, 'brute', rnd(-3, 3), SPAWN - rnd(2, 6));
 }
@@ -114,10 +134,11 @@ function spawn(G, e) {
     // PV proportionnels à la puissance actuelle : la caisse cède si on lui consacre 2 à 3 s de tir
     const hp = Math.max(8, Math.round(dps(G) * rnd(1.5, 2.3)));
     const gun = G.weapon < WEAPONS.length - 1 && Math.random() < .8;
-    G.crates.push({ side: e.side, x: e.side * ROAD / 2, z: SPAWN, hp, max: hp, flash: 0, gun: gun ? Math.min(WEAPONS.length - 1, G.weapon + 1) : -1, n: Math.round(5 + G.level * .3 + G.n * .15) });
+    G.crates.push({ x: laneX(e.lane), z: SPAWN, hp, max: hp, flash: 0, gun: gun ? Math.min(WEAPONS.length - 1, G.weapon + 1) : -1, n: Math.round(5 + G.level * .3 + G.n * .15) });
   }
-  if (e.k === 'barrel') for (let i = 0; i < 2; i++) G.barrels.push({ x: (i ? -1 : 1) * e.side * rnd(1, 3.4), z: SPAWN - 2 - i * 4, hp: hpNow(G) * 3, flash: 0 });
-  if (e.k === 'item') G.items.push({ x: e.side * ROAD / 2, z: SPAWN, kind: pick(['rage', 'rage', 'shield', 'shield', 'strike', 'cash']) });
+  if (e.k === 'wall') for (const k of e.shut) G.walls.push({ x: laneX(k), z: SPAWN });
+  if (e.k === 'barrel') for (let i = 0; i < 2; i++) G.barrels.push({ x: (i ? -1 : 1) * e.side * rnd(1, ROAD - 1.1), z: SPAWN - 2 - i * 4, hp: hpNow(G) * 3, flash: 0 });
+  if (e.k === 'item') G.items.push({ x: laneX(e.lane), z: SPAWN, kind: pick(['rage', 'rage', 'shield', 'shield', 'strike', 'cash']) });
 }
 
 /* ---------- dégâts ---------- */
@@ -153,7 +174,7 @@ function explodeBarrel(G, b) {
 export function strike(G) {
   if (G.strikes <= 0 || G.strikeCd > 0 || (G.phase !== 'run' && G.phase !== 'boss')) return false;
   G.strikes--; G.strikeCd = 1.6;
-  for (let i = 0; i < 7; i++) G.hazards.push({ k: 'bomb', x: (i % 2 ? 1 : -1) * rnd(.6, 3.4), z: -6 - i * 3.6, t: .35 + i * .13, r: 3.2 });
+  for (let i = 0; i < 7; i++) G.hazards.push({ k: 'bomb', x: (i % 2 ? 1 : -1) * rnd(.6, ROAD - 1.1), z: -6 - i * 3.6, t: .35 + i * .13, r: 3.2 });
   G.fx.push({ k: 'strike' });
   return true;
 }
@@ -187,31 +208,34 @@ function spawnBoss(G) {
   G.boss = { ...B, big: isBig(G.level), x: 0, z: -40, home: -15, hp, max: hp, r: isBig(G.level) ? 2.1 : 1.7, t: 0, cd: 2.4, flash: 0, act: null, swing: 0, y: 0, guard: 0, turn: 0, later: [], side: 1, hop: 2 };
   G.fx.push({ k: 'boss' });
 }
-const laneOf = x => x < 0 ? -1 : 1;
+const sideOf = x => x < 0 ? -1 : 1;
 // perte en proportion de l'escouade ; certains boss se soignent quand ils touchent
 function bite(G, k, share, x, z) { const n = G.n, b = G.boss; lose(G, k + Math.ceil(G.n * share), x, z); if (b?.drain && G.n < n) { b.hp = Math.min(b.max, b.hp + b.max * .035); G.fx.push({ k: 'drain', x, z, to: [b.x, b.z] }); } }
-const lane = (G, side, t = 1.15, soft) => G.hazards.push({ k: 'lane', side, t, soft });
-const lob = (G, x, z, t, r = 1.5, o) => G.hazards.push({ k: 'acid', x: clamp(x, -3.7, 3.7), z, t, t0: t, r, from: [G.boss.x, G.boss.z], style: G.boss.style, ...o });
-const pack = (G, n, type, o) => { for (let i = 0; i < n; i++) { zombie(G, type, rnd(-4, 4), G.boss.z - rnd(0, 4)); Object.assign(G.zombies[G.zombies.length - 1], o); } };
+const lane = (G, i, t = 1.15, soft) => G.hazards.push({ k: 'lane', lane: i, t, soft });
+const others = (G, i, t) => { for (let k = 0; k < LANES; k++) if (k !== i) lane(G, k, t); };
+// frappe la voie du joueur ; sur trois voies, une deuxième rougit souvent aux niveaux élevés
+const slam = G => { const i = laneAt(G.x), two = LANES > 2 && G.level > 8 && Math.random() < .5; lane(G, i, two ? 1.3 : 1.15); if (two) lane(G, (i + pick([1, 2])) % 3, 1.3); };
+const lob = (G, x, z, t, r = 1.5, o) => G.hazards.push({ k: 'acid', x: clamp(x, .8 - ROAD, ROAD - .8), z, t, t0: t, r, from: [G.boss.x, G.boss.z], style: G.boss.style, ...o });
+const pack = (G, n, type, o) => { for (let i = 0; i < n; i++) { zombie(G, type, rnd(.5 - ROAD, ROAD - .5), G.boss.z - rnd(0, 4)); Object.assign(G.zombies[G.zombies.length - 1], o); } };
 const after = (b, t, f) => b.later.push({ t, f });
 // Une attaque = une fonction. b.cd peut être rallongé quand l'attaque prend du temps.
 const MOVES = {
-  slam: G => lane(G, laneOf(G.x)),
-  slamPlus(G) { lane(G, laneOf(G.x)); if (Math.random() < .4) pack(G, 4 + G.level / 3, 'walker'); },
-  spit(G, b) { for (let i = 0; i < (b.big ? 5 : 3); i++) lob(G, G.x + (i ? rnd(-3.2, 3.2) : 0), rnd(-1, 1), 1.05 + i * .28); },
-  charge(G, b, q) { G.fx.push({ k: 'jump' }); b.act = { x: laneOf(G.x) * ROAD / 2, wait: 1.1, t: 0 }; lane(G, laneOf(G.x), 1.1, true); b.cd = 1.8 * q; },
-  court(G) { for (let i = 0; i < 5 + G.level * .5; i++) pack(G, 1, Math.random() < .35 ? 'runner' : 'walker'); if (Math.random() < .5) lane(G, laneOf(G.x)); },
+  slam,
+  slamPlus(G) { slam(G); if (Math.random() < .4) pack(G, 4 + G.level / 3, 'walker'); },
+  spit(G, b) { for (let i = 0; i < (b.big ? 5 : 3); i++) lob(G, G.x + (i ? rnd(1.3 - ROAD, ROAD - 1.3) : 0), rnd(-1, 1), 1.05 + i * .28); },
+  charge(G, b, q) { G.fx.push({ k: 'jump' }); b.act = { x: laneX(laneAt(G.x)), wait: 1.1, t: 0 }; lane(G, laneAt(G.x), 1.1, true); b.cd = 1.8 * q; },
+  court(G) { for (let i = 0; i < 5 + G.level * .5; i++) pack(G, 1, Math.random() < .35 ? 'runner' : 'walker'); if (Math.random() < .5) slam(G); },
   runners: G => pack(G, 4 + Math.min(10, G.level * .4), 'runner'),
-  roll(G, b) { G.fx.push({ k: 'roll' }); const o = Math.random() < .5 ? -1 : 1; [[0, G.x], [.55, -o * 2.6], [1.1, o * 2.6]].forEach(([t, x]) => after(b, t, () => G.hazards.push({ k: 'roll', x: clamp(x, -3.5, 3.5), z: b.z + 2, v: 11, r: 1, t: 9, style: b.style }))); b.cd += .8; },
-  double(G, b) { const s = laneOf(G.x); lane(G, s, 1.05); after(b, .85, () => lane(G, -s, 1)); b.cd += .6; },
-  beam(G, b) { G.fx.push({ k: 'beam' }); G.hazards.push({ k: 'beam', x: b.x > G.x ? 3.6 : -3.6, t: 3.6, live: -.9, tick: 0 }); b.cd += 2.4; },
-  rain(G, b) { lob(G, G.x, 0, 1.1, 1.3); for (let i = 0; i < 5; i++) lob(G, -3.6 + i * 1.8, rnd(-1.6, 1.4), 1.2 + rnd(0, .9), 1.05); b.cd += .3; },
-  jump(G, b) { G.fx.push({ k: 'jump' }); b.act = { k: 'jump', x: clamp(G.x, -3, 3), from: b.x, wait: 1.2, t: 0 }; G.hazards.push({ k: 'acid', x: b.act.x, z: 0, t: 1.2, t0: 1.2, r: 2, big: true }); },
+  roll(G, b) { G.fx.push({ k: 'roll' }); const o = Math.random() < .5 ? -1 : 1; [[0, G.x], [.55, -o * ROAD * .58], [1.1, o * ROAD * .58], ...(LANES > 2 ? [[1.65, 0]] : [])].forEach(([t, x]) => after(b, t, () => G.hazards.push({ k: 'roll', x: clamp(x, 1 - ROAD, ROAD - 1), z: b.z + 2, v: 11, r: 1, t: 9, style: b.style }))); b.cd += .8; },
+  double(G, b) { const s = laneAt(G.x); lane(G, s, 1.05); after(b, .85, () => others(G, s, 1.1)); b.cd += .6; },
+  beam(G, b) { G.fx.push({ k: 'beam' }); G.hazards.push({ k: 'beam', x: (b.x > G.x ? 1 : -1) * (ROAD - .9), t: 3.6, live: -.9, tick: 0 }); b.cd += 2.4; },
+  rain(G, b) { lob(G, G.x, 0, 1.1, 1.3); for (let i = 0, n = LANES > 2 ? 6 : 5; i < n; i++) lob(G, (i / (n - 1) * 2 - 1) * (ROAD - .9), rnd(-1.6, 1.4), 1.2 + rnd(0, .9), 1.05); b.cd += .3; },
+  jump(G, b) { G.fx.push({ k: 'jump' }); b.act = { k: 'jump', x: clamp(G.x, 1.5 - ROAD, ROAD - 1.5), from: b.x, wait: 1.2, t: 0 }; G.hazards.push({ k: 'acid', x: b.act.x, z: 0, t: 1.2, t0: 1.2, r: 2, big: true }); },
   guard(G, b) { b.guard = 2.8; G.fx.push({ k: 'guard' }); },
-  wind(G, b) { const s = -laneOf(G.x); G.wind = { side: s, t: 2.3 }; after(b, .55, () => lane(G, s, 1.5)); b.cd += .9; G.fx.push({ k: 'wind', side: s }); },
-  puddles(G, b) { for (let i = 0; i < 3; i++) lob(G, i ? rnd(-3.6, 3.6) : G.x, rnd(-.6, .6), 1.05 + i * .25, 1.15, { stay: 2.5 }); },
+  wind(G, b) { const s = -sideOf(G.x); G.wind = { side: s, t: 2.3 }; after(b, .55, () => lane(G, s < 0 ? 0 : LANES - 1, 1.5)); b.cd += .9; G.fx.push({ k: 'wind', side: s }); },
+  puddles(G, b) { for (let i = 0; i < 3; i++) lob(G, i ? rnd(.9 - ROAD, ROAD - .9) : G.x, rnd(-.6, .6), 1.05 + i * .25, 1.15, { stay: 2.5 }); },
   patients(G, b) { pack(G, 5 + Math.min(6, G.level * .2), 'walker', { ward: true }); b.guard = 6; b.ward = true; G.fx.push({ k: 'guard' }); },
-  barrage(G, b) { const o = laneOf(-G.x); for (let i = 0; i < 6; i++) lob(G, o * (3.7 - i * 1.5), 0, .95 + i * .24, 1.05); b.cd += .7; },
+  barrage(G, b) { const o = sideOf(-G.x), n = LANES > 2 ? 7 : 6; for (let i = 0; i < n; i++) lob(G, o * (ROAD - .8) * (1 - i * 2 / (n - 1)), 0, .95 + i * .24, 1.05); b.cd += .7; },
 };
 function stepBoss(G, dt) {
   const b = G.boss; b.t += dt; b.flash = Math.max(0, b.flash - dt * 8); b.swing = Math.max(0, b.swing - dt * 2);
@@ -236,8 +260,8 @@ function stepBoss(G, dt) {
   }
   const home = mad ? Math.min(-4, b.home + (b.t - 38) * .8) : b.home;
   if (b.z < home) { b.z = Math.min(home, b.z + (b.z < -20 ? 9 : 3) * dt); if (b.z < b.home) return; }
-  if (b.blink) { if ((b.hop -= dt) <= 0) { b.hop = rnd(2, 3.2); b.side = -b.side; G.fx.push({ k: 'blink', x: b.x, z: b.z, to: b.side * 2.3 }); b.x = b.side * 2.3; } }
-  else b.x += (Math.sin(b.t * .7) * 2 - b.x) * dt * 1.5;
+  if (b.blink) { if ((b.hop -= dt) <= 0) { b.hop = rnd(2, 3.2); const to = laneX((laneAt(b.x) + 1 + Math.floor(Math.random() * (LANES - 1))) % LANES); G.fx.push({ k: 'blink', x: b.x, z: b.z, to }); b.x = to; } }
+  else b.x += (Math.sin(b.t * .7) * ROAD * .45 - b.x) * dt * 1.5;
   b.cd -= dt;
   if (b.cd > 0) return;
   const quick = mad ? .55 : 1; b.cd = (b.big ? 2.7 : 3.2) * quick; b.swing = 1;
@@ -255,7 +279,7 @@ function stepHazards(G, dt) {
     h.dead = true;
     if (h.k === 'bomb') { boom(G, h.x, h.z, h.r, dps(G) * .5 + hpNow(G) * 4); for (const b of G.barrels) if (Math.hypot(b.x - h.x, b.z - h.z) < h.r) explodeBarrel(G, b); }
     if (h.soft) continue;
-    if (h.k === 'lane') { G.fx.push({ k: 'slam', x: h.side * ROAD / 2, z: -1 }); if (G.x * h.side >= 0) bite(G, 2, .24, G.x, 0); }
+    if (h.k === 'lane') { G.fx.push({ k: 'slam', x: laneX(h.lane), z: -1 }); if (laneAt(G.x) === h.lane) bite(G, 2, .24, G.x, 0); }
     if (h.k === 'acid') {
       G.fx.push({ k: h.big ? 'slam' : 'splat', x: h.x, z: h.z, style: h.style });
       if (Math.hypot(h.x - G.x, h.z) < h.r + R * .4) { bite(G, 1, h.big ? .24 : .13, h.x, h.z); if (h.style === 'ice') G.slow = 1.6; }
@@ -293,7 +317,7 @@ function stepBullets(G, dt) {
     const pz = b.z;
     b.x += b.vx * dt; b.z += b.vz * dt; b.left -= Math.abs(b.vz) * dt;
     if (b.left <= 0 || Math.abs(b.x) > ROAD + .6) { b.dead = true; continue; }
-    for (const g of G.gates) if (g.kind === 'add' && !g.dead && b.z <= g.z && pz > g.z - SPEED * dt && b.x * g.side > .15) {
+    for (const g of G.gates) if (g.kind === 'add' && !g.dead && b.z <= g.z && pz > g.z - SPEED * dt && Math.abs(b.x - g.x) < LW / 2 - .15) {
       g.charge += b.dmg / full; g.hot = 1;
       while (g.charge > .3) { g.charge -= .3; if (g.up === undefined) g.up = 0; if (g.up < 9) { g.up++; g.v += g.step; if (!g.v) g.v = g.step; g.dirty = true; } }
     }
@@ -346,7 +370,12 @@ export function step(G, dt) {
   }
   for (const g of G.gates) {
     g.z += v * dt; g.hot = Math.max(0, g.hot - dt * 6);
-    if (!g.used && g.z >= 0) { g.used = g.pair.used = true; takeGate(G, (G.x < 0) === (g.side < 0) ? g : g.pair); (G.x < 0) === (g.side < 0) ? g.taken = true : g.pair.taken = true; if (G.phase === 'lost') return; }
+    if (g.to !== undefined && g.z > -34) {          // le panneau glisse vers sa nouvelle voie
+      const u = clamp((g.z + 34) / 13, 0, 1), e = u * u * (3 - 2 * u); g.x = g.x0 + (laneX(g.to) - g.x0) * e; g.dz = (g.back ? -1 : 1) * Math.sin(u * Math.PI) * .45;
+      if (u === 1) { g.lane = g.to; g.to = undefined; g.dz = 0; }
+    }
+    if (g.mask && g.z > -14) { g.mask = false; G.fx.push({ k: 'reveal', x: g.x, z: g.z, good: gateGood(g) }); }
+    if (!g.used && g.z >= 0) { const lane = laneAt(G.x), t = g.row.find(o => o.lane === lane); for (const o of g.row) o.used = true; t.taken = true; takeGate(G, t); if (G.phase === 'lost') return; }
     if (g.z > 9) g.dead = true;
   }
   for (const c of G.crates) {
@@ -356,8 +385,13 @@ export function step(G, dt) {
       if (c.gun >= 0) { const up = c.gun > G.weapon; G.weapon = Math.max(G.weapon, c.gun); if (!up) G.dmgMul *= 1.15; G.fx.push({ k: 'loot', x: c.x, z: c.z, gun: up, w: G.weapon, text: up ? WEAPONS[c.gun].name : '+15% dégâts' }); }
       else { setCount(G, G.n + c.n); G.fx.push({ k: 'loot', x: c.x, z: c.z, n: c.n, text: `+${c.n} soldats` }); }
     } else if (!c.dead && c.z > -R - .8 && c.z < 1) {
-      if (Math.abs(G.x - c.x) < 1.5 + rx * .6) { c.dead = true; G.fx.push({ k: 'crash', x: c.x, z: c.z }); lose(G, 2 + Math.ceil(G.n * .2), c.x, c.z); if (G.phase === 'lost') return; }
+      if (Math.abs(G.x - c.x) < 1.5 + rx * (LANES > 2 ? .3 : .6)) { c.dead = true; G.fx.push({ k: 'crash', x: c.x, z: c.z }); lose(G, 2 + Math.ceil(G.n * .2), c.x, c.z); if (G.phase === 'lost') return; }
     } else if (c.z > 9) c.dead = true;
+  }
+  for (const w of G.walls) {
+    w.z += v * dt;
+    if (w.z > -.9 && w.z < .6 && Math.abs(G.x - w.x) < 1.5 + rx * .2) { w.dead = true; G.fx.push({ k: 'crash', x: w.x, z: w.z, wall: true }); lose(G, 2 + Math.ceil(G.n * .18), G.x + (w.x - G.x) * .5, 0); if (G.phase === 'lost') return; }
+    else if (w.z > 9) w.dead = true;
   }
   for (const b of G.barrels) { b.z += v * dt; b.flash = Math.max(0, b.flash - dt * 8); if (b.hp <= 0) explodeBarrel(G, b); if (b.z > 9) b.dead = true; }
   for (const i of G.items) {
@@ -381,5 +415,5 @@ export function step(G, dt) {
     }
   }
   stepHazards(G, dt);
-  compact(G.zombies); compact(G.bullets, spare); compact(G.gates); compact(G.crates); compact(G.barrels); compact(G.items); compact(G.hazards);
+  compact(G.zombies); compact(G.bullets, spare); compact(G.gates); compact(G.walls); compact(G.crates); compact(G.barrels); compact(G.items); compact(G.hazards);
 }

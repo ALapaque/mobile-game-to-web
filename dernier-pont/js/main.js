@@ -1,5 +1,5 @@
 import { newRun, step, strike } from './sim.js';
-import { UPGRADES, WEAPONS, bossName, themeFor, ROAD } from './data.js';
+import { UPGRADES, WEAPONS, STEPS, bossName, themeFor, ROAD, setLanes, lanesFor } from './data.js';
 import { createView } from './view.js';
 import { save, persist, wipe } from './save.js';
 import { play, wake, sleep, music, groans } from './audio.js';
@@ -8,6 +8,7 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id), fmt = n => Math.floor(n).toLocaleString('fr-FR');
 let slow = 0, slowK = 1, view, G, screen = 'menu', back = 'menu', last = 0, paid = false;
 
+setLanes(lanesFor(save.level));
 try { view = createView($('game'), save.light ? 'légère' : 'haute'); } catch (e) {
   console.error(e); $('menu').style.display = 'none'; $('fatal').hidden = false;
   $('fatal').textContent = 'Ce navigateur ne peut pas afficher la 3D (WebGL). Essaie avec une version récente de Chrome, Safari ou Firefox.';
@@ -30,9 +31,12 @@ function flyCoins(from, to, n = 7) {
 const buzz = p => { if (save.vibe) navigator.vibrate?.(p); };
 
 /* ---------- menu et atelier ---------- */
+// Première nouveauté atteinte mais pas encore annoncée : une seule par partie.
+const news = () => STEPS.find((s, i) => i >= save.step && s.level <= save.level);
 function menu() {
   G = newRun(save.level, save.up); view.reset(save.level); go('menu'); shop();
   text('level-name', `Niveau ${save.level}`); text('boss-name', `Boss : ${bossName(save.level)}`);
+  const s = news(); text('news', s ? `Nouveau : ${s.name.toLowerCase()}` : ''); $('news').hidden = !s;
   document.querySelector('meta[name=theme-color]').content = '#' + themeFor(save.level).fog.toString(16).padStart(6, '0');
 }
 $('shop').append(...UPGRADES.map(u => {
@@ -62,6 +66,8 @@ function shop() {
 function start() {
   wake(); G = newRun(save.level, save.up); view.reset(save.level); paid = false; go('hud');
   slow = 0; $('toast').textContent = ''; $('boss-bar').hidden = true; $('hint').classList.remove('off');
+  const s = news(); text('hint', s ? s.hint : 'Glisse le doigt pour choisir ta voie');
+  if (s) { save.step = STEPS.indexOf(s) + 1; persist(); toast(s.name, 'gun big', 'Nouveau'); play('good'); }
 }
 function toast(t, cls, top) { const s = document.createElement('span'); s.className = cls || ''; if (top) { const m = document.createElement('small'); m.textContent = top; s.append(m); } s.append(t); $('toast').replaceChildren(s); }
 const bump = id => anim($(id), [{ transform: 'scale(1)' }, { transform: 'scale(1.35) rotate(-4deg)' }, { transform: 'scale(1)' }]);
@@ -77,6 +83,7 @@ function events() {
     }
     if (e.k === 'loot') { if (e.gun) weapon(e.text); else { play('power'); toast(e.text, e.n ? '' : 'gun'); flash('#ffc61a'); } buzz(35); }
     if (e.k === 'item') { play({ rage: 'rage', shield: 'shield', cash: 'coin' }[e.kind] || 'power'); toast(e.text, e.kind === 'rage' ? 'bad' : e.kind === 'cash' ? 'gun' : ''); flash({ rage: '#ff3d1e', shield: '#57b6ff', cash: '#ffc61a' }[e.kind] || '#fff'); buzz(25); if (e.kind === 'strike') bump('strike'); if (e.kind === 'cash') bump('run-coins'); }
+    if (e.k === 'reveal') play(e.good ? 'slot' : 'bad', e.x);
     if (e.k === 'strike') { play('jet'); }
     if (e.k === 'boom' && e.r > 1) play('boom', e.x);
     if (e.k === 'slam' || e.k === 'crash') { play(e.k === 'crash' && e.style === 'ice' ? 'ice' : e.k, e.x); buzz(70); }
