@@ -12,6 +12,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`bar-a-sirops/`](bar-a-sirops/README.md) | Bar à Sirops : tri de couleurs, 200 niveaux |
 | [`carpe-duo/`](carpe-duo/README.md) | Carpe Duo : mahjong en paires, sur un étang de carpes koï |
 | [`cours-filou/`](cours-filou/README.md) | Cours, Filou ! : course sans fin en 3D, trois voies |
+| [`compte-de-fees/`](compte-de-fees/README.md) | Compte de Fées : mots croisés de calculs, 200 niveaux |
 
 La racine contient la page d'accueil (`index.html`, `css/`, `js/`, `images/`, `icons/`) et ce que les jeux partagent : `manifest.webmanifest` et `sw.js`.
 

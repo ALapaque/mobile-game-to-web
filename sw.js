@@ -30,6 +30,9 @@ const FILES = [
   ...under('cours-filou/', ['', 'css/style.css', 'fonts/shrikhand.woff2', 'fonts/sansita-700.woff2', 'fonts/sansita-800.woff2',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/forme.js', 'js/filou.js', 'js/decor.js', 'js/monde.js', 'js/vue.js', 'js/save.js', 'js/audio.js', 'js/sounds.js',
     'sounds/effets.mp3', 'sounds/pompe.mp3', 'sounds/theme.mp3']),
+  ...under('compte-de-fees/', ['', 'css/livre.css', 'css/style.css', 'fonts/grenze-gotisch.woff2', 'fonts/grenze-600.woff2',
+    'js/main.js', 'js/regles.js', 'js/niveaux.js', 'js/decor.js', 'js/save.js', 'js/audio.js',
+    'sounds/prend.mp3', 'sounds/pose.mp3', 'sounds/rend.mp3', 'sounds/faux.mp3', 'sounds/note.mp3', 'sounds/surgit.mp3', 'sounds/fee.mp3', 'sounds/gagne.mp3', 'sounds/page.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 
