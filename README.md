@@ -13,6 +13,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`carpe-duo/`](carpe-duo/README.md) | Carpe Duo : mahjong en paires, sur un étang de carpes koï |
 | [`cours-filou/`](cours-filou/README.md) | Cours, Filou ! : course sans fin en 3D, trois voies |
 | [`anneaux-siffleurs/`](anneaux-siffleurs/README.md) | Anneaux Siffleurs : serpents à tourner pour les libérer, 120 niveaux |
+| [`quatre-epingles/`](quatre-epingles/README.md) | Quatre Épingles : puzzle de couture, sans fin |
 
 La racine contient la page d'accueil (`index.html`, `css/`, `js/`, `images/`, `icons/`) et ce que les jeux partagent : `manifest.webmanifest` et `sw.js`.
 
