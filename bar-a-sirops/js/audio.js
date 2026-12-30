@@ -1,5 +1,5 @@
 // Bruitages : enregistrements CC0, voir sounds/CREDITS.md.
-const VOL = { verse: .8, verre: .35, glacons: .45, bulle: .5, bouchon: .6, servi: .5, gagne: .7, non: .7 }, buf = {}; let ac, on = true;
+const VOL = { verse: .8, verre: .35, glacons: .45, bulle: .5, bouchon: .6, servi: .5, gagne: .7, non: .7, surgit: .55, mouette: .3, feu: .5 }, buf = {}; let ac, on = true;
 export const enable = v => { on = v; if (!v) ac?.suspend?.().catch(() => { }); };
 export function wake() {
   if (!on) return;
