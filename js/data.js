@@ -29,7 +29,7 @@ export const BOSSES = [
 
 export const THEMES = [
   { name: 'Pont du Couchant', fog: 0xf6a869, top: 0xd9566b, glow: 0xffe08a, city: 0xc9685f, mote: 0xffd27a, sea: 0x2d7f91, road: 0xb9a99c, steel: 0xc8452f, sky: 0xffe0bd, ground: 0x8a5a6b, sun: 0xffd9a0 },
-  { name: 'Pont de Minuit',   fog: 0x3f56a3, top: 0x141c4a, glow: 0xf4f1d8, city: 0x26346f, mote: 0xbfe0ff, sea: 0x1d2f6e, road: 0x8d93b5, steel: 0x4b5fc4, sky: 0xc3d0ff, ground: 0x4a4a8c, sun: 0xdfe6ff },
+  { name: 'Pont de Minuit', night: true,   fog: 0x3f56a3, top: 0x141c4a, glow: 0xf4f1d8, city: 0x26346f, mote: 0xbfe0ff, sea: 0x1d2f6e, road: 0x8d93b5, steel: 0x4b5fc4, sky: 0xc3d0ff, ground: 0x4a4a8c, sun: 0xdfe6ff },
   { name: 'Pont du Givre',    fog: 0xcfe6ee, top: 0x5fa9cf, glow: 0xffffff, city: 0x9cc3d6, mote: 0xffffff, sea: 0x7fb7cb, road: 0xd5dde2, steel: 0x3f7fa8, sky: 0xffffff, ground: 0x8fb0c4, sun: 0xfff4e0 },
   { name: 'Pont Toxique',     fog: 0xc9c653, top: 0x6b7a22, glow: 0xf9ffb0, city: 0x8d9234, mote: 0xe2ff5a, sea: 0x7d8f2a, road: 0xaaa588, steel: 0x7a4b8f, sky: 0xf6f3b0, ground: 0x6d6a3a, sun: 0xfff3a6 },
 ];

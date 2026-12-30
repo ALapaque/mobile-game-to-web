@@ -1,8 +1,8 @@
 // Jeu hors ligne : tout est mis en cache à l'installation.
 // Le réseau passe d'abord pour les fichiers du jeu, donc un nouveau déploiement arrive sans rien changer ici.
-const CACHE = 'dernier-pont-1';
+const CACHE = 'dernier-pont-3';
 const FILES = ['./', 'manifest.webmanifest', 'css/style.css',
-  'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/save.js', 'js/audio.js',
+  'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/save.js', 'js/audio.js',
   'vendor/three.module.min.js', 'vendor/three.core.min.js',
   'fonts/bungee.woff2', 'fonts/barlow-600.woff2', 'fonts/barlow-800.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-180.png'];
