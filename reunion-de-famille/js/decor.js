@@ -1,0 +1,131 @@
+// La famille et ses lieux, dessinés comme un vieux jeu des sept familles : aplats de couleur cernés d'encre.
+// Les convives surgissent de derrière la table. Partagé avec tools/decor.mjs, donc sans accès à la page.
+const I = '#241b2f';
+const S = (d, c, w = 3) => `<path d="${d}" fill="${c}" stroke="${I}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const F = (d, c, more = '') => `<path d="${d}" fill="${c}" ${more}/>`;
+const T = (d, c = I, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const E = (x, y, a, b, c, w = 3, more = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"${w ? ` stroke="${I}" stroke-width="${w}"` : ''} ${more}/>`;
+const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" style="aspect-ratio:${w}/${h}" aria-hidden="true">${body}</svg>`;
+const many = (a, f) => a.map(f).join('');
+const eyes = (x1, x2, y, r = 3.6) => `<g class="oeil" style="transform-origin:60px ${y}px">${E(x1, y, r, r * 1.25, I, 0)}${E(x2, y, r, r * 1.25, I, 0)}${E(x1 + 1.2, y - 1.6, 1.2, 1.2, '#fff', 0)}${E(x2 + 1.2, y - 1.6, 1.2, 1.2, '#fff', 0)}</g>`;
+const blush = (x1, x2, y) => E(x1, y, 5, 3.2, '#ff5a4e', 0, 'opacity=".45"') + E(x2, y, 5, 3.2, '#ff5a4e', 0, 'opacity=".45"');
+
+/* Les têtes, centrées vers 60,68. c : pelage, l : clair */
+const HEAD = {
+  ours: (c, l) => E(33, 42, 12, 12, c) + E(87, 42, 12, 12, c) + E(33, 43, 5, 5, l, 0) + E(87, 43, 5, 5, l, 0) + E(60, 68, 37, 33, c) + E(60, 80, 17, 13, l, 0) + E(60, 74, 7, 5, I, 0) + T('M60 79v5M52 86q8 6 16 0') + eyes(45, 75, 62) + blush(36, 84, 76),
+  poule: (c, l) => S('M46 40q-8-18 5-17q3-12 12-4q11-6 11 8q8 4 0 14Z', '#e8322c') + E(60, 68, 32, 34, c) + S('M50 70L60 64l12 6l-11 12Z', '#ffab1a') + T('M51 71h20', I, 2.5) + S('M55 84q5-5 11 0q2 14-5 14t-6-14Z', '#e8322c') + eyes(44, 77, 60) + blush(39, 82, 74),
+  renard: (c, l) => S('M26 58L24 18L52 38Z', c) + S('M94 58L96 18L68 38Z', c) + F('M31 42L30 28L42 39ZM89 42L90 28L78 39Z', I) + S('M20 60C28 34 92 34 100 60C96 82 76 102 60 102S24 82 20 60Z', c) + F('M22 65C36 62 50 70 60 92C70 70 84 62 98 65C92 84 74 100.500 60 100.500S28 84 22 65Z', l) + E(60, 92, 7, 5.5, I, 0) + eyes(43, 77, 64),
+  cochon: (c, l) => S('M28 54Q14 30 26 28Q42 28 48 42Z', c) + S('M92 54Q106 30 94 28Q78 28 72 42Z', c) + E(60, 68, 36, 33, c) + E(60, 78, 16, 12, l) + E(54, 78, 2.6, 4, I, 0) + E(66, 78, 2.6, 4, I, 0) + T('M50 93q10 6 20 0') + eyes(42, 78, 60) + blush(34, 86, 76),
+  lapin: (c, l) => S('M42 44C28 20 30-4 40-2S56 20 54 40Z', c) + S('M78 44C92 20 90-4 80-2S64 20 66 40Z', c) + F('M43 34C36 20 36 6 40 6S50 22 49 36ZM77 34C84 20 84 6 80 6S70 22 71 36Z', l) + E(60, 68, 33, 32, c) + F('M54 72h12l-6 7Z', '#e8526e') + S('M55 85h10v9h-10Z', '#fff', 2) + T('M60 78v6M48 82q6 6 12 1q6 5 12-1M60 86v8', I, 2.5) + eyes(45, 75, 62) + blush(37, 83, 77),
+  bouc: (c, l) => S('M46 42C30 34 24 16 32 4C36 18 46 26 56 34Z', '#d9b56a') + S('M74 42C90 34 96 16 88 4C84 18 74 26 64 34Z', '#d9b56a') + S('M34 58L12 60Q20 74 36 70Z', c) + S('M86 58L108 60Q100 74 84 70Z', c) + S('M34 52Q36 34 60 34T86 52C86 74 78 100 60 100S34 74 34 52Z', c) + S('M48 98q12 6 24 0q-2 22-12 26q-10-4-12-26Z', l) + E(60, 88, 14, 10, l, 0) + F('M54 84h12l-6 6Z', I) + T('M52 94q8 5 16 0', I, 2.5) + eyes(46, 74, 62),
+  grenouille: (c, l) => E(38, 42, 15, 15, c) + E(82, 42, 15, 15, c) + E(60, 70, 40, 29, c) + F('M26 78q34 24 68 0q-8 19-34 19.500T26 78Z', l) + E(38, 42, 9, 9, '#fff', 0) + E(82, 42, 9, 9, '#fff', 0) + eyes(39, 81, 42, 4.5) + T('M28 74q32 20 64 0') + E(55, 62, 1.6, 1.6, I, 0) + E(65, 62, 1.6, 1.6, I, 0) + blush(30, 90, 68),
+  elephant: (c, l) => S('M36 44C8 22-4 52 8 76s30 14 32 2Z', c) + S('M84 44c28-22 40 8 28 32s-30 14-32 2Z', c) + F('M30 50C14 40 6 54 14 70s16 8 18 2ZM90 50c16-10 24 4 16 20s-16 8-18 2Z', l) + E(60, 62, 32, 32, c) + S('M49 72q11-8 22 0c0 18-1 30 8 36q4 5-3 9q-26 4-27-45Z', c) + T('M52 86q8 3 17 0M53 97q9 3 17 0', I, 2) + eyes(44, 76, 58) + blush(38, 82, 72),
+  chien: (c, l) => E(60, 66, 34, 34, c) + F('M52 33h16l5 40H47Z', l) + S('M34 38C14 36 12 70 18 86q12 8 18-6Z', '#8a4b2a') + S('M86 38c20-2 22 32 16 48q-12 8-18-6Z', '#8a4b2a') + E(60, 82, 19, 14, l, 0) + E(60, 74, 8, 6, I, 0) + S('M55 90h11v9q-5 6-11 0Z', '#ff6f80', 2.5) + T('M60 80v7M46 86q7 8 14 2q7 6 14-2', I, 2.5) + eyes(44, 76, 60),
+  marmotte: (c, l) => E(34, 44, 9, 9, c) + E(86, 44, 9, 9, c) + S('M60 32c26 0 36 20 36 38s-16 32-36 32s-36-14-36-32s10-38 36-38Z', c) + E(44, 82, 15, 13, l, 0) + E(76, 82, 15, 13, l, 0) + E(60, 74, 7, 5, I, 0) + S('M53 86h14v13H53Z', '#fff', 2.5) + T('M60 79v20M50 85q5 3 10 0q5 3 10 0', I, 2.5) + eyes(44, 76, 62),
+  morse: (c, l) => E(60, 66, 38, 34, c) + S('M44 86v28q4 8 9-2V88ZM76 86v28q-4 8-9-2V88Z', '#fffbe8') + E(47, 80, 17, 13, l) + E(73, 80, 17, 13, l) + E(60, 71, 8, 6, I, 0) + many([40, 47, 54, 66, 73, 80], x => E(x, 81 + x % 3, 1.4, 1.4, I, 0)) + eyes(44, 76, 57) + T('M38 48q6-4 11 0M71 48q6-4 11 0'),
+  mouette: (c, l) => E(60, 68, 30, 34, c) + S('M50 68q14-6 34 6q-2 8-10 9l-24-3Z', '#ffb21e') + T('M52 75q16 2 30 1', I, 2.5) + F('M76 71h7v10l-7 1Z', '#e8322c', 'opacity=".8"') + eyes(46, 72, 57) + T('M40 47q6-4 10 0', I, 2.5),
+  pieuvre: (c, l) => S('M24 72C18 30 40 16 60 16s42 14 36 56q-4 28-36 28T24 72Z', c) + many([[38, 34, 6], [54, 28, 4], [82, 38, 5]], ([x, y, r]) => E(x, y, r, r, l, 0)) + E(46, 64, 11, 12, '#fff') + E(74, 64, 11, 12, '#fff') + eyes(47, 73, 65, 5) + E(60, 86, 6, 5, I, 0) + blush(33, 87, 80),
+  fantome: (c, l) => S('M22 160V66C22 34 40 20 60 20s38 14 38 46v94q-9-12-19 0q-9-12-19 0q-9-12-19 0q-10-12-19 0Z', c) + E(46, 62, 7, 10, I, 0) + E(74, 62, 7, 10, I, 0) + E(48, 58, 2.4, 3, '#fff', 0) + E(76, 58, 2.4, 3, '#fff', 0) + E(60, 84, 8, 10, I, 0) + F('M54 88q6-5 12 0q-2 6-6 6t-6-6Z', '#ff6f80') + blush(34, 86, 78),
+  chauve: (c, l) => S('M30 56L16 10L52 36Z', c) + S('M90 56L104 10L68 36Z', c) + F('M32 44L25 24L42 36ZM88 44L95 24L78 36Z', l) + E(60, 68, 34, 31, c) + T('M42 80q18 14 36 0') + F('M48 84l4 10l4-7ZM72 84l-4 10l-4-7Z', '#fff', `stroke="${I}" stroke-width="2"`) + F('M54 72h12l-6 6Z', I) + E(46, 62, 8, 9, '#ffe14d') + E(74, 62, 8, 9, '#ffe14d') + eyes(47, 73, 63, 3.4),
+  citrouille: (c, l) => S('M54 36q-2-16 10-20l6 6q-6 4-4 14Z', '#3f8f3c') + E(34, 68, 18, 29, c) + E(86, 68, 18, 29, c) + E(60, 68, 23, 33, c) + F('M38 62l10-12l8 14ZM82 62l-10-12l-8 14ZM56 72h8l-4-7Z', I) + S('M34 78q26 10 52 0q-4 18-26 18T34 78Z', '#ffe14d', 2.5) + F('M48 80h8v7h-8ZM66 80h7v6h-7ZM56 96v-7h8v7Z', I),
+  crane: (c, l) => S('M60 26c26 0 38 18 38 38c0 12-6 18-12 22v14H34V86c-6-4-12-10-12-22c0-20 12-38 38-38Z', c) + E(45, 64, 10, 11, I, 0) + E(75, 64, 10, 11, I, 0) + E(47, 62, 3, 3, '#ffe14d', 0) + E(77, 62, 3, 3, '#ffe14d', 0) + F('M60 74l5 9H55Z', I) + T('M46 90v9M55 90v9M65 90v9M74 90v9', I, 2.5),
+  martien: (c, l) => T('M44 34L34 12M76 34l10-22') + E(33, 10, 6, 6, '#ffd21f') + E(87, 10, 6, 6, '#ffd21f') + S('M60 28c30 0 44 18 40 38s-22 36-40 36S24 86 20 66S30 28 60 28Z', c) + E(60, 58, 17, 18, '#fff') + `<g class="oeil" style="transform-origin:60px 58px">${E(60, 60, 9, 10, l, 0)}${E(60, 60, 5, 6, I, 0)}${E(63, 56, 2, 2, '#fff', 0)}</g>` + T('M44 86q16 10 32 0') + F('M52 89l3 6l4-5Z', '#fff'),
+  robot: (c, l) => T('M60 34V18') + E(60, 13, 6, 6, '#ff5a4e') + S('M26 36h68q6 0 6 6v50q0 8-8 8H28q-8 0-8-8V42q0-6 6-6Z', c) + S('M12 56h8v20h-8ZM100 56h8v20h-8Z', l) + S('M30 48h60v22H30Z', I) + `<g class="oeil" style="transform-origin:60px 59px">${E(45, 59, 6, 7, '#5dffc9', 0)}${E(75, 59, 6, 7, '#5dffc9', 0)}</g>` + S('M38 80h44v10H38Z', '#fff', 2.5) + T('M49 80v10M60 80v10M71 80v10', I, 2.5),
+  gluant: (c, l) => S('M20 100C14 60 30 28 60 28s46 32 40 72q-8 8-14-1q-7 9-14 0q-6 8-13 0q-7 9-14 0q-8 8-25 1Z', c) + many([[42, 54, 10], [64, 46, 8], [82, 58, 9]], ([x, y, r]) => E(x, y, r, r, '#fff') + E(x + 1, y + 1, r * .5, r * .55, I, 0)) + S('M42 76q18 6 36 0q-3 14-18 14T42 76Z', '#7a1636', 2.5) + F('M47 78l3 5l4-4ZM66 79l3 5l3-6Z', '#fff'),
+};
+/* Tenues, de 104 à 160 */
+const BODY = 'M8 162C8 124 26 106 46 103h28c20 3 38 21 38 59Z';
+const WEAR = {
+  uni: (a, b) => S(BODY, a) + S('M44 103q16 16 32 0l5 6q-21 20-42 0Z', b, 2.5),
+  marin: (a, b) => S(BODY, '#fff') + F('M17 126q43 9 86 0l4 9q-47 9-94 0ZM11 144q49 8 98 0l1 9q-50 8-100 0Z', a) + T(BODY) + S('M44 102q16 14 32 0l6 7q-14 9-18 18h-8q-4-9-18-18Z', b, 2.5),
+  pois: (a, b) => S(BODY, a) + many([[24, 134], [42, 122], [60, 134], [78, 122], [96, 134], [34, 150], [60, 154], [86, 150]], ([x, y]) => E(x, y, 4, 4, b, 0)) + S('M42 103q18 14 36 0q2 9-5 11q-4 5-9 1q-4 5-9 0q-5 4-9-1q-6-2-4-11Z', '#fff', 2.5),
+  costume: (a, b) => S(BODY, a) + F('M46 103h28l-14 44Z', '#fff') + S('M46 102L36 114l24 48M74 102l10 12l-24 48', a) + S('M47 107l13 6l13-6v14l-13-6l-13 6Z', b, 2.5) + E(60, 130, 1.8, 1.8, I, 0) + E(60, 140, 1.8, 1.8, I, 0),
+  carreaux: (a, b) => S(BODY, a) + F('M28 112h9v50h-9ZM56 104h9v58h-9ZM84 112h9v50h-9ZM14 126h92v8H14ZM9 146h102v8H9Z', b, 'opacity=".7"') + T(BODY) + S('M46 102l-10 8l16 14l8-10l8 10l16-14l-10-8l-14 12Z', '#fff', 2.5),
+  pull: (a, b) => S(BODY, a) + T('M15 132l10-8l10 8l10-8l10 8l10-8l10 8l10-8l10 8l8-6', b, 4) + S('M42 100q18 10 36 0v11q-18 10-36 0Z', b, 2.5),
+  nu: () => '',
+};
+const HATS = {
+  canotier: (a = '#ffd76a', b = '#d62f3b') => S('M36 14h48v22H36Z', a) + F('M37.500 26h45v8h-45Z', b) + E(60, 37, 40, 6, a),
+  melon: (a = '#3b2c55', b = '#ffd21f') => S('M34 36C34 8 86 8 86 36Z', a) + F('M35 28h50v7H35Z', b) + S('M22 35q38 8 76 0q0 9-10 8q-28 4-56 0q-10 1-10-8Z', a),
+  gavroche: (a = '#7a6a4a') => S('M24 40C20 12 74 4 92 22q8 10 2 18q-34-8-70 0Z', a) + S('M24 40q34-10 62-2q-30 12-60 10Z', a) + E(60, 14, 3, 3, a),
+  fleurs: () => many([[34, 36], [48, 28], [62, 25], [76, 29], [88, 37]], ([x, y], i) => many([0, 72, 144, 216, 288], a => E(x + 6 * Math.cos(a / 57.3), y + 6 * Math.sin(a / 57.3), 5, 5, ['#ff6f91', '#fff', '#ffd21f'][i % 3], 1.5)) + E(x, y, 3.5, 3.5, '#ff8a1f', 0)),
+  capeline: (a = '#ff7fa3', b = '#fff') => E(60, 40, 52, 10, a) + S('M34 38C32 10 88 10 86 38Q60 46 34 38Z', a) + F('M34 30q26 8 52 0v8q-26 8-52 0Z', b),
+  bonnet: (a = '#d62f3b', b = '#fff') => S('M28 42C26 8 94 8 92 42Z', a) + S('M24 38q36-9 72 0v11q-36-9-72 0Z', b) + E(60, 12, 9, 9, b),
+  marin: (a = '#fff', b = '#1f4fa8') => S('M30 34Q26 12 60 12t30 22Z', a) + S('M30 32h60v9H30Z', b) + S('M52 36h16', '#ffd21f'),
+  voile: () => S('M30 40C10 60 6 110 12 140q10-10 18-50ZM90 40c20 20 24 70 18 100q-10-10-18-50Z', '#ffffffd9', 2.5) + S('M36 40l4-14l8 9l12-14l12 14l8-9l4 14Z', '#ffd21f', 2.5),
+  hautdeforme: (a = '#2d2440', b = '#e8322c') => S('M38 34L35-2h50l-3 36Z', a) + F('M37.500 22h45l-1 10H38.500Z', b) + E(60, 35, 38, 6, a),
+  casque: (a = '#fff') => `<path d="M60 14c34 0 50 24 50 52s-20 44-50 44S10 94 10 66S26 14 60 14Z" fill="#bfeaff" fill-opacity=".3" stroke="${I}" stroke-width="3"/>` + T('M26 48q6-16 20-20', '#fff', 5),
+  couronne: (a = '#ffd21f') => S('M34 40L30 14l16 12L60 8l14 18l16-12l-4 26q-26 6-52 0Z', a) + E(60, 32, 3.5, 3.5, '#e8322c', 0),
+  sorciere: (a = '#4c2a86', b = '#ffab1a') => S('M36 38C44 20 50 4 76-6q-6 10 2 16l6 28Z', a) + F('M37 30q23 7 45 0l2 8q-24 6-49 0Z', b) + E(60, 40, 46, 7, a),
+};
+const MORE = {
+  lunettes: () => `<circle cx="45" cy="62" r="11" fill="#fff" fill-opacity=".25" stroke="${I}" stroke-width="3"/><circle cx="75" cy="62" r="11" fill="#fff" fill-opacity=".25" stroke="${I}" stroke-width="3"/>` + T('M56 61q4-3 8 0'),
+  noires: () => S('M30 54h27q2 17-12 17T30 54ZM63 54h27q-1 17-15 17T63 54Z', I) + T('M56 57h8M37 60l5-3M70 60l5-3', '#fff', 2.5) + T('M56 56h8'),
+  moustache: () => S('M60 80q-8-6-16 1q-6 6-14 1q6 13 18 10q8-1 12-6q4 5 12 6q12 3 18-10q-8 5-14-1q-8-7-16-1Z', '#5a3420', 2),
+  perles: () => many([38, 46, 54, 62, 70, 78], (x, i) => E(x + 2, 112 + [0, 5, 8, 8, 5, 0][i], 4, 4, '#fff', 2)),
+  monocle: () => `<circle cx="75" cy="62" r="11" fill="#fff" fill-opacity=".3" stroke="#ffd21f" stroke-width="4"/>` + T('M85 68q8 20 0 40', '#ffd21f', 2),
+  cils: () => T('M38 56l-6-4M36 61l-7-1M82 56l6-4M84 61l7-1', I, 2.5),
+};
+/** Un convive : tête, tenue, chapeau, détails. Ses bras se lèvent quand la scène est en fête. */
+export function convive([sp, c, l, wear = 'uni', a = '#d62f3b', b = '#fff', hat = '', more = []]) {
+  const arm = (x, k) => sp === 'fantome' ? '' : `<g class="bras ${k}">${S(`M${x - 9} 162V120a9 9 0 0 1 18 0v42Z`, wear === 'nu' ? c : a === '#fff' ? b : a)}${E(x, 113, 10.5, 10, c)}</g>`;
+  const [h, ...col] = hat.split(' ');
+  return svg(120, 162, `<g class="tout">${arm(16, 'g')}${arm(104, 'd')}${WEAR[wear](a, b)}${h === 'voile' ? HATS.voile() : ''}${HEAD[sp](c, l)}${h && h !== 'voile' ? HATS[h](...col) : ''}${many(more, m => MORE[m]())}</g>`);
+}
+
+/* Le décor derrière la table */
+export const LIEU = {
+  arbre: (a = '#4f9e46', b = '#86c653', t = '#8a5230') => svg(130, 170, S('M56 90h16l5 82H50Z', t) + S('M64 6c22-6 40 8 40 26c22 6 26 34 8 46c-6 20-30 22-44 12c-16 12-42 4-46-12C0 70 2 42 24 34C24 14 44 2 64 6Z', a) + F('M36 40q4-20 26-22q-18 8-18 24q-14 0-18 14q-4-14 10-16ZM80 40q14 0 16 12q-10-6-18 0ZM56 66q10-8 20 2q-12-2-18 6Z', b)),
+  lampions: () => svg(200, 80, T('M0 8Q50 36 100 26T200 6') + many([[24, 19, '#ff5a4e'], [66, 29, '#ffd21f'], [108, 26, '#fff'], [150, 18, '#4fc3f7'], [186, 10, '#ff8fb3']], ([x, y, c]) => T(`M${x} ${y}v5`) + E(x, y + 20, 13, 15, c) + T(`M${x - 5} ${y + 7}q-5 13 0 26M${x + 5} ${y + 7}q5 13 0 26`, I, 1.5) + S(`M${x - 6} ${y + 4}h12v4h-12Z`, I, 1))),
+  fanions: (a = '#d62f3b', b = '#fff', c = '#ffd21f') => svg(200, 70, T('M0 6Q100 44 200 6') + many([12, 40, 68, 98, 128, 156, 182], (x, i) => { const y = 6 + 38 * (1 - ((x - 100) / 100) ** 2) * .52; return S(`M${x - 11} ${y}h22l-11 26Z`, [a, b, c][i % 3], 2.5); })),
+  gramophone: () => svg(110, 140, S('M14 108h66v26H14Z', '#b5652e') + S('M10 132h74v8H10Z', '#8a4a20') + S('M44 104c0-24 6-34 22-42l8 10c-12 8-14 16-14 32Z', '#ffb21e') + S('M56 70C40 58 34 32 46 14C70 4 100 22 106 46C96 62 76 74 66 72Z', '#ffcf3a') + S('M46 14C70 4 100 22 106 46C88 50 52 36 46 14Z', '#c97a12') + E(47, 108, 26, 5, I) + E(47, 108, 7, 2, '#e8322c', 0)),
+  limonade: () => svg(60, 130, S('M20 50V22h20v28q14 10 14 26v50q0 4-4 4H10q-4 0-4-4V76q0-16 14-26Z', '#bff0c9') + F('M8 84h44v42q0 2-3 2H11q-3 0-3-2Z', '#ffe34d') + S('M18 10h24v14H18Z', '#e8322c') + S('M10 88h40v24H10Z', '#fff', 2.5) + E(30, 100, 7, 7, '#ffd21f', 2)),
+  soleil: (a = '#ffd21f') => svg(100, 100, S('M50 2l9 14l15-8l2 17l17 1l-7 15l14 9l-14 9l7 15l-17 1l-2 17l-15-8l-9 14l-9-14l-15 8l-2-17l-17-1l7-15L0 50l14-9L7 26l17-1l2-17l15 8Z', a) + E(50, 50, 24, 24, '#ffe98a') + T('M40 46q3-4 6 0M54 46q3-4 6 0M41 56q9 8 18 0', I, 2.5)),
+  nuage: (c = '#fff') => svg(130, 70, S('M24 66C2 66 0 40 20 36C20 14 46 8 56 24C68 4 98 10 98 32c24-4 32 34 6 34Z', c)),
+  parasol: (a = '#e8322c', b = '#fff') => svg(150, 170, T('M75 20v152', I, 9) + T('M75 20v152', '#e2b36a', 4) + S('M75 10C36 10 8 34 4 66q12-10 24 0q12-10 24 0q12-10 23 0q12-10 24 0q12-10 24 0q12-10 23 0C142 34 114 10 75 10Z', a) + F('M75 11.500C56 18 34 40 28 65q12-9 24-1C54 42 62 22 75 11.500ZM75 11.500C94 18 116 40 122 65q-12-9-23-1C96 42 88 22 75 11.500Z', b) + S('M70 2h10v10H70Z', '#ffd21f', 2.5)),
+  palmier: () => svg(150, 180, S('M66 182C72 130 74 96 66 62l12-2c12 36 14 78 10 122Z', '#c98744') + T('M70 90l12-3M73 112l14-3M72 136l16-3M70 160l18-3', I, 2.5) + S('M70 60C46 36 22 40 6 62c22-6 34-6 48 4C34 68 22 84 22 104c12-20 28-32 48-38ZM72 60C82 26 110 20 134 34c-20 2-32 10-40 22c22-4 42 6 50 28c-20-16-42-22-70-18ZM70 60C56 40 56 16 72 2c2 20 6 36 4 58Z', '#3fa35a') + E(64, 70, 7, 7, '#8a4a20') + E(80, 72, 7, 7, '#8a4a20')),
+  phare: () => svg(90, 180, S('M24 182L32 58h26l8 124Z', '#fff') + F('M31 74h28l1.500 22h-31ZM28.500 118h33l1.500 24h-36Z', '#e8322c') + S('M30 34h30v24H30Z', '#ffe34d') + T('M45 34v24') + S('M26 34L45 12l19 22Z', '#e8322c') + S('M22 56h46v8H22Z', '#1f4fa8') + S('M38 182v-20q7-8 14 0v20Z', '#1f4fa8')),
+  voilier: () => svg(130, 130, S('M62 4v92', I) + S('M58 10v80H12Z', '#fff') + S('M68 20q40 30 44 70H68Z', '#ffb21e') + S('M4 100h122l-18 28H24Z', '#1f4fa8') + T('M12 108h106', '#fff', 3)),
+  gateau: () => svg(120, 170, S('M10 128h100v40H10Z', '#fff') + S('M24 90h72v38H24Z', '#ffc2d4') + S('M38 56h44v34H38Z', '#fff') + F('M11 130h98v8q-7 10-14 0q-7 10-14 0q-7 10-14 0q-7 10-14 0q-7 10-14 0q-7 10-14 0q-7 10-14 0Z', '#ff7fa3') + F('M39.500 58h41v6q-7 9-14 0q-7 9-14 0q-6 9-13 0Z', '#ff7fa3') + many([32, 46, 60, 74, 88], x => E(x, 108, 4, 4, '#e8322c', 2)) + S('M50 54C40 40 48 28 60 38C72 28 80 40 70 54L60 62Z', '#e8322c')),
+  arche: () => svg(180, 180, T('M20 182V80C20 0 160 0 160 80v102', I, 17) + T('M20 182V80C20 0 160 0 160 80v102', '#5fae52', 11) + many([[20, 150], [18, 112], [24, 72], [44, 40], [76, 22], [108, 23], [138, 42], [157, 74], [161, 114], [159, 152]], ([x, y], i) => E(x, y, 11, 11, ['#ff7fa3', '#fff', '#ffd21f'][i % 3], 2.5) + T(`M${x - 4} ${y}q4-7 7 0q-3 6-6 1`, I, 2))),
+  ballons: (a = '#ff5a7f', b = '#ffd21f', c = '#4fc3f7') => svg(110, 170, T('M34 60Q50 110 54 172M74 50Q58 110 54 172M58 82Q54 130 54 172', I, 2) + E(34, 36, 22, 27, a) + E(76, 28, 21, 26, b) + E(57, 62, 21, 26, c) + T('M24 28q2-8 8-11M66 20q2-8 8-10M47 54q2-8 8-10', '#fff', 4)),
+  chalet: () => svg(170, 150, S('M22 74h126v78H22Z', '#a8622f') + T('M24 92h122M24 110h122M24 128h122', I, 2) + S('M128 16h16v34h-16Z', '#9aa3ad') + S('M85 8L168 72l-10 12L85 32L12 84L2 72Z', '#fff') + S('M36 96h32v30H36ZM102 96h32v30h-32Z', '#ffe34d') + T('M52 96v30M36 111h32M118 96v30M102 111h32', I, 2.5) + S('M74 152v-40h22v40Z', '#5e3014') + S('M85 52c-8-8-16 2-8 9l8 7l8-7c8-7 0-17-8-9Z', '#e8322c', 2.5)),
+  sapin: (a = '#2f7f5b', b = '#fff') => svg(100, 170, S('M42 140h16v32H42Z', '#8a5230') + S('M50 60L94 144H6Z', a) + S('M50 32L84 100H16Z', a) + S('M50 4L74 58H26Z', a) + F('M50 7l10 23q-6 6-10 0q-5 6-10 0ZM30 72l-10 22q8 6 14-1q-1-10-4-21ZM70 72l10 22q-8 6-14-1q1-10 4-21Z', b)),
+  fondue: () => svg(120, 110, T('M88 44L112 4M76 42L88 0M28 46L10 8', I, 6) + T('M88 44L112 4M76 42L88 0M28 46L10 8', '#ffd21f', 2.5) + S('M8 44h100q-2 42-34 42H42Q10 86 8 44Z', '#d62f3b') + E(58, 44, 50, 11, '#ffe98a') + S('M36 86h44l8 24H28Z', '#5b6470') + F('M52 108q-4-10 6-18q10 8 6 18Z', '#ff8a1f')),
+  montagne: () => svg(220, 150, S('M2 152L70 30l30 46L142 8l76 144Z', '#8fb0d6') + S('M70 30l18 28l-10 10l-8-10l-10 12l-10-6ZM142 8l24 44l-12 10l-12-12l-12 14l-10-12Z', '#fff')),
+  lune: () => svg(100, 100, E(50, 50, 45, 45, '#ffe98a') + E(34, 38, 8, 8, '#f2c94c', 0) + E(64, 62, 11, 11, '#f2c94c', 0) + E(66, 30, 5, 5, '#f2c94c', 0) + T('M50 4a46 46 0 0 1 0 92')),
+  manoir: () => svg(190, 180, S('M30 80h130v102H30Z', '#6b4a9c') + S('M20 84L46 44h98l26 40Z', '#33214f') + S('M122 40h36v142h-36Z', '#7d5ab3') + S('M116 44l24-42l24 42Z', '#33214f') + S('M46 40V22h14v18Z', '#6b4a9c') + many([[46, 100], [82, 100], [131, 62], [131, 104], [46, 140]], ([x, y]) => S(`M${x} ${y + 26}v-16q9-14 18 0v16Z`, '#ffe34d', 2.5) + T(`M${x + 9} ${y + 3}v23M${x} ${y + 15}h18`, I, 2)) + S('M80 182v-34q13-16 26 0v34Z', '#33214f')),
+  chandelier: () => svg(120, 160, S('M54 60h12v84H54Z', '#c9a13a') + S('M34 144h52v16H34Z', '#c9a13a') + T('M20 66q0 30 40 30t40-30', I, 11) + T('M20 66q0 30 40 30t40-30', '#c9a13a', 6) + many([[20, 36], [60, 28], [100, 36]], ([x, y]) => S(`M${x - 7} ${y}h14v32h-14Z`, '#fff') + S(`M${x} ${y - 24}q12 14 0 22q-12-8 0-22Z`, '#ffab1a', 2.5))),
+  arbremort: () => svg(130, 180, S('M52 182c6-40 4-60-4-84L14 66l4-6l28 20L36 30l8-2l14 44l10-50l8 2l-6 58l34-34l6 6l-34 44c-4 30 0 56 8 84Z', '#4a3560') + T('M66 118q6 6 0 14', I, 2.5)),
+  toile: () => svg(150, 110, T('M2 2h146M2 2v106M2 2l60 86M2 2l110 44', '#fff', 2.5) + T('M34 2q-2 14-9 24T2 38M66 2q-4 26-18 46T2 74M100 2q-4 40-28 68T2 104', '#fff', 2.5) + T('M112 2v52', '#fff', 2) + E(112, 66, 13, 12, I, 0) + T('M100 60q-10-6-12 2M100 68q-12-2-14 8M124 60q10-6 12 2M124 68q12-2 14 8', I, 3) + E(108, 66, 3, 3, '#fff', 0) + E(117, 66, 3, 3, '#fff', 0)),
+  fusee: () => svg(100, 180, S('M30 120L6 158l28-8ZM70 120l24 38l-28-8Z', '#ffb21e') + S('M50 2C84 36 82 100 68 150H32C18 100 16 36 50 2Z', '#fff') + S('M50 2C66 18 74 36 77 54H23C26 36 34 18 50 2Z', '#e8322c') + E(50, 80, 14, 14, '#4fc3f7') + T('M42 76q2-6 8-6', '#fff', 3) + S('M38 150h24l-4 10H42Z', I) + F('M40 160q10 34 20 0Z', '#ff8a1f')),
+  planete: (a = '#ff8a5c', b = '#ffd21f') => svg(170, 110, E(85, 55, 42, 42, a) + F('M46 42q38 12 78-2l2 10q-40 14-82 2ZM45 68q40 12 78 0l-4 9q-34 10-70 0Z', '#fff', 'opacity=".45"') + T('M46 40C0 60-4 82 24 82S168 44 158 28q-6-8-36-2', I, 10) + T('M46 40C0 60-4 82 24 82S168 44 158 28q-6-8-36-2', b, 5)),
+  soucoupe: () => svg(160, 100, S('M44 46C44 4 116 4 116 46Z', '#bfeaff') + E(80, 38, 13, 14, '#8fd14f') + E(75, 36, 3, 4, I, 0) + E(85, 36, 3, 4, I, 0) + E(80, 58, 76, 20, '#b7a3f0') + many([20, 50, 80, 110, 140], (x, i) => E(x, 60 + (2 - Math.abs(i - 2)) * 3, 6, 5, i % 2 ? '#ffd21f' : '#ff5a7f', 2.5))),
+  cratere: () => svg(150, 90, S('M4 92C14 60 34 34 48 22h56c14 12 34 38 42 70Z', '#7f8fd9') + E(76, 22, 29, 8, '#3d4690') + E(40, 66, 11, 6, '#3d4690', 2.5) + E(104, 58, 9, 5, '#3d4690', 2.5) + T('M76 22V-14', I, 4) + S('M78-14h34l-8 10l8 10H78Z', '#ff5a7f')),
+};
+const HUNG = new Set(['lampions', 'fanions', 'soleil', 'nuage', 'lune', 'planete', 'soucoupe', 'toile']);
+
+// Un lieu : couleurs (ciel, colline, nappe, trait de nappe, dos des cartes), puis éléments : [dessin ou convive, x %, hauteur %, profondeur, options]
+export const CHAPTERS = [
+  { name: 'La guinguette', sky: '#ffd98a', far: '#9cc95a', cloth: '#d23a35', line: '#b32a2c', dark: '#8f1d24', back: '#2463a8', set: [
+    [['ours', '#b8703c', '#f0c794', 'marin', '#1f4fa8', '#e8322c', 'canotier', ['moustache']], 50, 78, 5], [['poule', '#fff', '', 'pois', '#2a8f86', '#fff', '', ['perles', 'cils']], 23, 68, 4], ['lampions', 50, 34, 0], [['renard', '#ee7a2b', '#fff', 'costume', '#4b3a8c', '#ffd21f', 'melon #2d2440 #ffd21f'], 77, 72, 4],
+    ['arbre', 6, 96, 1], [['cochon', '#ffa3ad', '#ff7f90', 'carreaux', '#4f9e46', '#2c6b34', 'gavroche #7a6a4a'], 97, 62, 5], ['gramophone', 63, 52, 1], [['lapin', '#cfc7c0', '#ffb3c0', 'uni', '#ffb21e', '#fff', '', ['lunettes']], 3, 60, 5], ['arbre', 90, 88, 0, ['#3f8a4a', '#6fb54c']]] },
+  { name: 'Les cousins de la côte', sky: '#8fdcf2', far: '#2f9ed1', cloth: '#1f4fa8', line: '#173f8c', dark: '#112f6b', back: '#e8543c', set: [
+    [['morse', '#a9745c', '#e6bfa5', 'marin', '#1f4fa8', '#e8322c', 'marin'], 50, 76, 5], [['mouette', '#fff', '', 'uni', '#ffd21f', '#fff', 'gavroche #1f4fa8'], 78, 66, 4], ['parasol', 24, 94, 1], [['pieuvre', '#c94fa0', '#ff9bd3', 'pois', '#fff', '#c94fa0', 'capeline #ffd21f #e8322c', ['cils']], 21, 68, 5],
+    ['soleil', 66, 40, 0], [['grenouille', '#6fbf3a', '#d8f09a', 'uni', '#ff6f91', '#fff', '', ['noires']], 98, 60, 5], ['phare', 91, 92, 1], ['voilier', 62, 50, 1], [['elephant', '#8fa7c4', '#ffb3c0', 'marin', '#e8322c', '#1f4fa8', ''], 0, 64, 5], ['nuage', 36, 26, 0]] },
+  { name: 'Le mariage', sky: '#ffc9d8', far: '#8ccf9a', cloth: '#2f8f7c', line: '#237565', dark: '#17574b', back: '#e0567d', set: [
+    [['lapin', '#fff', '#ffb3c0', 'uni', '#fff', '#ffd9e4', 'voile', ['cils']], 41, 74, 5], [['lapin', '#b98a5e', '#ffc9b0', 'costume', '#2d2440', '#e8322c', ''], 62, 74, 5], ['arche', 51, 104, 1], [['cochon', '#ffa3ad', '#ff7f90', 'pois', '#7b5cc9', '#ffd21f', 'capeline #ffd21f #7b5cc9', ['perles']], 19, 68, 4],
+    ['ballons', 84, 90, 1], [['bouc', '#f1ede4', '#d9cfc0', 'costume', '#7a6a4a', '#2f8f7c', '', ['monocle']], 82, 72, 4], ['gateau', 6, 84, 2], ['fanions', 50, 28, 0, ['#fff', '#ff7fa3', '#ffd21f']], [['poule', '#8a4b2a', '', 'uni', '#ffd21f', '#fff', 'fleurs', ['cils']], 100, 60, 5]] },
+  { name: 'Le chalet', sky: '#cfe6ff', far: '#f4f9ff', cloth: '#a5562a', line: '#8b431d', dark: '#683012', back: '#2f7f5b', set: [
+    [['chien', '#fff', '#fff', 'pull', '#d62f3b', '#fff', 'bonnet #1f4fa8 #fff'], 50, 76, 5], [['marmotte', '#b07a45', '#f1d3a4', 'pull', '#2f7f5b', '#ffd21f', '', ['lunettes']], 24, 66, 5], ['montagne', 52, 74, 0], [['bouc', '#c79a63', '#f1dcb6', 'carreaux', '#d62f3b', '#7d1620', '', []], 78, 76, 4],
+    ['chalet', 13, 78, 1], [['ours', '#5f4634', '#c9a37c', 'pull', '#ffb21e', '#8a4b2a', 'bonnet #d62f3b #fff', ['moustache']], 101, 70, 5], ['fondue', 64, 40, 2], ['sapin', 90, 92, 1], [['renard', '#e9edf3', '#fff', 'pull', '#4b3a8c', '#ff8fb3', ''], 0, 62, 5], ['nuage', 30, 24, 0]] },
+  { name: 'Le manoir des revenants', sky: '#5a4a9e', far: '#3a2c70', cloth: '#7a2a63', line: '#64204f', dark: '#451137', back: '#ff8a1f', set: [
+    [['fantome', '#fff', '#fff', 'nu', '', '', 'hautdeforme'], 50, 78, 5], [['chauve', '#6d5a8c', '#ff9bb8', 'costume', '#241b2f', '#e8322c', ''], 24, 68, 5], ['lune', 72, 48, 0], [['citrouille', '#ff8a1f', '', 'pois', '#2f7f5b', '#ffd21f', '', []], 78, 66, 5],
+    ['manoir', 14, 92, 1], [['crane', '#fff7e2', '', 'costume', '#8a3fb0', '#ffd21f', 'canotier #ffd76a #8a3fb0'], 100, 66, 5], ['chandelier', 63, 60, 2], ['arbremort', 90, 92, 1], [['grenouille', '#7bbf4a', '#d8f09a', 'uni', '#4c2a86', '#ffab1a', 'sorciere'], 0, 66, 5], ['toile', 14, 30, 0]] },
+  { name: 'Les cousins éloignés', sky: '#2f8fae', far: '#6b7ae0', cloth: '#3b3f9c', line: '#2f3284', dark: '#1f2160', back: '#e0467c', set: [
+    [['martien', '#8fd14f', '#e0467c', 'uni', '#ffb21e', '#fff', '', []], 50, 76, 5], [['robot', '#c3ccd9', '#ffb21e', 'uni', '#8894a8', '#ff5a7f', ''], 24, 68, 5], ['planete', 73, 40, 0], [['gluant', '#ff7fb0', '', 'pois', '#5dd6c0', '#1f2160', '', []], 78, 68, 5],
+    ['fusee', 8, 96, 1], [['poule', '#fff', '', 'uni', '#fff', '#ff8a1f', 'casque', []], 100, 66, 5], ['soucoupe', 30, 34, 0], ['cratere', 63, 46, 1], [['ours', '#b8703c', '#f0c794', 'uni', '#fff', '#4fc3f7', 'casque', []], 0, 68, 5]] },
+];
+/** Les éléments sont pliés derrière la table tant qu'ils n'ont pas la classe « up ». */
+export const scene = c => `<svg class="loin" viewBox="0 0 400 100" preserveAspectRatio="none">${F('M0 40C60 4 130 10 190 40S330 70 400 22V100H0Z', c.far)}</svg>`
+  + c.set.map(([k, x, h, z, args = []], i) => { const guest = Array.isArray(k), hung = HUNG.has(k); return `<span class="pop${hung ? ' fil' : ''}${guest ? ' convive' : ''}" style="left:${x}%;height:${h}%;z-index:${z + 1};--t:${-(i * 1.7 % 4).toFixed(1)}s">${guest ? convive(k) : LIEU[k](...args)}</span>`; }).join('');
