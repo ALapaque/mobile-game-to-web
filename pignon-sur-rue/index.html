@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pignon sur Rue</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Une grue livre des étages : empile-les bien droit, regarde le coefficient grimper et pose le toit avant que tout ne s’écroule. Jetons fictifs.">
+<meta name="theme-color" content="#4fa9bd">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="../js/rideau.js"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/gorditas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="load"></div>
+<canvas id="jeu" tabindex="0" role="application" aria-label="Chantier. Espace : lâcher l’étage."></canvas>
+<header>
+  <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+  <button id="plaque" aria-haspopup="dialog"><h1 id="rue">Grand-Place</h1><span><b id="bourse">500</b> jetons</span></button>
+  <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+</header>
+<p id="coef" hidden></p>
+<section id="panneau">
+  <p id="say" role="status"></p>
+  <div id="miser"><button id="moins" class="pas" aria-label="Baisser la mise">−</button><p>Mise <b id="mise">50</b></p><button id="plusse" class="pas" aria-label="Monter la mise">+</button></div>
+  <div id="niveau" role="img" aria-label="Équilibre de la tour" hidden><i></i></div>
+  <button id="batir" class="grand">Bâtir</button>
+  <button id="encaisser" class="grand or" hidden>Encaisser</button>
+</section>
+<dialog id="carte" aria-labelledby="carte-titre"><h2 id="carte-titre">Quartiers</h2><div id="liste"></div><p id="records"></p><button class="grand ferme">Fermer</button></dialog>
+<dialog id="settings" aria-labelledby="reglages-titre">
+  <h2 id="reglages-titre">Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <label>Musique <input type="checkbox" id="set-music"></label>
+  <p>Touche l’écran pour que la grue lâche l’étage. Chaque étage posé fait grimper le coefficient. Encaisse pour poser le toit : ta mise est multipliée. Si la tour s’écroule, la mise est perdue.</p>
+  <p>Surveille le niveau à bulle : dans le rouge, la tour va basculer. Un étage posé pile la redresse.</p>
+  <p>Les jetons sont fictifs : ils ne s’achètent pas et ne valent pas d’argent.</p>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button class="grand ferme">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="../js/maj.js"></script>
+</body>
+</html>
