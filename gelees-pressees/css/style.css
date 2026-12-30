@@ -1,0 +1,46 @@
+@font-face{font-family:Shrikhand;src:url(../fonts/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bricolage;font-weight:200 800;src:url(../fonts/bricolage.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--mint:#b9dcae;--mint2:#a9d09d;--choc:#3d1a12;--milk:#fff8ec;--rasp:#c9164f;--leaf:#2f5a34}
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overscroll-behavior:none;touch-action:none}
+body{position:fixed;inset:0;overflow:hidden;color:var(--choc);font:600 17px/1.3 Bricolage,"Avenir Next",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  background:conic-gradient(var(--mint2) 25%,var(--mint) 0 50%,var(--mint2) 0 75%,var(--mint) 0) 50% 0/92px 92px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:3px}
+#board:focus{outline:none}
+main{height:100%;max-width:600px;margin:auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom))}
+header,footer,#state{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+header{display:flex;align-items:center;justify-content:space-between}
+h1{font:400 30px/1 Shrikhand,serif;padding-top:4px}
+.round{width:46px;height:46px;border-radius:50%;background:var(--choc);color:var(--milk);display:grid;place-items:center;padding:0}
+.round svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}
+#state{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:8px;font-weight:800;font-size:17px;min-height:38px}
+#clock{font:400 24px/1 Shrikhand,serif;min-width:92px;text-align:center;padding:9px 16px 5px;border-radius:20px;background:var(--choc);color:var(--milk);font-variant-numeric:tabular-nums}
+#clock.hurry{background:var(--rasp);animation:beat 1s infinite}
+@keyframes beat{12%{transform:scale(1.100)}}
+#left{white-space:nowrap;background:var(--milk);border-radius:20px;padding:8px 16px;line-height:1.300}
+#stage{position:relative;flex:1;min-height:0}
+#board{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+footer{display:grid;gap:8px}
+#say{min-height:2.600em;display:grid;place-content:center;text-align:center;font-size:18px;font-weight:700;text-wrap:balance;color:#24120d}
+#tools,#end{display:flex;gap:10px}
+#tools button,#end button,.main{flex:1;min-height:56px;border-radius:18px;font-size:clamp(16px,4.6vw,19px);font-weight:800;padding:0 12px}
+#tools button{background:var(--milk);box-shadow:0 4px 0 #7fae74}
+#tools button:disabled{background:#dbe8cf;color:#55705a;box-shadow:none;cursor:default}
+#tools .on{background:var(--rasp);color:#fff;box-shadow:0 4px 0 #7c0a30}
+#next,.main{background:var(--rasp);color:#fff;box-shadow:0 4px 0 #7c0a30;font-size:21px!important}
+#more{background:var(--milk);box-shadow:0 4px 0 #7fae74}
+button:active:not(:disabled){transform:translateY(3px)}
+dialog{position:fixed;inset:auto 0 0;margin:auto auto 0;width:100%;max-width:600px;max-height:92%;overflow:auto;padding:24px 22px max(24px,env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:var(--milk);color:var(--choc);touch-action:pan-y}
+dialog[open]{display:grid;gap:12px}
+dialog::backdrop{background:#3d1a1299}
+dialog h2{font:400 30px/1 Shrikhand,serif}
+dialog label{display:flex;justify-content:space-between;align-items:center;min-height:46px;font-size:19px;cursor:pointer}
+dialog input{appearance:none;-webkit-appearance:none;flex:none;width:58px;height:34px;border-radius:17px;background:#a08d80;position:relative;cursor:pointer}
+dialog input::after{content:"";position:absolute;inset:4px auto 4px 4px;width:26px;border-radius:50%;background:#fff;transition:transform .15s}
+dialog input:checked{background:var(--leaf)}dialog input:checked::after{transform:translateX(24px)}
+.plain{min-height:44px;background:none;text-align:left;padding:0;font-size:18px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media (max-height:640px){#say{font-size:16px}#state{margin-top:2px}#tools button,#end button{min-height:46px}footer{gap:5px}}
+@media (orientation:landscape) and (max-height:560px){main{max-width:940px;display:grid;grid-template:auto auto 1fr/300px 1fr}#stage{grid-column:2;grid-row:1/-1}footer{align-self:end}}
+@media (prefers-reduced-motion:reduce){#clock.hurry{animation:none}dialog input::after{transition:none}}

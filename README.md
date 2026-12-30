@@ -7,6 +7,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`dernier-pont/`](dernier-pont/README.md) | Dernier Pont : tir contre des zombies, en 3D |
 | [`chats-perches/`](chats-perches/README.md) | Chats Perchés : puzzle de logique, 150 niveaux |
 | [`casse-carreaux/`](casse-carreaux/README.md) | Casse-Carreaux : puzzle de blocs, sans fin ou par chantiers |
+| [`gelees-pressees/`](gelees-pressees/README.md) | Gelées Pressées : blocs à glisser vers leur porte, 120 niveaux |
 | [`drole-de-mouton/`](drole-de-mouton/README.md) | Drôle de Mouton : jeu de l'intrus, de 3 à 12 joueurs sur un téléphone |
 | [`carpe-duo/`](carpe-duo/README.md) | Carpe Duo : mahjong en paires, sur un étang de carpes koï |
 
