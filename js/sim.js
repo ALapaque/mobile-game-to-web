@@ -11,6 +11,10 @@ export const slot = i => {                       // place du soldat i autour du 
   return [Math.cos(a) * r * .85, Math.sin(a) * r * 1.1];
 };
 const SLOTS = Array.from({ length: MAX_SHOWN }, (_, i) => slot(i));
+export const SX = Float32Array.from(SLOTS, s => s[0]), SZ = Float32Array.from(SLOTS, s => s[1]);
+// Mémoire réutilisée d'une image à l'autre : le navigateur n'a pas à faire le ménage en pleine partie.
+const spare = [], grid = Array.from({ length: 40 }, () => []), NONE = [];
+const compact = (a, bin) => { let w = 0; for (let i = 0; i < a.length; i++) { const o = a[i]; if (!o.dead) a[w++] = o; else if (bin && bin.length < 900) bin.push(o); } a.length = w; };
 
 export function newRun(level, up) {
   const G = {
@@ -234,18 +238,19 @@ function shoot(G, dt) {
   const mult = power(G.n) / guns;
   for (let i = G.half && guns > 1 ? 1 : 0; i < guns; i += guns > 1 ? 2 : 1) {
     if (guns === 1 && G.half) break;
-    const [sx, sz] = SLOTS[Math.floor(i * shown / guns)];
+    const at = Math.floor(i * shown / guns), sx = SX[at], sz = SZ[at];
     for (let j = 0; j < w.n; j++) {
       const a = rnd(-w.spread, w.spread) + (w.n > 1 ? (j - (w.n - 1) / 2) * .055 : 0);
-      G.bullets.push({ x: clamp(G.x + sx, -ROAD + .2, ROAD - .2), z: sz - .7, vx: Math.sin(a) * w.speed, vz: -Math.cos(a) * w.speed, dmg: dmg * mult, left: w.range, pierce: w.pierce || 0, splash: w.splash || 0, last: null });
+      const b = spare.pop() || { x: 0, z: 0, vx: 0, vz: 0, dmg: 0, left: 0, pierce: 0, splash: 0, last: null, dead: false };
+      b.x = clamp(G.x + sx, -ROAD + .2, ROAD - .2); b.z = sz - .7; b.vx = Math.sin(a) * w.speed; b.vz = -Math.cos(a) * w.speed; b.dmg = dmg * mult; b.left = w.range; b.pierce = w.pierce || 0; b.splash = w.splash || 0; b.last = null; b.dead = false; G.bullets.push(b);
     }
   }
   G.fx.push({ k: 'shot', w: G.weapon });
 }
 
 function stepBullets(G, dt) {
-  const grid = new Map();
-  for (const z of G.zombies) if (z.z > -36) { const k = Math.floor(z.z); (grid.get(k) || grid.set(k, []).get(k)).push(z); }
+  for (let i = 0; i < 40; i++) grid[i].length = 0;
+  for (const z of G.zombies) { const k = Math.floor(z.z) + 36; if (k >= 0 && k < 40) grid[k].push(z); }
   const full = Math.max(1, dps(G));
   for (const b of G.bullets) {
     const pz = b.z;
@@ -265,7 +270,7 @@ function stepBullets(G, dt) {
       continue;
     }
     const k = Math.floor(b.z);
-    scan: for (let q = k - 1; q <= k + 1; q++) for (const z of grid.get(q) || []) {
+    scan: for (let q = k - 1; q <= k + 1; q++) for (const z of grid[q + 36] || NONE) {
       if (z.dead || z === b.last || Math.abs(z.x - b.x) > z.r || Math.abs(z.z - b.z) > z.r + .3) continue;
       if (b.splash) { b.dead = true; boom(G, b.x, b.z, b.splash, b.dmg); }
       else { hurt(G, z, b.dmg); if (z.hp <= 0) killZombie(G, z); if (b.pierce-- > 0) b.last = z; else b.dead = true; }
@@ -338,5 +343,5 @@ export function step(G, dt) {
     }
   }
   stepHazards(G, dt);
-  for (const k of ['zombies', 'bullets', 'gates', 'crates', 'barrels', 'items', 'hazards']) if (G[k].some(o => o.dead)) G[k] = G[k].filter(o => !o.dead);
+  compact(G.zombies); compact(G.bullets, spare); compact(G.gates); compact(G.crates); compact(G.barrels); compact(G.items); compact(G.hazards);
 }

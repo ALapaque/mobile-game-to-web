@@ -28,8 +28,8 @@ export function createFeedback(scene, Batch, glow, smoke, guns) {
         gl_FragColor = vec4(mix(vec3(.03, .22, 1.), vec3(.5, .82, 1.), clamp(h * .5 + sweep * .5 + hit, 0., 1.)), z);
         #include <colorspace_fragment>
       }` })); shield.visible = false; shield.renderOrder = 6; scene.add(shield);
-  const chips = [], arrows = [], jets = [], show = [], timers = []; let shieldT = 0, bi = 0;
-  const free = p => p.find(m => !m.visible) || p[0], calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const col = new T.Color(), chips = [], arrows = [], jets = [], show = [], timers = []; let shieldT = 0, bi = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)'), free = p => p.find(m => !m.visible) || p[0], calm = () => reduced.matches;
 
   const F = {
     ring(x, z, r, c, o = {}) { const m = free(rings); m.visible = true; m.material.color.set(c); m.userData = { t: 0, r, life: .55, y: .08, a: 1, ...o }; m.position.set(x, m.userData.y, z); },
@@ -47,12 +47,13 @@ export function createFeedback(scene, Batch, glow, smoke, guns) {
     shieldHit() { shield.material.uniforms.hit.value = 1; },
     get waiting() { return show.length > 0; },
     clear() { for (const a of [chips, arrows, jets, show, timers]) a.length = 0; for (const m of [...rings, ...beams]) m.visible = false; shield.visible = false; shieldT = 0; },
+    warm(on) { for (const m of [...rings, ...beams, shield]) m.visible = on; },
     start() { for (const k in B) B[k].start(); bi = 0; for (const b of beams) if (b.userData.held) { b.visible = false; b.userData.held = false; } },
     end() { for (const k in B) B[k].end(); },
     // socle lumineux d'un bonus à ramasser
     pickup(x, y, z, spin, c, r = .75) { B.medal.add(x, y, z, 1, 1, 1, spin); glow.add(x, y, z - .3, 3.6, c, .55); const m = beams.find(b => !b.visible); if (m) { m.visible = true; m.userData = { held: true }; m.material.color.set(c); m.material.opacity = .42 + .12 * Math.sin(M.uniforms.uTime.value * 5); m.scale.set(r, 4.2, r); m.position.set(x, 2.1, z); } },
     step(dt, { x, r, roll, shieldOn, shieldLeft, rage }) {
-      const now = M.uniforms.uTime.value, col = new T.Color();
+      const now = M.uniforms.uTime.value;
       for (let i = timers.length - 1; i >= 0; i--) if ((timers[i].t -= dt) <= 0) timers.splice(i, 1)[0].f();
       for (const m of rings) if (m.visible) { const u = m.userData; u.t += dt; const k = Math.max(0, u.t / u.life); if (k >= 1) { m.visible = false; continue; } const e = 1 - (1 - k) ** 3; m.scale.setScalar(Math.max(.01, u.r * e)); m.material.opacity = u.a * (1 - k); m.position.z += roll * dt; }
       for (const m of beams) if (m.visible && !m.userData.held) { const u = m.userData; u.t += dt; const k = u.t / u.life; if (k >= 1) { m.visible = false; continue; } const w = u.r * (k < .25 ? back(k / .25) : 1 - (k - .25) * .5); m.scale.set(w, u.h, w); m.material.opacity = .65 * (1 - k) ** 1.3; m.position.x += (x - m.position.x) * Math.min(1, dt * 9); }

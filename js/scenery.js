@@ -4,6 +4,7 @@ import * as M from './models.js';
 import { ROAD } from './data.js';
 
 export const WALK = 1.7, EDGE = ROAD + .15 + WALK;               // largeur du trottoir, position du garde-corps
+const SIDES = [-1, 1];
 const hash = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 const seeded = s => () => (s = s * 16807 % 2147483647) / 2147483647;
 const hex = n => '#' + new T.Color(n).getHexString();
@@ -53,20 +54,18 @@ export function createScenery(scene, Batch, mat, glow, smoke, renderer) {
   };
   for (const k of ['rail', 'lamp', 'car0', 'car1', 'car2', 'bags', 'cone', 'barrier', 'drum']) B[k].shadow();
 
-  const seaU = { t: time, d: { value: 0 }, sea: { value: new T.Color() }, fogC: { value: new T.Color() }, glow: { value: new T.Color() } };
+  const seaU = { ns: { value: M.noise }, t: time, d: { value: 0 }, sea: { value: new T.Color() }, fogC: { value: new T.Color() }, glow: { value: new T.Color() } };
   const sea = new T.Mesh(new T.PlaneGeometry(320, 200).rotateX(-Math.PI / 2), new T.ShaderMaterial({
     uniforms: seaU,
     vertexShader: 'varying vec3 p; varying float dz; void main(){ p = (modelMatrix * vec4(position, 1.)).xyz; vec4 v = viewMatrix * vec4(p, 1.); dz = -v.z; gl_Position = projectionMatrix * v; }',
-    fragmentShader: `uniform float t, d; uniform vec3 sea, fogC, glow; varying vec3 p; varying float dz;
-      float h(vec2 p){ p = fract(p * vec2(.1031, .1130)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.); }
-      float n(vec2 x){ vec2 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + vec2(1,1)), f.x), f.y); }
-      float wave(vec2 q){ return n(q * .5 + t * .25) * .55 + n(q * 1.1 - vec2(t * .35, t * .2)) * .3 + n(q * 2.7 + t * .5) * .15; }
+    fragmentShader: `uniform sampler2D ns; uniform float t, d; uniform vec3 sea, fogC, glow; varying vec3 p; varying float dz;
+      float wave(vec2 q){ return texture2D(ns, (q * .5 + t * .25) / 64.).r * .6 + texture2D(ns, (q * 1.25 - vec2(t * .35, t * .2)) / 64.).g * .4; }
       void main(){ vec2 q = vec2(p.x * .5, (p.z - d) * 1.1);
         float a = wave(q), dx = wave(q + vec2(.25, 0.)) - a, dy = wave(q + vec2(0., .25)) - a; vec3 N = normalize(vec3(-dx * 2.6, 1., -dy * 2.6)), V = normalize(cameraPosition - p);
         float fr = pow(1. - max(0., dot(N, V)), 3.);
         vec3 c = mix(sea * .5, sea * 1.15, smoothstep(.25, .75, a)); c = mix(c, fogC, fr * .75);
         float sp = pow(max(0., dot(reflect(-V, N), normalize(vec3(0., .42, -1.)))), 60.); c += glow * sp * .9;
-        float foam = smoothstep(.62, .8, a) * smoothstep(.35, .8, n(q * 3.)); c = mix(c, mix(sea, vec3(1.), .6), foam * .5);
+        float foam = smoothstep(.62, .8, a) * smoothstep(.35, .8, texture2D(ns, q * 3. / 64.).b); c = mix(c, mix(sea, vec3(1.), .6), foam * .5);
         c = mix(c, fogC, smoothstep(34., 92., dz)); gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
       }` })); sea.position.set(0, -11, -50); scene.add(sea);
@@ -98,19 +97,19 @@ export function createScenery(scene, Batch, mat, glow, smoke, renderer) {
 
   let T0 = null;
   return {
-    theme(t) { T0 = t; road.material.color.set(t.road).multiplyScalar(2.2); slab.color.set(t.road).lerp(new T.Color(0xffffff), .45).multiplyScalar(1.15); steel.set(t.steel); seaU.sea.value.set(t.sea); seaU.fogC.value.set(t.fog); seaU.glow.value.set(t.glow); paintSky(t); },
+    theme(t) { if (T0 === t) return; T0 = t; road.material.color.set(t.road).multiplyScalar(2.2); slab.color.set(t.road).lerp(new T.Color(0xffffff), .45).multiplyScalar(1.15); steel.set(t.steel); seaU.sea.value.set(t.sea); seaU.fogC.value.set(t.fog); seaU.glow.value.set(t.glow); paintSky(t); },
     draw(dist, detail) {
       roadTex.offset.y = bump.offset.y = dist / 20 % 1; slabTex.offset.y = dist / 2 % 1; seaU.d.value = dist;
       for (const k in B) B[k].start();
       const { r, g, b } = steel, each = (sp, off, far, near, f) => { for (let i = Math.ceil((dist - near - off) / sp); i * sp + off < dist + far; i++) f(i, dist - i * sp - off); };
-      each(2.5, 0, 82, 9, (i, z) => { for (const s of [-1, 1]) B.rail.add(s * EDGE, .15, z, 1, 1, 1, 0, r, g, b); });
-      each(48, 22, 100, 14, (i, z) => { B.tower.add(0, 0, z, 1, 1, 1, 0, r, g, b); if (Math.sin(time.value * 3) > 0) for (const s of [-1, 1]) glow.add(s * 7.5, 27.8, z, 2.6, 0xff3020, .8); });
+      each(2.5, 0, 82, 9, (i, z) => { for (const s of SIDES) B.rail.add(s * EDGE, .15, z, 1, 1, 1, 0, r, g, b); });
+      each(48, 22, 100, 14, (i, z) => { B.tower.add(0, 0, z, 1, 1, 1, 0, r, g, b); if (Math.sin(time.value * 3) > 0) for (const s of SIDES) glow.add(s * 7.5, 27.8, z, 2.6, 0xff3020, .8); });
       const high = w => { const u = ((w - 22) % 48 + 48) % 48 / 48; return 2.3 + (2 * u - 1) ** 2 * 22; };
-      each(3, 0, 78, 9, (i, z) => { const h = high(i * 3), k = high(i * 3 - 3), len = Math.hypot(3, h - k); for (const s of [-1, 1]) { const x = s * (EDGE + .45); B.cable.add(x, h / 2, z, 1, h, 1, 0, r, g, b); B.cable.add(x, (h + k) / 2, z + 1.5, 4.4, len + .12, 4.4, 0, r, g, b, 0, 0, Math.atan2(3, k - h)); B.cable.add(x, h, z, 6.5, .3, 6.5, 0, r * .7, g * .7, b * .7); } });
+      each(3, 0, 78, 9, (i, z) => { const h = high(i * 3), k = high(i * 3 - 3), len = Math.hypot(3, h - k); for (const s of SIDES) { const x = s * (EDGE + .45); B.cable.add(x, h / 2, z, 1, h, 1, 0, r, g, b); B.cable.add(x, (h + k) / 2, z + 1.5, 4.4, len + .12, 4.4, 0, r, g, b, 0, 0, Math.atan2(3, k - h)); B.cable.add(x, h, z, 6.5, .3, 6.5, 0, r * .7, g * .7, b * .7); } });
       each(16, 7, 78, 8, (i, z) => { const s = i % 2 ? 1 : -1, x = s * (EDGE - .35), ok = hash(i, 9) > .25 && (hash(i, 8) > .3 || Math.sin(time.value * 23 + i) > -.3); B.lamp.add(x, .17, z, 1, 1, 1, s > 0 ? Math.PI : 0); if (ok) { glow.add(x - s * 1.2, 5.42, z, 1.9, 0xffdf9a, .9); if (T0.night) glow.add(x - s * 1.2, 3.5, z, 6, 0xffd58a, .22); } });
       if (!detail) return;
       // accessoires de trottoir, toujours les mêmes à un endroit donné du pont
-      each(5.5, 3, 72, 8, (i, z) => { for (const s of [-1, 1]) {
+      each(5.5, 3, 72, 8, (i, z) => { for (const s of SIDES) {
         const k = hash(i, s), x = s * (ROAD + 1.15), a = hash(i, s + 5) * .7 - .35, y = .17;
         if (k < .16) B['car' + Math.floor(hash(i, 3) * 3)].add(x + s * .02, y - .1, z, .8, .8, .8, a * .5 + (s > 0 ? 0 : Math.PI), 1, 1, 1);
         else if (k < .28) B.bags.add(x - s * .2, y, z, 1, 1, 1, a); else if (k < .40) B.barrier.add(x - s * .35, y, z, 1, 1, 1, a);
@@ -120,6 +119,6 @@ export function createScenery(scene, Batch, mat, glow, smoke, renderer) {
       } });
       each(31, 5, 90, 0, (i, z) => { const s = hash(i, 2) < .5 ? -1 : 1, x = s * (17 + hash(i, 4) * 22); if (hash(i, 6) < .62) B.islet.add(x, -11.4, z, 1, 1, 1, hash(i) * 6); else B.boat.add(x * .8, -11 + Math.sin(time.value + i) * .15, z, 1, 1, 1, hash(i) * 6, 1, 1, 1, 0, 0, Math.sin(time.value * .8 + i) * .06, .2); });
     },
-    end() { for (const k in B) B[k].end(); },
+    end() { for (const k in B) B[k].end(); }, B,
   };
 }

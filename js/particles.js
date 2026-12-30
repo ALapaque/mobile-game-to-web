@@ -12,13 +12,17 @@ export function createPuffs(scene, max, additive) {
         vec3 q = k.rgb${additive ? '' : ' * (.82 + .3 * smoothstep(-.8, .8, u.y))'}; gl_FragColor = vec4(q, a * k.a); #include <colorspace_fragment>
       }`.replace(' #include', '\n#include') });
   const mesh = new T.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = additive ? 5 : 4; scene.add(mesh);
-  let i = 0; const col = new T.Color(), live = [];
+  let i = 0; const col = new T.Color(), live = [], bin = [];
   return {
     start() { i = 0; },
     add(x, y, z, size, c, a) { if (i >= max) return; col.set(c); A.setXYZW(i, x, y, z, size); C.setXYZW(i++, col.r, col.g, col.b, a); },
+    raw(x, y, z, size, r, g, b, a) { if (i >= max) return; A.setXYZW(i, x, y, z, size); C.setXYZW(i++, r, g, b, a); },
     // particule qui vit t secondes : grossit de s0 à s1 et s'éteint
-    emit(x, y, z, o) { if (live.length < max * .7) live.push({ x, y, z, vx: 0, vy: 0, vz: 0, t: 0, life: .6, s0: .3, s1: 1, a: .7, c: 0xffffff, ...o }); },
-    step(dt, roll) { for (let j = live.length - 1; j >= 0; j--) { const p = live[j]; p.t += dt; const u = p.t / p.life; if (u >= 1) { live[j] = live[live.length - 1]; live.pop(); continue; } p.x += p.vx * dt; p.y += p.vy * dt; p.z += (p.vz + roll) * dt; if (u > 0) this.add(p.x, p.y, p.z, p.s0 + (p.s1 - p.s0) * Math.sqrt(u), p.c, p.a * Math.min(1, (1 - u) * 1.6) * Math.min(1, u * 9)); } },
-    end() { g.instanceCount = i; A.needsUpdate = C.needsUpdate = true; }, clear() { live.length = 0; },
+    emit(x, y, z, o) {
+      if (live.length >= max * .7) return; const p = bin.pop() || {}; col.set(o.c ?? 0xffffff);
+      p.x = x; p.y = y; p.z = z; p.vx = o.vx || 0; p.vy = o.vy || 0; p.vz = o.vz || 0; p.t = 0; p.life = o.life || .6; p.s0 = o.s0 ?? .3; p.s1 = o.s1 ?? 1; p.a = o.a ?? .7; p.r = col.r; p.g = col.g; p.b = col.b; live.push(p);
+    },
+    step(dt, roll) { for (let j = live.length - 1; j >= 0; j--) { const p = live[j]; p.t += dt; const u = p.t / p.life; if (u >= 1) { bin.push(p); live[j] = live[live.length - 1]; live.pop(); continue; } p.x += p.vx * dt; p.y += p.vy * dt; p.z += (p.vz + roll) * dt; if (u > 0) this.raw(p.x, p.y, p.z, p.s0 + (p.s1 - p.s0) * Math.sqrt(u), p.r, p.g, p.b, p.a * Math.min(1, (1 - u) * 1.6) * Math.min(1, u * 9)); } },
+    end(warm) { g.instanceCount = warm ? Math.max(1, i) : i; mesh.visible = g.instanceCount > 0; if (i) { A.clearUpdateRanges(); C.clearUpdateRanges(); A.addUpdateRange(0, i * 4); C.addUpdateRange(0, i * 4); A.needsUpdate = C.needsUpdate = true; } }, clear() { live.length = 0; },
   };
 }
