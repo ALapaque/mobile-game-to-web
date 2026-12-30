@@ -5,7 +5,7 @@
 <title>Gelées Pressées</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="Un puzzle à glisser : fais sortir chaque gelée par la porte de son fruit avant la fin du chrono.">
-<meta name="theme-color" content="#b9dcae">
+<meta name="theme-color" content="#ffc2d0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Salle de jeux">
@@ -15,18 +15,22 @@
 <link rel="apple-touch-icon" href="../icons/apple-180.png">
 <link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/decor.css">
 </head>
 <body>
 <main>
-  <header>
-    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
-    <h1 id="level">Niveau 1</h1>
-    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
-  </header>
-  <div id="state"><p id="clock" role="timer"></p><p id="left"></p></div>
-  <div id="stage"><canvas id="board" tabindex="0" role="application" aria-label="Plateau. Tab ou N change de gelée, les flèches la font glisser."></canvas></div>
-  <footer>
+  <div id="haut">
+    <div id="decor" aria-hidden="true"><div id="scene"></div><svg id="sol" viewBox="0 0 400 30" preserveAspectRatio="none"><path/><path/></svg><div id="invites"></div></div>
+    <header>
+      <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+      <div id="titre"><h1 id="level">Niveau 1</h1><p id="clock" role="timer"></p></div>
+      <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+    </header>
+    <p id="left" class="muet"></p>
     <p id="say" role="status"></p>
+  </div>
+  <div id="stage"><canvas id="board" tabindex="0" role="application" aria-label="Plateau. Tab ou N change de gelée, les flèches la font glisser."></canvas><p id="bravo" role="status" hidden></p></div>
+  <footer>
     <div id="tools"><button id="hint">Indice</button><button id="spoon">En manger une</button></div>
     <div id="end" hidden><button id="more">Encore 30 s</button><button id="next"></button></div>
   </footer>
