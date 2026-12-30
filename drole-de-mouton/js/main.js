@@ -2,6 +2,7 @@ import * as R from './regles.js';
 import { THEMES } from './mots.js';
 import { save, persist } from './save.js';
 import { LOOKS, mouton, tete, teteRole, corps, devoile, ciseaux, meches } from './dessins.js';
+import { pousse, danse, feux, TOUT } from './pre.js';
 import { play, bele, wake, sleep, enable } from './audio.js';
 
 const $ = id => document.getElementById(id), ecran = $('ecran');
@@ -10,12 +11,16 @@ const nom = i => save.joueurs[i].nom.trim() || `Joueur ${i + 1}`, N = i => html(
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CIELS = ['#ffd54a', '#ff9d4d', '#a92f78', '#1d2560'];
 const hasard = (a, b) => a + Math.random() * (b - a);
+const P = () => save.partie;
 let vue = 0, etat = {};   // vue : change à chaque écran, pour abandonner les minuteries de l'écran précédent
 const plus = (ms, f) => { const v = vue; setTimeout(() => { if (v === vue) f(); }, ms); };
 function heure(h) { document.body.dataset.heure = h; document.querySelector('meta[name=theme-color]').content = CIELS[h]; }
 
-function montre(contenu, h) { vue++; etat = {}; $('outil')?.remove(); if (h != null) heure(h); ecran.innerHTML = contenu; ecran.scrollTop = 0; ajuste(ecran.querySelector('.haut h1')); }
-const P = () => save.partie;
+// Combien d'éléments du pré ont poussé : seulement d'après ce qui est public.
+let accueilli = true, touche = null;
+function avance() { const p = P(), n = save.joueurs.length; if (!p || accueilli) return Math.min(TOUT, accueilli ? 4 : n); return p.phase === 'fin' ? TOUT : p.phase === 'distribue' ? 1 + Math.round(4 * p.i / n) : 5 + Math.min(TOUT - 5, 2 * (p.tour - 1) + (p.phase === 'parole' ? 0 : 1)); }
+function grandir() { document.body.classList.toggle('accueil', accueilli); const fete = !accueilli && P()?.phase === 'fin'; pousse(avance(), P() && !accueilli && !fete ? touche : null, fete); touche = null; }
+function montre(contenu, h) { vue++; etat = {}; $('outil')?.remove(); if (h != null) heure(h); ecran.innerHTML = contenu; grandir(); ecran.scrollTop = 0; ajuste(ecran.querySelector('.haut h1')); }
 // Réduit le texte jusqu'à ce que son mot le plus long tienne sans être coupé.
 function ajuste(e) { if (!e) return; e.style.fontSize = ''; let t = parseFloat(getComputedStyle(e).fontSize); while (e.scrollWidth > e.clientWidth + 1 && t > 12) e.style.fontSize = (t -= 1) + 'px'; }
 document.fonts?.ready.then(() => ajuste(ecran.querySelector('.haut h1')));
@@ -24,12 +29,14 @@ const nuit = (vote = 0) => Math.min(3, P().tour - 1 + vote);
 
 /* ---------- accueil et troupeau ---------- */
 function accueil() {
+  accueilli = true;
   const js = save.joueurs, places = [[-4, 34, 0], [66, 30, 1], [32, 40, 2], [10, 2, 3], [52, 0, 4]];
   montre(`<h1 id="titre"><span>Drôle</span><span>de mouton</span></h1><p id="pitch">Un loup se cache dans le troupeau. Un seul téléphone, de 3 à 12 joueurs.</p>
 <div id="groupe">${places.map(([x, y, n]) => mouton(js[n]?.k ?? n + 5, n === 4 ? 'loup' : '').replace('<svg', `<svg style="left:${x}%;bottom:${y}%;--d:${-n * 1.3}s"`)).join('')}</div>
 <div class="bas">${P() && P().phase !== 'fin' ? '<button class="gros" data-a="reprendre">Reprendre la partie</button><button class="gros clair" data-a="troupeau">Nouvelle partie</button>' : '<button class="gros" data-a="troupeau">Jouer</button>'}</div>`, 0);
 }
 function troupeau(garde) {
+  accueilli = false;
   const y = garde ? ecran.querySelector('.defile')?.scrollTop : 0, n = save.joueurs.length, max = R.maxIntrus(n);
   const pas = (cle, tete, titre, texte) => `<div class="regle">${tete}<div><b>${titre}</b><small>${texte}</small></div><div class="pas"><button data-a="moins" data-v="${cle}" aria-label="Moins" ${save[cle] ? '' : 'disabled'}>−</button><span>${save[cle]}</span><button data-a="plus" data-v="${cle}" aria-label="Plus" ${save[cle] >= max ? 'disabled' : ''}>+</button></div></div>`;
   montre(`<h2 class="titre2">Le troupeau</h2><div class="defile"><ul class="liste">${save.joueurs.map((j, i) => `<li><button class="tete-b" data-a="look" data-v="${i}" aria-label="Changer le mouton de ${N(i)}">${mouton(j.k)}</button><input data-nom="${i}" maxlength="12" value="${html(j.nom)}" placeholder="Joueur ${i + 1}" aria-label="Nom du joueur ${i + 1}" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="next">${n > R.MIN ? `<button class="ote" data-a="ote" data-v="${i}" aria-label="Retirer ${N(i)}">×</button>` : ''}</li>`).join('')}</ul>
@@ -159,7 +166,7 @@ function tonte() {
     scene.classList.add('suspense'); play('roulement'); plus(calme ? 600 : 1750, reveler);
   }
   function reveler() {
-    fini = true; scene.classList.remove('suspense'); scene.querySelector('.tetiere')?.remove(); scene.querySelector('.secret')?.remove(); dessous.innerHTML = devoile(role, k); scene.classList.add('jaillit');
+    fini = true; scene.classList.remove('suspense'); scene.querySelector('.tetiere')?.remove(); scene.querySelector('.secret')?.remove(); dessous.innerHTML = devoile(role, k); scene.classList.add('jaillit'); danse();
     if (!calme) { const f = document.createElement('i'); f.id = 'eclair'; document.body.append(f); setTimeout(() => f.remove(), 600); }
     if (role === 'loup') play('loup'); else if (role === 'renard') play('renard'); else { play('rate'); bele(.8, .3); }
     $('t1').textContent = `${nom(i)} ${BILAN[role][0]}`; $('t2').textContent = BILAN[role][1]; ajuste($('t1'));
@@ -194,6 +201,7 @@ function fin() {
   montre(`<div class="haut"><h1 class="petit">${titre}</h1><p>Bravo ${html(qui)}.</p></div><div class="defile"><div class="mots"><div><small>Mot des moutons</small><b>${html(p.mots[0])}</b></div>${n('loup') ? `<div><small>${n('loup') > 1 ? 'Mot des loups' : 'Mot du loup'}</small><b>${html(p.mots[1])}</b></div>` : ''}</div>
 <ul class="liste score">${rang.map((i, r) => { const x = gain(p, i); return `<li class="${x ? 'gagne' : ''}" style="--i:${r}">${teteRole(p.roles[i], save.joueurs[i].k)}<div><b>${N(i)}</b><small>${{ mouton: 'Mouton', loup: 'Loup', renard: 'Renard' }[p.roles[i]]}</small></div><strong>${x ? `<i>+${x}</i>` : ''}${save.joueurs[i].pts}</strong></li>`; }).join('')}</ul></div>
 <div class="bas"><button class="gros" data-a="rejouer">Rejouer avec de nouveaux mots</button><button class="lien" data-a="troupeau">Changer le troupeau</button></div>`, nuit(1));
+  setTimeout(danse, 1500); feux();
   play('gagne'); if (g.camp === 'intrus' && n('loup')) play('loup', 1, .9); else bele(1.1, 1);
   if (!calme) for (let i = 0; i < 26; i++) { const f = document.createElement('i'), t = hasard(22, 52); f.className = 'flocon'; f.style.cssText = `left:${hasard(-4, 98)}%;width:${t}px;height:${t}px`; f.innerHTML = i % 3 ? LAINE() : LAINE(LOOKS[i % 12].teinte, fonce(LOOKS[i % 12].teinte)); document.body.append(f); f.animate([{ transform: 'none' }, { transform: `translate(${hasard(-90, 90)}px,${innerHeight + 140}px) rotate(${hasard(-500, 500)}deg)` }], { duration: hasard(2400, 4600), delay: hasard(0, 900), easing: 'cubic-bezier(.3,.2,.7,1)', fill: 'forwards' }).onfinish = () => f.remove(); }
 }
@@ -201,7 +209,7 @@ const ECRANS = { distribue, parole, vote, tonte, devine, fin };
 
 /* ---------- boutons ---------- */
 const ACTES = {
-  reprendre: () => ECRANS[P().phase](),
+  reprendre: () => { accueilli = false; ECRANS[P().phase](); },
   troupeau: () => { save.partie = null; persist(); troupeau(); },
   look: v => { const j = save.joueurs[v], l = libres(); if (l.length) { j.k = l.find(k => k > j.k) ?? l[0]; persist(); bele(1.2); troupeau(true); } },
   ote: v => { save.joueurs.splice(v, 1); regler(); troupeau(true); },
@@ -224,6 +232,7 @@ const ACTES = {
 ecran.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; wake(); if (!['bele', 'vise', 'look', 'ajoute'].includes(b.dataset.a)) play('touche'); ACTES[b.dataset.a](b.dataset.v, b); });
 ecran.addEventListener('input', e => { const i = e.target.dataset.nom; if (i != null) { save.joueurs[i].nom = e.target.value; persist(); $('alerte').hidden = true; } });
 ecran.addEventListener('keydown', e => { const i = e.target.dataset?.nom; if (i != null && e.key === 'Enter') { e.preventDefault(); const s = ecran.querySelector(`[data-nom="${+i + 1}"]`); s ? s.focus() : e.target.blur(); } });
+addEventListener('pointerup', e => { touche = [e.clientX, e.clientY]; }, true);
 addEventListener('pointermove', e => etat.bouge?.(e));
 
 // iPhone : ni zoom ni défilement de la page.

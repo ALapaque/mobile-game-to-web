@@ -1,5 +1,5 @@
 // Bruitages : enregistrements CC0, voir sounds/CREDITS.md.
-const VOL = { bele1: .6, bele2: .6, bele3: .6, loup: .8, roulement: .7, oiseaux: .35, grillons: .35, tambour: .8, cloche: .7, pop: .35, ciseaux: .5, laine: .6, gagne: .7, debut: .6, rate: .6, renard: .7, touche: .5 }, buf = {}; let ac, on = true;
+const VOL = { bele1: .6, bele2: .6, bele3: .6, loup: .8, roulement: .7, oiseaux: .35, grillons: .35, tambour: .8, cloche: .7, pop: .35, ciseaux: .5, laine: .6, gagne: .7, debut: .6, rate: .6, renard: .7, touche: .5, surgit: .55, note: .35, pepie: .45 }, buf = {}; let ac, on = true;
 export const enable = v => { on = v; if (!v) sleep(); };
 export function wake() {
   if (!on) return;
