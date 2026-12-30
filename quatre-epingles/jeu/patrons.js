@@ -22,16 +22,16 @@ export const GARMENTS = [
 ];
 export const byId = id => GARMENTS.find(g => g.id === id);
 
-/** Points de grille assez loin du bord. Le tissu reçoit au plus `cols` × `rows` cases. */
-export function grid(g, cols, rows) {
-  const c = Math.max(2 / (cols + .6), g.h / (rows + .4)), half = Math.floor(1 / c), W = half * 2, H = Math.floor(g.h / c), y0 = (g.h - H * c) / 2, s = g.shape, pts = [];
-  for (let j = 0; j <= H; j++) for (let i = 0; i <= W; i++) {
-    const x = (i - half) * c, y = y0 + j * c; let inside = false, near = 9;
-    for (let a = 0, b = s.length - 1; a < s.length; b = a++) {
-      const [ax, ay] = s[a], [bx, by] = s[b]; if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
-      const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / l)) : 0; near = Math.min(near, Math.sqrt((x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2));
-    }
-    if (inside && near >= c * .3) pts.push([i, j]);
+/** La grille autour du vêtement rembourré, `cols` cases de large. Le tissu occupe les couches -1 à 1 ; les épingles se posent autour. */
+export function grid(g, cols) {
+  const c = 2 / (cols + .6), half = Math.floor(1 / c), W = half * 2, H = Math.floor(g.h / c), y0 = (g.h - H * c) / 2, solid = [], front = [], side = [];
+  const gap = (pts, x, y, loop) => { let near = 9; for (let a = loop ? 0 : 1; a < pts.length; a++) { const [ax, ay] = pts[a], [bx, by] = pts.at(a - 1), dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / l)) : 0; near = Math.min(near, Math.sqrt((x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2)); } return near; };
+  const more = g.pompon ? [[[0, .04]], .25] : g.anse ? [[[-.42, .5], [-.4, .15], [-.22, -.06], [0, -.11], [.22, -.06], [.4, .15], [.42, .5]], .07] : null;
+  for (let j = -2; j <= H + 2; j++) for (let i = -2; i <= W + 2; i++) {
+    const x = (i - half) * c, y = y0 + j * c, s = g.shape; let inside = false; for (let a = 0, b = s.length - 1; a < s.length; b = a++) { const [ax, ay] = s[a], [bx, by] = s[b]; if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside; }
+    const near = gap(s, x, y, true), extra = more ? (more[0].length > 1 ? gap(more[0], x, y) : Math.sqrt((x - more[0][0][0]) ** 2 + (y - more[0][0][1]) ** 2)) - more[1] : 9;
+    if (inside || near < c * .38 || extra < c * .38 || (i === half && j > H * .5 && !inside)) { solid.push([i, j]); if (inside && near >= c * .3 && extra > c * .38) front.push([i, j]); }
+    else if (near < c * 1.02) side.push([i, j]);
   }
-  return { cell: c, half, W, H, y0, pts };
+  return { cell: c, half, W, H, y0, solid, front, side };
 }
