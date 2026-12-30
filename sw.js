@@ -5,7 +5,7 @@ const BUILD = null;
 const CACHE = 'jeux-' + (BUILD ? BUILD.version : 'dev'), HASHES = 'empreintes.json';
 const under = (dir, files) => files.map(f => dir + f);
 const FILES = [
-  './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'js/decor.js', 'css/installer.css', 'js/installer.js', 'js/maj.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
+  './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'js/decor.js', 'css/installer.css', 'js/installer.js', 'js/rideau.js', 'js/maj.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
   ...under('images/decor/', ['pont', 'mesure', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut', 'fete', 'fronde'].map(f => f + '.webp')),
   ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
   ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
@@ -119,8 +119,9 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 
 async function fresh(req, key, page) {
   const c = await caches.open(CACHE), old = await c.match(key);
-  if (old && STABLE.test(key)) return old;
-  const net = fetch(req).then(r => { if (r.ok) c.put(key, r.clone()); return r; });
+  // En ligne, le cache contient une version complète et vérifiée : il répond tout de suite, sans attendre le réseau. Le popup de maj.js apporte la suivante.
+  if (old && (BUILD || STABLE.test(key))) return old;
+  const net = fetch(req).then(r => { if (r.ok && !BUILD) c.put(key, r.clone()); return r; });
   // Page inconnue et pas de réseau : retour au choix du jeu
   if (!old) return page ? net.catch(async e => { if (await c.match('./')) return Response.redirect('./'); throw e; }) : net;
   net.catch(() => { });

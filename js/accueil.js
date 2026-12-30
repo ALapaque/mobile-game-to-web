@@ -3,8 +3,9 @@ import { bake, mortar, wallColor } from '../casse-carreaux/js/carreaux.js';
 import { mouton } from '../drole-de-mouton/js/dessins.js';
 import { dessin, village, quille, chien } from '../nom-dune-quille/js/dessins.js';
 import { CHAPTERS, scene, fairy } from '../compte-de-fees/js/decor.js';
-import { LIEUX, scene as kiosque } from '../croque-notes/js/scene.js';
+import { LIEUX, croco, scene as kiosque } from '../croque-notes/js/scene.js';
 import './installer.js';
+import './rideau.js';
 import { DECOR } from './decor.js';
 const $ = id => document.getElementById(id);
 const level = key => { try { const d = JSON.parse(localStorage.getItem(key)); return Math.max(1, Math.floor(d?.last === 'free' ? 1 : d?.level) || 1); } catch { return 1; } };
@@ -79,5 +80,19 @@ for (const [id, set] of Object.entries(LEVER)) {
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio > .45) e.target.classList.add('vu'); else if (e.intersectionRatio < .06) e.target.classList.remove('vu'); else return; e.target.querySelectorAll('.pop').forEach(p => p.classList.toggle('up', e.target.classList.contains('vu'))); }), { threshold: [0, .05, .46] });
 const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; near.unobserve(e.target); e.target.style.setProperty('--decor', `url(${new URL(`images/decor/${e.target.id}.webp`, location.href)})`); }), { rootMargin: '900px 0px' });
 document.querySelectorAll('main a').forEach(a => { seen.observe(a); if (LEVER[a.id]) near.observe(a); });
+
+/* ---------- l'affiche s'ouvre et le jeu se charge derrière ---------- */
+// Le dessin qui sautille pendant le chargement : le premier du décor ou celui choisi dans HEROS, ou un dessin du jeu quand l'affiche n'a pas d'image
+const SVG = { chats: () => cat(0), quilles: () => quille(0), comptes: () => fairy(), croque: () => croco() }, HEROS = { filou: 2, panier: 2 };
+async function sauteur(id) {
+  if (SVG[id]) return SVG[id]();
+  const [w, h, at] = DECOR[id], k = HEROS[id] ?? LEVER[id][0][0], [px, pw, ph] = at[k], img = new Image(); img.src = `images/decor/${id}.webp`; await img.decode();
+  const c = document.createElement('canvas'); c.width = pw; c.height = ph; c.getContext('2d').drawImage(img, px, h - ph, pw, ph, 0, 0, pw, ph);
+  return `<img alt="" decoding="sync" src="${c.toDataURL('image/webp', .9)}">`;
+}
+document.querySelector('main').addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); Rideau.ouvre(a, sauteur(a.id));
+});
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });

@@ -45,6 +45,6 @@ Ouvrir ensuite http://localhost:8080. Ne pas lancer `tools/version.mjs` dans le 
 
 ## Ajouter un jeu
 
-1. Créer son dossier, avec un `index.html` qui pointe vers `../manifest.webmanifest`, enregistre `../sw.js`, charge `../js/maj.js` (popup de mise à jour) et a un lien de retour vers `../`.
-2. Ajouter son affiche dans `index.html` et `css/accueil.css`, et dans `js/accueil.js` la clé de sa progression et le décor qui se lève au défilement (`LEVER`). Les dessins de ce décor sont fabriqués par `tools/decor.mjs` (ajouter son id pour ne refaire que les siens).
+1. Créer son dossier, avec un `index.html` qui pointe vers `../manifest.webmanifest`, enregistre `../sw.js`, charge `../js/maj.js` (popup de mise à jour) et a un lien de retour vers `../`. Mettre `<script src="../js/rideau.js"></script>` dans le `<head>`, avant la feuille de style : c'est l'écran de chargement. Il se lève après `load` ; si le jeu prépare encore sa scène, garder un élément `#load` dans la page et le retirer une fois prêt.
+2. Ajouter son affiche dans `index.html` et `css/accueil.css`, et dans `js/accueil.js` la clé de sa progression et le décor qui se lève au défilement (`LEVER`). La couleur de l'écran de chargement est le fond de l'affiche, ou son attribut `data-fond`. Les dessins de ce décor sont fabriqués par `tools/decor.mjs` (ajouter son id pour ne refaire que les siens).
 3. Ajouter ses fichiers à la liste `FILES` de `sw.js`. Un fichier oublié ne marche pas hors ligne ; un nom faux fait échouer le déploiement.
