@@ -16,6 +16,6 @@ Puzzle de blocs sur un mur de 8 sur 8 : on pose trois pièces de carreaux, une l
 
 Les trois pièces données peuvent toujours toutes se poser, dans au moins un ordre, sauf quand le mur est presque plein : on reçoit alors les plus petites qui rentrent.
 
-Points : 1 par carreau posé, puis 10, 30, 60, 100 pour 1, 2, 3 ou 4 lignes, multipliés par la série. Mur entièrement vidé : 300 de plus.
+Points : 1 par carreau posé, puis 10, 30, 60, 100 pour 1, 2, 3 ou 4 lignes, multipliés par le combo, sans plafond. Le combo tombe après trois poses sans casse. Mur entièrement vidé : 300 de plus, et on change de quartier. Le jeu s'ouvre directement sur le dernier mode joué.
 
 Police : Bricolage Grotesque (SIL OFL, `fonts/OFL.txt`). Sons CC0 : `sounds/CREDITS.md`.

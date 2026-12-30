@@ -29,16 +29,27 @@ function paint(g, k, s) {
   g.fillStyle = '#ffffffb0'; g.beginPath(); g.ellipse(21, 14, 11, 3.6, -.12, 0, TAU); g.fill();   // reflet de l'émail
   g.restore();
 }
+// En jeu, des carreaux de couleur unie, bien bombés, pour lire le mur d'un coup d'œil ; le motif reste en filigrane
+const SOLID = [null, '#2f6bff', '#ff8a1c', '#f0402f', '#43b83a', '#25bdf0', '#a24be0', '#ff6fa5', '#ffcb2b'];
+function paintSolid(g, k, s) {
+  g.save(); g.scale(s / 100, s / 100); g.fillStyle = '#00000059'; box(g, 2, 4, 96, 95, 11); g.fill(); box(g, 2, 1, 96, 95, 11); g.clip(); g.fillStyle = SOLID[k]; g.fillRect(0, 0, 100, 100);
+  const e = 15, side = (p, c) => poly(g, p, c);
+  side([[0, 0], [100, 0], [100 - e, e], [e, e]], '#ffffff8c'); side([[0, 0], [e, e], [e, 97 - e], [0, 97]], '#ffffff3d'); side([[100, 0], [100, 97], [100 - e, 97 - e], [100 - e, e]], '#0000002b'); side([[0, 97], [e, 97 - e], [100 - e, 97 - e], [100, 97]], '#00000052');
+  g.save(); g.beginPath(); g.rect(e, e, 100 - 2 * e, 97 - 2 * e); g.clip(); if (k === 8) TILES[8][1](g); else { g.globalAlpha = .13; g.translate(14, 13); g.scale(.72, .72); TILES[k][1](g); g.globalAlpha = 1; } g.restore();
+  g.fillStyle = '#ffffff9c'; g.beginPath(); g.ellipse(27, 21, 9, 3.4, -.1, 0, TAU); g.fill(); g.restore();
+}
+// Case vide du mur en jeu
+export function hole(g, x, y, s) { g.fillStyle = '#123f45'; box(g, x + s * .025, y + s * .025, s * .95, s * .95, s * .1); g.fill(); g.fillStyle = '#0a2c31'; g.fillRect(x + s * .1, y + s * .025, s * .8, s * .05); }
 // Deux façons de casser : des polygones qui recouvrent le carreau
 const CUTS = [
   [[[0, 0], [38, 0], [46, 41], [0, 55]], [[38, 0], [100, 0], [100, 30], [46, 41]], [[100, 30], [100, 100], [66, 100], [46, 41]], [[66, 100], [18, 100], [46, 41]], [[18, 100], [0, 100], [0, 55], [46, 41]]],
   [[[0, 0], [64, 0], [55, 58]], [[64, 0], [100, 0], [100, 47], [55, 58]], [[100, 47], [100, 100], [74, 100], [55, 58]], [[74, 100], [30, 100], [55, 58]], [[30, 100], [0, 100], [0, 34], [55, 58]], [[0, 34], [0, 0], [55, 58]]],
 ];
 const sheet = s => { const c = document.createElement('canvas'); c.width = c.height = Math.max(1, Math.ceil(s)); return c; };
-export function bake(size) {
+export function bake(size, solid) {
   const s = Math.max(8, Math.round(size)), tile = [null], shards = [null], cracks = [];
   for (let k = 1; k < TILES.length; k++) {
-    const c = sheet(s); paint(c.getContext('2d'), k, s); tile[k] = c;
+    const c = sheet(s); (solid ? paintSolid : paint)(c.getContext('2d'), k, s); tile[k] = c;
     shards[k] = CUTS.map(cut => cut.map(p => {
       const xs = p.map(q => q[0]), ys = p.map(q => q[1]), x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y, o = document.createElement('canvas');
       o.width = Math.ceil(w * s / 100); o.height = Math.ceil(h * s / 100); const g = o.getContext('2d'); g.beginPath(); p.forEach(([a, b]) => g.lineTo((a - x) * s / 100, (b - y) * s / 100)); g.closePath(); g.clip(); g.drawImage(c, -x * s / 100, -y * s / 100);
@@ -50,7 +61,7 @@ export function bake(size) {
     for (const [col, w, d] of [['#ffffffd0', 5, 1.5], ['#3a2417', 3, 0]]) { g.strokeStyle = col; g.lineWidth = w; for (const p of cut) { g.beginPath(); p.forEach(([a, b]) => g.lineTo(a + d, b + d)); g.stroke(); } }
     cracks.push(c);
   }
-  return { size: s, tile, shards, cracks };
+  return { size: s, tile, shards, cracks, colors: SOLID };
 }
 // Mortier peigné, là où il n'y a pas encore de carreau
 export function mortar(g, x, y, s) {

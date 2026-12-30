@@ -1,13 +1,15 @@
 // Affichage : un fond fixe (mur de mortier) et un calque animé, redessiné seulement quand quelque chose bouge.
 import { N, SHAPES } from './regles.js';
 import { size as decorSize } from './decor.js';
-import { bake, mortar, wallColor } from './carreaux.js';
+import { bake, hole, mortar, wallColor } from './carreaux.js';
 const $ = id => document.getElementById(id), back = $('fond'), front = $('jeu'), B = back.getContext('2d'), F = front.getContext('2d');
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const out = t => 1 - (1 - t) ** 3, pop = t => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const FONT = (px, w = 800) => `${w} ${px}px Bricolage, "Trebuchet MS", sans-serif`;
 export const L = { W: 0, H: 0, x: 0, y: 0, cell: 40, small: 20, slots: [] };
 let art, dpr = 1, running = false, board = [], tray = [], scene = 'title';
+let beams = [], glow = 0, glowAt = 0;
+export const setGlow = v => { if (v > glow) glowAt = performance.now(); glow = v; tick(); };
 let drops = new Map(), dying = [], bits = [], dust = [], words = [], flying = [], greys = [], trayAt = [0, 0, 0], shake = 0, shakeAt = 0, wall = [], nextFall = 0;
 export const drag = { on: false, i: -1, x: 0, y: 0, k: 0, ghost: null, lines: null, back: null };
 
@@ -21,13 +23,13 @@ export function layout() {
     L.slots = [0, 1, 2].map(i => ({ x: L.x + size + 14, y: L.y + i * h, w, h }));
   } else {
     // le décor prend toute la hauteur libre au-dessus du mur
-    const top = $('sub').getBoundingClientRect().bottom + 12, room = L.H - safe - top; size = Math.min(L.W - 20, 560, (room - 98) / 1.33); const h = size * .33, free = Math.max(0, room - size - h - 18), gap = Math.min(16, free * .1);
+    const top = $('sub').getBoundingClientRect().bottom + 12, room = L.H - safe - top; size = Math.min(L.W - 20, 560, (room - 74) / 1.33); const h = size * .33, free = Math.max(0, room - size - h - 18), gap = Math.min(16, free * .1);
     L.x = Math.round((L.W - size) / 2); L.y = Math.round(L.H - safe - h - size - 18 - gap * 2); L.slots = [0, 1, 2].map(i => ({ x: L.x + i * size / 3, y: L.y + size + 14 + gap, w: size / 3, h }));
     const band = L.y - 8 - top; decorSize({ w: L.W, h: L.y - 7, top: top - 8, u: Math.min(band + 14, L.W * .42, 230) });
   }
   L.cell = Math.floor(size / N * 2) / 2; const s = L.slots[0]; L.small = Math.min(L.cell * .62, (s.w - 10) / 5, (s.h - 8) / 5);
   const d = Math.min(3, devicePixelRatio || 1); dpr = d; for (const c of [back, front]) { c.width = Math.round(L.W * d); c.height = Math.round(L.H * d); }
-  art = bake((scene === 'title' ? wallCell() : L.cell) * d); paintBack(); tick();
+  art = bake((scene === 'title' ? wallCell() : L.cell) * d, scene !== 'title'); paintBack(); tick();
 }
 const wallCell = () => Math.max(L.W, 340) / (L.W > 700 ? 12 : 6);
 function paintBack() {
@@ -40,9 +42,10 @@ function paintBack() {
   const s = L.cell * N, p = 8, r = 12; if (L.W <= L.H * 1.15) { B.fillStyle = '#0f514e'; B.fillRect(0, L.y - p, L.W, L.H); B.fillStyle = '#062d2b'; B.fillRect(0, L.y - p + 11, L.W, 5); B.fillStyle = '#e6d8bf'; B.fillRect(0, L.y - p, L.W, 11); }
   B.fillStyle = '#062d2b'; B.beginPath(); B.roundRect?.(L.x - p, L.y - p + 5, s + p * 2, s + p * 2, r); B.fill();
   B.fillStyle = '#e6d8bf'; B.beginPath(); if (B.roundRect) B.roundRect(L.x - p, L.y - p, s + p * 2, s + p * 2, r); else B.rect(L.x - p, L.y - p, s + p * 2, s + p * 2); B.fill();
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) mortar(B, L.x + x * L.cell, L.y + y * L.cell, L.cell);
+  B.fillStyle = '#0a2c31'; B.fillRect(L.x - 2, L.y - 2, s + 4, s + 4);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) hole(B, L.x + x * L.cell, L.y + y * L.cell, L.cell);
 }
-export function setScene(s) { scene = s; drops.clear(); dying = []; bits = []; dust = []; words = []; flying = []; greys = []; layout(); }
+export function setScene(s) { beams = []; glow = 0; scene = s; drops.clear(); dying = []; bits = []; dust = []; words = []; flying = []; greys = []; layout(); }
 
 /* ---------- ce qui se passe ---------- */
 const now = () => performance.now();
@@ -52,9 +55,10 @@ export function placed(g, res, from, golds) {
   const t = now(); for (const c of res.put) { drops.set(c, t); board[c] = res.hit.find(h => h[0] === c)?.[1] ?? g.board[c]; }
   const cx = res.put.reduce((a, c) => a + c % N, 0) / res.put.length, cy = res.put.reduce((a, c) => a + Math.floor(c / N), 0) / res.put.length;
   for (const c of res.put) puff(L.x + (c % N + .5) * L.cell, L.y + (Math.floor(c / N) + .9) * L.cell, 3);
-  for (const [c, v] of res.hit) { const d = Math.hypot(c % N - cx, Math.floor(c / N) - cy), at = t + 110 + d * 38; board[c] = 0; drops.delete(c); shatter(c, v, at); if (v === 8) flying.push({ x: L.x + (c % N + .5) * L.cell, y: L.y + (Math.floor(c / N) + .5) * L.cell, at: at + 60, to: golds }); }
-  if (res.dealt) { tray = g.tray.slice(); trayAt = [0, 1, 2].map(i => t + (res.lines ? 420 : 160) + i * 85); } else tray[from] = null;
-  if (res.lines) { shakeAt = t + 110; shake = calm.matches ? 0 : Math.min(9, 1.5 + res.lines * 1.8); }
+  for (const [c, v] of res.hit) { const d = Math.hypot(c % N - cx, Math.floor(c / N) - cy), at = t + 70 + d * 24; board[c] = 0; drops.delete(c); shatter(c, v, at); if (v === 8) flying.push({ x: L.x + (c % N + .5) * L.cell, y: L.y + (Math.floor(c / N) + .5) * L.cell, at: at + 60, to: golds }); }
+  if (res.dealt) { tray = g.tray.slice(); trayAt = [0, 1, 2].map(i => t + (res.lines ? 300 : 120) + i * 85); } else tray[from] = null;
+  if (res.lines) for (const [list, v] of [[res.rows, 0], [res.cols, 1]]) for (const k of list) beams.push({ k, v, at: t + 30, c: art.colors[res.color] });
+  if (res.lines) { shakeAt = t + 70; shake = calm.matches ? 0 : Math.min(9, 1.5 + res.lines * 1.8); }
   tick(); return { x: L.x + (cx + .5) * L.cell, y: L.y + (cy + .5) * L.cell };
 }
 export function word(text, x, y, size, color, after = 0, long = 900) { F.font = FONT(size); const w = F.measureText(text).width / 2 + 10; words.push({ text, x: clamp(x, w, L.W - w), y, size, color, at: now() + after, long }); tick(); }
@@ -104,10 +108,15 @@ function game(t) {
   for (let i = 0; i < board.length; i++) {
     const v = board[i]; if (!v) continue; const [x, y] = at(i), t0 = drops.get(i); let z = 1;
     if (t0 != null) { const k = (t - t0) / 230; if (k >= 1) drops.delete(i); else { live = true; if (k < 0) continue; z = calm.matches ? 1 : 1 + .2 * (1 - pop(k)); } }
-    if (hot.has(i)) { const j = calm.matches ? 0 : Math.sin(t / 28 + i * 2.1) * s * .022; F.drawImage(art.tile[v], x + j, y, s, s); F.drawImage(art.cracks[i % 2], x + j, y, s, s); }
+    if (hot.has(i)) { F.drawImage(art.tile[v === 8 ? 8 : tray[drag.i].c], x, y, s, s); F.globalAlpha = .16 + .14 * Math.sin(t / 110); F.fillStyle = '#fff'; F.fillRect(x + 2, y + 2, s - 4, s - 5); F.globalAlpha = 1; }
     else F.drawImage(art.tile[v], x - s * (z - 1) / 2, y - s * (z - 1) / 2, s * z, s * z);
   }
+  if (glow) { const k = clamp((t - glowAt) / 500, 0, 1); if (k < 1) live = true; F.globalAlpha = .55 + .45 * (1 - k); F.strokeStyle = '#ffc92e'; F.lineWidth = 3 + 6 * (1 - k); F.strokeRect(L.x - 2, L.y - 2, s * N + 4, s * N + 4); F.globalAlpha = 1; }
   let n = 0; for (const d of dying) { const [x, y] = at(d.i); if (t >= d.at) { breakUp(d, x, y, s, t); continue; } dying[n++] = d; const k = clamp(1 - (d.at - t) / 110, 0, 1); F.drawImage(art.tile[d.c], x, y, s, s); if (k > 0) { F.drawImage(art.cracks[d.cut], x, y, s, s); F.globalAlpha = k * .6; F.fillStyle = '#fff'; F.fillRect(x + 2, y + 2, s - 4, s - 5); F.globalAlpha = 1; } } dying.length = n;
+  n = 0; for (const b of beams) {                       // l'éclair qui balaie chaque ligne cassée
+    const k = (t - b.at) / 340; if (k >= 1) continue; beams[n++] = b; live = true; if (k < 0) continue; const w = s * N, open = out(Math.min(1, k * 2.2)), th = s * (1.05 - .95 * k), mid = (b.k + .5) * s;
+    for (const [c, f, a] of [[b.c, 1, .75], ['#ffffff', .5, .95]]) { F.globalAlpha = a * (1 - k * k); F.fillStyle = c; if (b.v) F.fillRect(L.x + mid - th * f / 2, L.y + w * (1 - open) / 2, th * f, w * open); else F.fillRect(L.x + w * (1 - open) / 2, L.y + mid - th * f / 2, w * open, th * f); } F.globalAlpha = 1;
+  } beams.length = n;
   for (const q of greys) { const k = (t - q.at) / 260; if (k < 1) live = true; if (k <= 0) continue; const [x, y] = at(q.i), z = pop(Math.min(1, k)); F.drawImage(art.tile[q.c], x + s * (1 - z) / 2, y + s * (1 - z) / 2, s * z, s * z); }
   if (drag.on && drag.ghost) { const p = tray[drag.i]; if (p) piece(p, L.x + drag.ghost.x * s, L.y + drag.ghost.y * s, s, .5); }
   tray.forEach((p, i) => {

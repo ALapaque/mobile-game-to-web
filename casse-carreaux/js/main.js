@@ -19,14 +19,14 @@ function title() {
 }
 function open(mode, again) {
   timers.forEach(clearTimeout); timers = []; cancel(); const old = save[mode]; g = old && !again && !stuck(old) ? old : Object.assign(create(mode === 'site' ? save.level : 0), { rec: save.best });
-  save[mode] = g; persist(); over = false; shown = g.score; goldShown = g.goal; $('app').className = 'play'; $('end').hidden = true; hud(); g.pop ??= 0; D.setScene(sceneOf()); D.lower(); V.setScene('game'); V.show(g, true); dims(); later(() => D.raise(figures(), 90), 350);
+  save[mode] = g; save.last = mode; persist(); over = false; shown = g.score; goldShown = g.goal; $('app').className = 'play'; $('end').hidden = true; hud(); g.pop ??= 0; D.setScene(sceneOf()); D.lower(); V.setScene('game'); V.show(g, true); dims(); later(() => D.raise(figures(), 90), 350);
   $('tip').hidden = save.seen; $('tip').style.top = `${L.y + L.cell * 6.6}px`; $('tip').textContent = g.start ? 'Glisse une pièce sur le mur. Casse les lignes où brille l’or.' : 'Glisse une pièce sur le mur. Une ligne pleine vole en éclats.';
   play('pose1', { after: .15 });
 }
 // Sans fin : un nouveau quartier toutes les huit casses. Chantier : le quartier se remplit avec l'or, et finit complet.
 const sceneOf = () => g.start ? g.level - 1 : Math.floor(g.pop / D.COUNT), figures = () => g.start ? g.pop : g.pop % D.COUNT;
 function grow(res) {
-  const was = figures(), game = g; if (g.start) g.pop = res.won ? D.COUNT : Math.min(D.COUNT - 1, Math.max(g.pop + 1, Math.floor(D.COUNT * (1 - g.goal / g.start)))); else g.pop++;
+  const was = figures(), game = g; if (g.start) g.pop = res.won ? D.COUNT : Math.min(D.COUNT - 1, Math.max(g.pop + 1, Math.floor(D.COUNT * (1 - g.goal / g.start)))); else if (res.clean) g.pop = (Math.floor(g.pop / D.COUNT) + 1) * D.COUNT; else g.pop++;   // mur nu : on change de quartier
   const full = !g.start && g.pop % D.COUNT === 0; if (g.start && g.pop === was) return;
   V.gather(res.hit, D.spot(was), 230, () => {
     if (g !== game) return; if (full || sceneOf() % D.SCENES.length === D.current()) { D.raise(full ? D.COUNT : figures(), 80); play('surgit'); }
@@ -36,23 +36,25 @@ function grow(res) {
 const mode = () => g.start ? 'site' : 'free';
 function hud() {
   const m = $('main'); if (g.start) { m.innerHTML = `<img alt="Or restant :" src="${goldImg}"><span>${goldShown}</span>`; $('sub').textContent = `Chantier ${g.level}`; } else { m.textContent = fr(Math.round(shown)); const b = Math.max(save.best, g.score); $('sub').textContent = b ? `Record ${fr(b)}` : 'Sans fin'; }
-  const s = $('sub'), on = g.streak > 1; s.className = on ? 'serie' : ''; if (on) s.innerHTML = `Série ×${Math.min(10, g.streak)} ${[0, 1, 2].map(k => `<i class="${k >= 3 - g.miss ? 'off' : ''}"></i>`).join('')}`;
+  const s = $('sub'), on = g.streak > 1; s.className = on ? 'serie' : ''; V.setGlow(on ? g.streak : 0); if (on) s.innerHTML = `Combo ${g.streak} ${[0, 1, 2].map(k => `<i class="${k >= 3 - g.miss ? 'off' : ''}"></i>`).join('')}`;
 }
 const bump = () => { const m = $('main'); m.classList.remove('hit'); void m.offsetWidth; m.classList.add('hit'); };
 function count() { if (!g || g.start) return; const d = g.score - shown; if (Math.abs(d) < 1) { shown = g.score; return hud(); } shown += Math.max(1, d * .16); hud(); requestAnimationFrame(count); }
 const dims = () => { const r = toRows(g.board); V.setDim(g.tray.map(p => !!p && !fitsAnywhere(r, SHAPES[p.s]))); };
 
 /* ---------- poser ---------- */
-const WORDS = ['', '', 'Joli !', 'Superbe !', 'Magistral !', 'Tout casse !'];
+const WORDS = ['', '', 'Bien !', 'Super !', 'Génial !', 'Incroyable !'], TINT = ['', '', '#7fe3ff', '#8df06a', '#ff9bc4', '#ffc92e'];
 function drop(i, x, y) {
   const piece = g.tray[i], m = $('main').getBoundingClientRect(), goldTo = { x: m.x + m.width / 2 - 20, y: m.y + m.height / 2, hit: () => { if (!g) return; goldShown = Math.max(g.goal, goldShown - 1); play('or', { rate: 1 + Math.random() * .1 }); hud(); bump(); } };
   const res = place(g, i, x, y), at = V.placed(g, res, i, goldTo); navigator.vibrate?.(res.lines ? [12, 40, 25] : 10);
   play(`pose${1 + Math.floor(Math.random() * 3)}`, { rate: 1.1 - SHAPES[piece.s].cells.length * .025 });
   if (!save.seen) { save.seen = true; }
   if (res.lines) {
-    play(`casse${1 + Math.floor(Math.random() * 2)}`, { after: .1, vol: Math.min(1.3, .75 + res.lines * .18) }); const n = Math.min(9, 2 + res.lines * 2); for (let k = 0; k < n; k++) note(Math.min(8, g.streak - 1) + k, .12 + k * .065);
-    const big = res.clean ? 'Mur nu !' : WORDS[Math.min(5, res.lines)], mid = L.x + L.cell * 4, y0 = Math.max(L.y + L.cell, Math.min(at.y, L.y + L.cell * 6.5));
-    if (big) V.word(big, mid, y0, Math.min(60, L.cell * 1.15), '#ffc92e', 170, 1150); V.word(`+${fr(res.points)}`, big ? mid : at.x, y0 + (big ? L.cell * 1.05 : 0), Math.min(44, L.cell * .8), '#fbf1dc', 200, 950); bump();
+    play(`casse${1 + Math.floor(Math.random() * 2)}`, { after: .06, vol: Math.min(1.3, .75 + res.lines * .18) }); const n = Math.min(9, 2 + res.lines * 2); for (let k = 0; k < n; k++) note(Math.min(8, g.streak - 1) + k, .06 + k * .06);
+    const big = res.clean ? 'Fantastique !' : WORDS[Math.min(5, res.lines)], mid = L.x + L.cell * 4, y0 = Math.max(L.y + L.cell, Math.min(at.y, L.y + L.cell * 6.5));
+    // Combo, félicitations et points, empilés là où la pièce s'est posée
+    const rows = []; if (g.streak > 1) rows.push([`Combo ${g.streak}`, Math.min(58, L.cell * (.95 + Math.min(.3, g.streak * .03))), '#ffc92e']); if (big) rows.push([big, Math.min(60, L.cell * 1.1), res.clean ? '#ffc92e' : TINT[Math.min(5, res.lines)]]); rows.push([`+${fr(res.points)}`, Math.min(46, L.cell * .85), '#ffffff']);
+    const tall = rows.reduce((a, r) => a + r[1], 0); let y = Math.max(L.y + L.cell * .7, Math.min(y0 - tall / 2, L.y + L.cell * 7.6 - tall)); rows.forEach(([w, size, c], k) => { V.word(w, rows.length > 1 ? (at.x + mid) / 2 : at.x, y + size / 2, size, c, 70 + k * 110, 1050); y += size * 1.02; }); bump();
   }
   if (res.lines) grow(res); hud(); count(); dims(); const s = mode();
   if (!g.start && g.score > save.best) { if (g.rec && save.best <= g.rec) V.word('Nouveau record !', L.x + L.cell * 4, L.y + L.cell * .8, Math.min(40, L.cell * .75), '#ffc92e', 700, 1300); save.best = g.score; }
@@ -62,8 +64,8 @@ function drop(i, x, y) {
 function ending(head, text, go) { $('end').querySelector('h2').textContent = head; $('end-text').textContent = text; $('end-go').textContent = go; $('end').hidden = false; }
 function win() { over = true; V.setDim([false, false, false]); V.burstAll(900); play('casse1', { after: .95 }); play('casse2', { after: 1.25 }); play('gagne', { after: .8 }); later(D.cheer, 1250); later(() => ending('Chantier terminé', `Tout l’or est récupéré, avec ${fr(g.score)} points.`, `Chantier ${save.level}`), 2000); }
 function lose() {
-  over = true; const wait = V.busy() ? 900 : 350; later(() => { V.fill(); play('perdu', { after: .4 }); }, wait);
-  later(() => g.start ? ending('Plus de place', `Il restait ${g.goal} carreau${g.goal > 1 ? 'x' : ''} d’or.`, 'Réessayer') : ending(g.score > g.rec ? 'Nouveau record !' : 'Plus de place', g.score > g.rec ? `${fr(g.score)} points.` : `${fr(g.score)} points. Ton record est de ${fr(save.best)}.`, 'Rejouer'), wait + 1500);
+  over = true; const wait = V.busy() ? 900 : 350; later(() => { V.word('Plus de place !', L.x + L.cell * 4, L.y + L.cell * 4, Math.min(56, L.cell * 1.05), '#ffffff', 1050, 1300); V.fill(); play('perdu', { after: .4 }); }, wait);
+  later(() => g.start ? ending('Plus de place', `Il restait ${g.goal} carreau${g.goal > 1 ? 'x' : ''} d’or.`, 'Réessayer') : ending(g.score > g.rec ? 'Nouveau record !' : 'Plus de place', g.score > g.rec ? `${fr(g.score)} points.` : `${fr(g.score)} points. Ton record est de ${fr(save.best)}.`, 'Rejouer'), wait + 2300);
 }
 
 /* ---------- glisser ---------- */
@@ -118,5 +120,5 @@ $('wipe').onclick = e => { const b = e.currentTarget; if (!b.dataset.sure) { b.d
 document.addEventListener('visibilitychange', () => { if (document.hidden) { cancel(); sleep(); } else { wake(); V.tick(); } });
 let sized; addEventListener('resize', () => { clearTimeout(sized); sized = setTimeout(() => { cancel(); V.layout(); }, 60); });
 
-enable(save.sound); load(); title(); document.fonts?.load('800 40px Bricolage').catch(() => { });
+enable(save.sound); load(); open(save.last); document.fonts?.load('800 40px Bricolage').catch(() => { });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => { });
