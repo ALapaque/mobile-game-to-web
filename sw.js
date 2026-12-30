@@ -3,7 +3,7 @@
 const CACHE = 'jeux-1';
 const under = (dir, files) => files.map(f => dir + f);
 const FILES = [
-  './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'images/dernier-pont.jpg',
+  './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg',
   ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
   ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/text.js', 'js/sounds.js', 'js/save.js', 'js/audio.js',
@@ -15,6 +15,9 @@ const FILES = [
   ...under('casse-carreaux/', ['', 'css/style.css', 'fonts/bricolage.woff2',
     'js/main.js', 'js/partie.js', 'js/regles.js', 'js/chantiers.js', 'js/carreaux.js', 'js/vue.js', 'js/save.js', 'js/audio.js',
     'sounds/pose1.mp3', 'sounds/pose2.mp3', 'sounds/pose3.mp3', 'sounds/prise.mp3', 'sounds/refus.mp3', 'sounds/casse1.mp3', 'sounds/casse2.mp3', 'sounds/note.mp3', 'sounds/or.mp3', 'sounds/gagne.mp3', 'sounds/perdu.mp3']),
+  ...under('gelees-pressees/', ['', 'css/style.css', 'fonts/shrikhand.woff2', 'fonts/bricolage.woff2',
+    'js/main.js', 'js/regles.js', 'js/niveaux.js', 'js/dessin.js', 'js/save.js', 'js/audio.js',
+    'sounds/prend.mp3', 'sounds/choc.mp3', 'sounds/sort.mp3', 'sounds/note.mp3', 'sounds/craque.mp3', 'sounds/miam.mp3', 'sounds/tic.mp3', 'sounds/gagne.mp3', 'sounds/perdu.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 
