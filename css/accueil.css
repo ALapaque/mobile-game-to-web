@@ -240,11 +240,19 @@ b{display:inline-block;margin-top:5px;padding:12px 20px 11px;border-radius:14px;
 #fronde h2{font-family:Rozha,Georgia,serif;font-size:clamp(36px,11vw,56px)}
 #fronde p{font-size:18px}
 #fronde b{background:#d93a2b;color:#fff}
+@font-face{font-family:Gorditas;font-weight:700;src:url(../pignon-sur-rue/fonts/gorditas.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Overlock;font-weight:700;src:url(../pignon-sur-rue/fonts/overlock-700.woff2) format("woff2");font-display:swap}
+#pignon{background:#143c80;color:#fffaf0;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Overlock,"Trebuchet MS",sans-serif;font-weight:700}
+#pignon:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
+#pignon img{position:absolute;inset:0;width:100%;height:calc(100% - max(0px,calc((var(--texte,183px) - .45*(max(290px,43vh) + var(--slant)))*1.700)));object-fit:fill;z-index:-1}
+#pignon h2{font-family:Gorditas,Georgia,serif;font-weight:700;font-size:clamp(32px,10vw,54px)}
+#pignon p{font-size:19px}
+#pignon b{background:#ffc53a;color:#24133a}
 @font-face{font-family:Titan;src:url(../poule-mouillee/fonts/titan.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Rubik;font-weight:300 900;src:url(../poule-mouillee/fonts/rubik.woff2) format("woff2");font-display:swap}
 #poule{background:#3c3860;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Rubik,"Trebuchet MS",sans-serif;font-weight:500}
 #poule:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
-#poule img{position:absolute;inset:0;width:100%;height:calc(100% - max(0px,calc((183px - .45*(max(290px,43vh) + var(--slant)))*1.700)));object-fit:fill;z-index:-1}
+#poule img{position:absolute;inset:0;width:100%;height:calc(100% - max(0px,calc((var(--texte,183px) - .45*(max(290px,43vh) + var(--slant)))*1.700)));object-fit:fill;z-index:-1}
 #poule h2{font-family:Titan,Impact,sans-serif;font-size:clamp(33px,10.200vw,54px)}
 #poule p{font-size:18px}
 #poule b{background:#ffc81f;color:#14222b;font-weight:700}

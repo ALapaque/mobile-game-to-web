@@ -1,0 +1,63 @@
+@font-face{font-family:Gorditas;font-weight:700;src:url(../fonts/gorditas.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Overlock;font-weight:700;src:url(../fonts/overlock-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Overlock;font-weight:900;src:url(../fonts/overlock-900.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--email:#143c80;--blanc:#fffaf0;--encre:#24133a;--or:#ffc53a;--brique:#c93a26;--pan:176px}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overscroll-behavior:none;touch-action:none}
+body{position:fixed;inset:0;overflow:hidden;background:#4fa9bd;color:var(--encre);font:700 19px/1.250 Overlock,"Trebuchet MS",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--or);outline-offset:2px}
+#jeu{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#jeu:focus-visible{box-shadow:inset 0 0 0 4px var(--or)}
+h1,h2,h3,#coef,.grand,#mise{font-family:Gorditas,Georgia,serif;font-weight:700}
+/* Plaques de rue émaillées : fond bleu, filet blanc en retrait */
+.round,#plaque,#coef{background:var(--email);color:var(--blanc);box-shadow:inset 0 0 0 2px var(--email),inset 0 0 0 4px var(--blanc),0 3px 0 #0a2350}
+header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));pointer-events:none}
+header>*{pointer-events:auto}
+.round{flex:none;width:50px;height:50px;border-radius:10px;display:grid;place-items:center}
+.round svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
+#plaque{min-height:50px;padding:5px 18px 7px;border-radius:10px;text-align:center;line-height:1.050}
+h1{font-size:clamp(17px,5.200vw,21px);line-height:1.100;white-space:nowrap}
+#plaque span{font-size:18px}#bourse{font-weight:900;font-variant-numeric:tabular-nums}
+.round:active,#plaque:active,.grand:active,.pas:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px var(--email),inset 0 0 0 4px var(--blanc)}
+#coef{position:absolute;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 62px);translate:-50% 0;padding:3px 18px 7px;border-radius:12px;font-size:42px;line-height:1.100;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+#coef.saute{animation:saute .4s cubic-bezier(.3,1.900,.5,1)}
+#coef.sonne{background:var(--or);color:var(--encre);box-shadow:inset 0 0 0 2px var(--or),inset 0 0 0 4px var(--encre),0 3px 0 #a86d10}
+@keyframes saute{from{transform:scale(1.350) rotate(-4deg)}}
+#panneau{position:absolute;inset:auto 0 0;height:calc(var(--pan) + env(safe-area-inset-bottom));padding:9px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:var(--blanc);border-top:5px solid var(--email);display:flex;flex-direction:column;align-items:center;gap:8px}
+#panneau>*{width:100%;max-width:440px;flex:none}
+#say{height:42px;display:grid;place-items:center;text-align:center;line-height:1.080;text-wrap:balance}
+#say.gagne{color:#17683f;font-weight:900;font-size:21px}#say.perdu{color:#a82a1a;font-weight:900}#say.special{color:var(--email);font-weight:900}
+#miser{height:44px;display:flex;align-items:center;justify-content:space-between}
+#miser p{font-size:20px}#mise{font-size:28px;margin-left:5px;font-variant-numeric:tabular-nums}
+.pas{width:64px;height:44px;border-radius:10px;background:var(--email);color:var(--blanc);font-size:30px;line-height:1;box-shadow:inset 0 0 0 2px var(--email),inset 0 0 0 4px var(--blanc),0 3px 0 #0a2350}
+.pas:disabled{opacity:.3;cursor:default}
+.grand{min-height:56px;border-radius:12px;font-size:25px;color:var(--blanc);background:var(--brique);box-shadow:0 4px 0 #7f1f12}
+.grand.or{background:var(--or);color:var(--encre);box-shadow:0 4px 0 #b57a12;font-variant-numeric:tabular-nums}
+.grand:active{box-shadow:none}
+.grand:disabled{opacity:.45;cursor:default}
+/* Niveau à bulle */
+#niveau{height:32px;margin:6px 0;position:relative;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 3px var(--encre);background:linear-gradient(90deg,#e0503a 0 12%,#f3b93a 12% 28%,#a9d65c 28% 72%,#f3b93a 72% 88%,#e0503a 88%)}
+#niveau::after{content:"";position:absolute;inset:0;left:calc(50% - 25px);width:50px;border:solid var(--encre);border-width:0 3px}
+#niveau i{position:absolute;left:50%;top:6px;width:36px;height:20px;margin-left:-18px;border-radius:10px;background:var(--blanc);box-shadow:0 0 0 2px var(--encre)}
+dialog{position:fixed;inset:auto 0 0;margin:auto auto 0;width:100%;max-width:560px;max-height:90%;overflow:auto;padding:20px 18px max(20px,env(safe-area-inset-bottom));border:0;border-top:5px solid var(--email);background:var(--blanc);color:var(--encre);touch-action:pan-y;overscroll-behavior:contain}
+dialog[open]{display:grid;gap:12px}dialog::backdrop{background:#24133aa6}
+h2{font-size:32px;line-height:1.100}
+#liste{display:grid;gap:10px}
+#liste button{position:relative;height:84px;padding:0 14px;border-radius:12px;overflow:hidden;text-align:left;color:#fff;display:flex;align-items:center;gap:12px;background:var(--email)}
+#liste img{flex:none;height:66px;width:58px;align-self:flex-end}#liste div{flex:1}
+#liste button.ici{box-shadow:0 0 0 4px var(--or)}
+#liste h3{font-size:21px;line-height:1.100}#liste span{display:block;font-size:17px}
+#liste b{flex:none;padding:7px 12px 8px;border-radius:9px;background:var(--blanc);color:var(--encre);font-weight:900;font-size:18px}
+#liste .ferme-encore{background:#6a6278}#liste .achat b{background:var(--or)}
+dialog .ferme{position:sticky;bottom:0}
+dialog label{display:flex;justify-content:space-between;align-items:center;min-height:46px;font-size:22px;cursor:pointer}
+dialog input{appearance:none;-webkit-appearance:none;flex:none;width:60px;height:34px;border-radius:17px;background:#9c93a6;position:relative;cursor:pointer;margin:0}
+dialog input::after{content:"";position:absolute;inset:4px auto 4px 4px;width:26px;border-radius:50%;background:var(--blanc);transition:transform .15s}
+dialog input:checked{background:var(--email)}dialog input:checked::after{transform:translateX(26px)}
+.plain{min-height:44px;background:none;font-size:19px;text-decoration:underline;text-underline-offset:4px;text-align:left}
+@media (max-height:600px){:root{--pan:158px}#say{height:30px;font-size:17px}#panneau{gap:5px}}
+/* Téléphone couché : le panneau passe à droite */
+@media (max-height:480px) and (orientation:landscape){#jeu{width:calc(100% - 300px)}header{right:300px}#panneau{inset:0 0 0 auto;width:300px;height:100%;border-top:0;border-left:5px solid var(--email);justify-content:flex-end;padding-bottom:max(18px,env(safe-area-inset-bottom))}#coef{left:auto;right:150px;top:max(14px,env(safe-area-inset-top));translate:50% 0;z-index:1}#say{height:64px;font-size:19px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}

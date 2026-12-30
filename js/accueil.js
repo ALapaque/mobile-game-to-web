@@ -21,6 +21,8 @@ bahut(); addEventListener('pageshow', bahut);
 
 function artifice() { let g; try { g = JSON.parse(localStorage.getItem('bouquet-final.v1'))?.g; } catch { } $('fete').querySelector('[data-go]').textContent = g?.soir > 0 && g.phase !== 'perdu' ? `Reprendre au soir ${Math.floor(g.soir)}` : 'Jouer'; }
 artifice(); addEventListener('pageshow', artifice);
+function chantier() { let s; try { s = JSON.parse(localStorage.getItem('pignon-sur-rue.v1')); } catch { } $('pignon').querySelector('[data-go]').textContent = s?.tour ? 'Reprendre la tour' : s?.record > 0 ? `Battre ${Math.floor(s.record)} étage${s.record > 1 ? 's' : ''}` : 'Jouer'; }
+chantier(); addEventListener('pageshow', chantier);
 function traversee() { let r = 0; try { r = +JSON.parse(localStorage.getItem('poule-mouillee.v1'))?.record || 0; } catch { } $('poule').querySelector('[data-go]').textContent = r > 1 ? `Battre ×${r.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'Jouer'; }
 traversee(); addEventListener('pageshow', traversee);
 // La façade de l'affiche : mur, encadrement, ombre
@@ -71,6 +73,7 @@ const LEVER = {
   famille: [[1, 29, 37, 48], [0, 51, 43, 48], [2, 73, 40, 48], [3, 9, 41, 48], [4, 94, 35, 48], [5, 64, 12, 87, 'ciel']],
   nuage: [[0, 87, 28, 41], [2, 11, 32, 42], [1, 71, 38, 43], [3, 26, 28, 62, 'ciel']],
   foot: [[0, 9, 30, 42], [1, 90, 31, 42], [2, 28, 25, 42], [3, 47, 11, 42]],
+  pignon: [[0, 50, 56, 41], [1, 78, 33, 58, 'ciel'], [2, 12, 47, 41], [3, 95, 36, 41], [5, 73, 11, 41], [4, 30, 20, 73, 'ciel']],
   poule: [[4, 31, 45, 43], [0, 9, 38, 43], [1, 90, 35, 43], [3, 57, 17, 72, 'ciel'], [6, 21, 16, 41], [5, 62, 43, 39]],
   fete: [[1, 7, 30, 43], [0, 96, 40, 43], [2, 73, 24, 71, 'ciel']],
 };

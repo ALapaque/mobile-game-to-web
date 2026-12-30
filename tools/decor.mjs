@@ -33,6 +33,10 @@ const out = await p.evaluate(async root => {
   const rebelle = () => { const c = cv(620, 620), g = c.getContext('2d'); g.translate(310, 310); g.rotate(-.16); g.scale(4, 4); g.translate(-50, -50); rebelles.perso(g, 'camembert', 'vole'); return trim(c); };
   // Une tour de rats, bâtie avec les pièces du jeu
   const tour = () => { const c = cv(520, 900), g = c.getContext('2d'), at = (x, y, f) => { g.save(); g.translate(x, y); f(); g.restore(); }, B = (m, x, y, w, h, f) => at(x, y, () => rebelles.brique(g, m, w, h, f)), R = (k, x, y) => at(x, y, () => { g.scale(1.25, 1.25); rebelles.perso(g, k, 'peur'); }); g.translate(60, 60); R('garde', 38, 598); R('rat', 208, 598); for (const x of [0, 170, 350]) B('pierre', x, 570, 34, 160); B('bois', -14, 540, 412, 32); R('rat', 125, 408); for (const x of [40, 310]) B('bois', x, 380, 34, 160); B('bois', 24, 350, 336, 32); B('bois', 14, 230, 356, 120, 'toit'); return trim(c); };
+  const rue = await import(root + 'pignon-sur-rue/js/dessins.js'), place = (await import(root + 'pignon-sur-rue/js/quartiers.js')).QUARTIERS[0], nu = s => s.replace(/<\/?svg[^>]*>/g, ''), va = (t, s) => `<g transform="${t}">${nu(s)}</g>`;
+  // La tour de Pignon sur Rue, un peu de travers, et la grue qui livre l'étage suivant
+  const penche = () => svg(`<svg viewBox="0 0 150 390">${va('translate(9 304)', rue.boutique(place.f[1]))}${[[24, 242, 3, 0], [17, 180, 0, 3], [29, 118, 4, 5]].map(([x, y, v, c]) => va(`translate(${x} ${y})`, rue.etage(v, place.f[c]))).join('')}${va('translate(23 25)', rue.pignon(0, place.f[0]))}</svg>`);
+  const livre = () => svg(`<svg viewBox="0 0 210 240"><path d="M112 134L62 174M112 134L156 170" stroke="#2b2740" stroke-width="3" fill="none"/>${va('translate(59 172) rotate(-3)', rue.etage(2, place.f[3]))}${va('translate(106 82)', rue.GRUE.corps)}${va('translate(104 74) scale(1 -1.1)', rue.GRUE.aile)}</svg>`);
   const pluvieuse = await import(root + 'poule-mouillee/js/dessins.js'), temps = pluvieuse.DECOR;
   // La poule sous son parapluie : les deux dessins du jeu, l'un dans l'autre
   const abritee = () => `<svg viewBox="0 -70 230 240"><g transform="translate(20 -62) rotate(9 100 95)">${pluvieuse.parapluie()}</g><g transform="translate(45 -35)">${pluvieuse.poule('fete').replace('<svg ', '<svg x="0" y="0" ')}</g></svg>`;
@@ -60,6 +64,7 @@ const out = await p.evaluate(async root => {
     panier: await Promise.all([svg(panier.ART.velo(panier.FLOORS[0].c)), svg(panier.ART.etage({ ...panier.FLOORS[1].c, b: '#143785', a: '#ff86ae', l: '#fff4d9' })), svg(panier.pigeon()), svg(panier.ART.montgolfiere({ ...panier.FLOORS[0].c, a: '#ffd23c' }))]),
     bazar: await Promise.all([svg(rangement.assis()), svg(rangeables.objet('ours', 0)), svg(rangement.ART.lampe()), svg(rangement.ART.avion())]),
     fronde: [tour(), ...[['moulin'], ['ballon'], ['ferme']].map(a => trim(fronde.peindre(a, 420, null, rebelles.INK))), rebelle()],
+    pignon: await Promise.all([penche(), livre(), ...['beffroi', 'maison', 'montgolfiere', 'fontaine'].map(k => svg(rue.element(k, {}, { f: place.f[5], v: 1 }).svg))]),
     broc: await Promise.all([svg(stand.broc()), svg(brocante.svg(stand.GENS.souris(), 100, 104)), ...['jukebox', 'theiere', 'lustre'].map(k => svg(brocante.svg(brocante.ART[k]()))), svg(stand.bric(), '.pliee{display:none}')]),
     famille: await Promise.all([...[0, 1, 3, 7, 5].map(i => svg(reunion.convive(reunion.CHAPTERS[0].set[i][0]).replace('0 0 120 162', '0 -8 120 170'), '.bras{display:none}')), svg(reunion.LIEU.lampions())]),
     nuage: await Promise.all(['fauteuil', 'lampadaire', 'gramophone', 'cerfvolant'].map(k => svg(nuage.ART[k]()))),
