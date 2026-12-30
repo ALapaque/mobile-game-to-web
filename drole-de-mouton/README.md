@@ -7,6 +7,7 @@ Jeu d'ambiance sur un seul téléphone, de 3 à 12 joueurs. Chacun voit un mot s
 | `js/regles.js` | Rôles, tirage, victoire, points, réponse du renard |
 | `js/mots.js` | Les 267 paires de mots, par thème |
 | `js/dessins.js` | Moutons, loup, renard, laine |
+| `js/pre.js` | Le décor qui pousse au fil de la partie, sans rien révéler des rôles |
 | `js/main.js` | Écrans, toucher, tonte, réglages |
 | `js/save.js`, `js/audio.js` | Troupeau, scores et partie en cours ; sons |
 | `tools/verifier.mjs` | Vérifie les paires et les règles : à lancer après un ajout de mots |
