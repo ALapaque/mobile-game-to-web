@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Réunion de Famille</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un solitaire de mots : regroupe les cartes par famille, et toute la tribu surgit autour de la table.">
+<meta name="theme-color" content="#ffd98a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="scene" aria-hidden="true"></div>
+  <div id="nappe" aria-hidden="true"></div>
+  <header>
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+    <h1 id="titre"><span id="level">Niveau 1</span><b id="coups">0 coup</b></h1>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <div id="jeu">
+    <div id="chaises"></div>
+    <div id="places"></div>
+    <button id="pioche"><span></span></button>
+    <div id="cartes"></div>
+  </div>
+  <div id="outils">
+    <button id="undo"><svg viewBox="0 0 24 24"><path d="M8 5L3.500 9.500 8 14M4 9.500h10a5.500 5.500 0 0 1 0 11h-4"/></svg><span>Annuler</span></button>
+    <button id="hint"><svg viewBox="0 0 24 24"><path d="M9 17.500h6M10 21h4M12 3a6.500 6.500 0 0 0-3.500 12v2.500h7V15A6.500 6.500 0 0 0 12 3Z"/></svg><span>Indice</span><i></i></button>
+    <button id="chair"><svg viewBox="0 0 24 24"><path d="M7 3v18M7 13h10v8M7 4h6v9"/></svg><span>Chaise</span><i></i></button>
+  </div>
+  <p id="say" role="status"></p>
+  <div id="photo" hidden><figure><div></div><figcaption></figcaption></figure><p></p><button id="next" class="grand">Niveau suivant</button></div>
+  <div id="flash"></div>
+  <canvas id="confettis" aria-hidden="true"></canvas>
+  <div id="rideau" aria-hidden="true" hidden><b></b><span></span></div>
+</div>
+<dialog id="lost">
+  <h2></h2><p></p>
+  <button id="more" class="grand">Encore 10 coups</button>
+  <button id="lost-chair" class="grand">Ajouter une chaise</button>
+  <button id="lost-undo" class="plain">Annuler le dernier coup</button>
+  <button id="again" class="plain">Recommencer ce niveau</button>
+</dialog>
+<dialog id="settings">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <p>Réunis chaque famille de mots. Pose une carte sur une autre de la même famille. Une colonne vide accepte tout.</p>
+  <p>Seul le chef de famille, la carte jaune, prend une chaise. Ses mots le rejoignent ensuite. Quand la famille est au complet, la chaise se libère. Dans une colonne, un chef ferme sa pile.</p>
+  <p>Fais glisser les cartes, ou touche une carte puis l’endroit où la poser. Piocher coûte un coup. Se tromper ne coûte rien.</p>
+  <button id="restart" class="plain">Recommencer ce niveau</button>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button id="close" class="grand">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
