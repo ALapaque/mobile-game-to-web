@@ -2,6 +2,7 @@ import { SHAPES, HORIZ, VERT, UP, RIGHT, DOWN, LEFT, start, frozen, grid, fits, 
 import { LEVELS } from './niveaux.js';
 import { save, persist, wipe } from './save.js';
 import { play, wake, sleep, enable } from './audio.js';
+import { land, scene, guest, PER } from './decor.js';
 import { FRUITS, PAD, jelly, caramel, tray, gate, spots, canvas, forget } from './dessin.js';
 
 const $ = id => document.getElementById(id), cv = $('board'), g = cv.getContext('2d'), RIM = .46, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -33,7 +34,7 @@ function open(again) {
   if (restore(d)) { game = { ...d }; left = Math.max(1, d.left); } else { S = start(L); game = { level: save.level, hints: 3, spoon: 1, more: 1 }; left = L.t; }
   save.game = null; view = new Map(S.blocks.map(b => [b.id, { x: b.x, y: b.y, qx: 0, qy: 0, vx: 0, vy: 0, lean: 0, vl: 0, blink: 1 + Math.random() * 5, born: calm ? 1 : 0, ready: false, crack: 0 }]));
   ghosts = []; drops = []; bumps = S.doors.map(() => 0); drag = picked = help = null; eating = over = running = false; streak = 0; lastSec = -1;
-  $('level').textContent = `Niveau ${save.level}`; $('tools').hidden = false; $('end').hidden = true; layout(); status(); intro(); if (d) keep(); kick();
+  $('level').textContent = `Niveau ${save.level}`; $('tools').hidden = false; $('end').hidden = $('bravo').hidden = true; furnish(); layout(); status(); intro(); if (d) keep(); kick();
 }
 const NEWS = [
   ['walls', () => S.walls.size, 'Les carrés de chocolat ne bougent pas.'],
@@ -43,14 +44,54 @@ const NEWS = [
 ];
 function intro() {
   if (save.level === 1) return say('Glisse la gelée à la fraise vers la porte à la fraise.');
+  const pays = 'pays' + save.level; if (save.level > 1 && (save.level - 1) % PER === 0 && !save.seen.includes(pays)) { save.seen.push(pays); persist(); return say(`Nouveau pays : ${land(save.level).name}.`); }
   const n = NEWS.find(([k, has]) => !save.seen.includes(k) && has()); say(n ? n[2] : ''); if (n) { save.seen.push(n[0]); persist(); }
 }
-const say = t => { $('say').textContent = t; };
+let hush = 0; const say = t => { clearTimeout(hush); if (t) { $('say').textContent = t; hush = setTimeout(say, 5200, ''); } $('say').classList.toggle('off', !t); };
 function status() {
   const n = S.blocks.reduce((a, b) => a + 1 + (b.core >= 0), 0); $('left').textContent = n > 1 ? `Encore ${n} à sortir` : n ? 'Encore 1 à sortir' : 'Plateau vide';
   $('hint').textContent = `Indice (${game.hints})`; $('hint').disabled = !game.hints && !help; $('spoon').disabled = !game.spoon; $('spoon').classList.toggle('on', eating); clock();
 }
 function clock() { const n = Math.max(0, Math.ceil(left)), c = $('clock'); c.hidden = !save.clock; const t = `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; if (c.textContent !== t) c.textContent = t; c.classList.toggle('hurry', n <= 10 && running && !over); }
+
+/* ---------- le pays des gelées ---------- */
+// Chaque couche du niveau a sa place : les gelées sorties s'y installent, et le décor pousse avec elles.
+let seats = [], pops = [];
+function furnish() {
+  const c = land(save.level), d = $('decor'); d.classList.remove('fete'); for (const k of ['sky', 'soil', 'drop']) d.style.setProperty('--' + k, c[k]); document.querySelector('meta[name=theme-color]').content = c.sky;
+  $('scene').innerHTML = scene(save.level); pops = [...$('scene').querySelectorAll('.surgit')]; $('invites').innerHTML = ''; document.querySelectorAll('.vol,.perle').forEach(e => e.remove());
+  const n = Math.max(6, Math.round(innerWidth / 26)); [...$('sol').children].forEach((p, k) => { let q = `M0 0Q100 ${6 - k * 2} 200 1T400 0V${14 - k * 3}`; for (let i = 0; i < n; i++) { const h = 3 + (i * 7 % 5) * 2.6; q += `q0 ${h} ${-200 / n} ${h}t${-200 / n} ${-h}`; } p.setAttribute('d', q + 'Z'); });
+  // Une place par couche, distribuées un peu partout plutôt que de gauche à droite
+  const all = L.b.flatMap((b, id) => b[6] >= 0 ? [[id, b[3]], [id, b[6]]] : [[id, b[3]]]), T = all.length, step = [7, 5, 3].find(k => T % k) || 1;
+  seats = all.map(([id, color], i) => ({ id, color, x: 5 + 90 * ((i * step % T) + .5) / T, w: Math.min(38, innerWidth * .92 / T), taken: false }));
+  for (const q of seats) { const b = S.blocks.find(b => b.id === q.id); if (!(b && (q.color === b.color || q.color === b.core)) && q.id !== game.ate) sit(q); }
+  raise(0);
+}
+function sit(q) { q.taken = true; const e = document.createElement('span'); e.style.cssText = `left:${q.x}%;width:${q.w}px;--t:${-(q.x * 1.3 % 1.5).toFixed(2)}s`; e.innerHTML = guest(q.color); $('invites').append(e); return e; }
+/** Fait pousser le décor en proportion des sorties. */
+function raise(wait) {
+  const n = 1 + Math.round((pops.length - 1) * Math.min(1, S.out / seats.length)), here = pops; let k = 0;
+  pops.forEach((p, i) => { if (i >= n || p.dataset.la) return; p.dataset.la = 1; const t = wait + k++ * 110; if (!t) return p.classList.add('la'); setTimeout(() => { if (here !== pops) return; p.classList.add('la'); if (wait) play('surgit', .94 + i * .035); }, t); });
+}
+/** La gelée sortie s'envole de la porte (px, py en cases) jusqu'à sa place. */
+function welcome(b, px, py) {
+  const q = seats.find(q => q.id === b.id && q.color === b.color && !q.taken), here = seats; if (!q) return; q.taken = true;
+  if (calm) return queueMicrotask(() => { sit(q); raise(0); });
+  const r = cv.getBoundingClientRect(), d = $('decor').getBoundingClientRect(), x0 = r.x + (ox + px * s) / dpr, y0 = r.y + (oy + py * s) / dpr, x1 = d.x + d.width * q.x / 100, y1 = d.bottom + 6 - q.w * .48, e = document.createElement('div');
+  e.className = 'vol'; e.style.cssText = `width:${q.w}px;margin:${-q.w * .48}px 0 0 ${-q.w / 2}px;visibility:hidden`; e.innerHTML = guest(q.color); document.body.append(e);
+  const top = Math.min(y0, y1) - 46, N = 14, k = Math.sqrt(y0 - top) / (Math.sqrt(y0 - top) + Math.sqrt(y1 - top));
+  const pts = Array.from({ length: N + 1 }, (_, i) => { const t = i / N, y = top + (t < k ? (1 - t / k) ** 2 * (y0 - top) : ((t - k) / (1 - k)) ** 2 * (y1 - top)); return { transform: `translate(${x0 + (x1 - x0) * t}px,${y}px) rotate(${(x1 > x0 ? 1 : -1) * 360 * t}deg) scale(${1.4 - .4 * t})`, visibility: 'visible' }; });
+  e.animate(pts, { duration: 620, delay: 260 }).onfinish = () => {
+    e.remove(); if (here !== seats) return;
+    sit(q).animate(['scale(1.5,.5)', 'scale(.8,1.25)', 'scale(1.12,.88)', ''].map(t => ({ transform: 'translateX(-50%) ' + t })), { duration: 420, easing: 'ease-out' }); pearls(x1, y1, FRUITS[q.color]); raise(90);
+  };
+}
+function pearls(x, y, [, a, , l]) {
+  for (let i = 0; i < 9; i++) {
+    const p = document.createElement('i'), t = -Math.PI * (i + .5) / 9, v = 34 + Math.random() * 34, X = x + Math.cos(t) * v, Y = y + Math.sin(t) * v; p.className = 'perle'; p.style.background = [a, l, '#fff'][i % 3]; document.body.append(p);
+    p.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: `translate(${X}px,${Y}px)`, offset: .5, easing: 'ease-in' }, { transform: `translate(${X + (X - x) * .3}px,${y + 12}px) scale(.2)` }], { duration: 520 + Math.random() * 160, easing: 'ease-out' }).onfinish = () => p.remove();
+  }
+}
 
 /* ---------- mise en page ---------- */
 const scale = S => Math.max(12, Math.floor(Math.min(cv.width / (S.w + 2 * RIM + .3), cv.height / (S.h + 2 * RIM + .5), 92 * dpr)));
@@ -146,7 +187,7 @@ cv.addEventListener('pointerdown', e => {
   running = true; const v = view.get(b.id); kick();
   if (frozen(S, b)) { v.vl += 3; play('choc', 1.5); return say(`Encore ${b.ice - S.out} ${b.ice - S.out > 1 ? 'sorties' : 'sortie'} pour casser ce caramel.`); }
   try { cv.setPointerCapture(e.pointerId); } catch { /* doigt déjà levé */ }
-  v.x = b.x; v.y = b.y; v.vy -= 2.2; drag = { pid: e.pointerId, id: b.id, gx: x - b.x, gy: y - b.y, tx: b.x, ty: b.y, o: grid(S, b), hit: 0, moved: false }; play('prend', .95 + Math.random() * .12);
+  v.x = b.x; v.y = b.y; v.vy -= 2.2; say(''); drag = { pid: e.pointerId, id: b.id, gx: x - b.x, gy: y - b.y, tx: b.x, ty: b.y, o: grid(S, b), hit: 0, moved: false }; play('prend', .95 + Math.random() * .12);
 });
 addEventListener('pointermove', e => { if (!drag || drag.pid !== e.pointerId) return; const [x, y] = at(e); drag.tx = x - drag.gx; drag.ty = y - drag.gy; });
 const drop = e => { if (!drag || (e && drag.pid !== e.pointerId)) return; const d = drag; follow(1 / 60); if (!drag) return; drag = null; const b = S.blocks.find(b => b.id === d.id), v = view.get(b.id); settle(b, Math.round(v.x), Math.round(v.y), d.moved); v.vy += 1.6; };
@@ -184,23 +225,24 @@ function settle(b, x, y, moved) {
 function exit(b, x, y, d) {
   b.x = x; b.y = y; const v = view.get(b.id), q = SHAPES[b.shape], [dx, dy] = OUTWARD[d.side], was = S.blocks.filter(c => frozen(S, c)), old = { ...b };
   if (help) help = null; ghosts.push({ b: old, x, y, side: d.side, t: 0, d: .36 + .05 * (dy ? q.h : q.w) }); bumps[S.doors.indexOf(d)] = 1;
-  const px = dx ? (dx > 0 ? S.w : 0) : x + q.w / 2, py = dy ? (dy > 0 ? S.h : 0) : y + q.h / 2; setTimeout(() => { burst(px, py, [dx, dy], old.color); kick(); }, 190);
+  const px = dx ? (dx > 0 ? S.w : 0) : x + q.w / 2, py = dy ? (dy > 0 ? S.h : 0) : y + q.h / 2; setTimeout(() => { burst(px, py, [dx, dy], old.color); kick(); }, 190); welcome(old, px, py);
   const scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24]; play('sort', .94 + Math.random() * .12); play('note', 2 ** ((scale[Math.min(streak, 10)] - 5) / 12), .14); streak++; streakT = 7; navigator.vibrate?.(18);
   if (leave(S, b)) view.delete(b.id); else { Object.assign(v, { x, y, born: .25, vx: 0, vy: 0 }); }
   after(was);
 }
 function after(was) {
   const broke = was.filter(c => S.blocks.includes(c) && !frozen(S, c)); broke.forEach((c, i) => { shards(c); const v = view.get(c.id); v.vy -= 4; v.vx += 3; play('craque', .95 + i * .08, .08 + i * .06); });
-  say(streak > 2 ? `${streak} sorties d’affilée !` : ''); if (!S.blocks.length) win(); else keep(); status(); kick();
+  say(''); if (!S.blocks.length) win(); else keep(); status(); kick();
 }
 function eat(b) {
-  eating = false; game.spoon = 0; running = true; const was = S.blocks.filter(c => c !== b && frozen(S, c)), q = SHAPES[b.shape]; for (const [x, y] of q.cells) burst(b.x + x + .5, b.y + y + .5, [0, -1], b.color, 12);
-  while (!leave(S, b)); view.delete(b.id); help = null; play('miam'); after(was); if (S.blocks.length) say('Miam.');
+  eating = false; game.spoon = 0; game.ate = b.id; running = true; const was = S.blocks.filter(c => c !== b && frozen(S, c)), q = SHAPES[b.shape]; for (const [x, y] of q.cells) burst(b.x + x + .5, b.y + y + .5, [0, -1], b.color, 12);
+  while (!leave(S, b)); view.delete(b.id); help = null; play('miam'); after(was); raise(500);
 }
 function win() {
   const N = start(levelMap(save.level + 1)), z = scale(N); setTimeout(() => { if (over) { jobs = N.blocks.map(b => () => cook(N, b, z)); kick(); } }, 900);   // le niveau suivant se prépare pendant la fête
   over = true; drag = null; const was = save.level; save.level++; save.game = null; persist(); play('gagne', 1, .3); $('tools').hidden = true; $('end').hidden = false; $('more').hidden = true; $('next').textContent = 'Niveau suivant';
-  say(was === LEVELS.length ? `Tu as vidé les ${LEVELS.length} plateaux. La suite les retourne.` : save.clock ? `Plateau vide, avec ${Math.ceil(left)} seconde${left > 1 ? 's' : ''} d’avance !` : 'Plateau vide !');
+  const sec = Math.ceil(left); $('bravo').hidden = false; $('bravo').innerHTML = `Plateau vide !<span>${was === LEVELS.length ? `Tu as fini les ${LEVELS.length} niveaux. La suite les retourne.` : save.clock ? `${sec} seconde${sec > 1 ? 's' : ''} d’avance` : ''}</span>`;
+  const here = seats; setTimeout(() => { if (here === seats) $('decor').classList.add('fete'); }, 1100);
   if (!calm) setTimeout(() => { for (let i = 0; i < 26; i++) drops.push({ x: Math.random() * S.w, y: -2 - Math.random() * 5, vx: (Math.random() - .5) * 2, vy: 1 + Math.random() * 3, g: 7, r: .32 + Math.random() * .3, a: Math.random() * 6, va: (Math.random() - .5) * 6, t: 2 + Math.random() * 1.4, icon: Math.floor(Math.random() * 16) }); kick(); }, 380);
 }
 function lose() { over = true; drag = null; eating = false; help = null; for (const b of S.blocks) { const v = view.get(b.id); v.vl += (Math.random() - .5) * 6; } keep(); save.game = null; persist(); play('perdu'); $('tools').hidden = true; $('end').hidden = false; $('more').hidden = !game.more; $('next').textContent = 'Recommencer'; say('Temps écoulé.'); clock(); }
