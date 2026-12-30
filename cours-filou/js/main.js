@@ -1,5 +1,5 @@
 import { newRun, step, act, revive } from './sim.js';
-import { POWERS, COSTS, SKINS, power, reviveCost, missions, missionPay, MAX_MULT, SPEED } from './data.js';
+import { POWERS, COSTS, SKINS, power, reviveCost, missions, missionPay, MAX_MULT, LIFE } from './data.js';
 import { ZONES, zoneAt } from './monde.js';
 import { createView } from './vue.js';
 import { save, persist, wipe } from './save.js';
@@ -57,6 +57,7 @@ function events() {
     if (k === 'coin') { tune = Math.min(12, tune + 1); tuneT = .7; play('coin', e.x, 2 ** ([0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28][tune] / 12) * .72); buzz(6); }
     if (k === 'jump') play(e.spring ? 'spring' : 'jump'); if (k === 'roll') play('roll'); if (k === 'lane') play('lane', e.side * 2); if (k === 'land') play(e.roof ? 'wood' : 'land');
     if (k === 'bump') { play('bump'); setTimeout(() => play('honk'), 260); buzz([40, 30, 40]); toast('Attention à l’oie !', 'bad'); } if (k === 'smash') { play('smash'); buzz(50); } if (k === 'saved') { play('shield'); play('crash'); toast('Sauvé par la casserole', 'good'); buzz([50, 30, 50]); }
+    if (k === 'bravo' && e.up) { play('surgit', 0, 2 ** ([0, 2, 4, 7, 9, 12, 14][e.l - 1] / 12) * .84); if (e.l === LIFE.steps) { play('foule'); toast(['Tout le village est là !', 'Tout le port est là !', 'Même les tournesols !', 'Quelle fête !'][zoneAt(G.d)], 'good'); buzz([15, 40, 15, 40, 30]); } }
     if (k === 'horn') play(Math.random() < .5 ? 'horn' : 'bell', (e.l - 1) * 3); if (k === 'off') { play('fizzle'); if (e.id === 'volant') music('run'); }
     if (k === 'power') { play({ aimant: 'magnet', ressort: 'spring', casserole: 'shield', volant: 'kite' }[e.id] || 'power'); if (e.id !== 'aimant') play('power'); toast(power(e.id).name, 'good', power(e.id).text); buzz(30); if (e.id === 'volant') music('fly'); }
     if (k === 'tip') tip(e.id); if (k === 'die') { play(e.by === 'oie' ? 'honk' : 'crash'); setTimeout(() => play('honk'), 420); setTimeout(() => play('honk', 0, 1.12), 800); music('off'); buzz(200); $('tip').className = ''; }
