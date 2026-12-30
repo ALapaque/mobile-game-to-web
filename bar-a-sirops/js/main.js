@@ -2,6 +2,7 @@ import { CAP, top, run, full, served, locked, amount, pour, won, moves, solve } 
 import { LEVELS } from './niveaux.js';
 import { save, persist, wipe } from './save.js';
 import { SYRUPS, H, FILL, LIP, tilt, height, glow, glass } from './dessin.js';
+import { VIEWS, scene } from './decor.js';
 import { play, pourSound, wake, sleep, enable } from './audio.js';
 
 const $ = id => document.getElementById(id), HINTS = 3, calm = matchMedia('(prefers-reduced-motion:reduce)');
@@ -9,7 +10,8 @@ const cv = $('board'), ctx = cv.getContext('2d');
 const NAMES = { grenadine: 'grenadine', citron: 'citron', menthe: 'menthe', curacao: 'curaçao', orange: 'orange', rose: 'rose', violette: 'violette', lagon: 'lagon', caramel: 'caramel', kiwi: 'kiwi', orgeat: 'orgeat', cassis: 'cassis' };
 
 let g, locks, colors, V = [], anims = [], bits = [], past = [], sel = -1, mark = -1, queue = [], over = false, stuck = false, night = false;
-let u = 40, W = 0, Hh = 0, dpr = 1, homes = [], rows = [], shelf = null;
+let u = 40, W = 0, Hh = 0, dpr = 1, homes = [], rows = [], shelf = null, S = 0;
+let view0 = -1, pops = [], order = [], flights = [];   // la vue : ses éléments, les sirops servis dans l'ordre, les gouttes en vol
 
 /* ---------- niveau ---------- */
 function shuffled(a, seed) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { seed = (seed * 48271 + 11) % 2147483647; const j = seed % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -22,10 +24,10 @@ function open(again) {
   locks = src.map(s => +(s.match(/\d/)?.[0] || 0)); locks = locks.some(Boolean) ? locks : null;
   colors = shuffled(Object.keys(SYRUPS).slice(0, Math.max(6, Math.min(12, n + 1))), save.level * 7919).slice(0, n);
   g = save.game; if (again || !g || g.v.length !== src.length + (g.extra ? 1 : 0) || letters(g.v) !== letters(start) || won(g.v)) g = { level: save.level, v: start, hid: src.map((s, i) => s.includes('*') ? start[i].length - run(start[i]) : 0), extra: false, hints: HINTS };
-  save.game = g; persist(); past = []; anims = []; bits = []; sel = mark = -1; queue = []; over = false;
+  save.game = g; persist(); past = []; anims = []; bits = []; flights = []; sel = mark = -1; queue = []; over = false;
   const hour = Math.floor((save.level - 1) / 10) % 4; document.documentElement.dataset.hour = hour; night = hour === 3;
   V = g.v.map(() => view()); g.v.forEach((_, i) => { sync(i); V[i].straw = full(g.v[i]) ? 1 : 0; V[i].lid = locked(g.v, locks, i) ? 1 : 0; });
-  layout(); V.forEach((v, i) => { v.x = homes[i].x; v.y = homes[i].y; if (!calm.matches) { v.drop = 1; v.wait = i * .035; } });
+  stage(hour); layout(); V.forEach((v, i) => { v.x = homes[i].x; v.y = homes[i].y; if (!calm.matches) { v.drop = 1; v.wait = i * .035; } });
   $('next').hidden = true; $('tools').hidden = false; $('say').className = '';
   const kind = src.some(s => s.includes('*')) ? 'Les couches « ? » se dévoilent en arrivant au-dessus.' : locks ? 'Sers des verres pour ouvrir ceux qui sont couverts.' : '';
   say(save.level === 1 ? 'Touche un verre, puis celui où le verser.' : save.level === 2 ? 'On verse sur le même sirop, ou dans un verre vide.' : kind);
@@ -35,12 +37,46 @@ const view = () => ({ x: 0, y: 0, up: 0, upv: 0, slosh: 0, sv: 0, angle: 0, wave
 /** Remet les couches affichées en accord avec la partie. */
 function sync(i) { const old = V[i].layers; V[i].layers = [...g.v[i]].map((ch, k) => { const hid = k < g.hid[i]; return { c: colors[ch.charCodeAt(0) - 97], h: 1, hid, fog: hid ? 1 : old.length > k && old[k].fog || 0 }; }); }
 
+/* ---------- la vue du bar ---------- */
+const syrup = v => colors[v.charCodeAt(0) - 97], paintIn = (el, c) => { const [m, l, d] = SYRUPS[c]; el.style.setProperty('--c', m); el.style.setProperty('--l', l); el.style.setProperty('--d', d); };
+/** Combien d'éléments sont levés quand n sirops sur tous sont servis. */
+const risen = n => Math.round(pops.length * n / colors.length);
+function stage(hour) {
+  if (view0 !== hour) { $('scene').innerHTML = scene(VIEWS[hour]) + '<svg id="fanions"></svg>'; pops = [...$('scene').querySelectorAll('.pop')].map((el, i) => ({ el, sky: !!VIEWS[hour].set[i][5] })); view0 = hour; }
+  pops.forEach(p => { p.el.classList.remove('up', 'hop'); p.el.style.setProperty('--w', '0s'); }); void $('scene').offsetWidth;
+  order = g.v.filter(full).map(syrup); flags(); let i = 0; order.forEach((c, k) => { for (; i < risen(k + 1); i++) raise(i, c, i * .06); });
+}
+const flagAt = k => { const n = colors.length, t = (k + .5) / n; return [t * W, 4 + 15 * 4 * t * (1 - t)]; };
+function flags() {
+  if (!W) return; const w = Math.min(15, W / colors.length * .36);
+  $('fanions').innerHTML = `<path class="corde" d="M0 4Q${W / 2} ${4 + 30} ${W} 4"/>` + colors.map((_, k) => { const [x, y] = flagAt(k); return `<g><path d="M${x - w} ${y - .5}H${x + w}L${x} ${y + w * 1.75}Z"/></g>`; }).join('');
+  order.forEach((c, k) => { const f = $('fanions').children[k + 1]; f.classList.add('mis'); paintIn(f, c); });
+}
+function raise(i, c, after = 0) { const { el } = pops[i]; paintIn(el, c); el.classList.remove('hop'); el.style.setProperty('--w', after + 's'); el.classList.add('up'); }
+/** Où est le milieu d'un élément, dans le repère du canvas. */
+function spot(i) { const [, x, h, y] = VIEWS[view0].set[i], t = S + 20; return [x / 100 * W, S - (y + h * .55) / 100 * t]; }
+/** Un verre vient d'être servi : une goutte part vers la vue, qui s'anime à son arrivée. */
+function celebrate(b) {
+  const c = syrup(g.v[b]), k = order.length, from = risen(k), to = risen(k + 1); order.push(c); const [fx, fy] = flagAt(k), x = V[b].x, y = V[b].y - H * u;
+  if (calm.matches) return arrive(c, k, from, to);
+  flights.push({ x, y, tx: fx, ty: fy + 6, t: -.12, c, land: () => arrive(c, k, from, from) }); for (let i = from; i < to; i++) { const [tx, ty] = spot(i); flights.push({ x, y, tx, ty, t: -.2 - (i - from) * .13, c, land: () => arrive(c, -1, i, i + 1) }); }
+}
+function arrive(c, k, from, to) {
+  if (k >= 0 && order[k] === c) { const f = $('fanions').children[k + 1]; paintIn(f, c); f.classList.add('mis'); const [x, y] = flagAt(k); splash(x, y + 8, c, 5, .5); play('bulle', .9 + k * .05); if (from === to && !over) hop(); }
+  for (let i = from; i < to; i++) { if (risen(order.length) <= i) continue; raise(i, c); const [x, y] = spot(i); splash(x, y, c, 9, .8); play('surgit', .9 + i * .05); if (VIEWS[view0].set[i][0] === 'mouette') play('mouette', 1, .3); }
+}
+/** Tout ce qui est levé sautille, l'un après l'autre. */
+function hop() { pops.forEach(({ el }, i) => { if (!el.classList.contains('up') || calm.matches) return; el.classList.remove('hop'); void el.offsetWidth; el.style.setProperty('--w', i * .05 + 's'); el.classList.add('hop'); }); }
+/** Après une annulation : les sirops qui ne sont plus servis quittent la vue. */
+function fold() { const now = g.v.filter(full).map(syrup); if (now.length === order.length) return; order = order.filter(c => now.includes(c)); flights = []; for (let i = risen(order.length); i < pops.length; i++) { pops[i].el.classList.remove('up', 'hop'); } flags(); }
+
 /* ---------- mise en page ---------- */
 function layout() {
   const r = $('bar').getBoundingClientRect(), n = g.v.length; W = r.width; Hh = r.height; dpr = Math.min(3, devicePixelRatio || 1);
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); }
-  let best = 0, R = 1; for (let q = 1; q <= 4; q++) { const s = Math.min(86, (W - 16) / (Math.ceil(n / q) * 1.4 + .15), (Hh - 6) / (q * 3.3 + .7)); if (s > best + .5) { best = s; R = q; } }
-  u = best; const per = Math.ceil(n / R), gapY = Math.min(4.1 * u, (Hh - 6 - .7 * u) / R), total = gapY * R + .7 * u, y0 = (Hh - total) / 2 + .7 * u; homes = []; rows = [];
+  S = Math.round(Math.min(190, Math.max(60, Hh * .25))); $('scene').style.height = S + 20 + 'px'; flags(); const free = Hh - S - 10;
+  let best = 0, R = 1; for (let q = 1; q <= 4; q++) { const s = Math.min(86, (W - 16) / (Math.ceil(n / q) * 1.4 + .15), free / (q * 3.1 + .05)); if (s > best + .5) { best = s; R = q; } }
+  u = best; const per = Math.ceil(n / R), gapY = Math.min(4.1 * u, free / R), total = gapY * R, y0 = S + 8 + (free - total) / 2; homes = []; rows = [];
   for (let q = 0, i = 0; q < R; q++) { const k = Math.min(Math.ceil((n - i) / (R - q)), per), gap = Math.min(1.95 * u, (W - 16) / k), y = y0 + gapY * (q + 1) - .3 * u; rows.push(y); for (let j = 0; j < k; j++, i++) homes.push({ x: W / 2 + (j - (k - 1) / 2) * gap, y, w: gap }); }
   // étagères, dessinées une fois
   shelf = document.createElement('canvas'); shelf.width = cv.width; shelf.height = cv.height; const c = shelf.getContext('2d'); c.scale(dpr, dpr);
@@ -98,19 +134,20 @@ function landed(A) {
 function filled(A) {
   const b = V[A.b]; b.in--; b.sv += A.dir * 1.4; if (!b.in) sync(A.b);
   const under = V[A.a].layers; g.v[A.a] && under.forEach((l, i) => { if (l.hid && i >= g.hid[A.a]) { l.hid = false; play('bulle', 1.2, .05); } });
-  if (full(g.v[A.b]) && !b.in) { b.pop = 1; play('servi', 1 + .06 * served(g.v)); play('glacons', 1.1, .05); splash(b.x, b.y - H * u, b.layers[0].c, 16, 1); navigator.vibrate?.(15); const n = served(g.v); V.forEach((v, i) => { if (v.lid === 1 && locks && locks[i] <= n) { v.lid = .999; play('bouchon', 1, .15); } }); keys(); }
+  if (full(g.v[A.b]) && !b.in) { b.pop = 1; play('servi', 1 + .06 * served(g.v)); play('glacons', 1.1, .05); splash(b.x, b.y - H * u, b.layers[0].c, 16, 1); celebrate(A.b); navigator.vibrate?.(15); const n = served(g.v); V.forEach((v, i) => { if (v.lid === 1 && locks && locks[i] <= n) { v.lid = .999; play('bouchon', 1, .15); } }); keys(); }
 }
 /** La partie est-elle bloquée ? Petite recherche, pour n'alerter que quand c'est certain. */
 function check() { const s = solve(g.v, locks, 250); stuck = s === null && !won(g.v); if (stuck) say(past.length ? 'Plus aucune issue par ici. Annule quelques gestes.' : 'Plus aucune issue. Ajoute un verre ou recommence.'); }
 function win() {
   over = true; const was = save.level; save.level++; save.game = null; persist(); play('gagne', 1, .1); $('tools').hidden = true; $('next').hidden = false; $('say').className = 'big';
   say(was === LEVELS.length ? `${LEVELS.length} tournées servies !` : ['Santé !', 'Tournée servie !', 'Bien frais !', 'À la tienne !'][was % 4]);
+  setTimeout(() => { if (over) { hop(); if (view0 === 3) play('feu'); } }, calm.matches ? 0 : 1300);
   V.forEach((v, i) => { v.hop = 1; v.hopWait = i * .06; if (v.layers.length && !calm.matches) splash(v.x, v.y - H * u, v.layers[0].c, 12, 1.6, i * .06); });
 }
 
 $('undo').onclick = () => {
   wake(); if (!past.length || over || anims.length) return; const p = past.pop(); g.v = p.v; g.hid = g.hid.map((h, i) => Math.min(h, Math.max(0, g.v[i].length - 1))); sel = mark = -1; queue = []; stuck = false; say(''); play('verre', .85);
-  g.v.forEach((_, i) => { const was = V[i].layers.length; sync(i); if (V[i].layers.length !== was) V[i].sv += 2.5; V[i].straw = full(g.v[i]) ? V[i].straw : 0; V[i].lid = locked(g.v, locks, i) ? 1 : V[i].lid === 1 ? .999 : V[i].lid; }); persist(); buttons(); keys(); go();
+  g.v.forEach((_, i) => { const was = V[i].layers.length; sync(i); if (V[i].layers.length !== was) V[i].sv += 2.5; V[i].straw = full(g.v[i]) ? V[i].straw : 0; V[i].lid = locked(g.v, locks, i) ? 1 : V[i].lid === 1 ? .999 : V[i].lid; }); persist(); fold(); buttons(); keys(); go();
 };
 $('hint').onclick = () => {
   wake(); if (over || anims.length) return; if (mark >= 0) return tap(mark); if (!g.hints) return; const s = solve(g.v, locks, 20000);
@@ -157,8 +194,10 @@ function step(dt) {
     if (Math.abs(v.upv) > .01 || Math.abs(goal - v.up) > .003 || Math.abs(v.sv) > .02 || Math.abs(v.slosh) > .002 || Math.abs(h.x - v.x) + Math.abs(h.y - v.y) > .3 || v.wt || v.drop || v.hop || v.shake || (s && v.straw < 1) || (v.lid > 0 && v.lid < 1) || v.bubbles.length || v.layers.some(l => !l.hid && l.fog > 0)) live = true;
   });
   bits = bits.filter(b => { if (b.after > 0) { b.after -= dt; return true; } b.vy += 26 * u * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt * 1.15; return b.life > 0 && b.y < Hh + 20; });
-  return live || anims.length > 0 || bits.length > 0 || mark >= 0;
+  for (const f of flights) { f.t += dt * 1.7; if (f.t > 0) { const [x, y] = arc(f, Math.min(1, f.t)); if (Math.random() < dt * 60) bits.push({ x, y, vx: (Math.random() - .5) * u, vy: 0, r: (.02 + Math.random() * .04) * u, c: SYRUPS[f.c][1], life: .5 }); if (f.t >= 1) f.land(); } } flights = flights.filter(f => f.t < 1);
+  return live || flights.length > 0 || anims.length > 0 || bits.length > 0 || mark >= 0;
 }
+const arc = (f, t) => { const k = t * t * (3 - 2 * t), q = 1 - k, cx = (f.x + f.tx) / 2 + (f.tx > f.x ? -1 : 1) * W * .12, cy = Math.min(f.y, f.ty) - 30; return [q * q * f.x + 2 * q * k * cx + k * k * f.tx, q * q * f.y + 2 * q * k * cy + k * k * f.ty]; };
 const spring = k => k >= 1 ? 1 : 1 - Math.cos(k * 9) * (1 - k) ** 2, bounce = k => k * k * (1 + .3 * Math.sin(k * 9));
 function place(v) { const hop = v.hop ? Math.abs(Math.sin(v.hop * Math.PI * 2)) * v.hop * .5 : 0; return [v.x + (v.shake ? Math.sin(v.shake * 22) * v.shake * .1 * u : 0), v.y - (v.up * .42 + hop) * u - bounce(v.drop) * Hh * .45]; }
 function paint() {
@@ -176,6 +215,9 @@ function paint() {
   V.forEach(v => { if (v.out) one(v); });
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (mark >= 0) { const v = V[mark], y = v.y - (H + .32) * u + Math.sin(time * 6) * .09 * u; ctx.fillStyle = '#d3243f'; ctx.strokeStyle = '#fff4df'; ctx.lineWidth = .07 * u; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(v.x, y + .2 * u); ctx.lineTo(v.x - .3 * u, y - .15 * u); ctx.lineTo(v.x + .3 * u, y - .15 * u); ctx.closePath(); ctx.stroke(); ctx.fill(); }
+  for (const f of flights) if (f.t > 0) {   // la goutte, étirée dans le sens du vol
+    const [x, y] = arc(f, f.t), [ox, oy] = arc(f, Math.max(0, f.t - .05)), a = Math.atan2(y - oy, x - ox), r = .15 * u, s = Math.min(1.2, Math.hypot(x - ox, y - oy) / u); ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = SYRUPS[f.c][0]; ctx.beginPath(); ctx.moveTo(-r - s * u * .7, 0); ctx.quadraticCurveTo(-r * .4, -r * 1.1, 0, -r); ctx.arc(0, 0, r, -Math.PI / 2, Math.PI / 2); ctx.quadraticCurveTo(-r * .4, r * 1.1, -r - s * u * .7, 0); ctx.fill(); ctx.fillStyle = SYRUPS[f.c][1]; ctx.beginPath(); ctx.arc(r * .3, -r * .35, r * .3, 0, 7); ctx.fill(); ctx.restore();
+  }
   for (const b of bits) if (!(b.after > 0)) { ctx.globalAlpha = Math.min(1, b.life * 2.5); ctx.fillStyle = b.c; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
 }
 let raf = 0, last = 0, time = 0, alive = 0;
