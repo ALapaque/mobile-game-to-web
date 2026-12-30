@@ -3,7 +3,7 @@
 const CACHE = 'jeux-1';
 const under = (dir, files) => files.map(f => dir + f);
 const FILES = [
-  './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
+  './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'css/installer.css', 'js/installer.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
   ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
   ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/text.js', 'js/sounds.js', 'js/save.js', 'js/audio.js',
