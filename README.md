@@ -20,7 +20,9 @@ Ouvrir ensuite http://localhost:8080. Un simple double-clic sur `index.html` ne 
 | --- | --- |
 | `js/data.js` | Armes, zombies, boss, prix et difficulté : tout l'équilibrage |
 | `js/sim.js` | Règles du jeu, sans affichage |
-| `js/view.js`, `js/models.js` | Décor, personnages, animations et effets 3D |
+| `js/view.js` | Affichage, animations et effets |
+| `js/models.js` | Soldats, zombies, boss, armes et objets en 3D |
+| `js/scenery.js`, `js/particles.js` | Pont, mer, ciel ; feu, fumée et lueurs |
 | `js/main.js` | Menus, commandes, boucle de jeu |
 | `js/save.js`, `js/audio.js` | Progression locale, sons générés |
 | `sw.js`, `manifest.webmanifest` | Installation et jeu hors ligne |

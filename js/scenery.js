@@ -1,0 +1,125 @@
+// Le pont et ce qui l'entoure : route, trottoirs, tours, câbles, épaves, mer, îlots et ciel.
+import * as T from '../vendor/three.module.min.js';
+import * as M from './models.js';
+import { ROAD } from './data.js';
+
+export const WALK = 1.7, EDGE = ROAD + .15 + WALK;               // largeur du trottoir, position du garde-corps
+const hash = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+const seeded = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+const hex = n => '#' + new T.Color(n).getHexString();
+export function canvasTex(w, h, draw, srgb = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; }
+
+function paintRoad(c, w, h, bump) {                               // 9,6 m × 20 m ; le même dessin sert de couleur et de relief
+  const R = seeded(11), g = (v, a) => `rgba(${v},${v},${v},${a})`, U = w / 1024;
+  c.fillStyle = bump ? '#999' : '#a8a29f'; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 26000; i++) { const v = R() < .5 ? 30 : 235; c.fillStyle = g(v, R() * (bump ? .5 : .2)); const s = (1 + R() * 3) * U; c.fillRect(R() * w, R() * h, s, s); }
+  if (!bump) for (let i = 0; i < 70; i++) { const x = R() * w, y = R() * h, r = (40 + R() * 150) * U; for (const oy of [-h, 0, h]) { const q = c.createRadialGradient(x, y + oy, 0, x, y + oy, r); q.addColorStop(0, R() < .5 ? 'rgba(60,45,55,.13)' : 'rgba(255,250,240,.1)'); q.addColorStop(1, 'rgba(120,110,110,0)'); c.fillStyle = q; c.fillRect(x - r, y + oy - r, r * 2, r * 2); } }
+  for (let i = 0; i < 6; i++) { const x = R() * w * .8, y = R() * h * .85, a = (90 + R() * 190) * U, b = (90 + R() * 210) * U; c.fillStyle = bump ? '#bbb' : `rgba(70,62,70,${.2 + R() * .16})`; c.beginPath(); c.roundRect(x, y, a, b, 6 * U); c.fill(); c.strokeStyle = bump ? '#222' : 'rgba(45,35,45,.45)'; c.lineWidth = 3 * U; c.stroke(); }
+  // traces de pneus
+  if (!bump) for (const [x0, bend] of [[.2, 60], [.31, 60], [.7, -90], [.81, -90]]) { c.strokeStyle = 'rgba(40,32,40,.2)'; c.lineWidth = 24 * U; c.beginPath(); c.moveTo(x0 * w, h * .12); c.bezierCurveTo(x0 * w, h * .4, x0 * w + bend * U, h * .5, x0 * w + bend * U, h * .85); c.stroke(); }
+  // marquage usé
+  const paint = (col, x, y, a, b) => { c.fillStyle = bump ? '#c8c8c8' : col; c.fillRect(x, y, a, b); for (let i = 0; i < a * b / (330 * U * U); i++) { c.fillStyle = g(bump ? 130 : 120, .25 + R() * .5); const s = (2 + R() * 6) * U; c.fillRect(x + R() * a, y + R() * b, s, s); } };
+  for (let y = h * .04; y < h; y += h / 4) paint('#fffaf0', w / 2 - 17 * U, y, 34 * U, h * .125);
+  paint('#ffc93a', 40 * U, 0, 20 * U, h); paint('#ffc93a', w - 60 * U, 0, 20 * U, h);
+  c.fillStyle = bump ? '#c8c8c8' : 'rgba(255,250,240,.8)'; for (const x of [.265, .735]) { const X = x * w, Y = h * .52; c.beginPath(); c.moveTo(X - 13 * U, Y + 150 * U); c.lineTo(X - 13 * U, Y + 20 * U); c.lineTo(X - 46 * U, Y + 20 * U); c.lineTo(X, Y - 80 * U); c.lineTo(X + 46 * U, Y + 20 * U); c.lineTo(X + 13 * U, Y + 20 * U); c.lineTo(X + 13 * U, Y + 150 * U); c.fill(); }
+  // fissures ramifiées
+  const crack = (x, y, a, n, lw) => { c.lineWidth = lw; c.beginPath(); c.moveTo(x, y); for (let i = 0; i < n; i++) { a += R() * 1.1 - .55; x += Math.cos(a) * 24 * U; y += Math.sin(a) * 24 * U; c.lineTo(x, y); if (R() < .22 && n > 4) { c.stroke(); crack(x, y, a + (R() < .5 ? 1 : -1), Math.floor(n / 2), lw * .6); c.lineWidth = lw; c.beginPath(); c.moveTo(x, y); } } c.stroke(); };
+  c.strokeStyle = bump ? '#111' : 'rgba(42,30,40,.62)'; for (let i = 0; i < 9; i++) crack(R() * w, h * (.1 + R() * .8), R() * 6.28, 10, 4.5 * U);
+  // joints de dilatation dentés, plaques d'égout
+  for (const y of [0, h / 2]) { c.fillStyle = bump ? '#fff' : '#7d828c'; c.fillRect(0, y, w, 26 * U); c.fillStyle = bump ? '#000' : '#2c2831'; for (let x = 0; x < w; x += 32 * U) { c.fillRect(x, y + 7 * U, 16 * U, 7 * U); c.fillRect(x + 16 * U, y + 13 * U, 16 * U, 7 * U); } }
+  for (const [x, y] of [[.2, .27], [.77, .78]]) { const X = x * w, Y = y * h; c.fillStyle = bump ? '#ddd' : '#6a6872'; c.beginPath(); c.arc(X, Y, 44 * U, 0, 7); c.fill(); c.strokeStyle = bump ? '#111' : '#37333c'; c.lineWidth = 5 * U; c.stroke(); c.lineWidth = 4 * U; for (let i = -3; i < 4; i++) { c.beginPath(); c.moveTo(X - 28 * U, Y + i * 9 * U); c.lineTo(X + 28 * U, Y + i * 9 * U); c.stroke(); } }
+  if (!bump) for (let i = 0; i < 7; i++) splat(c, R() * w, h * (.1 + R() * .8), (26 + R() * 50) * U, 'rgba(110,22,38,.42)', R);
+}
+export function splat(c, x, y, r, col, R = Math.random) { c.fillStyle = col; c.beginPath(); for (let i = 0; i <= 26; i++) { const a = i / 26 * 6.283, k = r * (.55 + R() * .45); c.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k); } c.fill(); for (let i = 0; i < 12; i++) { const a = R() * 6.28, d = r * (1 + R() * .9); c.beginPath(); c.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d, r * (.05 + R() * .13), r * (.04 + R() * .08), a, 0, 7); c.fill(); } }
+
+export function createScenery(scene, Batch, mat, glow, smoke, renderer) {
+  const time = M.uniforms.uTime, steel = new T.Color();
+  const small = Math.min(screen.width, screen.height) < 500 ? .75 : 1, tw = 1024 * small, th = 2048 * small;
+  const roadTex = canvasTex(tw, th, (c, w, h) => paintRoad(c, w, h, false)), bump = canvasTex(tw / 2, th / 2, (c, w, h) => paintRoad(c, w, h, true), false);
+  for (const t of [roadTex, bump]) { t.wrapT = T.RepeatWrapping; t.repeat.y = 6; }
+  const road = new T.Mesh(new T.PlaneGeometry(ROAD * 2 + .6, 120).rotateX(-Math.PI / 2), new T.MeshLambertMaterial({ map: roadTex, bumpMap: bump, bumpScale: 2.2 })); road.position.z = -45; road.receiveShadow = true; scene.add(road);
+  const slabTex = canvasTex(128, 256, (c, w, h) => { const R = seeded(5); c.fillStyle = '#d8d1c7'; c.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(${R() < .5 ? '70,55,60' : '255,255,255'},${R() * .16})`; c.fillRect(R() * w, R() * h, 2, 2); } c.fillStyle = 'rgba(70,52,60,.55)'; c.fillRect(0, 0, w, 3); c.fillRect(0, h / 2, w, 3); c.fillRect(w / 2, 0, 3, h / 2); });
+  slabTex.wrapS = slabTex.wrapT = T.RepeatWrapping; slabTex.repeat.set(1, 60);
+  const slab = new T.MeshLambertMaterial({ map: slabTex }), curb = new T.MeshLambertMaterial({ color: 0xf0e8da });
+  for (const s of [-1, 1]) {
+    const w = new T.Mesh(new T.PlaneGeometry(WALK, 120).rotateX(-Math.PI / 2), slab); w.position.set(s * (ROAD + .3 + WALK / 2), .17, -45); w.receiveShadow = true;
+    const k = new T.Mesh(M.box(.22, .34, 120), curb); k.position.set(s * (ROAD + .28), .02, -45); k.receiveShadow = true;
+    const u = new T.Mesh(M.box(.6, 2.4, 120), new T.MeshLambertMaterial({ color: 0x8d8078 })); u.position.set(s * (EDGE - .1), -1.12, -45); scene.add(w, k, u);
+  }
+  const B = {
+    rail: new Batch(M.railing(), 72), tower: new Batch(M.tower(), 5), lamp: new Batch(M.lamp(), 14), cable: new Batch(M.build([{ g: M.cyl(.035, .035, 1, 6), p: [0, 0, 0], c: 0xffffff }]), 260),
+    car0: new Batch(M.car(0x3f86d8), 5), car1: new Batch(M.car(0xe9e1d2), 5), car2: new Batch(M.car(0x4b3f42, true), 5), bags: new Batch(M.sandbags(), 10), cone: new Batch(M.cone(), 26), barrier: new Batch(M.barrier(), 10), drum: new Batch(M.drum(), 8), rubble: new Batch(M.rubble(), 24),
+    islet: new Batch(M.islet(), 8), boat: new Batch(M.boat(), 5),
+  };
+  for (const k of ['rail', 'lamp', 'car0', 'car1', 'car2', 'bags', 'cone', 'barrier', 'drum']) B[k].shadow();
+
+  const seaU = { t: time, d: { value: 0 }, sea: { value: new T.Color() }, fogC: { value: new T.Color() }, glow: { value: new T.Color() } };
+  const sea = new T.Mesh(new T.PlaneGeometry(320, 200).rotateX(-Math.PI / 2), new T.ShaderMaterial({
+    uniforms: seaU,
+    vertexShader: 'varying vec3 p; varying float dz; void main(){ p = (modelMatrix * vec4(position, 1.)).xyz; vec4 v = viewMatrix * vec4(p, 1.); dz = -v.z; gl_Position = projectionMatrix * v; }',
+    fragmentShader: `uniform float t, d; uniform vec3 sea, fogC, glow; varying vec3 p; varying float dz;
+      float h(vec2 p){ p = fract(p * vec2(.1031, .1130)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.); }
+      float n(vec2 x){ vec2 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + vec2(1,1)), f.x), f.y); }
+      float wave(vec2 q){ return n(q * .5 + t * .25) * .55 + n(q * 1.1 - vec2(t * .35, t * .2)) * .3 + n(q * 2.7 + t * .5) * .15; }
+      void main(){ vec2 q = vec2(p.x * .5, (p.z - d) * 1.1);
+        float a = wave(q), dx = wave(q + vec2(.25, 0.)) - a, dy = wave(q + vec2(0., .25)) - a; vec3 N = normalize(vec3(-dx * 2.6, 1., -dy * 2.6)), V = normalize(cameraPosition - p);
+        float fr = pow(1. - max(0., dot(N, V)), 3.);
+        vec3 c = mix(sea * .5, sea * 1.15, smoothstep(.25, .75, a)); c = mix(c, fogC, fr * .75);
+        float sp = pow(max(0., dot(reflect(-V, N), normalize(vec3(0., .42, -1.)))), 60.); c += glow * sp * .9;
+        float foam = smoothstep(.62, .8, a) * smoothstep(.35, .8, n(q * 3.)); c = mix(c, mix(sea, vec3(1.), .6), foam * .5);
+        c = mix(c, fogC, smoothstep(34., 92., dz)); gl_FragColor = vec4(c, 1.);
+        #include <colorspace_fragment>
+      }` })); sea.position.set(0, -11, -50); scene.add(sea);
+
+  /* ciel et ville en ruine */
+  const skyC = document.createElement('canvas'); skyC.width = 2048; skyC.height = 1024; const skyT = new T.CanvasTexture(skyC); skyT.colorSpace = T.SRGBColorSpace;
+  const sky = new T.Mesh(new T.PlaneGeometry(230, 115), new T.MeshBasicMaterial({ map: skyT, fog: false, depthWrite: false })); sky.position.set(0, 26, -96); sky.renderOrder = -2; scene.add(sky);
+  function paintSky(t) {
+    const c = skyC.getContext('2d'), W = 2048, hz = 744, R = seeded(7), g = c.createLinearGradient(0, 0, 0, hz); c.globalAlpha = 1;
+    g.addColorStop(0, hex(t.top)); g.addColorStop(.94, hex(t.fog)); c.fillStyle = g; c.fillRect(0, 0, W, 1024); c.fillStyle = hex(t.fog); c.fillRect(0, hz, W, 280);
+    const halo = c.createRadialGradient(1024, hz - 124, 60, 1024, hz - 124, 620); halo.addColorStop(0, hex(t.glow) + 'cc'); halo.addColorStop(.3, hex(t.glow) + '55'); halo.addColorStop(1, hex(t.glow) + '00'); c.fillStyle = halo; c.fillRect(0, 0, W, hz);
+    c.fillStyle = hex(t.glow); c.beginPath(); c.arc(1024, hz - 124, 140, 0, 7); c.fill();
+    if (t.night) { for (let i = 0; i < 260; i++) { c.globalAlpha = .3 + R() * .7; c.fillStyle = '#fff'; c.beginPath(); c.arc(R() * W, R() * 520, .8 + R() * 1.8, 0, 7); c.fill(); } c.globalAlpha = .13; c.fillStyle = '#7a83a8'; for (const [x, y, r] of [[970, 570, 26], [1070, 640, 38], [1040, 555, 15], [985, 665, 18]]) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }
+    for (let i = 0; i < 26; i++) { const x = R() * W, y = 90 + R() * 480, w = 70 + R() * 150; for (let k = 0; k < 16; k++) { const px = x + (R() - .5) * w * 2, r = (1 - Math.abs(px - x) / w) * 44 + 12, q = c.createRadialGradient(px, y - r * .3, 0, px, y - r * .3, r); q.addColorStop(0, '#ffffff'); q.addColorStop(1, '#ffffff00'); c.globalAlpha = .17; c.fillStyle = q; c.fillRect(px - r, y - r * 1.3, r * 2, r * 1.6); } }
+    const mix = new T.Color();
+    for (const [k, hh, lit] of [[.62, 190, 0], [.32, 130, .1], [0, 84, .22]]) {
+      const col = hex(mix.set(t.city).lerp(new T.Color(t.fog), k).getHex());
+      for (let x = -20; x < W;) {
+        const w = 26 + R() * 62, h = 26 + R() * hh; c.globalAlpha = 1; c.fillStyle = col; c.beginPath(); c.moveTo(x, hz + 4); c.lineTo(x, hz - h);
+        if (R() < .4) { c.lineTo(x + w * .3, hz - h + 9); c.lineTo(x + w * .45, hz - h - 7); c.lineTo(x + w * .7, hz - h + 20); c.lineTo(x + w, hz - h + 12); } else if (R() < .4) { c.lineTo(x + w * .2, hz - h); c.lineTo(x + w * .2, hz - h - 14); c.lineTo(x + w * .8, hz - h - 14); c.lineTo(x + w * .8, hz - h); c.lineTo(x + w, hz - h); } else c.lineTo(x + w, hz - h);
+        c.lineTo(x + w, hz + 4); c.fill(); if (R() < .3) c.fillRect(x + w / 2, hz - h - 36, 3, 36);
+        for (let wy = hz - h + 26; wy < hz - 6; wy += 11) for (let wx = x + 6; wx < x + w - 7; wx += 10) { const on = R() < lit; c.globalAlpha = on ? .95 : .16; c.fillStyle = on ? hex(t.glow) : '#1b1530'; c.fillRect(wx, wy, 5, 6); }
+        x += w + R() * 12;
+      }
+    }
+    for (const x of [380, 1390, 1800]) for (let i = 0; i < 26; i++) { const r = 12 + i * 3.6, px = x + i * 6 + (R() - .5) * 20, y = hz - 110 - i * 17, q = c.createRadialGradient(px, y, 0, px, y, r); q.addColorStop(0, '#2a1e30'); q.addColorStop(1, '#2a1e3000'); c.globalAlpha = .3 * (1 - i / 26); c.fillStyle = q; c.fillRect(px - r, y - r, r * 2, r * 2); }
+    c.globalAlpha = 1; const f = c.createLinearGradient(0, hz - 60, 0, hz); f.addColorStop(0, hex(t.fog) + '00'); f.addColorStop(1, hex(t.fog)); c.fillStyle = f; c.fillRect(0, hz - 60, W, 66); skyT.needsUpdate = true;
+  }
+
+  let T0 = null;
+  return {
+    theme(t) { T0 = t; road.material.color.set(t.road).multiplyScalar(2.2); slab.color.set(t.road).lerp(new T.Color(0xffffff), .45).multiplyScalar(1.15); steel.set(t.steel); seaU.sea.value.set(t.sea); seaU.fogC.value.set(t.fog); seaU.glow.value.set(t.glow); paintSky(t); },
+    draw(dist, detail) {
+      roadTex.offset.y = bump.offset.y = dist / 20 % 1; slabTex.offset.y = dist / 2 % 1; seaU.d.value = dist;
+      for (const k in B) B[k].start();
+      const { r, g, b } = steel, each = (sp, off, far, near, f) => { for (let i = Math.ceil((dist - near - off) / sp); i * sp + off < dist + far; i++) f(i, dist - i * sp - off); };
+      each(2.5, 0, 82, 9, (i, z) => { for (const s of [-1, 1]) B.rail.add(s * EDGE, .15, z, 1, 1, 1, 0, r, g, b); });
+      each(48, 22, 100, 14, (i, z) => { B.tower.add(0, 0, z, 1, 1, 1, 0, r, g, b); if (Math.sin(time.value * 3) > 0) for (const s of [-1, 1]) glow.add(s * 7.5, 27.8, z, 2.6, 0xff3020, .8); });
+      const high = w => { const u = ((w - 22) % 48 + 48) % 48 / 48; return 2.3 + (2 * u - 1) ** 2 * 22; };
+      each(3, 0, 78, 9, (i, z) => { const h = high(i * 3), k = high(i * 3 - 3), len = Math.hypot(3, h - k); for (const s of [-1, 1]) { const x = s * (EDGE + .45); B.cable.add(x, h / 2, z, 1, h, 1, 0, r, g, b); B.cable.add(x, (h + k) / 2, z + 1.5, 4.4, len + .12, 4.4, 0, r, g, b, 0, 0, Math.atan2(3, k - h)); B.cable.add(x, h, z, 6.5, .3, 6.5, 0, r * .7, g * .7, b * .7); } });
+      each(16, 7, 78, 8, (i, z) => { const s = i % 2 ? 1 : -1, x = s * (EDGE - .35), ok = hash(i, 9) > .25 && (hash(i, 8) > .3 || Math.sin(time.value * 23 + i) > -.3); B.lamp.add(x, .17, z, 1, 1, 1, s > 0 ? Math.PI : 0); if (ok) { glow.add(x - s * 1.2, 5.42, z, 1.9, 0xffdf9a, .9); if (T0.night) glow.add(x - s * 1.2, 3.5, z, 6, 0xffd58a, .22); } });
+      if (!detail) return;
+      // accessoires de trottoir, toujours les mêmes à un endroit donné du pont
+      each(5.5, 3, 72, 8, (i, z) => { for (const s of [-1, 1]) {
+        const k = hash(i, s), x = s * (ROAD + 1.15), a = hash(i, s + 5) * .7 - .35, y = .17;
+        if (k < .16) B['car' + Math.floor(hash(i, 3) * 3)].add(x + s * .02, y - .1, z, .8, .8, .8, a * .5 + (s > 0 ? 0 : Math.PI), 1, 1, 1);
+        else if (k < .28) B.bags.add(x - s * .2, y, z, 1, 1, 1, a); else if (k < .40) B.barrier.add(x - s * .35, y, z, 1, 1, 1, a);
+        else if (k < .50) { B.drum.add(x, y, z); glow.add(x, 1.25, z, 2 + Math.sin(time.value * 13 + i) * .3, 0xff8a2a, .8); if (Math.random() < .12) { glow.emit(x + Math.random() * .3 - .15, .9, z, { vy: 1.7, life: .55, s0: .6, s1: .15, c: 0xffb03a, a: .9 }); if (Math.random() < .5) smoke.emit(x, 1.4, z, { vy: 1.5, vx: .3, life: 1.6, s0: .4, s1: 1.5, c: 0x4a4048, a: .3 }); } }
+        else if (k < .66) for (let j = 0; j < 3; j++) B.cone.add(x - s * .55, y, z + j * 1.1, 1, 1, 1, j, 1, 1, 1, 0, 0, j === 1 && hash(i, 7) < .5 ? 1.4 : 0);
+        else if (k < .85) B.rubble.add(x + a, y, z, 1.4, 1.4, 1.4, k * 40);
+      } });
+      each(31, 5, 90, 0, (i, z) => { const s = hash(i, 2) < .5 ? -1 : 1, x = s * (17 + hash(i, 4) * 22); if (hash(i, 6) < .62) B.islet.add(x, -11.4, z, 1, 1, 1, hash(i) * 6); else B.boat.add(x * .8, -11 + Math.sin(time.value + i) * .15, z, 1, 1, 1, hash(i) * 6, 1, 1, 1, 0, 0, Math.sin(time.value * .8 + i) * .06, .2); });
+    },
+    end() { for (const k in B) B[k].end(); },
+  };
+}

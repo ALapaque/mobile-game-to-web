@@ -7,7 +7,7 @@ import { play, wake, sleep } from './audio.js';
 const $ = id => document.getElementById(id), fmt = n => Math.floor(n).toLocaleString('fr-FR');
 let view, G, screen = 'menu', back = 'menu', last = 0, acc = 0, paid = false;
 
-try { view = createView($('game')); } catch (e) {
+try { view = createView($('game'), save.light ? 'légère' : 'haute'); } catch (e) {
   console.error(e); $('menu').style.display = 'none'; $('fatal').hidden = false;
   $('fatal').textContent = 'Ce navigateur ne peut pas afficher la 3D (WebGL). Essaie avec une version récente de Chrome, Safari ou Firefox.';
   throw e;
@@ -117,10 +117,11 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 
 $('play').onclick = start; $('pause').onclick = pause; $('resume').onclick = resume; $('strike').onclick = e => { doStrike(); e.currentTarget.blur(); };
 $('quit').onclick = () => { bank(); menu(); }; $('end-go').onclick = () => { wake(); menu(); };
-$('open-settings').onclick = () => { $('set-sound').checked = save.sound; $('set-vibe').checked = save.vibe; text('wipe', 'Effacer ma progression'); delete $('wipe').dataset.sure; go('settings'); };
+$('open-settings').onclick = () => { $('set-sound').checked = save.sound; $('set-vibe').checked = save.vibe; $('set-rich').checked = view.quality !== 'légère'; text('wipe', 'Effacer ma progression'); delete $('wipe').dataset.sure; go('settings'); };
 $('close-settings').onclick = menu;
 $('set-sound').onchange = e => { save.sound = e.target.checked; persist(); if (save.sound) { wake(); play('good'); } };
 $('set-vibe').onchange = e => { save.vibe = e.target.checked; persist(); buzz(40); };
+$('set-rich').onchange = e => { save.light = !e.target.checked; persist(); view.setQuality(save.light ? 'légère' : 'haute'); };
 $('wipe').onclick = e => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Toucher encore pour tout effacer'; } else { wipe(); menu(); } };
 
 /* ---------- installation ---------- */
@@ -142,7 +143,7 @@ function frame(now) {
     acc += dt; while (acc >= DT) { step(G, DT); acc -= DT; }
     if (G.t > 5) $('hint').classList.add('off');
     if (G.phase === 'won' || G.phase === 'lost') { bank(); if (G.endT > (G.phase === 'won' ? 2 : 1.4)) finish(); }
-    events(); hud(); view.quality(dt);
+    events(); hud(); view.watch(dt);
   }
   view.draw(G, screen === 'paused' ? 0 : dt, screen === 'menu' || screen === 'settings');
 }

@@ -121,7 +121,7 @@ function killZombie(G, z, how) {
   if (z.dead) return;
   z.dead = true; G.kills++;
   G.coins += ZOMBIES[z.type].coin * G.loot * (1 + G.level * .06);
-  G.fx.push({ k: 'zdie', x: z.x, z: z.z, type: z.type, big: z.type === 'brute', how });
+  G.fx.push({ k: 'zdie', x: z.x, z: z.z, type: z.type, ph: z.ph, big: z.type === 'brute', how });
 }
 function hurt(G, o, d) { o.hp -= d; o.flash = 1; }
 
