@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bar à Sirops</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un puzzle de tri : verse les sirops de verre en verre jusqu’à ce que chacun n’ait plus qu’une couleur.">
+<meta name="theme-color" content="#d3243f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+  <h1 id="level">Niveau 1</h1>
+  <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+</header>
+<div id="bar"><canvas id="board"></canvas><div id="keys" role="group" aria-label="Verres"></div></div>
+<footer>
+  <p id="say" role="status"></p>
+  <div id="tools">
+    <button id="undo"><svg viewBox="0 0 24 24"><path d="M8 5L3.500 9.500 8 14M4 9.500h10a5.500 5.500 0 0 1 0 11h-4"/></svg>Annuler</button>
+    <button id="hint"><svg viewBox="0 0 24 24"><path d="M9 17.500c0-2.500-3-3.500-3-7.500a6 6 0 0 1 12 0c0 4-3 5-3 7.500ZM10 21h4"/></svg><span>Indice</span></button>
+    <button id="extra"><svg viewBox="0 0 24 24"><path d="M4 4h10l-1.300 16H5.300ZM19 8v7M15.500 11.500h7"/></svg>Verre en plus</button>
+  </div>
+  <button id="next" hidden>Niveau suivant</button>
+</footer>
+<dialog id="settings">
+  <h2>Réglages</h2>
+  <label>Sons <input type="checkbox" id="set-sound"></label>
+  <label>Un symbole par sirop <input type="checkbox" id="set-signs"></label>
+  <p>Touche un verre, puis celui où le verser. On ne verse que sur le même sirop, ou dans un verre vide. Un verre rempli d’un seul sirop est servi. Quand tout est trié, le niveau est gagné.</p>
+  <p>Les couches marquées « ? » se dévoilent quand elles arrivent au-dessus. Un verre couvert s’ouvre quand tu as servi le nombre de verres indiqué.</p>
+  <button id="restart" class="plain">Recommencer ce niveau</button>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button id="close" class="main">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
