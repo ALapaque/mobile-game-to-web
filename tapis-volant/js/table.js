@@ -48,7 +48,7 @@ function nouvelle(S, now) {
 const T = {
   tour(S, i, now, avant = 250) {
     S.tour = i; if (i < 0) { S.du = now + 700; return; } const p = S.p[i];
-    S.du = now + avant + (p.bot ? 700 + Math.random() * 1100 : p.auto ? 700 : !p.on ? ABSENT : S.solo ? Infinity : DELAI); if (S.du === Infinity) S.du = 0;
+    S.du = now + avant + (p.bot ? 550 + Math.random() * 850 : p.auto ? 700 : !p.on ? ABSENT : S.solo ? Infinity : DELAI); if (S.du === Infinity) S.du = 0;
   },
   rate(S, p) { if (p.on && ++p.rates >= 2) p.auto = true; },
 };

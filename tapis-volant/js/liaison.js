@@ -12,7 +12,8 @@ export class Solo {
   }
   bouge() {
     clearTimeout(this.m); if (this.fini) return; const S = this.S, t = Date.now(); if (S.phase === 'fin' && S.n !== this.garde.n) { this.garde.n = S.n; this.garde(S); }
-    this.vue(table.vue(S, this.id, t, null)); if (S.du) this.m = setTimeout(() => { if (document.hidden) { S.du = Date.now() + 400; return this.bouge(); } table.suite(S, Date.now()); this.bouge(); }, Math.max(20, S.du - t));
+    this.vue(table.vue(S, this.id, t, null)); const vite = S.phase === 'jeu' && S.p.some(p => p && !p.bot && p.couche) ? .4 : 1;   // couché : la fin du coup s'accélère
+    if (S.du) this.m = setTimeout(() => { if (document.hidden) { S.du = Date.now() + 400; return this.bouge(); } S.du = 1; table.suite(S, Date.now()); this.bouge(); }, Math.max(20, (S.du - t) * vite));
   }
   agir(m) { if (table.agir(this.S, this.id, m, Date.now())) this.bouge(); }
   partir() { this.fini = true; clearTimeout(this.m); }

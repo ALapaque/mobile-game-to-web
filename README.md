@@ -25,13 +25,14 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`pied-de-poule/`](pied-de-poule/README.md) | Pied de Poule : foot en 3D, on trace sa frappe au doigt |
 | [`tohu-bahut/`](tohu-bahut/README.md) | Tohu-Bahut : boîte à musique, 16 objets qui chantent et 3 ambiances |
 | [`bouquet-final/`](bouquet-final/README.md) | Bouquet Final : poker à combos, 8 soirs de fête, 40 cartes bonus |
+| [`tapis-volant/`](tapis-volant/README.md) | Tapis Volant : poker et blackjack, contre des bots ou à plusieurs avec un code |
 | [`croque-notes/`](croque-notes/README.md) | Croque-Notes : piano en rythme, 16 morceaux et un crocodile |
 | [`saute-mesure/`](saute-mesure/README.md) | Saute-Mesure : course en rythme, 6 morceaux joués par une fanfare |
 | [`vent-de-fronde/`](vent-de-fronde/README.md) | Vent de Fronde : lance-pierre, des fromages contre des rats, 60 niveaux |
 | [`pignon-sur-rue/`](pignon-sur-rue/README.md) | Pignon sur Rue : tour de maisons à empiler, coefficient et jetons fictifs, 5 quartiers |
 | [`poule-mouillee/`](poule-mouillee/README.md) | Poule Mouillée : une poule traverse la route, mises fictives et coefficients |
 
-La racine contient la page d'accueil (`index.html`, `css/`, `js/`, `images/`, `icons/`) et ce que les jeux partagent : `manifest.webmanifest` et `sw.js`.
+La racine contient la page d'accueil (`index.html`, `css/`, `js/`, `images/`, `icons/`) et ce que les jeux partagent : `manifest.webmanifest` et `sw.js`. Le dossier `api/` est le seul bout de serveur : il fait vivre les parties à code de Tapis Volant.
 
 ## Publier une version
 
@@ -52,6 +53,8 @@ Importer le dépôt, laisser « Other » comme framework, et choisir `production
 ```
 npx http-server . -p 8080 -c-1
 ```
+
+Pour les parties à code de Tapis Volant : `npm install`, puis `node tapis-volant/tools/serveur.mjs 8080`.
 
 Ouvrir ensuite http://localhost:8080. Ne pas lancer `tools/version.mjs` dans le dépôt : il modifie `sw.js`.
 

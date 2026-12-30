@@ -6,7 +6,7 @@ const CACHE = 'jeux-' + (BUILD ? BUILD.version : 'dev'), HASHES = 'empreintes.js
 const under = (dir, files) => files.map(f => dir + f);
 const FILES = [
   './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'js/decor.js', 'css/installer.css', 'js/installer.js', 'js/rideau.js', 'js/maj.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
-  ...under('images/decor/', ['pont', 'mesure', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut', 'fete', 'fronde', 'pignon', 'poule'].map(f => f + '.webp')),
+  ...under('images/decor/', ['pont', 'mesure', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut', 'fete', 'tapis', 'fronde', 'pignon', 'poule'].map(f => f + '.webp')),
   ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
   ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/text.js', 'js/sounds.js', 'js/save.js', 'js/audio.js',
@@ -82,6 +82,10 @@ const FILES = [
   ...under('bouquet-final/', ['', 'css/fete.css', 'css/style.css', 'fonts/ranchers.woff2', 'fonts/signika.woff2',
     'js/main.js', 'js/regles.js', 'js/partie.js', 'js/dessins.js', 'js/decor.js', 'js/feux.js', 'js/save.js', 'js/audio.js',
     'sounds/boum.mp3', 'sounds/caisse.mp3', 'sounds/compte.mp3', 'sounds/crepite.mp3', 'sounds/fois.mp3', 'sounds/foule.mp3', 'sounds/gagne.mp3', 'sounds/glisse.mp3', 'sounds/gros.mp3', 'sounds/melange.mp3', 'sounds/multi.mp3', 'sounds/perdu.mp3', 'sounds/pose.mp3', 'sounds/prend.mp3', 'sounds/refus.mp3', 'sounds/siffle.mp3', 'sounds/surgit.mp3']),
+  'images/tapis-volant.jpg',
+  ...under('tapis-volant/', ['', 'css/style.css', 'fonts/rakkas.woff2', 'fonts/readex.woff2',
+    'js/main.js', 'js/liaison.js', 'js/table.js', 'js/poker.js', 'js/blackjack.js', 'js/bots.js', 'js/regles.js', 'js/dessins.js', 'js/save.js', 'js/audio.js',
+    ...['carte', 'tourne', 'jeton', 'ramasse', 'toc', 'passe', 'melange', 'tour', 'surgit', 'vent', 'mot', 'gagne', 'perdu', 'tapis'].map(f => `sounds/${f}.mp3`)]),
   ...under('croque-notes/', ['', 'css/scene.css', 'css/style.css', 'fonts/caprasimo.woff2', 'fonts/albert-sans.woff2',
     'js/main.js', 'js/morceaux.js', 'js/partition.js', 'js/piste.js', 'js/scene.js', 'js/audio.js', 'js/sons.js', 'js/save.js', 'sounds/orchestre.mp3']),
   'images/saute-mesure.jpg',

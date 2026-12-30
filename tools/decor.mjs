@@ -71,6 +71,8 @@ const out = await p.evaluate(async root => {
     poule: await Promise.all([svg(temps.immeuble()), svg(temps.cinema()), svg(temps.grenouille()), svg(temps.nuage('#c9a0c0', '#93699c', '#8fd0ee')), svg(temps.tour()), svg(abritee()), svg(pluvieuse.VEHICULES.auto('#36b8b0', '#1d8088', 'cochon'))]),
     fete: await Promise.all([svg(fete.roue()), svg(fete.kiosque()), svg(fete.montgolfiere())]),
   };
+  const tv = await import(root + 'tapis-volant/js/dessins.js'), voyageur = k => svg(tv.tete(k), '.clos{display:none}');
+  sets.tapis = await Promise.all([voyageur('lievre'), voyageur('chouette'), voyageur('crapaud'), svg(tv.ART.montgolfiere()), svg(tv.ART.phare())]);
   const res = {};
   for (const [id, list] of Object.entries(sets)) { const h = Math.max(...list.map(c => c.height)), w = list.reduce((s, c) => s + c.width + GAP, -GAP), c = cv(w, h), g = c.getContext('2d'); let x = 0; const at = list.map(q => { g.drawImage(q, x, h - q.height); const r = [x, q.width, q.height]; x += q.width + GAP; return r; }); res[id] = { url: c.toDataURL('image/webp', .86), w, h, at }; }
   return res;
