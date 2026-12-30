@@ -2,11 +2,12 @@ import { HEARTS, pos, near, dir, norm, start, asleep, train, stuck, canTurn, ste
 import { LEVELS } from './niveaux.js';
 import { save, persist, wipe } from './save.js';
 import { play, wake, sleep, enable } from './audio.js';
-import { R, T, LINK, HEAD, TEETH, RAD, parts, around, ring, cog, body, head, tongue, drawClip, sand, forget } from './dessin.js';
+import { DESERTS, desert, plant, warm, bloom, butterfly, GROW, HATCH } from './jardin.js';
+import { R, T, LINK, HEAD, TEETH, RAD, parts, around, ring, cog, body, head, tongue, drawClip, sand, forget, purge } from './dessin.js';
 
 const $ = id => document.getElementById(id), cv = $('board'), g = cv.getContext('2d'), sv = $('sand'), sg = sv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), PITCH = 360 / TEETH;
-let S, L, game, seats = [], snakes = [], view = [], phase = [], s = 100, ox = 0, oy = 0, dpr = 1, runaways = [], bits = [], hot = new Map(), drag = null, help = null, cutting = false, over = false, streak = 0, streakT = 0, picked = -1, kb = false, serial = 0, clicks = 0;
+let S, L, game, seats = [], snakes = [], view = [], phase = [], s = 100, ox = 0, oy = 0, dpr = 1, runaways = [], bits = [], garden = [], blooms = [], land = 0, played = 1, party = 0, hot = new Map(), drag = null, help = null, cutting = false, over = false, streak = 0, streakT = 0, picked = -1, kb = false, serial = 0, clicks = 0;
 
 /* ---------- niveau ---------- */
 // Après le dernier niveau, les plus durs reviennent en miroir : ce sont d'autres grilles à lire.
@@ -25,14 +26,14 @@ function restore(d) {
 function open(again) {
   L = levelMap(save.level); S = start(L); const d = again ? null : save.game;
   if (restore(d)) game = { ...d }; else { S = start(L); game = { level: save.level, hearts: HEARTS, hints: 3, cut: 1, more: 1 }; }
-  save.game = null; serial++;
+  save.game = null; serial++; purge();
   // Deux voisins n'ont jamais la même robe
   const coat = []; L.r.forEach((r, i) => { let k = (i * 7 + save.level * 3) % 10; const by = coat.filter((_, j) => near(r, L.r[j])); while (by.includes(k)) k = (k + 1) % 10; coat.push(k); });
   snakes = L.r.map((r, i) => { const own = L.a.filter(c => c[0] === i).map(([o, h]) => dir(L.r[o], L.r[h])); return parts(r, coat[i], own, [...own, ...L.a.flatMap(([, h], k) => h === i ? [S.at[k]] : [])]); });
   view = L.r.map((_, i) => ({ a: S.turn[i], wob: 0, vw: 0, blink: 1 + Math.random() * 5, lick: 1 + Math.random() * 6, born: calm ? 1 : -i * .035 }));
   // Les dents des roues s'emboîtent dès le départ
   phase = L.r.map(() => null); L.r.forEach((r, i) => { if (!r.c || phase[i] != null) return; phase[i] = 0; const q = [i]; for (const a of q) for (const b of S.mesh[a]) if (phase[b] == null) { const w = dir(L.r[a], L.r[b]), u = (((w - phase[a]) % PITCH) + PITCH) % PITCH; phase[b] = w + 180 + u + PITCH / 2; q.push(b); } });
-  runaways = []; bits = []; hot.clear(); drag = help = null; cutting = over = false; streak = 0; picked = -1;
+  runaways = []; bits = []; hot.clear(); played = save.level; land = desert(save.level); garden = []; blooms = []; party = 0; S.gone.forEach((v, i) => { if (v) sow(i, GROW + HATCH); }); drag = help = null; cutting = over = false; streak = 0; picked = -1;
   $('level').textContent = `Niveau ${save.level}`; $('tools').hidden = false; $('end').hidden = true; layout(); status(); intro(); if (d) keep(); kick();
 }
 const NEWS = [
@@ -63,26 +64,51 @@ function layout() {
   const p = L.r.map(pos), M = .57, x0 = Math.min(...p.map(q => q[0])) - M, x1 = Math.max(...p.map(q => q[0])) + M, y0 = Math.min(...p.map(q => q[1])) - M, y1 = Math.max(...p.map(q => q[1])) + M;
   s = Math.max(24, Math.floor(Math.min(r.width * dpr / (x1 - x0), r.height * dpr / (y1 - y0), 158 * dpr))); forget(s);
   ox = (r.x + r.width / 2) * dpr - (x0 + x1) / 2 * s; oy = (r.y + r.height / 2) * dpr - (y0 + y1) / 2 * s; seats = p.map(([x, y]) => [ox + x * s, oy + y * s]);
-  sand(sv, dpr, seats, s); for (const e of runaways) e.mark = null; kick();
+  sand(sv, dpr, seats, s, DESERTS[land].sable); blooms.forEach(b => { b.set = false; }); for (const i of seats.keys()) warm(land, crop(i), s); for (const e of runaways) e.mark = null; kick();
 }
 let sized; new ResizeObserver(() => { clearTimeout(sized); sized = setTimeout(() => { if (S) layout(); }, 60); }).observe($('stage'));
 
 /* ---------- fuite : le serpent se déroule et file hors de l'écran ---------- */
 function flee(i, delay) {
   const [cx, cy] = seats[i], c = [(cx) / s, (cy) / s], W = cv.width / s, H = cv.height / s;
-  snakes[i].forEach((p, n) => {
+  const laid = L.r[i].e?.length > 0; snakes[i].forEach((p, n) => {
+    if (laid) p = { ...p, eggs: [] };
     const at = around(p, view[i].a), pts = [], D = .03; for (let u = 0; u < p.len + HEAD * .5; u += D) { const q = at(u); pts.push([q[0] + c[0], q[1] + c[1], q[2]]); }
     let [x, y, a] = pts.at(-1); const exits = [[Math.PI, x], [0, W - x], [-Math.PI / 2, y], [Math.PI / 2, H - y]].map(([t, d]) => [t, d + 1.3 * Math.abs(norm((t - a) / RAD) * RAD)]).sort((q, r) => q[1] - r[1]), goal = exits[Math.min(n, 1)][0];
     for (let u = 0, out = 0; out < p.len + .4 && u < 30; u += D) { const want = goal + .75 * Math.sin(u * 4.2 + i), turn = norm((want - a) / RAD) * RAD; a += clamp(turn * .16, -D / .24, D / .24); x += Math.cos(a) * D; y += Math.sin(a) * D; pts.push([x, y, a]); if (x < -.1 || y < -.1 || x > W + .1 || y > H + .1) out += D; }
     runaways.push({ p, pts, D, t: -delay - n * .12, d: 0, far: (pts.length - 1) * D - p.len, mark: null, sung: false, i });
+    seed(pts, D, p.len, delay + n * .12);
   });
+  sow(i, -delay - .45 - (snakes[i].length - 1) * .12);
 }
 const along = (e, u) => { const f = clamp(u / e.D, 0, e.pts.length - 1.001), k = Math.floor(f), t = f - k, a = e.pts[k], b = e.pts[k + 1]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + norm((b[2] - a[2]) / RAD) * RAD * t]; };
+/* ---------- le désert fleurit ---------- */
+const crop = i => L.r[i].e?.length ? -1 : (i * 5 + Math.floor(i / 6) + played) % 6;
+function sow(i, t) { garden.push({ i, d: land, k: crop(i), t, a: i * 1.7, w: 0, vw: 0, jump: 0, vj: 0, coat: snakes[i][0].k, blink: 1 + Math.random() * 3, wig: 0, sung: t > 0, out: t > HATCH, party: false }); }
+// Des fleurettes le long de la fuite, sur le sable libre seulement
+function seed(pts, D, len, delay) {
+  const r = $('stage').getBoundingClientRect(), y0 = r.top * dpr / s + .1, y1 = r.bottom * dpr / s - .1, W = cv.width / s, C = DESERTS[land].f;
+  for (let u = len + .3, n = 0; u < (pts.length - 1) * D; u += .24, n++) { const [x, y, a] = pts[Math.floor(u / D)], o = (n % 2 ? .17 : -.17) + .03 * Math.sin(u * 9), X = x - Math.sin(a) * o, Y = y + Math.cos(a) * o, d = u; if (X < .08 || X > W - .08 || Y < y0 || Y > y1 || seats.some(([p, q]) => Math.hypot(p / s - X, q / s - Y) < .54) || blooms.some(b => Math.hypot(b.x - X, b.y - Y) < .15)) continue; blooms.push({ x: X, y: Y, t: -delay - (Math.sqrt(1.21 + 16.8 * d) - 1.1) / 8.4 - .1, c: C[n % 3], r: .042 + .014 * Math.sin(n * 5), a: n * 2, set: false }); }
+}
+function flourish(p) {   // la plante s'ouvre : pétales, bruit de pousse
+  const [x, y] = seats[p.i], C = p.k < 0 ? ['#fff6e0', '#efc06a'] : [DESERTS[land].p[p.k][1], DESERTS[land].p[p.k][3], '#ffffff']; play('pousse', .9 + (p.i * 7 % 5) * .07); p.vj = 2;
+  if (!calm) for (let i = 0; i < 9; i++) { const t = i * .7 + Math.random(), v = (1 + Math.random() * 1.8) * s; bits.push({ petal: true, x, y, a: t, va: (Math.random() - .5) * 10, vx: Math.cos(t) * v, vy: Math.sin(t) * v - 1.6 * s, g: 4, r: (.035 + Math.random() * .025) * s, t: .7 + Math.random() * .4, c: C[i % C.length] }); }
+}
+function grow(p, dt, now) {
+  p.t += dt; let busy = p.t < GROW + HATCH; if (p.t > .12 && !p.sung) { p.sung = true; flourish(p); } if (p.k < 0 && p.t > HATCH && !p.out) { p.out = true; play('eclot'); p.vw += 3; }
+  // Un serpent qui passe près d'elle fait plier la plante
+  if (!calm && p.t > 0) for (const e of runaways) if (e.t > 0) { const [x, y] = along(e, e.p.len + e.d), dx = seats[p.i][0] / s - x, dy = seats[p.i][1] / s - y; if (dx * dx + dy * dy < .32) p.vw += (dx > 0 ? 1 : -1) * dt * 26; }
+  if (party > 0 && !p.party && now > party + p.i * 45) { p.party = true; p.vj += 3.4; p.vw += p.i % 2 ? 4 : -4; }
+  for (let n = 0; n < 2; n++) { p.vw += (-190 * p.w - 5 * p.vw) * dt / 2; p.w += p.vw * dt / 2; p.vj += (-330 * p.jump - 9 * p.vj) * dt / 2; p.jump += p.vj * dt / 2; }
+  if (Math.abs(p.w) + Math.abs(p.jump) + (Math.abs(p.vw) + Math.abs(p.vj)) * .05 > .004) busy = true; else p.w = p.vw = p.jump = p.vj = 0;
+  if (p.k < 0) { p.blink -= dt; if (p.blink < 0) p.blink = 2 + Math.random() * 4; if (busy) p.wig = Math.sin(now / 90) * Math.min(1, Math.abs(p.w) * 6 + Math.abs(p.jump) * 6); }
+  return busy;
+}
 // La trace dans le sable, là où la queue vient de passer
 function trace(e, u) {
   if (e.mark == null || u - e.mark < .02) { e.mark ??= u; return; }
   sg.lineCap = 'butt'; const n = Math.ceil((u - e.mark) / .05), P = []; for (let i = -1; i <= n; i++) P.push(along(e, e.mark + (u - e.mark) * i / n));
-  for (const [o, w, c] of [[.055, .025, '#fbd3bb'], [-.055, .025, '#fbd3bb'], [0, .09, '#d98f74']]) { sg.strokeStyle = c; sg.lineWidth = w * s; sg.beginPath(); for (const [x, y, a] of P) sg.lineTo((x - Math.sin(a) * o) * s, (y + Math.cos(a) * o) * s); sg.stroke(); } e.mark = u;
+  for (const [o, w, c] of [[.055, .025, DESERTS[land].sable[2]], [-.055, .025, DESERTS[land].sable[2]], [0, .09, DESERTS[land].sable[1]]]) { sg.strokeStyle = c; sg.lineWidth = w * s; sg.beginPath(); for (const [x, y, a] of P) sg.lineTo((x - Math.sin(a) * o) * s, (y + Math.cos(a) * o) * s); sg.stroke(); } e.mark = u;
 }
 
 /* ---------- dessin ---------- */
@@ -104,6 +130,10 @@ function tick(now) {
   });
   g.clearRect(0, 0, cv.width, cv.height);
   const live = [...view.keys()].filter(i => !S.gone[i] && view[i].born > 0), put = (i, f) => { const v = view[i], k = spring(v.born); g.save(); g.translate(...seats[i]); g.scale(k, k); f(v); g.restore(); }, spin = v => g.rotate((v.a + v.wob) * RAD);
+  if (party && now < party + 1300) busy = true;
+  // Fleurettes : une fois ouvertes, elles restent peintes dans le sable
+  for (const b of blooms) if (!b.set) { b.t += dt; busy = true; if (b.t <= 0) continue; const k = spring(b.t / .4), c = b.t >= .4 ? sg : g; b.set = b.t >= .4; c.save(); c.translate(b.x * s, b.y * s); c.rotate(b.a); bloom(c, b.c, b.r * s, k); c.restore(); }
+  for (const p of garden) { if (grow(p, dt, now)) busy = true; g.save(); g.translate(...seats[p.i]); plant(g, p, s); g.restore(); }
   for (const i of live) if (L.r[i].c) put(i, v => { g.rotate((phase[i] + v.a + v.wob) * RAD); const c = cog(s); g.drawImage(c, -c.width / 2, -c.height / 2); });
   const sprite = i => ring(`${serial}-${i}`, snakes[i], s);
   for (const i of live) put(i, v => { const m = sprite(i), h = drag?.i === i ? 1.6 : 1; g.globalAlpha = .42; g.translate(.03 * s * h, .06 * s * h); spin(v); g.drawImage(m.shade, -m.w / 2 - m.m, -m.w / 2 - m.m); });
@@ -120,7 +150,7 @@ function tick(now) {
     g.save(); g.strokeStyle = '#5a1a2e55'; g.lineWidth = T * .9 * s; g.lineCap = g.lineJoin = 'round'; g.beginPath(); for (let u = .1; u <= e.p.len + .1; u += .08) { const q = along(e, u + e.d); g.lineTo((q[0] + .035) * s, (q[1] + .075) * s); } g.stroke(); g.restore();
     body(g, e.p.k, s, e.p.len, at, e.p.eggs, .034); const [x, y, a] = at(e.p.len); g.save(); g.translate(x * s, y * s); g.rotate(a); g.scale(1.1, 1.1); tongue(g, s, .5 + .5 * Math.sin(now / 50)); head(g, e.p.k, s, false); g.restore(); return true;
   });
-  bits = bits.filter(b => { b.t -= dt; if (b.t <= 0) return false; busy = true; b.vy += 15 * s * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt; g.globalAlpha = Math.min(1, b.t * 4); if (b.clip) drawClip(g, s, b.x, b.y, b.a, false, 1 + b.t * .25); else { g.fillStyle = b.c; g.beginPath(); g.arc(b.x, b.y, b.r * Math.min(1, b.t * 3), 0, 7); g.fill(); } g.globalAlpha = 1; return true; });
+  bits = bits.filter(b => { b.t -= dt; if (b.t <= 0) return false; busy = true; if (b.fly) { const f = now / 260 + b.o; b.vx += Math.cos(f) * 5 * s * dt; b.vx *= 1 - dt; b.vy -= .5 * s * dt; b.a = Math.atan2(b.vy, b.vx); } else b.vy += (b.g ?? 15) * s * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt; g.globalAlpha = Math.min(1, b.t * 4); if (b.fly) { g.save(); g.translate(b.x, b.y); g.rotate(b.a); butterfly(g, b.c, b.r, Math.sin(now / 55 + b.o)); g.restore(); } else if (b.petal) { g.fillStyle = b.c; g.save(); g.translate(b.x, b.y); g.rotate(b.a); g.beginPath(); g.ellipse(0, 0, b.r, b.r * .55, 0, 0, 7); g.fill(); g.restore(); } else if (b.clip) drawClip(g, s, b.x, b.y, b.a, false, 1 + b.t * .25); else { g.fillStyle = b.c; g.beginPath(); g.arc(b.x, b.y, b.r * Math.min(1, b.t * 3), 0, 7); g.fill(); } g.globalAlpha = 1; return true; });
   if (busy || soon < .02) frame = requestAnimationFrame(tick); else { rest = now; clearTimeout(idle); if (!calm && soon < 9) idle = setTimeout(kick, soon * 1000); }
 }
 function pop(k) {
@@ -170,8 +200,10 @@ function refuse(i) {
 }
 function win() {
   over = true; drag = help = null; const was = save.level; save.level++; save.game = null; persist(); play('gagne', 1, .35); $('tools').hidden = true; $('end').hidden = false; $('more').hidden = true; $('next').textContent = 'Niveau suivant';
-  say(was === LEVELS.length ? `Les ${LEVELS.length} nids sont vides. La suite les retourne.` : hearts() && game.hearts === HEARTS ? 'Tout le monde file, sans une erreur !' : 'Tout le monde file !'); if (!calm) setTimeout(() => { if (over) { parade(); kick(); } }, 900);
+  say(was === LEVELS.length ? `Les ${LEVELS.length} nids sont vides. La suite les retourne.` : hearts() && game.hearts === HEARTS ? 'Le désert est en fleurs, sans une erreur !' : 'Le désert est en fleurs !'); if (!calm) { const now = serial; setTimeout(() => { if (over && serial === now) { party = performance.now(); butterflies(); kick(); } }, 1150); setTimeout(() => { if (over && serial === now) { parade(); kick(); } }, 1900); }
 }
+// Le jardin est complet : des papillons s'envolent des fleurs
+function butterflies() { const C = DESERTS[land].f; garden.slice(0, 9).forEach((p, n) => { const [x, y] = seats[p.i]; bits.push({ fly: true, x, y, a: 0, va: 0, vx: (n % 2 ? 1 : -1) * s * .5, vy: -(.5 + Math.random() * .5) * s, o: n * 1.3, r: .095 * s, t: 3.2 + Math.random(), c: C[n % 3] }); }); }
 // Trois serpents traversent l'écran pour saluer
 function parade() { const W = cv.width / s, H = cv.height / s, D = .03; for (let n = 0; n < 3; n++) { const w = n % 2 ? -1 : 1, y0 = H * (.36 + n * .14), pts = []; for (let u = -2.4; u < W + 2.6; u += D) { const x = w > 0 ? u : W - u, k = 3.4; pts.push([x, y0 + .22 * Math.sin(u * k), w > 0 ? Math.atan(.22 * k * Math.cos(u * k)) : Math.PI - Math.atan(.22 * k * Math.cos(u * k))]); } const p = { k: (save.level + n * 4) % 10, len: 1.7, eggs: [] }; runaways.push({ p, pts, D, t: -n * .22, d: 0, far: (pts.length - 1) * D - p.len, mark: null, sung: n > 0, i: n }); } }
 function lose() { over = true; help = null; cutting = false; drag = null; Object.assign(game, { turn: S.turn, on: S.on }); save.game = null; persist(); play('perdu', 1, .3); $('tools').hidden = true; $('end').hidden = false; $('more').hidden = !game.more; $('next').textContent = 'Recommencer'; say('Plus de cœur.'); }

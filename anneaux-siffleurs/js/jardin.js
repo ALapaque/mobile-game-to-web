@@ -1,0 +1,58 @@
+// Le désert fleurit : chaque nid vide laisse place à une plante, une mare ou un petit qui éclot. Vu de dessus, même unité que dessin.js.
+import { canvas, once, body, head } from './dessin.js';
+// sable : [base, creux, crête] ; plantes : [forme, couleurs] ; f : fleurettes le long des traces
+export const DESERTS = [
+  { sable: ['#eeb296', '#d98f74', '#fbd3bb'], f: ['#fff3e6', '#d81e5b', '#ffd23f'], p: [['fleur', '#d81e5b', '#ff6f91', '#ffd23f'], ['cactus', '#2f8f5b', '#1f6b4a', '#ff4f79'], ['rosette', '#4f9d8b', '#8fd0b0', '#f7a6b8'], ['mare', '#1b8fa3', '#6fd3d6', '#ff86b0'], ['bouquet', '#ffffff', '#ffd23f', '#3f8f56'], ['agave', '#3c7f74', '#79b8a0', '#fbe08a']] },
+  { sable: ['#f2c46d', '#d79b43', '#ffe3a3'], f: ['#e8452c', '#fff6da', '#8a3ec4'], p: [['fleur', '#e8452c', '#ff8a3c', '#5a1d2e'], ['agave', '#5d8f3a', '#a3c553', '#ffef9e'], ['bouquet', '#8a3ec4', '#ffd23f', '#4d8a3b'], ['cactus', '#5b9c3a', '#3d7430', '#ffde3b'], ['mare', '#14808e', '#5cc7c0', '#fff3d0'], ['rosette', '#c9583c', '#f29a5c', '#ffd98a']] },
+  { sable: ['#d9c6e6', '#b096c9', '#f1e6f7'], f: ['#ffffff', '#4a6be0', '#ffd23f'], p: [['fleur', '#4a4fd0', '#8f9bff', '#fff2a8'], ['rosette', '#6d5bb0', '#b39ae0', '#f3c8ea'], ['mare', '#2b5fb4', '#86b8f0', '#ffffff'], ['bouquet', '#ffffff', '#ffc93c', '#41807a'], ['cactus', '#2d8a80', '#1c625f', '#ffffff'], ['agave', '#4f7fa0', '#9cc8d4', '#f7d6f0']] },
+  { sable: ['#b9d8c4', '#86b397', '#dcf0e0'], f: ['#ff5d73', '#fffbe6', '#ff9f1c'], p: [['mare', '#0f7f8c', '#58c9c4', '#ffb3c7'], ['fleur', '#ff5d73', '#ffa5a0', '#ffe066'], ['agave', '#2f7d4f', '#7fbf5f', '#fff1a1'], ['bouquet', '#ff9f1c', '#7a2d12', '#2f7d4f'], ['rosette', '#2f8c7c', '#7fd1b2', '#fbd0d9'], ['cactus', '#3a8f4c', '#256b3c', '#ff5d9e']] },
+];
+export const desert = l => Math.floor((l - 1) / 10) % DESERTS.length;
+const INK = '#2a0f2c', petal = (g, l, w, tip) => { g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(w, l * .25, w * (tip ? .9 : 1.25), l * (tip ? .62 : .95), 0, l); g.bezierCurveTo(-w * (tip ? .9 : 1.25), l * (tip ? .62 : .95), -w, l * .25, 0, 0); };
+function crown(g, n, l, w, c, { tip, off = 0, vein, dark = '#2a0f2c44' } = {}) {
+  for (let i = 0; i < n; i++) { g.save(); g.rotate((i + off) * 2 * Math.PI / n); petal(g, l, w, tip); const f = g.createLinearGradient(0, 0, 0, l); f.addColorStop(0, c[0]); f.addColorStop(1, c[1]); g.fillStyle = f; g.fill(); g.lineWidth = .007; g.strokeStyle = dark; g.stroke(); if (vein) { g.strokeStyle = vein; g.lineWidth = .009; g.beginPath(); g.moveTo(0, l * .2); g.lineTo(0, l * .82); g.stroke(); } g.restore(); }
+}
+const dots = (g, n, r0, r1, r, c) => { g.fillStyle = c; for (let i = 0; i < n; i++) { const a = i * 2.4, q = r0 + (r1 - r0) * Math.sqrt((i + .5) / n); g.beginPath(); g.arc(Math.cos(a) * q, Math.sin(a) * q, r, 0, 7); g.fill(); } };
+// Chaque plante est faite de couches qui s'ouvrent l'une après l'autre
+const FORMS = {
+  fleur: (a, b, c) => [g => { crown(g, 7, .4, .085, ['#2c6e49', '#5aa469'], { tip: 1, vein: '#ffffff44' }); }, g => crown(g, 10, .37, .1, [a, b]), g => crown(g, 8, .27, .085, [a, b], { off: .5 }), g => { crown(g, 7, .17, .06, [a, b]); g.fillStyle = c; g.beginPath(); g.arc(0, 0, .075, 0, 7); g.fill(); dots(g, 16, 0, .06, .009, INK + '99'); }],
+  rosette: (a, b, c) => [g => crown(g, 9, .39, .105, [a, b], { tip: 1 }), g => crown(g, 8, .31, .095, [a, b], { tip: 1, off: .5 }), g => crown(g, 7, .22, .08, [a, c], { tip: 1 }), g => crown(g, 5, .13, .055, [b, c], { tip: 1, off: .5 })],
+  agave: (a, b, c) => [g => crown(g, 11, .42, .045, [a, b], { tip: 1, vein: c }), g => crown(g, 9, .33, .05, [a, b], { tip: 1, off: .5, vein: c }), g => crown(g, 6, .21, .045, [a, b], { tip: 1, vein: c })],
+  cactus: (a, b, c) => [g => {
+    const N = 12, edge = k => { g.beginPath(); for (let i = 0; i <= 120; i++) { const t = i / 120 * 2 * Math.PI, r = (.315 + .03 * Math.cos(t * N)) * k; g.lineTo(Math.cos(t) * r, Math.sin(t) * r); } g.closePath(); };
+    edge(1); const f = g.createRadialGradient(-.05, -.06, .03, 0, 0, .34); f.addColorStop(0, '#c9e88a'); f.addColorStop(.35, a); f.addColorStop(1, b); g.fillStyle = f; g.fill(); g.lineWidth = .009; g.strokeStyle = INK + '66'; g.stroke();
+    for (let i = 0; i < N; i++) { g.save(); g.rotate(i / N * 2 * Math.PI); g.strokeStyle = b; g.lineWidth = .012; g.save(); g.rotate(Math.PI / N); g.beginPath(); g.moveTo(.08, 0); g.lineTo(.28, 0); g.stroke(); g.restore(); g.strokeStyle = '#fff8dc'; g.lineWidth = .007; for (const r of [.15, .23, .32]) { g.beginPath(); g.moveTo(r - .02, -.024); g.lineTo(r, 0); g.lineTo(r - .02, .024); g.moveTo(r, 0); g.lineTo(r + .032, 0); g.stroke(); } g.restore(); }
+  }, g => { for (let i = 0; i < 5; i++) { g.save(); g.rotate(i * 2 * Math.PI / 5 + .3); g.translate(.13, 0); crown(g, 6, .085, .032, [c, c], {}); g.fillStyle = '#ffe99a'; g.beginPath(); g.arc(0, 0, .022, 0, 7); g.fill(); g.restore(); } }, g => { crown(g, 8, .12, .04, [c, '#ffffff']); g.fillStyle = '#ffe99a'; g.beginPath(); g.arc(0, 0, .035, 0, 7); g.fill(); }],
+  bouquet: (a, b, c) => [g => crown(g, 9, .41, .07, [c, c], { tip: 1, vein: '#ffffff55' }), ...[[0, 5, .25], [2, 5, .22]].map(([o, n, r]) => g => { for (let i = 0; i < 3; i++) { g.save(); g.rotate((i + o / 4) * 2 * Math.PI / 3); g.translate(r, 0); g.rotate(i); crown(g, n + 2, .125, .045, [a, a]); g.fillStyle = b; g.beginPath(); g.arc(0, 0, .036, 0, 7); g.fill(); g.restore(); } }), g => { crown(g, 8, .15, .052, [a, a]); g.fillStyle = b; g.beginPath(); g.arc(0, 0, .045, 0, 7); g.fill(); }],
+  mare: (a, b, c) => [g => { for (let i = 0; i < 15; i++) { const t = i / 15 * 2 * Math.PI, r = .375 + .012 * Math.sin(i * 5); g.fillStyle = ['#fff6ea', '#cdb7ab', '#a98f8a'][i % 3]; g.beginPath(); g.ellipse(Math.cos(t) * r, Math.sin(t) * r, .058 + .012 * Math.sin(i * 3), .044, t + 1.5, 0, 7); g.fill(); g.lineWidth = .006; g.strokeStyle = INK + '55'; g.stroke(); } },
+    g => { const f = g.createRadialGradient(0, 0, .04, 0, 0, .35); f.addColorStop(0, a); f.addColorStop(1, b); g.fillStyle = f; g.beginPath(); g.arc(0, 0, .345, 0, 7); g.fill(); g.strokeStyle = '#ffffff88'; g.lineWidth = .014; g.lineCap = 'round'; for (const [r, t] of [[.29, 3.6], [.22, 3.9], [.29, .5]]) { g.beginPath(); g.arc(0, 0, r, t, t + .75); g.stroke(); } },
+    g => { for (const [x, y, r, t] of [[-.12, .1, .12, .4], [.15, .05, .095, 2.4], [.02, -.17, .085, 4.3]]) { g.fillStyle = '#4ea35a'; g.beginPath(); g.moveTo(x, y); g.arc(x, y, r, t, t + 5.7); g.closePath(); g.fill(); g.lineWidth = .007; g.strokeStyle = '#1f5b3a'; g.stroke(); } }, g => { g.translate(-.11, .09); crown(g, 8, .125, .042, [c, '#ffffff'], { tip: 1 }); crown(g, 6, .08, .034, [c, '#ffffff'], { tip: 1, off: .5 }); g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(0, 0, .025, 0, 7); g.fill(); }],
+};
+const layers = (d, k, s) => once(`plante${d}-${k}`, () => { const [form, ...c] = DESERTS[d].p[k], w = 1.04 * s; return FORMS[form](...c).map((draw, i) => { const [im, g] = canvas(w, w); g.translate(w / 2, w / 2); g.scale(s, s); if (!i) { g.shadowColor = '#5a1a2e88'; g.shadowBlur = .05 * s; g.shadowOffsetX = .02 * s; g.shadowOffsetY = .045 * s; } draw(g); return im; }); });
+const whole = (d, k, s) => once(`plantee${d}-${k}`, () => { const L = layers(d, k, s), [im, g] = canvas(L[0].width, L[0].height); for (const l of L) g.drawImage(l, 0, 0); return im; });
+export const warm = (d, k, s) => k < 0 ? null : whole(d, k, s);
+// Dépasse, puis revient : le même élan que les décors de Compte de Fées
+export const spring = t => t >= 1 ? 1 : t <= 0 ? 0 : 1 - Math.exp(-6.5 * t) * Math.cos(8.2 * t) * (1 - t * t * t);
+export const GROW = 1.05;
+export function plant(g, p, s) {
+  if (p.t <= 0) return; g.save(); g.rotate(p.a + p.w); const j = 1 + p.jump; g.scale(j, j);
+  if (p.k < 0) nest(g, p, s);
+  else if (p.t >= GROW) { const im = whole(p.d, p.k, s); g.drawImage(im, -im.width / 2, -im.height / 2); }
+  else layers(p.d, p.k, s).forEach((im, i) => { const t = (p.t - i * .1) / .72, k = spring(t); if (k <= 0) return; g.save(); g.rotate((1 - Math.min(1, t)) ** 2 * (i % 2 ? 1.5 : -1.5)); g.scale(k, k); g.drawImage(im, -im.width / 2, -im.height / 2); g.restore(); });
+  g.restore();
+}
+// Le nid d'un serpent parti en laissant son œuf : la coquille s'ouvre et un petit sort la tête
+export const HATCH = .6;
+function nest(g, p, s) {
+  const straw = once('paille', () => { const w = 1.04 * s, [im, c] = canvas(w, w); c.translate(w / 2, w / 2); c.scale(s, s); c.lineCap = 'round'; c.shadowColor = '#5a1a2e88'; c.shadowBlur = .04 * s; c.shadowOffsetY = .03 * s; for (let i = 0; i < 84; i++) { const a = i * 2.399, r = .2 + .13 * ((i * 37 % 20) / 20); c.save(); c.rotate(a); c.translate(r, 0); c.rotate(1.57 + Math.sin(i * 7) * .5); c.strokeStyle = ['#8a5424', '#c98a3c', '#efc06a', '#fbe0a0'][i >> 5 & 3]; c.lineWidth = .02; c.beginPath(); c.moveTo(-.1, 0); c.quadraticCurveTo(0, .03, .1, 0); c.stroke(); c.restore(); if (i === 30) c.shadowColor = 'transparent'; } return im; });
+  const k = spring(p.t / .6); g.save(); g.scale(k, k); g.drawImage(straw, -straw.width / 2, -straw.height / 2); g.restore();
+  const h = Math.max(0, p.t - HATCH), up = spring(h / .55);
+  const egg = () => { g.beginPath(); g.ellipse(0, 0, .17, .135, 0, 0, 7); };
+  if (h <= 0) { const q = spring((p.t - .1) / .4); g.save(); g.scale(s * q, s * q); g.rotate(p.t > .35 ? Math.sin(p.t * 60) * .12 : 0); egg(); g.fillStyle = '#fff6e0'; g.fill(); g.lineWidth = .01; g.strokeStyle = '#8a5a3c'; g.stroke(); dots(g, 11, 0, .11, .011, '#c98f63'); g.fillStyle = '#ffffffcc'; g.beginPath(); g.ellipse(-.05, -.06, .05, .022, -.3, 0, 7); g.fill(); g.restore(); return; }
+  for (const e of [-1, 1]) { g.save(); g.scale(s, s); g.translate(e * (.13 + .07 * up), .06 * e * up); g.rotate(e * .7 * up); g.beginPath(); const c = [[0, -.115], [.03, -.07], [-.02, -.03], [.035, .015], [-.02, .06], [0, .115]]; c.forEach(([x, y]) => g.lineTo(x * e, y)); g.bezierCurveTo(e * .12, .1, e * .12, -.1, 0, -.115); g.closePath(); g.fillStyle = '#fff6e0'; g.fill(); g.lineWidth = .009; g.strokeStyle = '#8a5a3c'; g.stroke(); g.restore(); }
+  const z = s * .62, wig = p.wig || 0, at = u => { const a = u * 6.3 + 1, r = .235 - u * .025; return [Math.cos(a) * r, Math.sin(a) * r, a + Math.PI / 2]; };
+  const coil = once(`petit${p.coat}`, () => { const [im, c] = canvas(.8 * z, .8 * z); c.translate(.4 * z, .4 * z); body(c, p.coat, z, .95, at, [], .006); return im; });
+  g.save(); g.scale(up, up); g.drawImage(coil, -coil.width / 2, -coil.height / 2); const [x, y, a] = at(.95); g.translate(x * z, y * z); g.rotate(a - .75 + wig * .3); g.scale(1.6, 1.6); head(g, p.coat, z, p.blink < .13); g.restore();
+}
+export function bloom(g, c, r, k) { g.save(); g.scale(r * k, r * k); g.fillStyle = '#5a1a2e33'; g.beginPath(); g.arc(.1, .3, 1, 0, 7); g.fill(); g.fillStyle = '#3f8f56'; for (const a of [.5, 2.6]) { g.save(); g.rotate(a); g.beginPath(); g.ellipse(1, 0, .75, .32, 0, 0, 7); g.fill(); g.restore(); } g.fillStyle = c; for (let i = 0; i < 5; i++) { const a = i * 1.2566; g.beginPath(); g.arc(Math.cos(a) * .58, Math.sin(a) * .58, .5, 0, 7); g.fill(); } g.fillStyle = c === '#ffd23f' ? '#c2410c' : '#ffd23f'; g.beginPath(); g.arc(0, 0, .34, 0, 7); g.fill(); g.restore(); }
+export function butterfly(g, c, r, flap) { g.save(); g.scale(r, r); for (const e of [-1, 1]) { g.save(); g.scale(1, e * (.25 + .75 * Math.abs(flap))); g.fillStyle = c; g.strokeStyle = INK; g.lineWidth = .09; for (const [x, y, a, b, t] of [[.35, .62, .62, .46, .5], [-.35, .5, .46, .36, -.5]]) { g.beginPath(); g.ellipse(x, y, a, b, t, 0, 7); g.fill(); g.stroke(); } g.fillStyle = '#ffffffbb'; g.beginPath(); g.arc(.45, .72, .16, 0, 7); g.fill(); g.restore(); } g.fillStyle = INK; g.beginPath(); g.ellipse(0, 0, .62, .13, 0, 0, 7); g.fill(); g.restore(); }

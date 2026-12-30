@@ -10,6 +10,7 @@ Nouveautés au fil des niveaux : œufs avalés qui butent contre les attaches (n
 | `js/niveaux.js` | Les 120 niveaux, écrits par `tools/niveaux.mjs` |
 | `js/main.js` | Partie, toucher, animations, réglages |
 | `js/dessin.js` | Serpents, roues, attaches et sable, calculés sur l'appareil |
+| `js/jardin.js` | Le désert qui fleurit : plantes, mares, petits qui éclosent, un paysage tous les 10 niveaux |
 | `js/save.js`, `js/audio.js` | Progression locale, sons |
 | `tools/niveaux.mjs` | Refait les niveaux (quelques secondes) ; `--verifier` contrôle que chacun a une solution |
 | `tools/sons.py` | Refait les sons |
