@@ -25,10 +25,11 @@ Ouvrir ensuite http://localhost:8080. Un simple double-clic sur `index.html` ne 
 | `js/scenery.js`, `js/particles.js` | Pont, mer, ciel ; feu, fumée et lueurs |
 | `js/feedback.js` | Animations des bonus, des armes et des achats |
 | `js/main.js` | Menus, commandes, boucle de jeu |
-| `js/save.js`, `js/audio.js` | Progression locale, sons générés |
+| `js/save.js`, `js/audio.js` | Progression locale, lecture des sons |
+| `sounds/`, `tools/sons.py` | Bruitages et musique, et le script qui les mixe |
 | `sw.js`, `manifest.webmanifest` | Installation et jeu hors ligne |
 | `tools/balance.mjs` | Robot qui joue 20 niveaux pour vérifier la difficulté : `node tools/balance.mjs` |
 
 Tout nouveau fichier du jeu doit être ajouté à la liste `FILES` de `sw.js`. Si un fichier de `vendor/`, `fonts/` ou `icons/` change, augmenter aussi le numéro de `CACHE`.
 
-Bibliothèque : [three.js](https://threejs.org) (MIT). Polices : Bungee et Barlow Condensed (SIL OFL).
+Bibliothèque : [three.js](https://threejs.org) (MIT). Polices : Bungee et Barlow Condensed (SIL OFL). Sons : enregistrements CC0, détaillés dans `sounds/CREDITS.md`.
