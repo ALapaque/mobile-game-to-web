@@ -19,6 +19,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`panier-perce/`](panier-perce/README.md) | Panier Percé : basket au doigt, de panier en panier, 200 niveaux vérifiés puis sans limite |
 | [`sacre-bazar/`](sacre-bazar/README.md) | Sacré Bazar : jeu de rangement, sept pièces, sans fin |
 | [`bric-et-broc/`](bric-et-broc/README.md) | De Bric et de Broc : fusion d'objets sur un stand de brocante, sans fin |
+| [`reunion-de-famille/`](reunion-de-famille/README.md) | Réunion de Famille : solitaire de mots à regrouper, 200 niveaux |
 
 La racine contient la page d'accueil (`index.html`, `css/`, `js/`, `images/`, `icons/`) et ce que les jeux partagent : `manifest.webmanifest` et `sw.js`.
 

@@ -22,6 +22,7 @@ const out = await p.evaluate(async root => {
   const carreaux = await inner('casse-carreaux/js/decor.js', 'const host =', 'ART'), sirops = await inner('bar-a-sirops/js/decor.js', '', 'ART'), pre = await inner('drole-de-mouton/js/pre.js', 'const decor =', 'ART');
   const gelees = await import(root + 'gelees-pressees/js/decor.js'), carpe = await import(root + 'carpe-duo/js/jardin.js'), epi = await import(root + 'quatre-epingles/jeu/decor.js'), bouillon = await import(root + 'bouillon-de-mots/js/convives.js'), panier = await import(root + 'panier-perce/js/decor.js'), rangement = await import(root + 'sacre-bazar/js/decor.js'), rangeables = await import(root + 'sacre-bazar/js/objets.js'), sable = await import(root + 'anneaux-siffleurs/js/jardin.js');
   const stand = await import(root + 'bric-et-broc/js/decor.js'), brocante = await import(root + 'bric-et-broc/js/objets.js');
+  const reunion = await import(root + 'reunion-de-famille/js/decor.js');
   const VARS = '--mur:#fff6e4;--mur2:#ecd9b8;--toit:#e8443f;--toit2:#bf2f3b;--feuille:#6fbf3a;--feuille2:#3f8f3c;--bois:#7a4a2f;--paille:#ffcf3a;--paille2:#d99a1e;--lampe:#5b4a78';
   const flat = a => Array.isArray(a) ? a[0] : a, sirop = (k, c, l, d) => svg(sirops.ART[k](), `.c{fill:${c}}.l{fill:${l}}.d{fill:${d}}.tc{stroke:${c}}.tl{stroke:${l}}.td{stroke:${d}}`);
   const mouton = k => svg(`<svg viewBox="${pre.ART[k][0]}" style="${VARS}">${pre.ART[k][1]}</svg>`), flore = k => svg(`<svg viewBox="0 0 100 100">${carpe.FLORE[k][0]}</svg>`);
@@ -42,6 +43,7 @@ const out = await p.evaluate(async root => {
     panier: await Promise.all([svg(panier.ART.velo(panier.FLOORS[0].c)), svg(panier.ART.etage({ ...panier.FLOORS[1].c, b: '#143785', a: '#ff86ae', l: '#fff4d9' })), svg(panier.pigeon()), svg(panier.ART.montgolfiere({ ...panier.FLOORS[0].c, a: '#ffd23c' }))]),
     bazar: await Promise.all([svg(rangement.assis()), svg(rangeables.objet('ours', 0)), svg(rangement.ART.lampe()), svg(rangement.ART.avion())]),
     broc: await Promise.all([svg(stand.broc()), svg(brocante.svg(stand.GENS.souris(), 100, 104)), ...['jukebox', 'theiere', 'lustre'].map(k => svg(brocante.svg(brocante.ART[k]()))), svg(stand.bric(), '.pliee{display:none}')]),
+    famille: await Promise.all([...[0, 1, 3, 7, 5].map(i => svg(reunion.convive(reunion.CHAPTERS[0].set[i][0]).replace('0 0 120 162', '0 -8 120 170'), '.bras{display:none}')), svg(reunion.LIEU.lampions())]),
   };
   const res = {};
   for (const [id, list] of Object.entries(sets)) { const h = Math.max(...list.map(c => c.height)), w = list.reduce((s, c) => s + c.width + GAP, -GAP), c = cv(w, h), g = c.getContext('2d'); let x = 0; const at = list.map(q => { g.drawImage(q, x, h - q.height); const r = [x, q.width, q.height]; x += q.width + GAP; return r; }); res[id] = { url: c.toDataURL('image/webp', .86), w, h, at }; }
