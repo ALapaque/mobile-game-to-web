@@ -34,6 +34,10 @@ const FILES = [
   ...under('anneaux-siffleurs/', ['', 'css/style.css', 'fonts/bagel.woff2', 'fonts/outfit.woff2',
     'js/main.js', 'js/regles.js', 'js/niveaux.js', 'js/dessin.js', 'js/save.js', 'js/audio.js',
     'sounds/bute.mp3', 'sounds/coupe.mp3', 'sounds/cran.mp3', 'sounds/file.mp3', 'sounds/gagne.mp3', 'sounds/note.mp3', 'sounds/ouvre.mp3', 'sounds/perdu.mp3', 'sounds/reveil.mp3', 'sounds/siffle.mp3']),
+  'images/quatre-epingles.jpg',
+  ...under('quatre-epingles/', ['', 'css/style.css', 'fonts/sansita-swashed-700.woff2', 'fonts/sansita-700.woff2',
+    'js/main.js', 'js/regles.js', 'js/patrons.js', 'js/niveaux.js', 'js/dessin.js', 'js/save.js', 'js/audio.js',
+    'sounds/pince.mp3', 'sounds/tire.mp3', 'sounds/bute.mp3', 'sounds/plante.mp3', 'sounds/bouton.mp3', 'sounds/tissu.mp3', 'sounds/cintre.mp3', 'sounds/casse.mp3', 'sounds/gagne.mp3', 'sounds/perdu.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 
