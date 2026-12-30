@@ -146,7 +146,19 @@ export function createView(canvas, quality = 'haute') {
   }
   let armorT = 0, wind = null, lastBoss = null;
 
+  // Le pont reprend vie : un cran de fête de plus à chaque bon choix, un de moins à chaque piège, tout pour la victoire.
+  let merit = 0, rows = 8, stage = 1, pulse = 0;
+  const score = (d, now) => { merit = Math.max(0, merit + d); pulse = now ? .001 : .38; };
+  function cheerOn(G, dt, menu) {
+    if (menu) { if (pulse) { pulse = 0; land.party(stage = Math.min(8, stage + 1), true, false, reduced.matches); } return; }
+    rows = G.rows || 8; if (!pulse || (pulse -= dt) > 0) return; pulse = 0; const was = stage;
+    stage = G.phase === 'won' ? 8 : G.phase === 'lost' ? 0 : 1 + Math.round(7 * Math.min(1, merit / (rows * .7)));
+    land.party(stage, G.phase === 'won' || stage >= was, G.phase === 'won', reduced.matches);
+  }
+  const firework = (x, y, z, c) => { glow.emit(x, y, z, { life: .3, s0: 1, s1: 7, c, a: 1 }); for (let i = 0; i < 22; i++) { const a = i * .5712, v = 4 + i % 3 * 1.6; glow.emit(x, y, z, { vx: Math.cos(a) * v, vy: Math.sin(a) * v, vz: 1.5, life: .8 + i % 4 * .12, s0: 1.3, s1: .3, c: i % 4 ? c : 0xffffff, a: 1 }); } };
+
   function fx(e) {
+    if (e.k === 'gate') score(e.good ? 1 : -1); if (e.k === 'loot') score(.5); if (e.k === 'lost' || e.k === 'bossdie') score(0, true); if (e.k === 'buy') score(0);
     if (e.k === 'zdie') {
       if (bodies.length < 70) bodies.push({ x: e.x, z: e.z, type: e.type, ph: e.ph || 0, t: 0, a: Math.random() * 1.4 - .7, v: e.how ? 5 : 2.4, spin: e.how ? Math.random() * 6 - 3 : 0 });
       for (let i = 0; i < (e.big ? 5 : 1) && coins.length < 60; i++) coins.push({ x: e.x, y: .8, z: e.z, vx: Math.random() * 4 - 2, vy: 5 + Math.random() * 2, t: 0 });
@@ -175,7 +187,7 @@ export function createView(canvas, quality = 'haute') {
       if (e.kind === 'rage') { party.power(lastX, lastR, COLORS.rage, 12); shake = Math.max(shake, .3); cheer = 0; } if (e.kind === 'shield') party.ring(lastX, 0, lastR + 2.5, COLORS.shield); if (e.kind === 'cash') party.coins(lastX, 0, 26); if (e.kind === 'strike') reward('strike'); }
     if (e.k === 'strike') { party.jets(8.2); shake = Math.max(shake, .25); }
     if (e.k === 'buy') buy(e);
-    if (e.k === 'bossdie') { cheer = 0; party.ring(e.x, e.z, 9, 0xffe08a, { life: .9 }); for (let i = 0; i < 3; i++) party.later(.35 + i * .35, () => party.confetti(R0(-3, 3), .5, R0(-6, 1), 60)); party.later(.5, () => party.coins(e.x, e.z, 34)); bossFall = { ...e, t: 0 }; for (let i = 0; i < 4; i++) fire(e.x + Math.random() * 3 - 1.5, 1 + i * .7, e.z, 2.2); stain(e.x, e.z, 6, 0x6f9a2a); for (let i = 0; i < 5; i++) boom(e.x + (Math.random() - .5) * 3, e.z + (Math.random() - .5) * 2, 2 + Math.random() * 2); spray(e.x, 2, e.z, 90, 0x8fc44a, 2.4); spray(e.x, 2, e.z, 70, 0xffd23a, 2.6); shake = .9; }
+    if (e.k === 'bossdie') { cheer = 0; party.ring(e.x, e.z, 9, 0xffe08a, { life: .9 }); for (let i = 0; i < 3; i++) party.later(.35 + i * .35, () => party.confetti(R0(-3, 3), .5, R0(-6, 1), 60)); party.later(.5, () => party.coins(e.x, e.z, 34)); if (!reduced.matches) for (let i = 0; i < 7; i++) party.later(.25 + i * .33, () => firework((i % 2 ? 1 : -1) * R0(3, 9), R0(5, 9), R0(-34, -26), [0xffc61a, 0xff5a7a, 0x5ab8ff, 0x8ce05a][i % 4])); bossFall = { ...e, t: 0 }; for (let i = 0; i < 4; i++) fire(e.x + Math.random() * 3 - 1.5, 1 + i * .7, e.z, 2.2); stain(e.x, e.z, 6, 0x6f9a2a); for (let i = 0; i < 5; i++) boom(e.x + (Math.random() - .5) * 3, e.z + (Math.random() - .5) * 2, 2 + Math.random() * 2); spray(e.x, 2, e.z, 90, 0x8fc44a, 2.4); spray(e.x, 2, e.z, 70, 0xffd23a, 2.6); shake = .9; }
   }
 
   function theme(level) {
@@ -183,7 +195,7 @@ export function createView(canvas, quality = 'haute') {
     scene.fog.color.set(t.fog); scene.background.set(t.fog); land.theme(t); moteC = t.mote; moteDir = t.name.includes('Givre') ? -1.6 : 1;
     hemi.color.set(t.sky); hemi.groundColor.set(t.ground); sun.color.set(t.sun); M.uniforms.uSunC.value.set(t.sun); M.uniforms.uRim.value.set(t.glow);
   }
-  function reset(level) { theme(level); land.lanes(); if (W) resize(); frame = 0; bits.length = bodies.length = coins.length = pop.length = stains.length = shells.length = 0; glow.clear(); smoke.clear(); party.clear(); first = true; cheer = swapT = 9; plus = null; armorT = punch = 0; bossFall = wind = null; bossOf(bossFor(level).id); boomPool.forEach(b => b.visible = false); shake = 0; }
+  function reset(level) { theme(level); land.lanes(); land.settle(stage = 1); merit = pulse = 0; if (W) resize(); frame = 0; bits.length = bodies.length = coins.length = pop.length = stains.length = shells.length = 0; glow.clear(); smoke.clear(); party.clear(); first = true; cheer = swapT = 9; plus = null; armorT = punch = 0; bossFall = wind = null; bossOf(bossFor(level).id); boomPool.forEach(b => b.visible = false); shake = 0; }
 
   let W = 0, H = 0, frame = 0, ratio = 1, sign, dock; const best = () => Math.min(devicePixelRatio || 1, 2);
   function resize() { W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); cam.aspect = W / Math.max(1, H); const h = 2 * Math.atan((ROAD + 1.25) / 17.5); cam.fov = Math.min(90, Math.max(54, T.MathUtils.radToDeg(2 * Math.atan(Math.tan(h / 2) / cam.aspect)))); cam.updateProjectionMatrix(); frame = 0; }
@@ -205,7 +217,7 @@ export function createView(canvas, quality = 'haute') {
     const dist = G.dist, moving = G.phase === 'run' && !menu;
 
     // décor
-    land.draw(dist, rich); const run = moving ? 6 : 0;
+    cheerOn(G, dt, menu); land.draw(dist, rich, dt); const run = moving ? 6 : 0;
     for (let i = 0; i < MN; i++) { const k = i * 3; moteP[k] += Math.sin(time.value + i) * dt * .5; moteP[k + 1] += moteDir * dt * (.5 + i % 5 * .2); moteP[k + 2] += (moving ? 6 : .3) * dt; if (moteP[k + 1] > 11) moteP[k + 1] = 0; if (moteP[k + 1] < 0) moteP[k + 1] = 11; if (moteP[k + 2] > 9) moteP[k + 2] -= 46; glow.add(moteP[k], moteP[k + 1], moteP[k + 2], .16 + i % 4 * .05, moteC, .5 + .5 * Math.sin(time.value * 2 + i)); }
     for (let i = stains.length - 1; i >= 0; i--) { const q = stains[i]; q.t += dt; q.z += run * dt; if (q.z > 10) { stains.splice(i, 1); continue; } const k = q.s * Math.min(1, .4 + q.t * 5); B.goo.add(q.x, .012 + i % 20 * .0008, q.z, k, 1, k, q.a, q.r, q.g, q.b); }
 
@@ -307,7 +319,7 @@ export function createView(canvas, quality = 'haute') {
     renderer.render(scene, cam);
   }
   // Avant le menu, on fait tout dessiner une fois (effets, armes, boss, ombres) : plus aucune préparation en pleine partie.
-  function warm(G) { warming = true; for (const m of boomPool) m.visible = true; party.warm(true); renderer.shadowMap.needsUpdate = true; draw(G, 0, true); warming = false; party.warm(false); for (const m of boomPool) m.visible = false; }
+  function warm(G) { warming = true; land.settle(8); for (const m of boomPool) m.visible = true; party.warm(true); renderer.shadowMap.needsUpdate = true; draw(G, 0, true); warming = false; land.settle(stage); party.warm(false); for (const m of boomPool) m.visible = false; }
   addEventListener('resize', () => resize());
   return { draw, fx, reset, warm, watch, setQuality, repaintText: text.paint, get ratio() { return ratio; }, get quality() { return quality; }, cam, renderer };
 }

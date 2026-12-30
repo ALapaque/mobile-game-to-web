@@ -57,6 +57,7 @@ function buildScript(G) {
     if (has(L, 'double') && Math.random() < .35) { d += 12; at('gates'); }
     d += 13;
   }
+  G.rows = S.filter(e => e.k === 'gates').length;
   G.length = d + 34;                              // le boss arrive ici
 }
 
