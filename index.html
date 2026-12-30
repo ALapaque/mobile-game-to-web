@@ -19,104 +19,116 @@
 </head>
 <body>
 <header><h1>Salle de jeux</h1><button id="install" hidden>Installer</button></header>
-<!-- Un jeu de plus : un lien ici, son affiche dans css/accueil.css, sa progression dans js/accueil.js -->
+<!-- Un jeu de plus : un lien ici avec sa catégorie (data-rayon = un data-va de la barre du bas, plusieurs possibles séparés par une espace), son affiche dans css/accueil.css, sa progression dans js/accueil.js -->
 <main>
-  <a id="pont" data-fond="#1b1530" href="dernier-pont/">
-    <img src="images/dernier-pont.jpg" alt="" fetchpriority="high">
-    <div><h2>Dernier Pont</h2><p>Mène ton escouade contre les zombies</p><b data-go>Jouer</b></div>
-  </a>
-  <a id="chats" href="chats-perches/">
+  <a id="chats" data-rayon="tete" href="chats-perches/">
     <span id="facade" aria-hidden="true"></span>
     <div><h2>Chats Perchés</h2><p>Trouve la fenêtre de chaque chat</p><b data-go>Jouer</b></div>
   </a>
-  <a id="carreaux" href="casse-carreaux/">
+  <a id="carreaux" data-rayon="tete" href="casse-carreaux/">
     <canvas aria-hidden="true"></canvas>
     <div><h2>Casse-Carreaux</h2><p>Fais voler les lignes en éclats</p><b data-go>Jouer</b></div>
   </a>
-  <a id="gelees" href="gelees-pressees/">
+  <a id="gelees" data-rayon="tete" href="gelees-pressees/">
     <img src="images/gelees-pressees.jpg" alt="" loading="lazy">
     <div><h2>Gelées Pressées</h2><p>Glisse chaque gelée vers sa sortie</p><b data-go>Jouer</b></div>
   </a>
-  <a id="mouton" data-fond="#23713f" href="drole-de-mouton/">
-    <span id="pre" aria-hidden="true"></span>
-    <div><h2>Drôle de Mouton</h2><p>Entre amis, démasque le loup du troupeau</p><b data-go>Jouer</b></div>
-  </a>
-  <a id="quilles" data-fond="#f0b45c" href="nom-dune-quille/">
-    <span id="jeu-quilles" aria-hidden="true"></span>
-    <div><h2>Nom d’une Quille !</h2><p>Le quiz en équipes, neuf réponses par minute</p><b data-go>Jouer</b></div>
-  </a>
-  <a id="sirops" href="bar-a-sirops/">
+  <a id="sirops" data-rayon="tete" href="bar-a-sirops/">
     <img src="images/bar-a-sirops.jpg" alt="" loading="lazy">
     <div><h2>Bar à Sirops</h2><p>Verse et trie les couleurs, verre par verre</p><b data-go>Jouer</b></div>
   </a>
-  <a id="carpes" href="carpe-duo/">
-    <img src="images/carpe-duo.jpg" alt="" loading="lazy">
-    <div><h2>Carpe Duo</h2><p>Un mahjong en paires au fil de l’eau</p><b data-go>Jouer</b></div>
-  </a>
-  <a id="filou" data-fond="#10333f" href="cours-filou/">
-    <img src="images/cours-filou.jpg" alt="" loading="lazy">
-    <div><h2>Cours, Filou !</h2><p>Sème l’oie dans les rues du Midi</p><b data-go>Jouer</b></div>
-  </a>
-  <a id="anneaux" href="anneaux-siffleurs/">
+  <a id="anneaux" data-rayon="tete" href="anneaux-siffleurs/">
     <img src="images/anneaux-siffleurs.jpg" alt="" loading="lazy">
     <div><h2>Anneaux Siffleurs</h2><p>Tourne les serpents pour les libérer</p><b data-go>Jouer</b></div>
   </a>
-  <a id="epingles" href="quatre-epingles/">
+  <a id="epingles" data-rayon="tete" href="quatre-epingles/">
     <img src="images/quatre-epingles.jpg" alt="" loading="lazy">
     <div><h2>Quatre Épingles</h2><p>Retire les épingles sans te piquer</p><b data-go>Jouer</b></div>
   </a>
-  <a id="comptes" href="compte-de-fees/">
+  <a id="comptes" data-rayon="mots" href="compte-de-fees/">
     <span class="livre" aria-hidden="true"></span>
     <div><h2>Compte de Fées</h2><p>Croise les calculs, le conte prend vie</p><b data-go>Jouer</b></div>
   </a>
-  <a id="bouillon" href="bouillon-de-mots/">
+  <a id="bouillon" data-rayon="mots" href="bouillon-de-mots/">
     <img src="images/bouillon-de-mots.jpg" alt="" loading="lazy">
     <div><h2>Bouillon de Mots</h2><p>Relie les lettres qui nagent dans la soupe</p><b data-go>Jouer</b></div>
   </a>
-  <a id="panier" href="panier-perce/">
-    <img src="images/panier-perce.jpg" alt="" loading="lazy">
-    <div><h2>Panier Percé</h2><p>Vise, lâche, grimpe la façade</p><b data-go>Jouer</b></div>
-  </a>
-  <a id="bazar" href="sacre-bazar/">
-    <img src="images/sacre-bazar.jpg" alt="" loading="lazy">
-    <div><h2>Sacré Bazar</h2><p>Range tout derrière un raton laveur gaffeur</p><b data-go>Jouer</b></div>
-  </a>
-  <a id="broc" href="bric-et-broc/">
-    <img src="images/bric-et-broc.jpg" alt="" loading="lazy">
-    <div><h2>De Bric et de Broc</h2><p>Fusionne les trouvailles de la brocante</p><b data-go>Jouer</b></div>
-  </a>
-  <a id="famille" data-fond="#b3222b" href="reunion-de-famille/">
+  <a id="famille" data-fond="#b3222b" data-rayon="mots" href="reunion-de-famille/">
     <div><h2>Réunion de Famille</h2><p>Un solitaire de mots à regrouper</p><b data-go>Jouer</b><span class="jeu-de-mots" aria-hidden="true"><i>Tante</i><i>Cousin</i><i>La famille</i></span></div>
   </a>
-  <a id="nuage" href="petit-nuage/">
-    <img src="images/petit-nuage.jpg" alt="" loading="lazy">
-    <div><h2>Petit Nuage</h2><p>Nourris-le, habille-le, fais-le sourire</p><b data-go>Jouer</b></div>
+  <a id="pont" data-fond="#1b1530" data-rayon="action" href="dernier-pont/">
+    <img src="images/dernier-pont.jpg" alt="" loading="lazy">
+    <div><h2>Dernier Pont</h2><p>Mène ton escouade contre les zombies</p><b data-go>Jouer</b></div>
   </a>
-  <a id="foot" href="pied-de-poule/">
+  <a id="filou" data-fond="#10333f" data-rayon="action" href="cours-filou/">
+    <img src="images/cours-filou.jpg" alt="" loading="lazy">
+    <div><h2>Cours, Filou !</h2><p>Sème l’oie dans les rues du Midi</p><b data-go>Jouer</b></div>
+  </a>
+  <a id="foot" data-rayon="action" href="pied-de-poule/">
     <img src="images/pied-de-poule.jpg" alt="" loading="lazy">
     <div><h2>Pied de Poule</h2><p>Trace ta frappe, vise la lucarne</p><b data-go>Jouer</b></div>
   </a>
-  <a id="bahut" href="tohu-bahut/">
-    <img src="images/tohu-bahut.jpg" alt="" loading="lazy">
-    <div><h2>Tohu-Bahut</h2><p>Compose avec des objets qui chantent</p><b data-go>Jouer</b></div>
+  <a id="panier" data-rayon="action" href="panier-perce/">
+    <img src="images/panier-perce.jpg" alt="" loading="lazy">
+    <div><h2>Panier Percé</h2><p>Vise, lâche, grimpe la façade</p><b data-go>Jouer</b></div>
   </a>
-  <a id="fete" href="bouquet-final/">
-    <img src="images/bouquet-final.jpg" alt="" loading="lazy">
-    <div><h2>Bouquet Final</h2><p>Un poker qui finit en feu d’artifice</p><b data-go>Jouer</b></div>
-  </a>
-  <a id="croque" href="croque-notes/">
-    <span class="scene joue" aria-hidden="true"></span>
-    <div><h2>Croque-Notes</h2><p>Joue du piano avec un crocodile</p><b data-go>Jouer</b></div>
-  </a>
-  <a id="mesure" href="saute-mesure/">
-    <img src="images/saute-mesure.jpg" alt="" loading="lazy">
-    <div><h2>Saute-Mesure</h2><p>Fais bondir le tambour sur la musique</p><b data-go>Jouer</b></div>
-  </a>
-  <a id="fronde" href="vent-de-fronde/">
+  <a id="fronde" data-rayon="action" href="vent-de-fronde/">
     <img src="images/vent-de-fronde.jpg" alt="" loading="lazy">
     <div><h2>Vent de Fronde</h2><p>Catapulte les fromages contre les rats</p><b data-go>Jouer</b></div>
   </a>
+  <a id="croque" data-rayon="musique" href="croque-notes/">
+    <span class="scene joue" aria-hidden="true"></span>
+    <div><h2>Croque-Notes</h2><p>Joue du piano avec un crocodile</p><b data-go>Jouer</b></div>
+  </a>
+  <a id="mesure" data-rayon="musique" href="saute-mesure/">
+    <img src="images/saute-mesure.jpg" alt="" loading="lazy">
+    <div><h2>Saute-Mesure</h2><p>Fais bondir le tambour sur la musique</p><b data-go>Jouer</b></div>
+  </a>
+  <a id="bahut" data-rayon="musique" href="tohu-bahut/">
+    <img src="images/tohu-bahut.jpg" alt="" loading="lazy">
+    <div><h2>Tohu-Bahut</h2><p>Compose avec des objets qui chantent</p><b data-go>Jouer</b></div>
+  </a>
+  <a id="fete" data-rayon="casino" href="bouquet-final/">
+    <img src="images/bouquet-final.jpg" alt="" loading="lazy">
+    <div><h2>Bouquet Final</h2><p>Un poker qui finit en feu d’artifice</p><b data-go>Jouer</b></div>
+  </a>
+  <a id="mouton" data-fond="#23713f" data-rayon="amis" href="drole-de-mouton/">
+    <span id="pre" aria-hidden="true"></span>
+    <div><h2>Drôle de Mouton</h2><p>Entre amis, démasque le loup du troupeau</p><b data-go>Jouer</b></div>
+  </a>
+  <a id="quilles" data-fond="#f0b45c" data-rayon="amis" href="nom-dune-quille/">
+    <span id="jeu-quilles" aria-hidden="true"></span>
+    <div><h2>Nom d’une Quille !</h2><p>Le quiz en équipes, neuf réponses par minute</p><b data-go>Jouer</b></div>
+  </a>
+  <a id="nuage" data-rayon="detente" href="petit-nuage/">
+    <img src="images/petit-nuage.jpg" alt="" loading="lazy">
+    <div><h2>Petit Nuage</h2><p>Nourris-le, habille-le, fais-le sourire</p><b data-go>Jouer</b></div>
+  </a>
+  <a id="carpes" data-rayon="detente" href="carpe-duo/">
+    <img src="images/carpe-duo.jpg" alt="" loading="lazy">
+    <div><h2>Carpe Duo</h2><p>Un mahjong en paires au fil de l’eau</p><b data-go>Jouer</b></div>
+  </a>
+  <a id="bazar" data-rayon="detente" href="sacre-bazar/">
+    <img src="images/sacre-bazar.jpg" alt="" loading="lazy">
+    <div><h2>Sacré Bazar</h2><p>Range tout derrière un raton laveur gaffeur</p><b data-go>Jouer</b></div>
+  </a>
+  <a id="broc" data-rayon="detente" href="bric-et-broc/">
+    <img src="images/bric-et-broc.jpg" alt="" loading="lazy">
+    <div><h2>De Bric et de Broc</h2><p>Fusionne les trouvailles de la brocante</p><b data-go>Jouer</b></div>
+  </a>
 </main>
+<nav id="rayons" aria-label="Catégories">
+  <button data-va="reprendre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM9.500 7.300l7.500 4.700-7.500 4.700Z"/></svg>Reprendre</button>
+  <button data-va="tous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h6v8H3ZM13 3h6a2 2 0 0 1 2 2v6h-8ZM3 13h8v8H5a2 2 0 0 1-2-2ZM13 13h8v6a2 2 0 0 1-2 2h-6Z"/></svg>Tous</button>
+  <button data-va="tete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4.600a2.700 2.700 0 1 1 4.800 0H18v4.600a2.700 2.700 0 1 1 0 4.800V21h-4.600a2.700 2.700 0 1 0-4.800 0H4v-4.600a2.700 2.700 0 1 0 0-4.800Z"/></svg>Casse-tête</button>
+  <button data-va="mots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm5.500 4L6 18h2.900l.8-2.400h4.600l.8 2.400H18L13.500 6Zm1.500 3.100 1.500 4.200h-3Z"/></svg>Mots et calcul</button>
+  <button data-va="action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 1 4 14h6.500L9 23l11-14h-7Z"/></svg>Action</button>
+  <button data-va="musique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.500 21 2v14.500a3.500 3.500 0 1 1-2.500-3.400V7.500l-8 1.600v9.400A3.500 3.500 0 1 1 8 15.100Z"/></svg>Musique</button>
+  <button data-va="casino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500c2 4 8.500 6.800 8.500 11.700 0 4-4.400 5.400-7 3 .2 2.600 1 4.300 2.700 6.300H7.800c1.700-2 2.500-3.700 2.700-6.300-2.600 2.400-7 1-7-3C3.500 8.300 10 5.500 12 1.500Z"/></svg>Casino</button>
+  <button data-va="amis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4a3.800 3.800 0 1 1 0 7.600A3.800 3.800 0 0 1 8 4Zm8.700 1.500a3.200 3.200 0 1 1 0 6.400 3.200 3.200 0 0 1 0-6.400ZM1 20c0-4 3-6.800 7-6.800s7 2.800 7 6.800Zm16 0c0-2.600-.8-4.700-2.300-6.300 4.300-1 8.300 1.600 8.300 6.300Z"/></svg>Entre amis</button>
+  <button data-va="detente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h14v1.500h1.500a3.700 3.700 0 0 1 0 7.500h-2.200A6 6 0 0 1 12 21H8a5 5 0 0 1-5-5Zm14 3.500v3h1.500a1.500 1.500 0 0 0 0-3ZM7 2h2v5H7Zm4 0h2v5h-2Z"/></svg>Détente</button>
+</nav>
+<div id="reserve" hidden></div>
 <script type="module" src="js/accueil.js"></script>
 <script type="module" src="js/maj.js"></script>
 </body>

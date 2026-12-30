@@ -1,0 +1,51 @@
+name: Releases
+on:
+  pull_request:
+  push:
+    branches: [main]
+  release:
+    types: [released] # version publiée, ou pré-release devenue version finale
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    if: github.event_name != 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/version.mjs
+
+  prerelease:
+    if: github.event_name == 'push'
+    needs: verifier
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: prerelease
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: bash tools/prerelease.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  publier:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publier
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: node tools/version.mjs && git checkout -q -- sw.js
+      # Vercel met en ligne tout ce qui arrive sur cette branche
+      - run: git push --force origin "HEAD:refs/heads/production"
