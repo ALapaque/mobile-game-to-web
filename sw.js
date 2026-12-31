@@ -6,7 +6,7 @@ const CACHE = 'jeux-' + (BUILD ? BUILD.version : 'dev'), HASHES = 'empreintes.js
 const under = (dir, files) => files.map(f => dir + f);
 const FILES = [
   './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'js/decor.js', 'css/installer.css', 'js/installer.js', 'js/rideau.js', 'js/maj.js', 'js/reseau.js', 'js/sauvegarde.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
-  ...under('images/decor/', ['pont', 'mesure', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut', 'fete', 'tapis', 'fronde', 'pignon', 'poule', 'pic', 'froid'].map(f => f + '.webp')),
+  ...under('images/decor/', ['pont', 'mesure', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'nains', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut', 'fete', 'tapis', 'fronde', 'pignon', 'poule', 'pic', 'froid'].map(f => f + '.webp')),
   ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
   ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/text.js', 'js/sounds.js', 'js/save.js', 'js/audio.js',
@@ -32,6 +32,10 @@ const FILES = [
   ...under('carpe-duo/', ['', 'css/style.css', 'fonts/kaisei-decol-700.woff2', 'fonts/zen-maru-700.woff2',
     'js/main.js', 'js/regles.js', 'js/figures.js', 'js/dessins.js', 'js/carpes.js', 'js/etang.js', 'js/jardin.js', 'js/table.js', 'js/save.js', 'js/audio.js',
     'sounds/prend.mp3', 'sounds/clac.mp3', 'sounds/coince.mp3', 'sounds/melange.mp3', 'sounds/pose.mp3', 'sounds/retour.mp3', 'sounds/plouf.mp3', 'sounds/miam.mp3', 'sounds/surgit.mp3', 'sounds/coa.mp3', 'sounds/coin.mp3', 'sounds/grillon.mp3', 'sounds/harpe.mp3', 'sounds/gagne.mp3', 'sounds/arrive.mp3', 'sounds/musique.mp3']),
+  'images/nain-porte-quoi.jpg',
+  ...under('nain-porte-quoi/', ['', 'css/style.css', 'fonts/overpass-700.woff2', 'fonts/overpass-900.woff2',
+    'js/main.js', 'js/sim.js', 'js/data.js', 'js/campeurs.js', 'js/nains.js', 'js/decor.js', 'js/monde.js', 'js/texte.js', 'js/vue.js', 'js/save.js', 'js/audio.js', 'js/sounds.js',
+    'sounds/effets.mp3', 'sounds/route.mp3', 'sounds/theme.mp3', 'sounds/boss.mp3', 'sounds/camping.mp3']),
   'images/cours-filou.jpg',
   ...under('cours-filou/', ['', 'css/style.css', 'fonts/shrikhand.woff2', 'fonts/sansita-700.woff2', 'fonts/sansita-800.woff2',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/forme.js', 'js/filou.js', 'js/decor.js', 'js/monde.js', 'js/vue.js', 'js/save.js', 'js/audio.js', 'js/sounds.js',

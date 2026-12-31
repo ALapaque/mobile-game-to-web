@@ -89,6 +89,10 @@ const out = await p.evaluate(async root => {
   const gel = await import(root + 'froid-de-canard/js/modeles.js'), mg = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), colvert = () => { const o = gel.oiseau(mg, 'colin', 1), h = new T.Mesh(gel.outil3d(3), mg); o.pose(0, 0); o.main.add(h); return o.root; };
   const blanchi = () => { const g = gel.objets.grandsapin(), n = g.attributes.normal, k = g.attributes.color, y = g.attributes.position; for (let i = 0; i < n.count; i++) if (n.getY(i) > .3 && Math.sin(y.getX(i) * 9 + y.getZ(i) * 7 + y.getY(i) * 5) > -.1) k.setXYZ(i, .93, .96, 1); return g; };
   sets.froid = [solid([[colvert()]], Math.PI - .45), solid([[blanchi()]], .3), solid([[gel.chantiers.marrons()]], -.3), solid([[gel.betes.flocon()]], Math.PI + .35), solid([[gel.objets.grandcristal()]], .2)];
+  // Nain Porte Quoi : un nain, son chef et une montgolfière ; les pièces à teinter le sont ici
+  const jardin = await import(root + 'nain-porte-quoi/js/nains.js'), bord = await import(root + 'nain-porte-quoi/js/decor.js');
+  const teinte = (g, hex) => { const c = new T.Color(hex), a = g.attributes.color, m = g.attributes.fx; g = g.clone(); for (let i = 0; i < a.count; i++) if (m.getZ(i) > .5) g.attributes.color.setXYZ(i, a.getX(i) * c.r, a.getY(i) * c.g, a.getZ(i) * c.b); return g; }, peint = () => new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
+  sets.nains = [solid([[teinte(jardin.nain(), 0x2f7fe0)]], .3), solid([[jardin.chef(peint(), 'barbu').root]], -.35, .1), solid([[teinte(bord.ballon(), 0xffb700)]], .2, 0)];
   const res = {};
   for (const [id, list] of Object.entries(sets)) { const h = Math.max(...list.map(c => c.height)), w = list.reduce((s, c) => s + c.width + GAP, -GAP), c = cv(w, h), g = c.getContext('2d'); let x = 0; const at = list.map(q => { g.drawImage(q, x, h - q.height); const r = [x, q.width, q.height]; x += q.width + GAP; return r; }); res[id] = { url: c.toDataURL('image/webp', .86), w, h, at }; }
   return res;
