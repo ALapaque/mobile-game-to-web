@@ -144,7 +144,7 @@ export async function ouvre(canvas, { lent, calme = false } = {}) {
   const v = (x, y, z) => new T.Vector3(x, y, z), pl = () => lieu ? lieu.position : v(0, PY, PZ), va = (t, d) => calme ? .35 : lisse(0, 1, t / d), bat = (t, d) => calme ? 0 : Math.sin(t / d * 6.2832); let cadrage = null, porte = 0, sens = 1;
   const PLANS = {
     accueil: t => [v(-3.4 + bat(t, 50) * 1.6, 3.4, 23), v(0, 6.2, -8), 46, .2],
-    place: t => { const p = pl(), a = -.5 + va(t, 40) * 1; return [v(Math.sin(a) * 24, p.y + 4.6 + va(t, 40), p.z + Math.cos(a) * 27), v(0, p.y + 4.6, p.z), 40, .32]; },
+    place: t => { const p = pl(), a = -.5 + va(t, 40) * 1; return [v(Math.sin(a) * 24, p.y + (gens.length ? 10.5 : 5) + va(t, 40), p.z + Math.cos(a) * 27), v(0, p.y + (gens.length ? 3.2 : 4.6), p.z + (gens.length ? 1.5 : 0)), 40, .32]; },
     ruelle: t => { const u = va(t, 15), x = voies[voies.length - 1], z = mele(11, PZ + 8, u); const y = Math.min(PY, Math.max(0, -z / PAS * MARCHE)); return [v(x + Math.sin(u * 9) * .25, y + 3, z), v(mele(x, 0, u * u), y + mele(4, 5.5, u), z - 9), 58, .16]; },
     toits: t => { const u = va(t, 26); return [v(mele(-13, 13, u) * sens, 13.5, mele(2, -3, u)), v(mele(3, -3, u) * sens, 7, -14), 46, .3]; },
     foret: t => { const u = va(t, 24); return [v(-15.5 + u * 2, 7.2 + u, mele(5, -3, u)), v(2, 6.6, -14), 44, .24]; },

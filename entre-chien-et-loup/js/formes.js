@@ -47,7 +47,7 @@ export function matiere(o = {}) {
       diffuseColor.rgb *= .84 + .3 * gr.r + .07 * gr.g; diffuseColor.rgb *= 1. - .22 * uPluie;
       diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(.3, .55, .15))) * vec3(.42, .43, .5), vF.y * .88);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-      float haut = (vec4(normal, 0.) * viewMatrix).y; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .92, 1.), uNeige * smoothstep(.3, .62, haut + (gr.r - .5) * .3) * step(vF.w, .5));`)
+      float haut = (vec4(normal, 0.) * viewMatrix).y; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.5, .56, .66), uNeige * smoothstep(.3, .62, haut + (gr.r - .5) * .3) * step(vF.w, .5));`)
       .replace('#include <opaque_fragment>', `
       float vitre = step(.5, mod(vF.w, 2.)), lueur = floor(vF.w * .5 + .01);
       outgoingLight = mix(outgoingLight, mix(outgoingLight * .5, vec3(1., .66, .24) * 1.25, vF.x), vitre);
