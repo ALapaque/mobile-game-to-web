@@ -6,6 +6,7 @@ import { CHAPTERS, scene, fairy } from '../compte-de-fees/js/decor.js';
 import { LIEUX, croco, scene as kiosque } from '../croque-notes/js/scene.js';
 import './installer.js';
 import './rideau.js';
+import './reseau.js';
 import { DECOR } from './decor.js';
 const $ = id => document.getElementById(id);
 const level = key => { try { const d = JSON.parse(localStorage.getItem(key)); return Math.max(1, Math.floor(d?.last === 'free' ? 1 : d?.level) || 1); } catch { return 1; } };
@@ -25,8 +26,8 @@ function chantier() { let s; try { s = JSON.parse(localStorage.getItem('pignon-s
 chantier(); addEventListener('pageshow', chantier);
 function traversee() { let r = 0; try { r = +JSON.parse(localStorage.getItem('poule-mouillee.v1'))?.record || 0; } catch { } $('poule').querySelector('[data-go]').textContent = r > 1 ? `Battre ×${r.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'Jouer'; }
 traversee(); addEventListener('pageshow', traversee);
-function tapis() { let d; try { d = JSON.parse(localStorage.getItem('tapis-volant.v1')); } catch { } $('tapis').querySelector('[data-go]').textContent = /^[A-Z]{4}$/.test(d?.code) ? `Revenir à la table ${d.code}` : d?.solo ? 'Reprendre la partie' : 'Jouer'; }
-tapis(); addEventListener('pageshow', tapis);
+function tapis() { let d; try { d = JSON.parse(localStorage.getItem('tapis-volant.v1')); } catch { } $('tapis').querySelector('[data-go]').textContent = navigator.onLine && /^[A-Z]{4}$/.test(d?.code) ? `Revenir à la table ${d.code}` : d?.solo ? 'Reprendre la partie' : 'Jouer'; }
+tapis(); for (const t of ['pageshow', 'online', 'offline']) addEventListener(t, tapis);
 // La façade de l'affiche : mur, encadrement, ombre
 const W = { r: ['#e2573d', '#f6c0b4', '#8c3f36'], j: ['#f0b429', '#fbe2a6', '#957b2c'], b: ['#55a9e0', '#bfdff4', '#3c7199'], v: ['#86b84f', '#cfe3b7', '#597a45'], c: ['#f4e4c3', '#fdf8ec', '#978f7f'] };
 const MAP = ['rrjjj', 'rbbjv', 'cbbvv'], HOME = { '1,3': 0, '2,1': 3, '1,0': 4, '0,4': 2 }, SHUT = ['0,1', '0,2', '1,1', '2,2', '1,4', '2,3'];

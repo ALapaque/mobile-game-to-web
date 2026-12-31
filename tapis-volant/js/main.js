@@ -113,7 +113,7 @@ const force7 = c => sorte(force(c));
 const montant = () => { const b = $('b-relance'), c = $('curseur'); if (b) { b.innerHTML = `${relance >= v.droit.haut ? 'Tapis' : v.max ? 'Relancer à' : 'Miser'} <small>${nb(relance)}</small>`; c.value = relance; c.style.setProperty('--p', (relance - v.droit.bas) / Math.max(1, v.droit.haut - v.droit.bas) * 100 + '%'); } };
 $('panneau').addEventListener('input', e => { if (e.target.id === 'curseur') { relance = +e.target.value; if (v.droit.haut - relance < 10) relance = v.droit.haut; montant(); } });
 $('panneau').addEventListener('click', async e => {
-  const b = e.target.closest('button'); if (!b || b.disabled) return; son.wake(); const k = b.id, s = b.dataset;
+  const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.ariaDisabled === 'true') return toast(HORS, 4000); son.wake(); const k = b.id, s = b.dataset;
   if (s.a) { clePan = ''; pan('envoi', '<p class="t">…</p>'); act({ a: s.a }); setTimeout(() => { if (clePan === 'envoi') { clePan = ''; panneau(); } }, 1500); } else if (s.x) { relance = +s.x; son.play('jeton', { vol: .5 }); montant(); } else if (s.j) { mise = Math.min(v.p[v.moi].stack, mise + +s.j); son.play('jeton', { vol: .7 }); panneau(); }
   else if (s.bots) { son.play('mot'); act({ a: 'bots', x: v.bots + +s.bots }); } else if (s.jeu) { save.jeu = s.jeu; persist(); son.play('carte'); menu(); } else if (s.nb) { bots = +s.nb; menu(); }
   else if (k === 'b-monte') { ouvert = true; panneau(); } else if (k === 'b-annule') { ouvert = false; panneau(); } else if (k === 'b-relance') { ouvert = false; act({ a: 'relance', x: relance }); }
@@ -125,15 +125,18 @@ async function partager() { const url = new URL('?code=' + v.code, location.href
 $('code').onclick = partager;
 
 /* ---------- le menu ---------- */
+// Les tables entre amis passent par le serveur : sans réseau, leurs boutons sont gris avec un nuage barré
+const NUAGE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.300 6.200A6 6 0 0 1 18 10.200 4.300 4.300 0 0 1 20.600 17M16.500 18.500H7A4.800 4.800 0 0 1 6 9M3.500 3l17 18"/></svg>', HORS = 'Pas de réseau. Tu peux jouer contre les bots.';
 function menu() {
+  const net = navigator.onLine, amis = net ? '' : 'aria-disabled="true"', nuage = net ? '' : NUAGE;
   app.dataset.ecran = 'menu'; const s = save.solo?.jeu === save.jeu, m = s && save.solo.p.find(p => p && !p.bot); atterrir(escale < 0 ? 0 : escale); lever(.8); $('code').hidden = true;
   $('places').innerHTML = ['lievre', 'chouette', 'crapaud'].map((k, i) => `<div class="place deco" style="left:${[24, 50, 76][i]}%;top:${[41, 38, 41][i]}%"><div class="qui"><span class="av">${D.tete(k === save.av ? 'taupe' : k)}</span></div></div>`).join(''); $('moi').innerHTML = ''; $('mises').innerHTML = ''; $('board').innerHTML = ''; $('board')._l = null; $('banque').hidden = $('pot').hidden = true; $('board').innerHTML = [51, 47, 42].map((c, i) => D.carte(c, '', `--a:${i - 1}`)).join('');
-  pan('menu' + save.jeu + bots + save.nom + save.av + !!s + save.code, `<div class="g2 choix" role="group" aria-label="Le jeu">${[['poker', 'Poker'], ['blackjack', 'Blackjack']].map(([k, t]) => `<button data-jeu="${k}" aria-pressed="${save.jeu === k}">${t}</button>`).join('')}</div>${save.code ? `<button class="b clair" id="b-retour">Revenir à la table ${save.code}</button>` : ''}<button class="b" id="b-solo">${s ? `Reprendre<small>${nb(m.stack)} jetons</small>` : 'Jouer contre les bots'}</button><div class="g2"><button class="b clair" id="b-creer">Créer une table</button><button class="b clair" id="b-rejoindre">J’ai un code</button></div><button id="b-qui"><span class="av">${D.tete(save.av)}</span><b>${esc(save.nom || 'Choisis ton voyageur')}</b><i>Changer</i></button>`);
+  pan('menu' + save.jeu + bots + save.nom + save.av + !!s + save.code + net, `<div class="g2 choix" role="group" aria-label="Le jeu">${[['poker', 'Poker'], ['blackjack', 'Blackjack']].map(([k, t]) => `<button data-jeu="${k}" aria-pressed="${save.jeu === k}">${t}</button>`).join('')}</div>${save.code ? `<button class="b clair" id="b-retour" ${amis}>${nuage}Revenir à la table ${save.code}</button>` : ''}<button class="b" id="b-solo">${s ? `Reprendre<small>${nb(m.stack)} jetons</small>` : 'Jouer contre les bots'}</button><div class="g2"><button class="b clair" id="b-creer" ${amis}>${nuage}Créer une table</button><button class="b clair" id="b-rejoindre" ${amis}>${nuage}J’ai un code</button></div><button id="b-qui"><span class="av">${D.tete(save.av)}</span><b>${esc(save.nom || 'Choisis ton voyageur')}</b><i>Changer</i></button>`);
 }
 const nettoie = () => { document.querySelectorAll('.place').forEach(e => e.remove()); $('board').innerHTML = ''; $('board')._l = null; $('banque').innerHTML = ''; v = avant = null; clePan = ''; mise = 0; dire(''); };
 function solo(S) { nettoie(); son.play('vent'); const garde = S => { save.solo = JSON.parse(JSON.stringify(S)); persist(); }; jeu = new Solo({ S: S && JSON.parse(JSON.stringify(S)), jeu: save.jeu, bots: save.jeu === 'poker' ? 4 : 2, id: save.id, nom: save.nom || 'Toi', av: save.av, garde, vue: peindre }); eveil(); }
 function ligne(code) {
-  if (!navigator.onLine) return toast('Pas de réseau. Tu peux jouer contre les bots.', 4000); jeu?.partir(); nettoie(); pan('appel', '<p class="t">Le tapis arrive…</p><button class="b clair" id="b-stop">Annuler</button>'); $('b-stop').onclick = quitter;
+  if (!navigator.onLine) return toast(HORS, 4000); jeu?.partir(); nettoie(); pan('appel', '<p class="t">Le tapis arrive…</p><button class="b clair" id="b-stop">Annuler</button>'); $('b-stop').onclick = quitter;
   jeu = new Ligne({ code, jeu: save.jeu, id: save.id, nom: save.nom, av: save.av, vue: n => { if (save.code !== n.code) { save.code = n.code; persist(); } peindre(n); }, etat: (ok, n) => { if (ok) { if (!$('toast').hidden && $('toast').textContent.startsWith('Reco')) toast(''); } else if (v) toast('Reconnexion…', 0); else if (n > 3) { quitter(); toast('Les tables entre amis ne répondent pas. Réessaie dans un moment.', 5000); } }, erreur: (m, fatal) => { if (fatal) { save.code = ''; persist(); quitter(); } toast(m, 4000); } }); eveil();
 }
 function quitter() { const enLigne = jeu instanceof Ligne; jeu?.partir(); jeu = null; if (enLigne && save.code) { save.code = ''; persist(); } nettoie(); toast(''); veille?.release?.().catch(() => { }); veille = null; menu(); }
@@ -155,6 +158,7 @@ document.querySelectorAll('[data-ferme]').forEach(b => { b.onclick = () => b.clo
 $('retour').onclick = () => { if (jeu instanceof Ligne) { $('reglages').click(); return; } if (jeu) return quitter(); location.href = '../'; };
 addEventListener('pointerdown', () => { son.wake(); }, { passive: true }); document.addEventListener('visibilitychange', () => { if (document.hidden) son.sleep(); else { son.wake(); if (jeu) eveil(); } }); document.addEventListener('gesturestart', e => e.preventDefault());
 
+for (const t of ['online', 'offline']) addEventListener(t, () => { if (app.dataset.ecran === 'menu' && !jeu) menu(); });
 atterrir(0); menu(); const invite = new URLSearchParams(location.search).get('code')?.toUpperCase();
 if (/^[A-Z]{4}$/.test(invite || '')) { history.replaceState(null, '', location.pathname); quiPuis(() => ligne(invite)); }
 if (location.hostname === 'localhost') window.__tv = { get v() { return v; }, get jeu() { return jeu; }, peindre };
