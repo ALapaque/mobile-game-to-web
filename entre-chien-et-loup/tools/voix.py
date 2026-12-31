@@ -21,7 +21,8 @@ JEU = [(r'\.intro\.0', 'voix basse, en confidence, mystérieux'), (r'\.intro\.2'
   (r'^(vote|temps)\.', 'ferme, solennel'), (r'^estLoup\.', 'frisson, révélation'), (r'^fin', 'conteur, grandiose'), (r'', 'conteur, voix chaude, complice')]
 PAQUET = 6                                # les prénoms sont dits par paquets, puis découpés
 DIRE = {}                                 # ce que la voix lit de travers : texte affiché -> texte dit
-textes = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import {{ repliques, propre }} from '{ICI}/js/recits.js'; console.log(JSON.stringify(Object.fromEntries(Object.entries(repliques()).map(([k, t]) => [k, propre(t)]))))"]))
+textes = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import {{ repliques, propre }} from '{ICI}/js/recits.js'; console.log(JSON.stringify(Object.fromEntries(Object.entries(repliques()).map(([k, t]) => [k, [propre(t), /\\{{/.test(t)]]))))"]))
+PEINE = {k: 1 if v[1] else .1 for k, v in textes.items()}; textes = {k: v[0] for k, v in textes.items()}   # une phrase mal séparée ne gêne que si un son doit s'y glisser
 SR = 48000
 
 def phrases(t): return [p.strip() for p in re.findall(r'[^.!?…]+[.!?…]+', t)]
@@ -58,6 +59,9 @@ def charge():
     global V, R
     from voxcpm import VoxCPM
     torch.set_num_threads(os.cpu_count()); V = VoxCPM.from_pretrained(MODELE, load_denoiser=False, optimize=False, device='cpu'); w = WHISPER + '/small-'
+    if os.path.exists(MODELE + '/dit.onnx'):              # facultatif : le décodeur exporté avec torch.onnx.export, trois fois plus rapide et même résultat
+        import onnxruntime as o; so = o.SessionOptions(); so.intra_op_num_threads = os.cpu_count(); S = o.InferenceSession(MODELE + '/dit.onnx', so); noms = {i.name for i in S.get_inputs()}
+        V.tts_model.feat_decoder.estimator.forward = lambda *a: torch.from_numpy(S.run(None, {n: v.numpy() for n, v in zip(['x', 'mu', 't', 'cond', 'dt'], a) if n in noms})[0])
     R = s.OfflineRecognizer.from_whisper(encoder=w + 'encoder.int8.onnx', decoder=w + 'decoder.int8.onnx', tokens=w + 'tokens.txt', language='fr', num_threads=4) if WHISPER else None
 def entend(x):
     if not R: return ''
@@ -78,9 +82,10 @@ def replique(k):
     for essai in range(4):
         x = dit(t, jeu, essai); c = coupes(x, ph) if len(x) else None
         if not len(x): continue
-        lu = entend(x); e = ecart(t, lu) if R else 0; note = e + (.5 if c is None else 0) + max(0, len(x) / SR / (len(t) * .09 + 1) - 1)
+        lu = entend(x); e = ecart(t, lu) if R else 0; note = e + (PEINE[k] if c is None else 0) + max(0, len(x) / SR / (len(t) * .09 + 1) - 1)
         if mieux is None or note < mieux[0]: mieux = (note, x, c, e, lu)
-        if note < .08: break
+        print(f'    {k} {essai} {note:.2f} {lu}', flush=True)
+        if note < (.13, .2, .3, 9)[essai]: break
     _, x, c, e, lu = mieux; return [(k, x, [round(min(a + .12, (a + b) / 2 + .05), 2) for a, b in c or []], e, lu)]
 def paquet(ks):
     """Des prénoms dits à la suite, puis séparés. Ceux qu'on ne reconnaît pas sont rendus au tour suivant, dans un autre ordre."""
@@ -112,7 +117,7 @@ if __name__ == '__main__':
     for k in [k for k in reste if not k.startswith('n.')]:
         if fait >= lot: break
         range_(replique(k)); fait += 1
-        if fait % 10 == 0: print(round(time.time() - t0), 's', end=' '); ecrit()
+        if fait % 3 == 0: print(round(time.time() - t0), 's', fait, end=' '); ecrit()
     noms = [k for k in reste if k.startswith('n.')]; secours = {}
     for paquet.tour in range(5):
         np.random.default_rng(paquet.tour).shuffle(noms)

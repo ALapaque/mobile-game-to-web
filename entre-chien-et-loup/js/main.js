@@ -52,7 +52,7 @@ async function dis(k, qui = null, cible = $('texte')) {
   const nomme = () => { if (qui != null && cible) cible.insertAdjacentHTML('beforeend', ` <strong>${N(qui)}</strong>`); };
   if (save.humain) { nomme(); if (qui == null) await suite('Suite'); if (v !== vue) return new Promise(() => { }); return; }
   parle = true; muet = 0;
-  try { await V.dit(k, lecture(k, cible)); if (v !== vue) return new Promise(() => { }); if (qui != null) { V.joue('roulement', 0, .7); await attends(1500); nomme(); await V.dit(prenom(nom(qui)) || 'inconnu.0'); } }
+  try { await V.dit(k, lecture(k, cible)); if (v !== vue) return new Promise(() => { }); if (qui != null) { V.joue('roulement', 0, .7); await attends(1500); nomme(); const n = prenom(nom(qui)); await V.dit(V.duree(n) ? n : 'inconnu.0'); } }
   catch { if (v === vue) await attends(1200 + t.length * 60); nomme(); }   // voix perdue en route : le texte reste le temps d'être lu
   if (v !== vue) return new Promise(() => { }); parle = false;
 }
@@ -93,7 +93,8 @@ ${[['voyante', 'Regarde une carte par nuit'], ['berger', 'Son chien protège une
 const regler = () => { const n = save.joueurs.length; Object.assign(save, save.auto ? R.conseil(n) : R.borne(n, save.loups, save.speciaux)); persist(); };
 const libres = () => [...Array(R.MAX).keys()].filter(k => !save.joueurs.some(j => j.k === k));
 function nouvelle() {
-  const l = CONTES.map(c => c.id), neufs = l.filter(c => !save.contes.includes(c)), c = pris(neufs.length ? neufs : l.filter(c => c !== save.contes.at(-1)));
+  const l = CONTES.map(c => c.id), neufs = l.filter(c => !save.contes.includes(c)), jour = new Date(Date.now() - 432e5), fete = jour.getMonth() === 11 && jour.getDate() === 31 && neufs.includes('reveillon'),   // le soir du 31, jusqu'au lendemain midi
+    c = fete ? 'reveillon' : pris(neufs.length ? neufs : l.filter(c => c !== save.contes.at(-1)));
   save.contes = [...(neufs.length ? save.contes : []), c]; save.partie = R.creer(save.joueurs.length, save, c); if (!save.humain) V.charge(); veille(); aller('cartes');
 }
 
