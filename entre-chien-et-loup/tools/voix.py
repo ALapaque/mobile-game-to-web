@@ -63,7 +63,7 @@ def dit(cle, texte):
         if not len(fort): continue
         x = x[max(0, fort[0] - int(.03 * a.sample_rate)):fort[-1] + int(.12 * a.sample_rate)]
         if not R: return x, a.sample_rate, 0, ''
-        st = R.create_stream(); st.accept_waveform(a.sample_rate, x); R.decode_stream(st); lu = st.result.text.strip(); e = ecart(texte, lu)
+        st = R.create_stream(); st.set_option('max_tokens_per_second', '25'); st.accept_waveform(a.sample_rate, x); R.decode_stream(st); lu = st.result.text.strip(); e = ecart(texte, lu)
         if seul: e = min(e, ecart(texte, lu, son))
         if mieux is None or e < mieux[2]: mieux = (x, a.sample_rate, e, lu)
         if e < .06: break

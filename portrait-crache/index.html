@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Portrait Craché</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un jeu à plusieurs sur un seul téléphone : une question sur vous, un vote secret, et un lama qui crache la réponse.">
+<meta name="theme-color" content="#0d7a63">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="../js/rideau.js"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/oi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-salle="0">
+<div id="musee" aria-hidden="true"><div id="mur"></div><div id="sol"></div><div id="pieces"></div></div>
+<header>
+  <a class="rond" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+  <button id="ouvrir" class="rond" aria-label="Règles et réglages"><svg viewBox="0 0 24 24"><path d="M8.500 9.200C8.500 4.500 15.800 4.600 15.700 9.100 15.600 12 12 12 12 15"/><path d="M12 19.300v.1"/></svg></button>
+</header>
+<main id="ecran"></main>
+<dialog id="reglages">
+  <h2>Comment jouer</h2>
+  <ol>
+    <li><b>La question.</b> « Qui arriverait en retard à son propre mariage ? » L’un de vous la lit à voix haute.</li>
+    <li><b>Le vote.</b> Le téléphone fait le tour. Chacun touche en secret le portrait de la bonne personne. On peut voter pour soi.</li>
+    <li><b>Le crachat.</b> Le lama a gardé tous les votes en bouche. Touchez-le : il les recrache un par un sur les portraits.</li>
+  </ol>
+  <p>Personne ne saura qui a voté pour qui. Les points ne sont montrés qu’à la fin : <b>1 point</b> si tu as voté comme la majorité, <b>2 points</b> quand tu as voté pour toi et que c’était bien toi.</p>
+  <label>Sons <input type="checkbox" id="son"></label>
+  <button id="arreter" class="lien">Arrêter cette partie</button>
+  <button id="fermer" class="gros">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="../js/maj.js"></script>
+</body>
+</html>
