@@ -58,6 +58,12 @@
   addEventListener('pageshow', e => { if (e.persisted) { ote(); parti = false; } });
   globalThis.Rideau = { ouvre };
 
+  // Une sauvegarde vient d'être remise (js/sauvegarde.js) alors que cette page dormait : elle repart de zéro, sans réécrire son ancienne partie
+  const REMIS = 'salle-de-jeux.remis', lu = () => { try { return localStorage.getItem(REMIS); } catch { return null; } }, connu = lu();
+  const relit = () => { if (lu() === connu) return; Storage.prototype.setItem = () => { }; location.reload(); };
+  addEventListener('pageshow', e => { if (e.persisted) relit(); });
+  addEventListener('storage', e => { if (e.key === REMIS) relit(); });
+
   // Côté jeu : seulement quand on arrive de l'accueil
   let vue; try { vue = JSON.parse(sessionStorage.getItem(KEY)); } catch { }
   if (!vue || vue.vers !== location.pathname) return;

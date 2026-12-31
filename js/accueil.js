@@ -7,6 +7,7 @@ import { LIEUX, croco, scene as kiosque } from '../croque-notes/js/scene.js';
 import './installer.js';
 import './rideau.js';
 import './reseau.js';
+import './sauvegarde.js';
 import { DECOR } from './decor.js';
 const $ = id => document.getElementById(id);
 const level = key => { try { const d = JSON.parse(localStorage.getItem(key)); return Math.max(1, Math.floor(d?.last === 'free' ? 1 : d?.level) || 1); } catch { return 1; } };
