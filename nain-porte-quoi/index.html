@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nain Porte Quoi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Cinq campeurs sur la route des vacances contre une nuée de nains de jardin : choisis tes portails, renforce ton camping, bats les chefs.">
+<meta name="theme-color" content="#2f8fdc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="../js/rideau.js"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/overpass-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="menu">
+<canvas id="game" aria-label="La route des vacances"></canvas>
+
+<section id="menu" class="screen">
+  <header class="bar">
+    <a class="round" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4.500l8 7M6.5 10v9.500h11V10"/></svg></a>
+    <p class="money"><i class="piece"></i><span data-pieces>0</span></p>
+    <p class="money"><i class="grill"></i><span data-grillades>0</span></p>
+    <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  </header>
+  <h1 aria-label="Nain Porte Quoi"><span>Nain</span><span>porte</span><span>quoi</span></h1>
+  <div id="plaques"></div>
+  <div class="dock">
+    <div id="etape">
+      <button id="prev" aria-label="Étape précédente"><svg viewBox="0 0 24 24"><path d="M14.5 5L7.5 12l7 7"/></svg></button>
+      <div class="borne"><small>Étape</small><b id="et-num">1</b></div>
+      <div class="infos"><b id="et-lieu"></b><span id="et-chef"></span><span id="et-force"></span></div>
+      <img id="et-img" alt="">
+      <button id="next" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="deux"><button id="open-team" class="panneau bleu">Équipe</button><button id="play" class="panneau vert">En route</button></div>
+  </div>
+</section>
+
+<section id="hud" class="screen">
+  <header class="bar">
+    <button id="pause" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div id="trajet"><i id="trajet-in"></i><span id="trajet-t"></span><img id="trajet-img" alt=""></div>
+    <p class="money"><i class="piece"></i><span id="run-pieces">0</span></p>
+  </header>
+  <div id="chef" hidden><b id="chef-nom"></b><div><i id="chef-in"></i></div></div>
+  <div id="bonus" aria-live="off"></div>
+  <div id="toast" role="status"></div>
+  <p id="tip"></p>
+  <footer><div id="gens"></div><button id="auto" aria-pressed="false">Auto</button></footer>
+</section>
+
+<section id="end" class="screen modal"><div class="card" id="end-card">
+  <h2 id="end-title"></h2>
+  <p id="end-text"></p>
+  <ul id="end-gains" class="gains"></ul>
+  <div id="end-new" hidden></div>
+  <h3>Dégâts de l’équipe</h3>
+  <ul id="end-parts"></ul>
+  <button id="end-go" class="panneau vert"></button>
+  <button id="end-menu" class="plain">Retour au camping</button>
+</div></section>
+
+<section id="paused" class="screen modal"><div class="card">
+  <h2>Pause</h2>
+  <button id="resume" class="panneau vert">Reprendre</button>
+  <button id="quit" class="plain">Rentrer au camping</button>
+</div></section>
+
+<section id="batiment" class="screen modal"><div class="card">
+  <h2 id="bat-nom"></h2>
+  <p id="bat-role"></p>
+  <p id="bat-effet"></p>
+  <button id="bat-take" class="panneau jaune" hidden></button>
+  <button id="bat-go" class="panneau vert"></button>
+  <p id="bat-note"></p>
+  <button class="plain" data-close>Fermer</button>
+</div></section>
+
+<section id="cabine" class="screen modal"><div class="card">
+  <h2>Cabine</h2>
+  <p>Une carte de téléphone fait venir un campeur. S’il est déjà là, il t’envoie une carte postale pour gagner des étoiles.</p>
+  <div id="cab-res"></div>
+  <button id="cab-go" class="panneau vert"></button>
+  <button class="plain" data-close>Fermer</button>
+</div></section>
+
+<section id="team" class="screen full">
+  <header class="bar"><button class="round" data-close aria-label="Retour au camping"><svg viewBox="0 0 24 24"><path d="M14.5 5L7.5 12l7 7"/></svg></button><h2>Équipe</h2><p class="money"><i class="grill"></i><span data-grillades>0</span></p></header>
+  <div class="defile">
+    <div id="places"></div>
+    <p id="team-info"></p>
+    <button id="boost" class="panneau vert"></button>
+    <h3>Tous les campeurs</h3>
+    <div id="liste"></div>
+  </div>
+</section>
+
+<section id="fiche" class="screen modal"><div class="card">
+  <div class="tete"><img id="f-img" alt=""><div><h2 id="f-nom"></h2><p id="f-job"></p><p id="f-etoiles"></p></div></div>
+  <dl><div><dt>Dégâts</dt><dd id="f-atk"></dd></div><div><dt>Santé</dt><dd id="f-hp"></dd></div><div><dt>Niveau</dt><dd id="f-lv"></dd></div></dl>
+  <p id="f-ult"></p>
+  <button id="f-up" class="panneau vert"></button>
+  <button id="f-star" class="panneau jaune"></button>
+  <button id="f-place" class="panneau bleu"></button>
+  <button class="plain" id="f-close">Fermer</button>
+</div></section>
+
+<section id="settings" class="screen modal"><div class="card">
+  <h2>Réglages</h2>
+  <label class="row">Bruitages <input type="checkbox" id="set-sound"></label>
+  <label class="row">Musique <input type="checkbox" id="set-music"></label>
+  <label class="row">Vibrations <input type="checkbox" id="set-vibe"></label>
+  <label class="row">Graphismes détaillés <input type="checkbox" id="set-rich"></label>
+  <button id="wipe" class="plain">Effacer ma progression</button>
+  <button class="panneau vert" data-close>Fermer</button>
+</div></section>
+
+<p id="load">On plante les sardines…</p>
+<p id="fatal" hidden>Ce navigateur ne peut pas afficher la 3D (WebGL). Essaie avec une version récente de Safari, Chrome ou Firefox.</p>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="../js/maj.js"></script>
+</body>
+</html>

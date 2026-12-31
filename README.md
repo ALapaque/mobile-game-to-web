@@ -13,6 +13,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`nom-dune-quille/`](nom-dune-quille/README.md) | Nom d'une Quille ! : quiz en équipes, de 2 à 6 équipes sur un téléphone |
 | [`bar-a-sirops/`](bar-a-sirops/README.md) | Bar à Sirops : tri de couleurs, 200 niveaux |
 | [`carpe-duo/`](carpe-duo/README.md) | Carpe Duo : mahjong en paires, sur un étang de carpes koï |
+| [`nain-porte-quoi/`](nain-porte-quoi/README.md) | Nain Porte Quoi : cinq campeurs contre des nains de jardin en 3D, étapes sans fin et camping à bâtir |
 | [`cours-filou/`](cours-filou/README.md) | Cours, Filou ! : course sans fin en 3D, trois voies |
 | [`anneaux-siffleurs/`](anneaux-siffleurs/README.md) | Anneaux Siffleurs : serpents à tourner pour les libérer, 120 niveaux |
 | [`quatre-epingles/`](quatre-epingles/README.md) | Quatre Épingles : puzzle de couture en 3D, sans fin |
