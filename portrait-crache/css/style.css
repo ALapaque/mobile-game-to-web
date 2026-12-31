@@ -1,8 +1,8 @@
 @font-face{font-family:Oi;src:url(../fonts/oi.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Onest;font-weight:100 900;src:url(../fonts/onest.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--encre:#1a1440;--papier:#fff8e8;--citron:#ffd22e;--mur:#2a4fc4;--mur2:#2142a8;--plinthe:#17307f}
-[data-salle="1"]{--mur:#0d7a63;--mur2:#0a6753;--plinthe:#07493b}
+:root{color-scheme:light;--encre:#1a1440;--papier:#fff8e8;--citron:#ffd22e;--mur:#0d7a63;--mur2:#0a6753;--plinthe:#07493b}
+[data-salle="1"]{--mur:#2a4fc4;--mur2:#2142a8;--plinthe:#17307f}
 [data-salle="2"]{--mur:#a3264a;--mur2:#8b1c3c;--plinthe:#64112a}
 [data-salle="3"]{--mur:#5b3aa8;--mur2:#4b2e90;--plinthe:#331d69}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}

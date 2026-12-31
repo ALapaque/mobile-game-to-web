@@ -9,7 +9,7 @@ const $ = id => document.getElementById(id), ecran = $('ecran');
 const html = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const nom = i => save.joueurs[i].nom.trim() || `Joueur ${i + 1}`, N = i => html(nom(i)), K = i => save.joueurs[i].k;
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, hasard = (a, b) => a + Math.random() * (b - a);
-const MURS = ['#2a4fc4', '#0d7a63', '#a3264a', '#5b3aa8'];
+const MURS = ['#0d7a63', '#2a4fc4', '#a3264a', '#5b3aa8'];
 const P = () => save.partie, question = () => P().questions[P().q], phrase = q => `Qui ${html(q)}\u00a0?`;
 const liste = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l.at(-1) : l[0];
 let vue = 0, etat = {}, chezSoi = true;   // vue : change à chaque écran, pour abandonner les minuteries de l'écran précédent
