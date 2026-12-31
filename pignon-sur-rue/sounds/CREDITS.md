@@ -5,8 +5,8 @@ Montés par `tools/sons.py`. Les enregistrements sont en CC0 1.0 (libres, sans a
 | Fichier | Origine |
 | --- | --- |
 | pose, toit | Kenney, Impact Sounds ; cloche calculée |
-| lache, grince, parapluie | Kenney, RPG Audio ; OpenGameArt : whoosh, pop |
-| ancre, marteau, surgit | OpenGameArt : chain, hammer, page_turn ; Kenney, Impact Sounds |
+| lache, vent, grince, parapluie | Kenney, RPG Audio ; OpenGameArt : whoosh, pop |
+| gel, marteau, surgit | OpenGameArt : ice, hammer, page_turn ; cloches calculées |
 | caisse, jeton | Kenney, Casino Audio |
 | tombe | OpenGameArt : ground_slam ; Kenney, Impact Sounds |
 | gagne | cloches et orgue calculés ; OpenGameArt : applause |
