@@ -5,7 +5,7 @@ const R = (x, y, w, h, c) => `<path d="M${x} ${y}h${w}v${h}h${-w}Z" fill="${c}"/
 
 /* ---------- les maisons : une par joueur ---------- */
 // [mur, ombre du mur, toit, ombre du toit, forme du toit, détail]
-const MAISONS = [
+export const MAISONS = [
   ['#f2dfb4', '#cfae7c', '#d8402f', '#9c2430', 'pointu', 'cheminee'], ['#7fb7a6', '#558b84', '#40335f', '#2a2145', 'mansarde', 'enseigne'], ['#f0a35e', '#c5743e', '#4d6b3c', '#334a30', 'chaume', 'fleurs'], ['#b8c9e0', '#8597bd', '#24476b', '#163150', 'tour', 'girouette'],
   ['#e58f8f', '#b9606c', '#6a2f45', '#481d33', 'pignon', 'cheminee'], ['#f5efe0', '#cbbfae', '#c98a1b', '#94600f', 'chaume', 'chat'], ['#a893c9', '#7a659f', '#2f6f73', '#1c4c52', 'pointu', 'girouette'], ['#cfe08a', '#9dad55', '#8a4326', '#5f2a18', 'mansarde', 'fleurs'],
   ['#e8c23f', '#b98f22', '#27364f', '#172238', 'pignon', 'enseigne'], ['#d98cb8', '#a85f8c', '#7a2230', '#521522', 'tour', 'fleurs'], ['#9fd3dc', '#6aa0ae', '#b9512b', '#83351b', 'pointu', 'chat'], ['#c79b74', '#966d4c', '#e6d3a8', '#b79f72', 'chaume', 'cheminee'],
