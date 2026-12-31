@@ -25,6 +25,8 @@ const FILES = [
   ...under('croute-que-croute/', ['', 'css/style.css', 'fonts/knewave.woff2', 'fonts/hanken.woff2',
     'js/main.js', 'js/regles.js', 'js/mots.js', 'js/dessins.js', 'js/save.js', 'js/audio.js',
     ...['cloche', 'gagne', 'pop', 'rate', 'surgit', 'touche', 'tambour', 'debut'].map(f => `sounds/${f}.mp3`)]),
+  ...under('entre-chien-et-loup/', ['', 'css/style.css', 'fonts/grenze-gotisch.woff2', 'fonts/grenze.woff2', 'js/main.js', 'js/regles.js', 'js/recits.js', 'js/dessins.js', 'js/narrateur.js', 'js/save.js', 'voix/index.json', 'voix/voix.bin',
+    'sounds/chouette.mp3', 'sounds/chouette2.mp3', 'sounds/cloche.mp3', 'sounds/coq.mp3', 'sounds/corbeau.mp3', 'sounds/feu.mp3', 'sounds/gagne.mp3', 'sounds/grillons.mp3', 'sounds/hurle.mp3', 'sounds/page.mp3', 'sounds/porte.mp3', 'sounds/roulement.mp3', 'sounds/tambour.mp3', 'sounds/tir.mp3', 'sounds/touche.mp3', 'sounds/vent.mp3', 'sounds/volet.mp3']),
   ...under('taupe-secret/', ['', 'css/style.css', 'fonts/saira-stencil.woff2', 'fonts/sofia-semi.woff2', 'js/main.js', 'js/regles.js', 'js/lieux.js', 'js/dessins.js', 'js/save.js', 'js/audio.js', 'sounds/alarme.mp3', 'sounds/creuse.mp3', 'sounds/debut.mp3', 'sounds/enveloppe.mp3', 'sounds/gagne.mp3', 'sounds/lampe.mp3', 'sounds/pop.mp3', 'sounds/rate.mp3', 'sounds/roulement.mp3', 'sounds/surgit.mp3', 'sounds/tampon.mp3', 'sounds/tic.mp3', 'sounds/touche.mp3']),
   ...under('nom-dune-quille/', ['', 'css/style.css', 'fonts/londrina-400.woff2', 'fonts/londrina-900.woff2', 'fonts/signika.woff2',
     'js/audio.js', 'js/dessins.js', 'js/fete.js', 'js/main.js', 'js/questions.js', 'js/regles.js', 'js/save.js',
