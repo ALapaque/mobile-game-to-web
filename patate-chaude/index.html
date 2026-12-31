@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Patate Chaude</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un jeu à plusieurs sur un seul téléphone : dis un mot du thème et passe la patate avant qu’elle explose.">
+<meta name="theme-color" content="#a5e3cf">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="../js/rideau.js"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/rammetto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-ecran="accueil" data-h="0">
+<div id="decor" aria-hidden="true"><i id="soleil"></i><div id="plantes"></div></div>
+<div id="patate" aria-hidden="true"></div>
+<div id="puree" aria-hidden="true"><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60V34C30 4 60 40 96 24S150-6 196 18 262 44 300 20 370 2 400 30V60Z" fill="#ffe9ad"/></svg><i></i><svg id="eclat" viewBox="0 0 400 400"><path d="M394 185L314 211L356 244L296 248L336 307L260 275L253 321L211 288L176 349L161 283L110 308L118 261L34 278L92 228L34 213L86 189L17 149L104 152L84 108L140 125L138 58L189 112L221 73L239 117L306 74L282 139L342 133L308 172Z" fill="#ff8a2b"/><path d="M394 185L314 211L356 244L296 248L336 307L260 275L253 321L211 288L176 349L161 283L110 308L118 261L34 278L92 228L34 213L86 189L17 149L104 152L84 108L140 125L138 58L189 112L221 73L239 117L306 74L282 139L342 133L308 172Z" fill="#fff8e4" transform="translate(200 200) scale(.8) rotate(8) translate(-200 -200)"/></svg><b>BOUM !</b></div>
+<header>
+  <a class="rond" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4.5l8 7M6.5 10v9.500h11V10"/></svg></a>
+  <button id="ouvrir" class="rond" aria-label="Règles et réglages"><svg viewBox="0 0 24 24"><path d="M8.5 9.200C8.5 4.5 15.8 4.6 15.7 9.1 15.6 12 12 12 12 15"/><path d="M12 19.300v.1"/></svg></button>
+</header>
+<main id="ecran"></main>
+<dialog id="reglages">
+  <h2>Comment jouer</h2>
+  <ol>
+    <li><b>Le thème.</b> Lis-le à voix haute, puis allume la mèche.</li>
+    <li><b>Le mot.</b> Dis un mot du thème et passe vite le téléphone à ton voisin de gauche. Interdit de répéter un mot déjà dit.</li>
+    <li><b>Boum !</b> Celui qui tient la patate quand elle explose prend de la purée. Le premier qui en a trop perd, et il a un gage.</li>
+  </ol>
+  <p>Si le groupe refuse ton mot, tu gardes la patate et tu en cherches un autre. Personne ne sait quand elle va exploser : elle peut le faire avant d’être rouge.</p>
+  <p>Monte le son, et coupe le mode silencieux de ton téléphone : c’est mieux avec le tic-tac.</p>
+  <label>Sons <input type="checkbox" id="son"></label>
+  <button id="arreter" class="lien">Arrêter cette partie</button>
+  <button id="fermer" class="gros">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="../js/maj.js"></script>
+</body>
+</html>

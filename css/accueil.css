@@ -117,6 +117,19 @@ b{display:inline-block;margin-top:5px;padding:12px 20px 11px;border-radius:14px;
 #quilles b{background:#d3281a;color:#fff}
 @media (min-width:760px){#quilles,#bahut,#fete{padding-bottom:30px!important}}
 @media (prefers-reduced-motion:reduce){.rang .quille{transition:none!important}}
+@font-face{font-family:Rammetto;src:url(../patate-chaude/fonts/rammetto.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lexend;font-weight:100 900;src:url(../patate-chaude/fonts/lexend.woff2) format("woff2");font-display:swap}
+#patates{background:linear-gradient(#0000 53%,#4aa552 53% 55.5%,#74273a 55.5%),repeating-conic-gradient(from 5deg at 50% 38%,#c2eddd 0 10deg,#a5e3cf 10deg 20deg);color:#fff3d6;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Lexend,"Trebuchet MS",sans-serif;font-weight:600}
+#patates:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
+#potager{position:absolute;inset:0 0 46%;z-index:-1}
+#potager .lever{inset:0}#potager .lever svg{display:block;height:100%;overflow:visible}
+#potager .patate{position:absolute;left:52%;bottom:-7%;height:82%;translate:-50% 0;overflow:visible}
+.etincelle{animation:etincelle .28s steps(2) infinite}@keyframes etincelle{0%{transform:scale(1)}50%{transform:scale(1.35) rotate(40deg)}100%{transform:scale(.85) rotate(80deg)}}
+#patates h2{font-family:Rammetto,Impact,sans-serif;font-size:clamp(29px,8.9vw,46px)}
+#patates p{font-size:17px}
+#patates b{background:#ffd021;color:#3a1030;font-weight:800}
+@media (min-width:760px){#patates{padding-bottom:30px!important}}
+@media (prefers-reduced-motion:reduce){.etincelle{animation:none}}
 #sirops{background:#8f4a2b;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Bricolage,"Trebuchet MS",sans-serif;font-weight:600}
 #sirops:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
 #sirops img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-1}
