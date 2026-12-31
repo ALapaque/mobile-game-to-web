@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Taupe Secret</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un jeu à plusieurs sur un seul téléphone : tout le monde connaît le lieu secret, sauf la taupe.">
+<meta name="theme-color" content="#6fd3b8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="../js/rideau.js"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/saira-stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="terre" aria-hidden="true"></div>
+<div id="bande" aria-hidden="true"><div id="buttes"></div><div id="sol"><div id="galerie"><i></i></div></div></div>
+<header>
+  <a class="rond" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+  <button id="ouvrir" class="rond" aria-label="Règles et réglages"><svg viewBox="0 0 24 24"><path d="M8.500 9.200C8.500 4.500 15.800 4.600 15.700 9.100 15.600 12 12 12 12 15"/><path d="M12 19.300v.1"/></svg></button>
+</header>
+<main id="ecran"></main>
+<dialog id="reglages">
+  <h2>Comment jouer</h2>
+  <ol>
+    <li><b>Le courrier.</b> Le téléphone fait le tour. Chacun ouvre son enveloppe et découvre le lieu secret. Une seule personne ne le reçoit pas : la taupe.</li>
+    <li><b>L’enquête.</b> Posez-vous des questions, une à la fois : « Tu viens souvent ici ? » Celui qui a répondu interroge quelqu’un d’autre.</li>
+    <li><b>La lampe.</b> Quand vous êtes d’accord sur un suspect, éclairez-le. Vous n’avez droit qu’à une accusation.</li>
+  </ol>
+  <p>Répondez assez bien pour prouver que vous connaissez le lieu, mais pas trop, car <b>la taupe écoute</b>. À tout moment avant l’accusation, elle peut se dévoiler et montrer le lieu sur la planche de timbres.</p>
+  <p>Taupe démasquée, ou lieu mal deviné : 1 point pour chaque agent. Lieu trouvé, ou mauvaise personne accusée : 3 points pour la taupe.</p>
+  <label>Sons <input type="checkbox" class="bascule" id="son"></label>
+  <button id="arreter" class="lien">Arrêter cette partie</button>
+  <button id="zero" class="lien">Remettre les scores à zéro</button>
+  <button id="fermer" class="gros">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="../js/maj.js"></script>
+</body>
+</html>

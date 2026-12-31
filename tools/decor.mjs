@@ -71,6 +71,7 @@ const out = await p.evaluate(async root => {
     poule: await Promise.all([svg(temps.immeuble()), svg(temps.cinema()), svg(temps.grenouille()), svg(temps.nuage('#c9a0c0', '#93699c', '#8fd0ee')), svg(temps.tour()), svg(abritee()), svg(pluvieuse.VEHICULES.auto('#36b8b0', '#1d8088', 'cochon'))]),
     fete: await Promise.all([svg(fete.roue()), svg(fete.kiosque()), svg(fete.montgolfiere())]),
   };
+  const { taupiniere } = await import(root + 'taupe-secret/js/dessins.js'); sets.taupe = await Promise.all([1, 0, 2, 3].map(i => svg(taupiniere(i).replace('0 0 60 60', '0 -4 60 64'))));
   const tv = await import(root + 'tapis-volant/js/dessins.js'), voyageur = k => svg(tv.tete(k), '.clos{display:none}');
   sets.tapis = await Promise.all([voyageur('lievre'), voyageur('chouette'), voyageur('crapaud'), svg(tv.ART.montgolfiere()), svg(tv.ART.phare())]);
   // Tombe à Pic : un bout de tronc plein de rondins, les bêtes d'automne et le pic en vol
