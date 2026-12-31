@@ -288,6 +288,15 @@ b{display:inline-block;margin-top:5px;padding:12px 20px 11px;border-radius:14px;
 #tapis h2{font-family:Rakkas,Georgia,serif;font-size:clamp(44px,13.500vw,68px);line-height:.85}
 #tapis p{font-size:17px}
 #tapis b{background:#ffb52e;color:#1d1636;font-weight:700}
+@font-face{font-family:Galindo;src:url(../froid-de-canard/fonts/galindo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cabin Condensed";font-weight:700;src:url(../froid-de-canard/fonts/cabin-700.woff2) format("woff2");font-display:swap}
+#froid{background:#1b2450;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:"Cabin Condensed","Arial Narrow",sans-serif;font-weight:700}
+#froid:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
+#froid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-1}
+#froid::after{content:"";position:absolute;inset:46% 0 0;z-index:-1;background:linear-gradient(#1b245000,#1b2450f2 44%)}
+#froid h2{font-family:Galindo,Impact,sans-serif;font-size:clamp(31px,9.500vw,50px)}
+#froid p{font-size:19px}
+#froid b{background:#ffb52e;color:#1b2450}
 @font-face{font-family:Chelsea;src:url(../tombe-a-pic/fonts/chelsea.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Livvic;font-weight:600;src:url(../tombe-a-pic/fonts/livvic-600.woff2) format("woff2");font-display:swap}
 #pic{background:#7a2f2b;color:#fff3dc;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Livvic,"Trebuchet MS",sans-serif;font-weight:600}
@@ -317,7 +326,7 @@ main a:not(.vu) #facade .home i{background:#1a2c44;box-shadow:0 0 0 3px var(--f)
 .vu #facade .home i{transition:background .15s var(--w8),box-shadow .3s var(--w8)}
 .vu #facade .home svg{transform:none;transition:transform .6s calc(var(--w8) + .08s) cubic-bezier(.3,1.900,.5,1)}
 #facade .shut i{transition:clip-path .3s}main a:not(.vu) #facade .shut i{clip-path:inset(-3px -3px 86% -3px round 12px 12px 0 0)}.vu #facade .shut i{clip-path:inset(-3px);transition:clip-path .45s var(--w8)}
-@media (min-width:760px){.lever{bottom:0}main{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(380px,1fr)}main a+a{margin:0;clip-path:none}main a:last-child:nth-child(odd){grid-column:1/-1}#pont,#carreaux,#gelees,#mouton,#sirops,#carpes,#filou,#anneaux,#epingles,#comptes,#bouillon,#panier,#bazar,#broc,#fronde,#famille,#nuage,#foot,#poule,#pic{padding-bottom:30px!important}#chats{padding-bottom:30px}h2{font-size:46px!important}}
+@media (min-width:760px){.lever{bottom:0}main{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(380px,1fr)}main a+a{margin:0;clip-path:none}main a:last-child:nth-child(odd){grid-column:1/-1}#pont,#carreaux,#gelees,#mouton,#sirops,#carpes,#filou,#anneaux,#epingles,#comptes,#bouillon,#panier,#bazar,#broc,#fronde,#famille,#nuage,#foot,#poule,#pic,#froid{padding-bottom:30px!important}#chats{padding-bottom:30px}h2{font-size:46px!important}}
 @media (prefers-reduced-motion:reduce){.eyes,.queue,#comptes .fee{animation:none}main a>div,.lever>span,#pre .mouton,#facade *{transition:none!important}.lever i{animation:none}}
 /* La page des catégories : trois par ligne, toutes visibles d'un coup */
 #rayons{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(112px,1fr);gap:9px;width:100%;max-width:900px;max-height:760px;margin:0 auto;padding:12px 12px max(14px,calc(env(safe-area-inset-bottom) + 4px));background:var(--night)}
