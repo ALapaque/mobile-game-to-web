@@ -91,6 +91,21 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:58p
 .tourne .face{transform:rotateY(-180deg)}.tourne .revers{transform:none}
 .eteint .vitre{fill:#1b2432}.eteint .maison{filter:saturate(.25) brightness(.62);transition:filter .6s}.eteint .fumee{display:none}
 
+.cri{display:block;font:800 clamp(84px,27vw,130px)/1 Gotisch,Georgia,serif;animation:tampon .35s cubic-bezier(.2,1.400,.4,1) both!important}
+
+/* Le hameau des joueurs : les fenêtres s'éteignent le soir et se rallument le matin */
+.hameau #texte{min-height:4.800em}.hameau .rue{padding-bottom:max(10px,3vh)}
+.dort .vitre{fill:#152a38}.dort .fumee,.noire .fumee{display:none}.hameau .maison{transition:filter .5s}.dort.maison{filter:brightness(.62) saturate(.7)}.hameau .eveil .vitre{animation:allume .5s both}@keyframes allume{0%{fill:#fff}40%{fill:#fff3c4}}
+.tremble.maison{filter:brightness(.8)}.tremble .vitre{animation:tremble .37s steps(2) infinite}@keyframes tremble{0%{fill:#ffd66b}50%{fill:#152a38}80%{fill:#8a7440}}
+
+/* Ce qui passe quand un son tombe */
+#ombre{position:absolute;right:12%;bottom:50%;height:25vh;fill:#07181f;opacity:0;transform:translateY(60%);transition:transform 1.100s cubic-bezier(.5,0,.3,1),opacity .5s .4s}.e-hurle #ombre{transform:none;opacity:1;transition-delay:0s}[data-heure=soir] #ombre{fill:#2b1638}body.e-hurle:is([data-heure]):has(main) #astre{opacity:1;transform:translate(40vw,-14vh) scale(2.200);transition-duration:1.200s}
+#voile{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0}
+.e-orage #voile{background:#eef6ff;animation:eclair 1.300s both}@keyframes eclair{0%,18%,100%{opacity:0}4%,26%{opacity:.8}12%{opacity:.1}}
+.e-peur #voile{background:radial-gradient(circle at 50% 60%,#0000 20%,#05080d 85%);animation:peur 1.400s both}@keyframes peur{15%{opacity:1}100%{opacity:0}}
+.e-clous #decor,.e-casse #decor{animation:secoue .4s both}.e-clous #decor{animation-iteration-count:2}@keyframes secoue{25%{transform:translate(-5px,3px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-3px,-2px)}}
+.e-glas .balance,.e-douze .balance{animation:volee .65s ease-in-out infinite alternate}@keyframes volee{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}.e-glas #astre{animation:onde 2.400s both}@keyframes onde{from{box-shadow:0 0 0 0 #f7ecd466}to{box-shadow:0 0 0 90px #f7ecd400}}
+
 /* Les maisons à toucher */
 .lit{flex:1;min-height:0;display:flex;flex-direction:column}
 .rue{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--col),1fr);grid-auto-rows:minmax(0,1fr);gap:6px;padding:8px 0 2px;max-height:calc(var(--lig)*158px);margin:auto 0 0;width:100%}

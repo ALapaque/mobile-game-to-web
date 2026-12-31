@@ -19,12 +19,17 @@ Elle est enregistrée d'avance et jouée par Web Audio. La synthèse vocale de S
 
 **Après tout changement de texte dans `js/recits.js`** : relancer `tools/voix.py` (mode d'emploi en tête du fichier), puis `node entre-chien-et-loup/tools/verifier.mjs`, qui échoue si une phrase et sa voix ne correspondent plus.
 
+## La mise en scène
+
+Dans `js/recits.js`, `{son secondes}` après une phrase laisse un silence de cette durée et y joue `sounds/son.mp3`. Le texte entre accolades n'est ni affiché ni dit. Les fins de phrases sont relevées par `tools/voix.py` et rangées dans `voix/index.json`. Certains sons ont aussi un effet à l'écran (`EFFETS` dans `js/main.js`). Aucune phrase dite à l'appel d'un rôle ne doit en contenir.
+
 ## Garder les secrets
 
 - Les cartes ont toutes le même fond et la même forme, et leur ouverture le même bruit.
 - La nuit, le même écran sert à tous les rôles, et rien ne fait de bruit quand on le touche.
 - Si les cartes des disparus restent cachées, un rôle disparu est encore appelé, avec une attente tirée au sort. Un rôle vivant a une durée minimale tirée au sort elle aussi, et une limite.
 - L'herboriste est appelé même quand ses fioles sont vides.
+- Au lever du jour, la dernière fenêtre hésite toujours, même quand personne n'a disparu.
 - Le matin, les disparus sont annoncés dans un ordre au hasard, sans dire de quoi.
 
 Polices : Grenze Gotisch et Grenze (SIL OFL, `fonts/OFL.txt`). Sons et voix : `sounds/CREDITS.md`.

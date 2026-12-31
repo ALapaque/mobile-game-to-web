@@ -1,105 +1,126 @@
 """Enregistre la voix du narrateur : js/recits.js devient voix/voix.bin (des mp3 bout à bout) et voix/index.json.
 
-  python3 entre-chien-et-loup/tools/voix.py [modèle] [whisper]
+  python3 entre-chien-et-loup/tools/voix.py <modèle> [whisper]
 
-Demande : pip install sherpa-onnx numpy phonemizer-fork espeakng-loader, ffmpeg, node, et deux archives des releases GitHub de k2-fsa/sherpa-onnx, décompressées :
-  modèle  = tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11
-  whisper = asr-models/sherpa-onnx-whisper-small  (réécoute chaque phrase : les moins bien comprises sont redites, puis listées)
-Seules les phrases changées sont refaites : les autres sont reprises de voix.bin.
+Demande : pip install voxcpm soundfile sherpa-onnx numpy, ffmpeg, node, et deux modèles téléchargés :
+  modèle  = huggingface.co/openbmb/VoxCPM2 (Apache 2.0). Dans son config.json, « dtype » à float32 et « max_length » à 1024 : cinq fois plus vite sans carte graphique
+  whisper = asr-models/sherpa-onnx-whisper-small, dans les releases GitHub de k2-fsa/sherpa-onnx (réécoute chaque phrase : les mal comprises sont redites, puis listées)
+tools/timbre.flac donne le timbre, et la consigne entre parenthèses donne le jeu. Seules les phrases changées sont refaites.
+LOT=n limite le nombre de passages, REFAIRE="clé clé" en redit certains, SEUL=motif n'en prend que certains.
 """
-import concurrent.futures as cf, hashlib, json, os, re, subprocess, sys, tempfile, unicodedata
-import numpy as np, sherpa_onnx as s
+import hashlib, json, os, re, subprocess, sys, time, unicodedata
+import numpy as np, sherpa_onnx as s, soundfile as sf, torch
+if not hasattr(torch.jit, 'script'): torch.jit.script = lambda f, *a, **k: f
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELE, WHISPER = (sys.argv[1:] + ['', ''])[:2]
-PAS, DEBIT = 16, '32k'
-# Le timbre : { voix du modèle: part }, d'abord pour la couleur de la voix, puis pour son rythme. NOM change quand on change de voix, pour tout redire.
-NOM, TIMBRE, RYTHME = 'B', {6: .55, 9: .45}, {6: .4, 9: .6}
-VITESSE = {'n': 1.0, 'intro': 1.15, 'defaut': 1.12}
-# Ce que la voix lit de travers : texte affiché -> texte dit
-DIRE = {'Agathe.': 'Agate.', 'Agnès.': 'Agnesse.', 'Aymeric.': 'Émeric.', 'Esther.': 'Estère.', 'Esteban.': 'Estébane.', 'Éthan.': 'Étane.', 'Inès.': 'Inesse.', 'Jonathan.': 'Jonatan.', 'Hassan.': 'Assane.', 'Mathys.': 'Matisse.', 'Ophélie.': 'Ofélie.', 'Matteo.': 'Matéo.', 'Noah.': 'Noa.', 'Théo.': 'Téo.', 'Sam.': 'Samme.'}
-textes = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import {{ repliques }} from '{ICI}/js/recits.js'; console.log(JSON.stringify(repliques()))"]))
+DEBIT, NOM, GRAINE = '40k', 'C', 7        # NOM change quand on change de voix, pour tout redire
+# Le jeu : premier motif reconnu dans la clé
+JEU = [(r'\.intro\.0', 'voix basse, en confidence, mystérieux'), (r'\.intro\.2', 'presque murmuré, grave, menaçant'), (r'\.intro\.', 'conteur captivant, posé, inquiétant'),
+  (r'\.nuits\.', 'à voix basse, inquiétant, suspense'), (r'\.aubes\.', 'conteur, calme, un peu ironique'), (r'\.village\.', 'conteur, soulagé, chaleureux'), (r'\.loups\.', 'conteur, sombre, sourire inquiétant'),
+  (r'^(mort|mortAussi|chagrin|tir|chasse)\.', 'triste, grave, retenu'), (r'^(loups?|yeux)\.', 'murmure tendu, plein de suspense'), (r'^(berger|voyante|herboriste|loups?)(Fin)?\.', 'murmure doux et mystérieux'),
+  (r'^(vote|temps)\.', 'ferme, solennel'), (r'^estLoup\.', 'frisson, révélation'), (r'^fin', 'conteur, grandiose'), (r'', 'conteur, voix chaude, complice')]
+PAQUET = 6                                # les prénoms sont dits par paquets, puis découpés
+DIRE = {}                                 # ce que la voix lit de travers : texte affiché -> texte dit
+textes = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import {{ repliques, propre }} from '{ICI}/js/recits.js'; console.log(JSON.stringify(Object.fromEntries(Object.entries(repliques()).map(([k, t]) => [k, propre(t)]))))"]))
+SR = 48000
 
-def melange():
-    """Écrit le timbre choisi à la place de la voix 0, dans une copie de voice.bin."""
-    b = open(MODELE + '/voice.bin', 'rb').read(); n, a1, a2, m, c1, c2 = (int(v) for v in np.frombuffer(b[:48], '<i8')); f = np.frombuffer(b[48:], '<f4').copy()
-    for bloc, parts in ((f[:n * a1 * a2].reshape(n, -1), TIMBRE), (f[n * a1 * a2:].reshape(m, -1), RYTHME)): bloc[0] = sum(p * bloc[i] for i, p in parts.items())
-    open(VOICE, 'wb').write(b[:48] + f.astype('<f4').tobytes())
-VOICE = os.path.join(tempfile.gettempdir(), 'narrateur-voice.bin')
-
-def charge():
-    global T, R
-    d = MODELE + '/'
-    m = s.OfflineTtsModelConfig(num_threads=1, supertonic=s.OfflineTtsSupertonicModelConfig(d + 'duration_predictor.int8.onnx', d + 'text_encoder.int8.onnx', d + 'vector_estimator.int8.onnx', d + 'vocoder.int8.onnx', d + 'tts.json', d + 'unicode_indexer.bin', VOICE))
-    T = s.OfflineTts(s.OfflineTtsConfig(model=m))
-    w = WHISPER + '/small-'
-    R = s.OfflineRecognizer.from_whisper(encoder=w + 'encoder.int8.onnx', decoder=w + 'decoder.int8.onnx', tokens=w + 'tokens.txt', language='fr', num_threads=1) if WHISPER else None
-
-def mots(t):
-    t = ''.join(c for c in unicodedata.normalize('NFD', t.lower()) if not unicodedata.combining(c))
-    return re.findall('[a-z0-9]+', t)
-def son(t):
-    global B
-    if 'B' not in globals():
-        import espeakng_loader as l; from phonemizer.backend import EspeakBackend; from phonemizer.backend.espeak.wrapper import EspeakWrapper as W
-        W.set_library(l.get_library_path()); W.set_data_path(l.get_data_path()); B = EspeakBackend('fr-fr', with_stress=False, language_switch='remove-flags')
-    return B.phonemize([t.lower()], strip=True)[0].replace(' ', '').translate(str.maketrans('ɛɔɑɹːœ', 'eoaʁ\0ə')).replace('\0', '').replace('̃', 'n')
-def ecart(a, b, net=lambda t: ''.join(mots(t))):
-    a, b = net(a), net(b); p = list(range(len(b) + 1))
+def phrases(t): return [p.strip() for p in re.findall(r'[^.!?…]+[.!?…]+', t)]
+def silences(x, mini=.09):
+    n = int(SR * .01); e = np.sqrt(np.array([(x[i:i + n] ** 2).mean() for i in range(0, len(x) - n, n)]) + 1e-12); calme = e < max(.004, e.max() * .03); r, i = [], 0
+    while i < len(calme):
+        j = i
+        while j < len(calme) and calme[j]: j += 1
+        if (j - i) * .01 >= mini and i > 0 and j < len(calme): r.append((i * .01, j * .01))
+        i = max(j, i + 1)
+    return r
+def coupes(x, ph):
+    """Les silences qui séparent les phrases : longs, et près de l'endroit attendu. Rien si la voix n'a pas assez respiré."""
+    if len(ph) == 1: return []
+    D, tr, n = len(x) / SR, silences(x), len(ph) - 1
+    if len(tr) < n: return None
+    but = np.cumsum([len(p) for p in ph]) / sum(len(p) for p in ph) * D; cout = lambda a, k: abs(sum(tr[k]) / 2 - but[a]) / D * 4 - min(tr[k][1] - tr[k][0], .8) * 2
+    B = [[(cout(0, k), None) for k in range(len(tr))]]
+    for a in range(1, n): B.append([min(((B[a - 1][z][0] + cout(a, k), z) for z in range(k)), default=(1e9, None)) for k in range(len(tr))])
+    k = min(range(len(tr)), key=lambda z: B[-1][z][0]); r = []
+    if B[-1][k][0] > 1e8: return None
+    for a in range(n - 1, -1, -1): r.append(tr[k]); k = B[a][k][1]
+    return r[::-1]
+def mots(t): return ''.join(re.findall('[a-z0-9]+', ''.join(c for c in unicodedata.normalize('NFD', t.lower()) if not unicodedata.combining(c))))
+def ecart(a, b):
+    a, b = mots(a), mots(b); p = list(range(len(b) + 1))
     for i, x in enumerate(a, 1):
         q = [i]
         for j, y in enumerate(b, 1): q.append(min(p[j] + 1, q[-1] + 1, p[j - 1] + (x != y)))
         p = q
     return p[-1] / max(1, len(a))
 
-def dit(cle, texte):
-    seul = cle.startswith('n.')         # un prénom seul est plus difficile : plus d'essais, et on compare aussi les sons
-    g = s.GenerationConfig(); g.sid = 0; g.num_steps = PAS; g.silence_scale = .2; g.extra = {'lang': 'fr'}
-    v = VITESSE['n' if cle.startswith('n.') else 'intro' if '.intro.' in cle else 'defaut']
-    mieux = None
-    for essai in range(12 if seul else 5):
-        g.speed = v - .02 * (essai % 5)
-        a = T.generate((DIRE.get(texte, texte) if not seul or essai % 2 == 0 else DIRE.get(texte, texte)[:-1] + ' !').replace('’', "'").replace('…', '.'), g); x = np.array(a.samples, dtype=np.float32)
-        fort = np.flatnonzero(np.abs(x) > .012)       # silences du début et de la fin
-        if not len(fort): continue
-        x = x[max(0, fort[0] - int(.03 * a.sample_rate)):fort[-1] + int(.12 * a.sample_rate)]
-        if not R: return x, a.sample_rate, 0, ''
-        st = R.create_stream(); st.set_option('max_tokens_per_second', '25'); st.accept_waveform(a.sample_rate, x); R.decode_stream(st); lu = st.result.text.strip(); e = ecart(texte, lu)
-        if seul: e = min(e, ecart(texte, lu, son))
-        if mieux is None or e < mieux[2]: mieux = (x, a.sample_rate, e, lu)
-        if e < .06: break
-    if mieux is None: raise ValueError('rien à entendre pour ' + texte)
-    return mieux
-
-def fait(kv):
-    x, sr, e, lu = dit(*kv)
+def charge():
+    global V, R
+    from voxcpm import VoxCPM
+    torch.set_num_threads(os.cpu_count()); V = VoxCPM.from_pretrained(MODELE, load_denoiser=False, optimize=False, device='cpu'); w = WHISPER + '/small-'
+    R = s.OfflineRecognizer.from_whisper(encoder=w + 'encoder.int8.onnx', decoder=w + 'decoder.int8.onnx', tokens=w + 'tokens.txt', language='fr', num_threads=4) if WHISPER else None
+def entend(x):
+    if not R: return ''
+    y = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), np.convolve(x, np.ones(3) / 3, 'same')).astype(np.float32); st = R.create_stream(); st.set_option('max_tokens_per_second', '25'); st.accept_waveform(16000, y); R.decode_stream(st); return st.result.text.strip()
+def bords(x):
+    f = np.flatnonzero(np.abs(x) > .012); return x[max(0, f[0] - int(.03 * SR)):f[-1] + int(.12 * SR)] if len(f) else x[:0]
+def dit(texte, jeu, essai):
+    torch.manual_seed(GRAINE + essai); t = DIRE.get(texte, texte).replace('’', "'")
+    return bords(np.asarray(V.generate(text=f'({jeu}){t}', reference_wav_path=ICI + '/tools/timbre.flac', cfg_value=2.0, inference_timesteps=10, max_len=60 + len(t) * 2), dtype=np.float32))
+def mp3(x):
     x = x / max(1e-6, np.sqrt((x[np.abs(x) > .02] ** 2).mean())) * .13; x = np.tanh(x * 1.1) / 1.1     # même force partout
-    n = int(.012 * sr); x[:n] *= np.linspace(0, 1, n); x[-4 * n:] *= np.linspace(1, 0, 4 * n)
-    mp3 = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-ar', '24000', '-b:a', DEBIT, '-map_metadata', '-1', '-write_xing', '0', '-id3v2_version', '0', '-f', 'mp3', '-'], input=x.astype('<f4').tobytes(), capture_output=True, check=True).stdout
-    return kv[0], mp3, len(x) / sr, e, lu
+    n = int(.012 * SR); x[:n] *= np.linspace(0, 1, n); x[-4 * n:] *= np.linspace(1, 0, 4 * n)
+    return subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-ar', '24000', '-b:a', DEBIT, '-map_metadata', '-1', '-write_xing', '0', '-id3v2_version', '0', '-f', 'mp3', '-'], input=x.astype('<f4').tobytes(), capture_output=True, check=True).stdout
+
+def replique(k):
+    """Une réplique : jusqu'à quatre essais, on garde la mieux comprise qui respire entre ses phrases."""
+    t, ph, mieux = textes[k], phrases(textes[k]), None; jeu = next(j for m, j in JEU if re.search(m, k))
+    for essai in range(4):
+        x = dit(t, jeu, essai); c = coupes(x, ph) if len(x) else None
+        if not len(x): continue
+        lu = entend(x); e = ecart(t, lu) if R else 0; note = e + (.5 if c is None else 0) + max(0, len(x) / SR / (len(t) * .09 + 1) - 1)
+        if mieux is None or note < mieux[0]: mieux = (note, x, c, e, lu)
+        if note < .08: break
+    _, x, c, e, lu = mieux; return [(k, x, [round(min(a + .12, (a + b) / 2 + .05), 2) for a, b in c or []], e, lu)]
+def paquet(ks):
+    """Des prénoms dits à la suite, puis séparés. Ceux qu'on ne reconnaît pas sont rendus au tour suivant, dans un autre ordre."""
+    x = dit(' '.join(textes[k] for k in ks), 'grave, posé, avec une longue pause entre chaque prénom', paquet.tour); c = coupes(x, [textes[k] for k in ks]) if len(x) else None; r = []
+    if c is None: return r
+    b = [0] + [sum(z) / 2 for z in c] + [len(x) / SR]
+    for k, u, v in zip(ks, b, b[1:]):
+        y = bords(x[int(u * SR):int(v * SR)]); lu = entend(np.concatenate([np.zeros(4000, np.float32), y, np.zeros(8000, np.float32)])) if len(y) else ''; r.append((k, y, [], ecart(textes[k], lu) if len(y) > .2 * SR else 9, lu))
+    return r
 
 if __name__ == '__main__':
-    F, J = ICI + '/voix/voix.bin', ICI + '/voix/index.json'; vieux, garde = {}, {}
+    F, J = ICI + '/voix/voix.bin', ICI + '/voix/index.json'; garde = {}; h = lambda t: hashlib.sha1(f'{NOM} {t}'.encode()).hexdigest()[:8]
     if os.path.exists(J):
         b = open(F, 'rb').read()
-        for k, (o, n, d, h) in json.load(open(J)).items():
-            if not k in os.environ.get('REFAIRE', '').split(): vieux[k] = (b[o:o + n], d, h)
-    h = lambda t: hashlib.sha1(f'{NOM} {t}'.encode()).hexdigest()[:8]
-    for k, t in textes.items():
-        if k in vieux and vieux[k][2] == h(t): garde[k] = vieux[k]
-    reste = [(k, t) for k, t in textes.items() if k not in garde]; limite = int(os.environ.get('LOT', len(reste))); print(len(garde), 'gardées,', len(reste), 'à dire')
-    melange()
+        for k, v in json.load(open(J)).items():
+            if k in textes and v[3] == h(textes[k]) and k not in os.environ.get('REFAIRE', '').split(): garde[k] = (b[v[0]:v[0] + v[1]], *v[2:])
+    reste = [k for k in textes if k not in garde and re.search(os.environ.get('SEUL', ''), k)]; print(len(garde), 'gardées,', len(reste), 'à dire', flush=True)
     def ecrit():
         o, index, bout = 0, {}, []
         for k in textes:
-            if k in garde: m, d, x = garde[k]; index[k] = [o, len(m), d, x]; o += len(m); bout.append(m)
-        open(F, 'wb').write(b''.join(bout)); json.dump(index, open(J, 'w'), separators=(',', ':'))
-        print(len(index), 'répliques,', round(sum(v[2] for v in index.values()) / 60, 1), 'min,', round(o / 1e6, 2), 'Mo', flush=True)
-    with cf.ProcessPoolExecutor(os.cpu_count(), initializer=charge) as ex:
-        attendus = {ex.submit(fait, kv): kv[0] for kv in reste[:limite]}
-        for i, f in enumerate(cf.as_completed(attendus), 1):
-            try: k, mp3, d, e, lu = f.result()
-            except ValueError as x: print('  raté', attendus[f], x, flush=True); continue
-            garde[k] = (mp3, round(d, 2), h(textes[k]))
-            if e > .12: print(f'  à réécouter {e:.2f} {k} : {textes[k]}  ->  {lu}', flush=True)
-            if i % 40 == 0: ecrit()
-    ecrit()
+            if k in garde: m, *d = garde[k]; index[k] = [o, len(m), *d]; o += len(m); bout.append(m)
+        open(F, 'wb').write(b''.join(bout)); json.dump(index, open(J, 'w'), separators=(',', ':')); print(len(index), 'répliques,', round(sum(v[2] for v in index.values()) / 60, 1), 'min,', round(o / 1e6, 2), 'Mo', flush=True)
+    def range_(l, seuil=9):
+        for k, x, c, e, lu in l:
+            if e > seuil: continue
+            garde[k] = (mp3(x), round(len(x) / SR, 2), h(textes[k]), *([c] if c else []))
+            if e > .12 or (len(phrases(textes[k])) > 1 and not c): print(f'  à réécouter {e:.2f} {k} : {textes[k]}  ->  {lu}  {c}', flush=True)
+    charge(); lot = int(os.environ.get('LOT', 10 ** 6)); t0 = time.time(); fait = 0
+    for k in [k for k in reste if not k.startswith('n.')]:
+        if fait >= lot: break
+        range_(replique(k)); fait += 1
+        if fait % 10 == 0: print(round(time.time() - t0), 's', end=' '); ecrit()
+    noms = [k for k in reste if k.startswith('n.')]; secours = {}
+    for paquet.tour in range(5):
+        np.random.default_rng(paquet.tour).shuffle(noms)
+        for i in range(0, len(noms), PAQUET):
+            if fait >= lot: break
+            l = paquet(noms[i:i + PAQUET]); range_(l, .26); fait += 1
+            for r in l:
+                if r[3] < secours.get(r[0], (0, 0, 0, 8))[3]: secours[r[0]] = r
+            if fait % 10 == 0: print(round(time.time() - t0), 's', end=' '); ecrit()
+        noms = [k for k in noms if k not in garde]
+    range_([secours[k] for k in noms if k in secours]); ecrit()
