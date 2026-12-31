@@ -25,6 +25,8 @@ function artifice() { let g; try { g = JSON.parse(localStorage.getItem('bouquet-
 artifice(); addEventListener('pageshow', artifice);
 function chantier() { let s; try { s = JSON.parse(localStorage.getItem('pignon-sur-rue.v1')); } catch { } $('pignon').querySelector('[data-go]').textContent = s?.tour ? 'Reprendre la tour' : s?.record > 0 ? `Battre ${Math.floor(s.record)} étage${s.record > 1 ? 's' : ''}` : 'Jouer'; }
 chantier(); addEventListener('pageshow', chantier);
+function rondins() { let s; try { s = JSON.parse(localStorage.getItem('tombe-a-pic.v1')); } catch { } $('pic').querySelector('[data-go]').textContent = s?.parties && Object.values(s.parties).some(Boolean) ? 'Reprendre la partie' : s?.record > 0 ? `Battre ${Math.floor(s.record).toLocaleString('fr-FR')} points` : 'Jouer'; }
+rondins(); addEventListener('pageshow', rondins);
 function traversee() { let r = 0; try { r = +JSON.parse(localStorage.getItem('poule-mouillee.v1'))?.record || 0; } catch { } $('poule').querySelector('[data-go]').textContent = r > 1 ? `Battre ×${r.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'Jouer'; }
 traversee(); addEventListener('pageshow', traversee);
 function tapis() { let d; try { d = JSON.parse(localStorage.getItem('tapis-volant.v1')); } catch { } $('tapis').querySelector('[data-go]').textContent = navigator.onLine && /^[A-Z]{4}$/.test(d?.code) ? `Revenir à la table ${d.code}` : d?.solo ? 'Reprendre la partie' : 'Jouer'; }
@@ -77,6 +79,7 @@ const LEVER = {
   famille: [[1, 29, 37, 48], [0, 51, 43, 48], [2, 73, 40, 48], [3, 9, 41, 48], [4, 94, 35, 48], [5, 64, 12, 87, 'ciel']],
   nuage: [[0, 87, 28, 41], [2, 11, 32, 42], [1, 71, 38, 43], [3, 26, 28, 62, 'ciel']],
   foot: [[0, 9, 30, 42], [1, 90, 31, 42], [2, 28, 25, 42], [3, 47, 11, 42]],
+  pic: [[0, 50, 47, 41], [1, 83, 30, 41], [2, 14, 32, 41], [3, 31, 15, 40], [4, 99, 26, 42], [5, 76, 21, 70, 'ciel']],
   pignon: [[0, 50, 56, 41], [1, 78, 33, 58, 'ciel'], [2, 12, 47, 41], [3, 95, 36, 41], [5, 73, 11, 41], [4, 30, 20, 73, 'ciel']],
   poule: [[4, 31, 45, 43], [0, 9, 38, 43], [1, 90, 35, 43], [3, 57, 17, 72, 'ciel'], [6, 21, 16, 41], [5, 62, 43, 39]],
   tapis: [[4, 95, 42, 58], [0, 25, 27, 53], [1, 50, 27, 55], [2, 75, 27, 53], [3, 9, 26, 70, 'ciel']],
@@ -95,7 +98,7 @@ document.querySelectorAll('main a').forEach(a => { seen.observe(a); if (LEVER[a.
 
 /* ---------- l'affiche s'ouvre et le jeu se charge derrière ---------- */
 // Le dessin qui sautille pendant le chargement : le premier du décor ou celui choisi dans HEROS, ou un dessin du jeu quand l'affiche n'a pas d'image
-const SVG = { chats: () => cat(0), quilles: () => quille(0), comptes: () => fairy(), croque: () => croco() }, HEROS = { filou: 2, panier: 2 };
+const SVG = { chats: () => cat(0), quilles: () => quille(0), comptes: () => fairy(), croque: () => croco() }, HEROS = { filou: 2, panier: 2, pic: 5 };
 async function sauteur(id) {
   if (SVG[id]) return SVG[id]();
   const [w, h, at] = DECOR[id], k = HEROS[id] ?? LEVER[id][0][0], [px, pw, ph] = at[k], img = new Image(); img.src = `images/decor/${id}.webp`; await img.decode();
