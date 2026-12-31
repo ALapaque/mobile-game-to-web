@@ -1,10 +1,10 @@
 // Un robot joue les morceaux dans un vrai navigateur, au doigt, et vérifie la partie : npx http-server . -p 8080 -c-1   puis   node croque-notes/tools/robot.mjs [n° …]   (demande Playwright)
 import { createRequire } from 'node:module';
-const { chromium, devices } = createRequire(import.meta.url)('playwright'), ROOT = process.env.SITE || 'http://localhost:8080/', list = process.argv.slice(2).map(Number), all = list.length ? list : [...Array(16).keys()];
+const { chromium, devices } = createRequire(import.meta.url)('playwright'), ROOT = process.env.SITE || 'http://localhost:8080/', list = process.argv.slice(2).map(Number), all = list.length ? list : [...Array(24).keys()];
 const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
 const res = await Promise.all(all.map(async i => {
   const c = await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' }), p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.addInitScript(() => { localStorage.setItem('croque-notes.v1', JSON.stringify({ level: 1, titres: Object.fromEntries('lune pont galop valse saints lucioles rag boogie ode nuit elise turque canon cygnes'.split(' ').map(k => [k, { v: 1, b: 1 }])) })); });
+  await p.addInitScript(() => { localStorage.setItem('croque-notes.v1', JSON.stringify({ level: 1, titres: Object.fromEntries('sucre fondant minuit neon fer pilon serree rage lune pont galop valse saints lucioles rag boogie ode nuit elise turque canon cygnes'.split(' ').map(k => [k, { v: 1, b: 1 }])) })); });
   await p.goto(ROOT + 'croque-notes/'); await p.waitForTimeout(500);
   const r = await p.evaluate(async i => {
     const { essai } = await import(new URL('js/main.js', location.href)); document.querySelector(`[data-i="${i}"]`).click(); await new Promise(r => setTimeout(r, 600)); const cv = document.getElementById('piste'), q = cv.getBoundingClientRect(); let id = 10, seen = new Set(), ups = [], frames = 0;

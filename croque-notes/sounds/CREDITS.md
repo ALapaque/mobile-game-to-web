@@ -1,10 +1,11 @@
 # Provenance des sons
 
-Fabriqués par `tools/sons.py`.
+Fabriqués par `tools/sons.py` (`orchestre.mp3`) et `tools/electrique.py` (`electrique.mp3`).
 
-- **Notes** (piano, tuba, accordéon, clarinette, percussions) : instruments de FluidR3 GM, de Frank Wen, sous licence MIT (texte ci-dessous), dans la version d'Ubuntu `fluid-soundfont-gm`. Notes coupées, égalisées et compressées.
+- **Notes** (piano, tuba, accordéon, clarinette, percussions, cordes propres des guitares et de la basse, une partie de la batterie) : instruments de FluidR3 GM, de Frank Wen, sous licence MIT (texte ci-dessous), dans la version d'Ubuntu `fluid-soundfont-gm`. Notes coupées, égalisées et compressées ; la saturation des guitares est calculée.
+- **Synthés, grosses caisses, claquements** : entièrement calculés.
 - **Bruitages** : enregistrements CC0 1.0 réunis dans le paquet npm `game-sound-effects` 0.2.6 : `eat-1`, `eat-3`, `applause-1` et `pop-3` (OpenGameArt), `burp-2` (Freesound), `impactWood_heavy_001` et `impactWood_light_001` (Kenney).
-- **Morceaux** : domaine public (airs traditionnels et compositeurs morts depuis plus de 70 ans), arrangés pour le jeu ; « La valse des mâchoires », « Les lucioles » et « Boogie du bayou » sont originaux.
+- **Morceaux** : domaine public (airs traditionnels et compositeurs morts depuis plus de 70 ans), arrangés pour le jeu ; « La valse des mâchoires », « Les lucioles » et « Boogie du bayou » sont originaux, comme tous les morceaux du dancing et de la fonderie.
 
 ## Licence de FluidR3 GM
 

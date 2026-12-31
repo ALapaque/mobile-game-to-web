@@ -87,7 +87,7 @@ const FILES = [
     'js/main.js', 'js/liaison.js', 'js/table.js', 'js/poker.js', 'js/blackjack.js', 'js/bots.js', 'js/regles.js', 'js/dessins.js', 'js/save.js', 'js/audio.js',
     ...['carte', 'tourne', 'jeton', 'ramasse', 'toc', 'passe', 'melange', 'tour', 'surgit', 'vent', 'mot', 'gagne', 'perdu', 'tapis'].map(f => `sounds/${f}.mp3`)]),
   ...under('croque-notes/', ['', 'css/scene.css', 'css/style.css', 'fonts/caprasimo.woff2', 'fonts/albert-sans.woff2',
-    'js/main.js', 'js/morceaux.js', 'js/partition.js', 'js/piste.js', 'js/scene.js', 'js/audio.js', 'js/sons.js', 'js/save.js', 'sounds/orchestre.mp3']),
+    'js/main.js', 'js/morceaux.js', 'js/actuels.js', 'js/partition.js', 'js/piste.js', 'js/scene.js', 'js/audio.js', 'js/sons.js', 'js/sons-electrique.js', 'js/save.js', 'sounds/orchestre.mp3', 'sounds/electrique.mp3']),
   'images/saute-mesure.jpg',
   ...under('saute-mesure/', ['', 'css/style.css', 'fonts/dela.woff2', 'fonts/familjen.woff2',
     'js/main.js', 'js/regles.js', 'js/morceaux.js', 'js/dessins.js', 'js/vue.js', 'js/save.js', 'js/audio.js', 'js/sons.js',

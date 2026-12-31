@@ -1,6 +1,7 @@
-// Les 16 morceaux. Une note : nom, octave, puis « : » et sa durée en unités (1 par défaut). « - » est un silence, « ~ » prolonge la note d'avant, « | » sépare les mesures.
+// Les morceaux classiques ; ceux d'aujourd'hui sont dans js/actuels.js. Une note : nom, octave, puis « : » et sa durée en unités (1 par défaut). « - » est un silence, « ~ » prolonge la note d'avant, « | » sépare les mesures.
 // unit : unités par temps. bar : unités par mesure. gap : écart minimal entre deux touches, en unités ; les notes plus rapprochées sont jouées par la touche d'avant.
 // duo : une double touche toutes les n mesures. rush : le tempo est multiplié par ce nombre d'ici la fin. swing : croches inégales.
+import { ACTUELS } from './actuels.js';
 const up = s => s.replace(/([a-g][#b]?)(\d)/g, (_, n, o) => n + (+o + 1));   // une octave plus haut
 const j = (...a) => a.join(' | ');
 
@@ -62,8 +63,11 @@ const OISEAUX = 'b5 c#6 b5 c#6 b5:2 e5:2 | g#5 a5 g#5 a5 g#5:2 e5:2 | b5 c#6 b5 
 const ROI = 'b4 c#5 d5 e5 f#5 d5 f#5:2 | f5 c#5 f5:2 e5 c5 e5:2 | b4 c#5 d5 e5 f#5 d5 f#5 b5 | a5 f#5 d5 f#5 a5:4', cRoi = 'Bm | C# C | Bm | D';
 const ROI_B = 'f#5 g#5 a#5 b5 c#6 a#5 c#6:2 | d6 a#5 d6:2 c#6 a#5 c#6:2 | f#5 g#5 a#5 b5 c#6 a#5 c#6:2 | d6 a#5 d6:2 c#6:4', cRoiB = 'F# | F# | F# | F#', bas = s => s.replace(/([a-g][#b]?)(\d)/g, (_, n, o) => n + (o - 1));
 
-export const SCENES = ['kiosque', 'bayou', 'opera', 'montagne'];
+// Dans l'ordre de la boîte, quatre morceaux par lieu
+export const SCENES = ['dancing', 'fonderie', 'kiosque', 'bayou', 'opera', 'montagne'];
 export const MORCEAUX = [
+  ...ACTUELS,
+
   { id: 'lune', name: 'Au clair de la lune', by: 'Air traditionnel', bpm: 112, unit: 2, bar: 8, gap: 2, style: 'marche', notes: j(LUNE, LUNE, LUNE_B, LUNE, LUNE2, LUNE_B, LUNE), chords: j(cLune, cLune, cLuneB, cLune, cLune, cLuneB, cLune) },
   { id: 'pont', name: 'Frère Jacques sur le pont', by: 'Airs traditionnels', bpm: 126, unit: 2, bar: 8, gap: 2, style: 'marche', notes: j(PONT, JACQUES, PONT), chords: j(cPont, cJacques, cPont) },
   { id: 'galop', name: 'Le galop du cancan', by: 'd’après Offenbach', bpm: 138, unit: 2, bar: 4, gap: 2, style: 'polka', notes: j(GALOP, GALOP, GALOP_B, GALOP), chords: j(cGalop, cGalop, cGalopB, cGalop) },

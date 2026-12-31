@@ -13,11 +13,11 @@
 .scene .pianiste{left:50%;height:66%;z-index:7;transform:translateX(-50%)}
 .scene svg{display:block;height:100%;overflow:visible}
 .scene .loin{overflow:hidden}
-.scene .pop:not(.tuba,.caisse,.accordeon,.clarinette,.kiosque,.rideau,.pic,.colonne)>svg{transform-origin:50% 100%;animation:brise 3.600s var(--t) ease-in-out infinite alternate}
+.scene .pop:not(.tuba,.caisse,.accordeon,.clarinette,.kiosque,.rideau,.pic,.colonne,.basse,.guitare,.platines,.clavier,.batterie,.enceinte,.tours,.four,.rouages,.amplis)>svg{transform-origin:50% 100%;animation:brise 3.600s var(--t) ease-in-out infinite alternate}
 .scene .fil>svg{transform-origin:50% 0!important}
 /* L'orchestre bat la mesure */
-.scene.joue .tete,.scene.joue .corps,.scene.joue .cuivre,.scene.joue .soufflet,.scene.joue .baguette{animation-play-state:running}
-.scene .corps,.scene .tete,.scene .cuivre,.scene .soufflet,.scene .baguette{animation-play-state:paused}
+.scene.joue .tete,.scene.joue .corps,.scene.joue .cuivre,.scene.joue .soufflet,.scene.joue .baguette,.scene.joue :is(.manche,.aile,.disque,.cymbale,.membrane,.roue){animation-play-state:running}
+.scene .corps,.scene .tete,.scene .cuivre,.scene .soufflet,.scene .baguette,.scene :is(.manche,.aile,.disque,.cymbale,.membrane,.roue){animation-play-state:paused}
 .tuba .corps{transform-origin:55px 158px;animation:gonfle var(--beat) ease-in-out infinite alternate}
 .tuba .cuivre{transform-origin:74px 146px;animation:balance calc(var(--beat)*2) ease-in-out infinite alternate}
 .caisse .tete{transform-origin:60px 62px;animation:hoche var(--beat) ease-in-out infinite alternate}
@@ -26,6 +26,21 @@
 .accordeon .soufflet{transform-origin:64px 108px;animation:souffle var(--beat) ease-in-out infinite alternate}
 .accordeon .tete{transform-origin:62px 72px;animation:hoche calc(var(--beat)*2) ease-in-out infinite alternate}
 .clarinette .corps{transform-origin:70px 130px;animation:balance calc(var(--beat)*2) ease-in-out infinite alternate}
+.basse .corps{transform-origin:55px 158px;animation:gonfle var(--beat) ease-in-out infinite alternate}
+.basse .manche,.guitare .manche{transform-origin:50px 124px;animation:balance var(--beat) ease-in-out infinite alternate}
+.guitare .tete{transform-origin:62px 76px;animation:headbang var(--beat) ease-in-out infinite}
+.platines .tete{transform-origin:62px 76px;animation:hoche var(--beat) ease-in-out infinite alternate}
+.platines .disque,.platines .aile{animation:gratte calc(var(--beat)*2) ease-in-out infinite}
+.platines .aile{transform-origin:16px 90px}
+.clavier .corps{transform-origin:70px 130px;animation:balance calc(var(--beat)*2) ease-in-out infinite alternate}
+.clavier .aile{transform-origin:50px 94px;animation:pianote var(--beat) ease-in-out infinite}
+.batterie .tete{transform-origin:85px 62px;animation:headbang var(--beat) ease-in-out infinite}
+.batterie .baguette{animation:tape var(--beat) ease-in infinite;transform-origin:26px 50px}
+.batterie .baguette.d{transform-origin:144px 50px;animation:tape2 var(--beat) calc(var(--beat)/-2) ease-in infinite}
+.batterie .cymbale{transform-origin:22px 58px;animation:balance var(--beat) ease-in-out infinite alternate}.batterie .cymbale.d{transform-origin:148px 58px}
+.enceinte .membrane{transform-box:fill-box;transform-origin:50% 50%;animation:pulse var(--beat) ease-out infinite}
+.rouages .roue{animation:tourne calc(var(--beat)*16) linear infinite}.rouages .roue.d{animation-direction:reverse}
+.four .feu{transform-origin:90px 186px;animation:feu .5s ease-in-out infinite alternate}
 .croco .tete{transform-origin:100px 112px;animation:hoche2 var(--beat) ease-in-out infinite alternate}
 .croco .main,.croco .machoire,.croco .canotier{transform-box:fill-box;transform-origin:50% 0}
 .oeil{animation:oeil 4.300s infinite}
@@ -37,5 +52,11 @@
 @keyframes tape{0%,60%{transform:rotate(-26deg)}85%,100%{transform:rotate(8deg)}}
 @keyframes tape2{0%,60%{transform:rotate(26deg)}85%,100%{transform:rotate(-8deg)}}
 @keyframes souffle{from{transform:scaleX(.82)}to{transform:scaleX(1.16)}}
+@keyframes headbang{0%,100%{transform:none}35%{transform:translateY(8px) rotate(13deg)}}
+@keyframes gratte{0%,100%{transform:none}25%{transform:rotate(9deg)}50%{transform:rotate(-6deg)}75%{transform:rotate(9deg)}}
+@keyframes pianote{0%,100%{transform:none}50%{transform:translate(20px,4px)}}
+@keyframes pulse{0%{transform:scale(1.14)}60%,100%{transform:none}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes feu{from{transform:scale(1,.92)}to{transform:scale(.96,1.08)}}
 @keyframes oeil{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
 @media (prefers-reduced-motion:reduce){.scene .pop,.scene .pop.up{transition:none}.scene svg,.scene svg *{animation:none!important}}
