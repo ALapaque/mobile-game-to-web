@@ -302,3 +302,12 @@ main a:not(.vu) #facade .home i{background:#1a2c44;box-shadow:0 0 0 3px var(--f)
 main:not([data-montre]){animation:attente 1.500s steps(1)}
 @keyframes attente{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#rayons svg{transition:none}}
+/* Sans réseau (js/reseau.js) : affiche grise et nuage barré à la place du bouton, ou à la place de la phrase si le jeu reste jouable en partie */
+.reseau{display:none;align-items:center;gap:8px;font-size:18px;line-height:1.1}
+.reseau svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}
+main .absent{filter:grayscale(1) contrast(.8);cursor:default}
+main a.absent>div{transform:none}
+.absent [data-go],.reduit p{display:none}
+.absent .reseau,.reduit .reseau{display:inline-flex}
+.absent .reseau{margin-top:5px;padding:10px 18px 10px 14px;border-radius:14px;background:#17171c;color:#fff}
+.absent *,.absent .lever i{animation-play-state:paused!important}

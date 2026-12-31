@@ -101,3 +101,6 @@ dialog{border:0;border-radius:24px;padding:22px 18px 18px;background:var(--papie
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chrono{display:none}}
 [data-phase=salon] #annonce{display:none}#app[data-phase=salon]{--pan:calc(262px + env(safe-area-inset-bottom))}[data-ecran=table][data-phase=salon] #vol{top:47%}
 @media (max-height:700px){#app[data-phase=salon]{--pan:calc(228px + env(safe-area-inset-bottom))}}
+/* Sans réseau : boutons des tables entre amis */
+.b[aria-disabled=true]{padding:6px 4px;font-size:16.500px;background:#dcd9e2;color:#625c70;cursor:default}.b[aria-disabled=true]:active{transform:none}
+.b[aria-disabled=true] svg{width:20px;height:20px;margin-right:5px;vertical-align:-5px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
