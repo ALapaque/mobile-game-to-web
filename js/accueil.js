@@ -2,6 +2,7 @@ import { cat } from '../chats-perches/js/chat.js';
 import { bake, mortar, wallColor } from '../casse-carreaux/js/carreaux.js';
 import { mouton } from '../drole-de-mouton/js/dessins.js';
 import { affiche as lecteur } from '../taupe-secret/js/dessins.js';
+import { maison, dessin as conte, portrait } from '../entre-chien-et-loup/js/dessins.js';
 import { dessin, village, quille, chien } from '../nom-dune-quille/js/dessins.js';
 import { tableau, tache, lamaSeul, ART as MUSEE } from '../portrait-crache/js/dessins.js';
 import { tube, toile, objet, EXPOS } from '../croute-que-croute/js/dessins.js';
@@ -59,6 +60,11 @@ tiles(); let sized; addEventListener('resize', () => { clearTimeout(sized); size
 
 // Le pré de Drôle de Mouton, où l'un des moutons a une drôle de queue
 $('pre').innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 70C70 0 150 10 220 60S350 90 400 30V300H0Z" fill="#8fc93f"/><path d="M0 120C110 70 260 80 400 115V300H0Z" fill="#23713f"/></svg>` + [1, 0, 3, 9].map((k, i) => mouton(k, i === 3 ? 'loup' : '')).join('');
+
+function veillee() { let p; try { p = JSON.parse(localStorage.getItem('entre-chien-et-loup.v1'))?.partie; } catch { } $('hameau').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre l’histoire' : 'Jouer'; }
+veillee(); addEventListener('pageshow', veillee);
+// Le village d'Entre Chien et Loup à la tombée du jour, dessiné par le jeu
+$('crepuscule').innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 96L46 70 90 88 150 40 206 80 262 50 330 92 400 56V300H0Z" fill="#c65a56"/><path d="M0 172C80 130 170 140 240 160S350 158 400 138V300H0Z" fill="#74325c"/></svg><i></i><span class="lever">${[[conte('sapin'), 5, 58], [maison(0), 21, 48], [conte('cloche'), 45, 96], [maison(1), 66, 46], [maison(9), 82, 50], [conte('sapin'), 96, 64]].map(([d, x, h], i) => `<span style="left:${x}%;bottom:0;height:${h}%;--i:${i}"><i>${d}</i></span>`).join('')}</span>`;
 
 // La taupe de Taupe Secret derrière son journal
 $('journal').innerHTML = lecteur;
@@ -123,7 +129,7 @@ document.querySelectorAll('main a').forEach(a => { seen.observe(a); if (LEVER[a.
 
 /* ---------- l'affiche s'ouvre et le jeu se charge derrière ---------- */
 // Le dessin qui sautille pendant le chargement : le premier du décor ou celui choisi dans HEROS, ou un dessin du jeu quand l'affiche n'a pas d'image
-const SVG = { chats: () => cat(0), quilles: () => quille(0), portraits: () => lamaSeul(), croute: () => tube(0), patates: () => patate(0), comptes: () => fairy(), croque: () => croco() }, HEROS = { filou: 2, panier: 2, pic: 5 };
+const SVG = { chats: () => cat(0), hameau: () => portrait('loup'), quilles: () => quille(0), portraits: () => lamaSeul(), croute: () => tube(0), patates: () => patate(0), comptes: () => fairy(), croque: () => croco() }, HEROS = { filou: 2, panier: 2, pic: 5 };
 async function sauteur(id) {
   if (SVG[id]) return SVG[id]();
   const [w, h, at] = DECOR[id], k = HEROS[id] ?? LEVER[id][0][0], [px, pw, ph] = at[k], img = new Image(); img.src = `images/decor/${id}.webp`; await img.decode();
