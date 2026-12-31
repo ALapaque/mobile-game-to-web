@@ -16,7 +16,7 @@ PAS, DEBIT = 16, '32k'
 NOM, TIMBRE, RYTHME = 'B', {6: .55, 9: .45}, {6: .4, 9: .6}
 VITESSE = {'n': 1.0, 'intro': 1.15, 'defaut': 1.12}
 # Ce que la voix lit de travers : texte affiché -> texte dit
-DIRE = {}
+DIRE = {'Agathe.': 'Agate.', 'Agnès.': 'Agnesse.', 'Aymeric.': 'Émeric.', 'Esther.': 'Estère.', 'Esteban.': 'Estébane.', 'Éthan.': 'Étane.', 'Inès.': 'Inesse.', 'Jonathan.': 'Jonatan.', 'Hassan.': 'Assane.', 'Mathys.': 'Matisse.', 'Ophélie.': 'Ofélie.', 'Matteo.': 'Matéo.', 'Noah.': 'Noa.', 'Théo.': 'Téo.', 'Sam.': 'Samme.'}
 textes = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import {{ repliques }} from '{ICI}/js/recits.js'; console.log(JSON.stringify(repliques()))"]))
 
 def melange():
