@@ -75,14 +75,16 @@ function cancel() { if (drag.on) { drag.back = { i: drag.i, x: drag.x, y: drag.y
 function lift(i) { drag.on = true; drag.i = i; drag.k = 0; drag.back = null; drag.ghost = drag.lines = null; play('prise'); $('tip').hidden = true; }
 // La case valable la plus proche de la pièce, à moins d'une case de distance
 function aim() {
-  const p = g.tray[drag.i], fx = (drag.x - L.x) / L.cell, fy = (drag.y - L.y) / L.cell; let best = null, d = .95;
+  const p = g.tray[drag.i], q = SHAPES[p.s], inside = (v, max) => drag.over ? Math.max(0, Math.min(max, v)) : v, fx = inside((drag.x - L.x) / L.cell, N - q.w), fy = inside((drag.y - L.y) / L.cell, N - q.h); let best = null, d = .95;
   for (let y = Math.floor(fy); y <= Math.floor(fy) + 1; y++) for (let x = Math.floor(fx); x <= Math.floor(fx) + 1; x++) { const e = Math.hypot(x - fx, y - fy); if (e < d && canPlace(g, drag.i, x, y)) { d = e; best = { x, y }; } }
   if (best?.x === drag.ghost?.x && best?.y === drag.ghost?.y) return; drag.ghost = best; drag.lines = best ? full(g.board, cellsOf(p, best.x, best.y)) : null;
 }
 function follow(e) {
-  // Au doigt, la pièce flotte au-dessus pour rester visible. Sur téléphone elle prend un peu d'avance ; sur tablette elle suit le doigt exactement.
-  const p = SHAPES[g.tray[drag.i].s], touch = e.pointerType !== 'mouse', large = Math.min(L.W, L.H) >= 600, up = touch ? large ? 36 : L.cell * 1.5 : 0, gain = touch && !large ? 1.18 : 1;
-  drag.x = e.clientX + (e.clientX - from.x) * (gain - 1) - p.w * L.cell / 2; drag.y = e.clientY + (e.clientY - from.y) * (gain - 1) - up - (touch ? p.h * L.cell : p.h * L.cell / 2); aim(); V.tick();
+  // Téléphone : la pièce flotte au-dessus du doigt, qui la cacherait. Souris et tablette, où les cases sont plus larges que le doigt : elle est tenue par son centre.
+  const p = SHAPES[g.tray[drag.i].s], float = e.pointerType !== 'mouse' && Math.min(L.W, L.H) < 600, gain = float ? 1.18 : 1;
+  drag.x = e.clientX + (e.clientX - from.x) * (gain - 1) - p.w * L.cell / 2; drag.y = e.clientY + (e.clientY - from.y) * (gain - 1) - (float ? (p.h + 1.5) * L.cell : p.h * L.cell / 2);
+  // Doigt sur le mur, pièce qui dépasse du bord : elle vise la place la plus proche à l'intérieur
+  drag.over = !float && e.clientX >= L.x && e.clientY >= L.y && e.clientX <= L.x + L.cell * N && e.clientY <= L.y + L.cell * N; aim(); V.tick();
 }
 const pad = $('jeu');
 pad.addEventListener('pointerdown', e => {
