@@ -1,15 +1,21 @@
 // Vérifie les textes, la voix, et joue des milliers de parties : node entre-chien-et-loup/tools/verifier.mjs
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import * as R from '../js/regles.js';
-import { CONTES, PHRASES, PRENOMS, prenom, repliques, cle } from '../js/recits.js';
+import { CONTES, PHRASES, PRENOMS, prenom, propre, repliques, scene, cle } from '../js/recits.js';
 const rep = repliques(), ici = f => new URL('../' + f, import.meta.url);
 assert.ok(CONTES.every(c => c.nuits.length === 4 && c.aubes.length === 4 && c.village && c.loups)); assert.equal(new Set(PRENOMS.map(cle)).size, PRENOMS.length, 'prénom en double');
 for (const [a, b] of [['Amaury', 'n.amaury'], ['  éric ', 'n.eric'], ['Léa B.', 'n.lea'], ['Matthieu', 'n.mathieu'], ['Zorglub', null], ['', null], ['Joueur 3', null]]) assert.equal(prenom(a), b);
 const idx = JSON.parse(readFileSync(ici('voix/index.json'))), taille = statSync(ici('voix/voix.bin')).size;
-for (const [k, t] of Object.entries(rep)) { const v = idx[k]; assert.ok(v, 'pas de voix pour ' + k); assert.equal(v[3], createHash('sha1').update('B ' + t).digest('hex').slice(0, 8), 'voix à refaire pour ' + k); assert.ok(v[0] + v[1] <= taille && v[2] > .25, k); }
-assert.equal(Object.keys(idx).length, Object.keys(rep).length);
+const muets = [];
+for (const [k, t] of Object.entries(rep)) {
+  const v = idx[k], { phrases, sons } = scene(t); assert.equal(phrases.join(' '), propre(t), 'phrases perdues dans ' + k); for (const [son] of Object.values(sons)) assert.ok(existsSync(ici(`sounds/${son}.mp3`)), 'son absent : ' + son);
+  if (!v && k.startsWith('n.')) { muets.push(t); continue; }   // le jeu montre alors le prénom sans le dire
+  assert.ok(v, 'pas de voix pour ' + k); assert.equal(v[3], createHash('sha1').update('C ' + propre(t)).digest('hex').slice(0, 8), 'voix à refaire pour ' + k); assert.ok(v[0] + v[1] <= taille && v[2] > .25, k);
+  if (Object.keys(sons).length) assert.equal(v[4]?.length ?? 0, phrases.length - 1, 'phrases non séparées, le son tomberait mal : ' + k); if (v[4]) assert.ok(v[4].length === phrases.length - 1 && v[4].every((x, i) => x > (v[4][i - 1] || 0) && x < v[2]), k);
+}
+assert.ok(Object.keys(idx).every(k => rep[k])); if (muets.length) console.log(muets.length, 'prénoms encore sans voix');
 const pris = l => l.length ? l[Math.floor(Math.random() * l.length)] : null, bilan = {};
 for (let n = R.MIN; n <= R.MAX; n++) {
   const c = R.conseil(n); assert.deepEqual(R.borne(n, c.loups, c.speciaux), c); assert.ok(c.loups + c.speciaux.length < n); const b = bilan[n] = {};
