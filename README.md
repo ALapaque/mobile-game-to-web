@@ -12,6 +12,8 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`gelees-pressees/`](gelees-pressees/README.md) | Gelées Pressées : blocs à glisser vers leur porte, 120 niveaux |
 | [`drole-de-mouton/`](drole-de-mouton/README.md) | Drôle de Mouton : jeu de l'intrus, de 3 à 12 joueurs sur un téléphone |
 | [`croute-que-croute/`](croute-que-croute/README.md) | Croûte que Croûte : un tableau à plusieurs et un faussaire, de 3 à 10 joueurs sur un téléphone |
+| [`patate-chaude/`](patate-chaude/README.md) | Patate Chaude : la bombe à se passer, de 2 à 12 joueurs sur un téléphone |
+| [`taupe-secret/`](taupe-secret/README.md) | Taupe Secret : jeu de l'espion, de 3 à 12 joueurs sur un téléphone |
 | [`nom-dune-quille/`](nom-dune-quille/README.md) | Nom d'une Quille ! : quiz en équipes, de 2 à 6 équipes sur un téléphone |
 | [`bar-a-sirops/`](bar-a-sirops/README.md) | Bar à Sirops : tri de couleurs, 200 niveaux |
 | [`carpe-duo/`](carpe-duo/README.md) | Carpe Duo : mahjong en paires, sur un étang de carpes koï |

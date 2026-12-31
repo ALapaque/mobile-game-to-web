@@ -6,7 +6,7 @@ const CACHE = 'jeux-' + (BUILD ? BUILD.version : 'dev'), HASHES = 'empreintes.js
 const under = (dir, files) => files.map(f => dir + f);
 const FILES = [
   './', 'manifest.webmanifest', 'css/accueil.css', 'js/accueil.js', 'js/decor.js', 'css/installer.css', 'js/installer.js', 'js/rideau.js', 'js/maj.js', 'js/reseau.js', 'js/sauvegarde.js', 'images/dernier-pont.jpg', 'images/gelees-pressees.jpg', 'images/bar-a-sirops.jpg',
-  ...under('images/decor/', ['pont', 'mesure', 'carreaux', 'gelees', 'mouton', 'sirops', 'carpes', 'nains', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut', 'fete', 'tapis', 'fronde', 'pignon', 'poule', 'pic', 'froid'].map(f => f + '.webp')),
+  ...under('images/decor/', ['pont', 'mesure', 'carreaux', 'gelees', 'mouton', 'taupe', 'sirops', 'carpes', 'nains', 'filou', 'anneaux', 'epingles', 'bouillon', 'panier', 'bazar', 'broc', 'famille', 'nuage', 'foot', 'bahut', 'fete', 'tapis', 'fronde', 'pignon', 'poule', 'pic', 'froid'].map(f => f + '.webp')),
   ...under('icons/', ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-180.png']),
   ...under('dernier-pont/', ['', 'css/style.css', 'icons/icon-192.png',
     'js/main.js', 'js/sim.js', 'js/data.js', 'js/view.js', 'js/models.js', 'js/scenery.js', 'js/particles.js', 'js/feedback.js', 'js/text.js', 'js/sounds.js', 'js/save.js', 'js/audio.js',
@@ -25,6 +25,7 @@ const FILES = [
   ...under('croute-que-croute/', ['', 'css/style.css', 'fonts/knewave.woff2', 'fonts/hanken.woff2',
     'js/main.js', 'js/regles.js', 'js/mots.js', 'js/dessins.js', 'js/save.js', 'js/audio.js',
     ...['cloche', 'gagne', 'pop', 'rate', 'surgit', 'touche', 'tambour', 'debut'].map(f => `sounds/${f}.mp3`)]),
+  ...under('taupe-secret/', ['', 'css/style.css', 'fonts/saira-stencil.woff2', 'fonts/sofia-semi.woff2', 'js/main.js', 'js/regles.js', 'js/lieux.js', 'js/dessins.js', 'js/save.js', 'js/audio.js', 'sounds/alarme.mp3', 'sounds/creuse.mp3', 'sounds/debut.mp3', 'sounds/enveloppe.mp3', 'sounds/gagne.mp3', 'sounds/lampe.mp3', 'sounds/pop.mp3', 'sounds/rate.mp3', 'sounds/roulement.mp3', 'sounds/surgit.mp3', 'sounds/tampon.mp3', 'sounds/tic.mp3', 'sounds/touche.mp3']),
   ...under('nom-dune-quille/', ['', 'css/style.css', 'fonts/londrina-400.woff2', 'fonts/londrina-900.woff2', 'fonts/signika.woff2',
     'js/audio.js', 'js/dessins.js', 'js/fete.js', 'js/main.js', 'js/questions.js', 'js/regles.js', 'js/save.js',
     'sounds/aboie.mp3', 'sounds/bof.mp3', 'sounds/carton.mp3', 'sounds/cloche.mp3', 'sounds/depart.mp3', 'sounds/foule.mp3', 'sounds/gagne.mp3', 'sounds/joker.mp3', 'sounds/quille1.mp3', 'sounds/quille2.mp3', 'sounds/quille3.mp3', 'sounds/releve.mp3', 'sounds/roule.mp3', 'sounds/surgit.mp3', 'sounds/tic.mp3', 'sounds/touche.mp3']),
@@ -119,6 +120,9 @@ const FILES = [
   ...under('pignon-sur-rue/', ['', 'css/style.css', 'fonts/gorditas.woff2', 'fonts/overlock-700.woff2', 'fonts/overlock-900.woff2',
     'js/main.js', 'js/regles.js', 'js/quartiers.js', 'js/dessins.js', 'js/vue.js', 'js/save.js', 'js/audio.js',
     'sounds/gel.mp3', 'sounds/vent.mp3', 'sounds/caisse.mp3', 'sounds/cloche.mp3', 'sounds/gagne.mp3', 'sounds/grince.mp3', 'sounds/grue.mp3', 'sounds/jeton.mp3', 'sounds/lache.mp3', 'sounds/marteau.mp3', 'sounds/musique.mp3', 'sounds/note.mp3', 'sounds/parapluie.mp3', 'sounds/perdu.mp3', 'sounds/pose.mp3', 'sounds/surgit.mp3', 'sounds/toit.mp3', 'sounds/tombe.mp3']),
+  ...under('patate-chaude/', ['', 'css/style.css', 'fonts/rammetto.woff2', 'fonts/lexend.woff2',
+    'js/main.js', 'js/themes.js', 'js/regles.js', 'js/dessins.js', 'js/save.js', 'js/audio.js',
+    'sounds/allume.mp3', 'sounds/boum.mp3', 'sounds/couic.mp3', 'sounds/debut.mp3', 'sounds/flac.mp3', 'sounds/gagne.mp3', 'sounds/meche.mp3', 'sounds/pop.mp3', 'sounds/siffle.mp3', 'sounds/surgit.mp3', 'sounds/tic.mp3', 'sounds/toc.mp3', 'sounds/touche.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 
