@@ -115,6 +115,19 @@ b{display:inline-block;margin-top:5px;padding:12px 20px 11px;border-radius:14px;
 #hameau p{font-size:21px}
 #hameau b{background:#c93527;color:#fff;font-weight:700}
 @media (min-width:760px){#hameau{padding-bottom:30px!important}}
+@font-face{font-family:Swash;font-weight:900;src:url(../mauvais-quart-dheure/fonts/elsie-swash.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Elsie;font-weight:400;src:url(../mauvais-quart-dheure/fonts/elsie-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Elsie;font-weight:900;src:url(../mauvais-quart-dheure/fonts/elsie-900.woff2) format("woff2");font-display:swap}
+#diner{background:linear-gradient(#0000 52%,#f0b23c 52% 53%,#174a40 53%),repeating-linear-gradient(90deg,#1f5a4c 0 22px,#256857 22px 44px);color:#fbeed3;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Elsie,Georgia,serif}
+#diner:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
+#salon{position:absolute;inset:0 0 47%;z-index:-1}
+#salon .ovale{position:absolute;left:50%;top:15%;height:80%;aspect-ratio:.82;translate:-50% 0;border-radius:50%;overflow:hidden;background:#24403f;border:9px solid #f0b23c;outline:4px solid #a86f14;outline-offset:-2px;display:flex;align-items:flex-end}
+#salon .tante{display:block;width:100%}#salon :is(.creux,.fissures,.b2,.b3){display:none}#salon .peau{fill:#f6dcc8}#salon .fard{fill:#7fb4d6}#salon .blanc{fill:#fff}#salon .paupiere{fill:#dba99c;transform:scaleY(.22);transform-origin:0 -12px}#salon .ouvre{transform:scaleY(.35)}
+#salon .lever{inset:0;z-index:auto}#salon .lever svg{display:block;height:100%;overflow:visible}
+#diner h2{font-family:Swash,Georgia,serif;font-weight:900;font-size:clamp(24px,7.500vw,46px);line-height:1}
+#diner p{font-size:19px}
+#diner b{background:#a32338;color:#fbeed3;font-weight:900}
+@media (min-width:760px){#diner{padding-bottom:30px!important}}
 @font-face{font-family:Saira;src:url(../taupe-secret/fonts/saira-stencil.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Sofia;font-weight:1 1000;src:url(../taupe-secret/fonts/sofia-semi.woff2) format("woff2");font-display:swap}
 #taupe{background:linear-gradient(#6fd3b8 49%,#3f9e4f 49% 51%,#6b3a35 51%);padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Sofia,"Arial Narrow",sans-serif;font-weight:700}
