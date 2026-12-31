@@ -74,4 +74,6 @@ Ouvrir ensuite http://localhost:8080. Ne pas lancer `tools/version.mjs` dans le 
 4. Si le jeu a besoin du réseau, ajouter `data-reseau` à son lien dans `index.html` : vide, l'affiche est grisée hors ligne ; avec un texte court, le jeu reste ouvert et ce texte remplace sa phrase (`js/reseau.js`).
 5. Garder toute sa progression sous une seule clé `localStorage`, `<dossier>.v1`, contenant un objet JSON, et relire ce contenu avec prudence. La sauvegarde à emporter (`js/sauvegarde.js`) prend alors le jeu en compte toute seule.
 
+Scores gardés d'une partie à l'autre (jeux entre amis) : `js/scores.js` fournit le bouton qui les remet à zéro, sur l'écran de fin, dans la liste des joueurs et dans les réglages.
+
 Catégories (`data-rayon`) : `tete` casse-tête, `mots` mots et calcul, `action` action et sport, `musique`, `casino` cartes et mises fictives, `amis` à plusieurs, `detente`. Un jeu peut en avoir deux, séparées par une espace (`casino amis`). Sans catégorie, il n'apparaît que dans « Tous les jeux ». Une catégorie de plus est un bouton de plus dans `#rayons`, sa couleur dans `css/accueil.css` et son dessin dans `RAYONS` de `js/accueil.js`.

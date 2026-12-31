@@ -40,6 +40,7 @@ h1,h2{font-family:Saira,Impact,sans-serif;font-weight:400;line-height:1}
 .gros:active:not(:disabled),.gros.tenu{transform:translateY(5px);box-shadow:0 1px 0 var(--rouge2)}
 .gros:disabled{background:#8f6a6d;color:#fff;box-shadow:0 6px 0 #5e3d45;cursor:default}
 .clair{background:var(--papier);color:var(--encre);box-shadow:0 6px 0 #cbb1a6}.clair:active:not(:disabled),.clair.tenu{box-shadow:0 1px 0 #cbb1a6}
+.liens{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}.defile .lien{display:block;margin:4px auto 0}.lien[hidden]{display:none!important}
 .lien{min-height:44px;background:none;color:var(--papier);font-weight:750;text-decoration:underline;text-underline-offset:4px;padding:0 6px}
 .discret{visibility:hidden}
 .duo{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}.duo+.duo{grid-template-columns:1.2fr 1fr;font-size:18px;white-space:nowrap;margin:-4px 0 -8px}

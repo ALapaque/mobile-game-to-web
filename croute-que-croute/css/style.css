@@ -24,11 +24,12 @@ main.liste{max-width:560px;grid-template:"haut" auto "coeur" minmax(0,1fr) "bas"
 @keyframes entre{from{transform:translateY(22px);opacity:0}}
 .fixe .coeur{animation:none}
 .bas{grid-area:bas;display:grid;gap:9px;padding-top:12px}
-.deux{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}.fin .deux{grid-template-columns:1fr 1fr}
+.deux{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}.fin .deux{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:0 10px}.fin .deux .lien{padding:0}
 .gros{min-height:58px;padding:6px 18px;border-radius:12px;background:var(--or);color:var(--encre);font-size:21px;font-weight:850;line-height:1.1;box-shadow:0 5px 0 var(--or2);margin-bottom:5px;transition:transform .08s,box-shadow .08s;overflow-wrap:anywhere}
 .gros:active:not(:disabled),.gros.tenu{transform:translateY(4px);box-shadow:0 1px 0 var(--or2)}
 .clair{background:var(--blanc);box-shadow:0 5px 0 #aeb2ee}.clair:active:not(:disabled),.clair.tenu{box-shadow:0 1px 0 #aeb2ee}
 .gros:disabled{background:#4a56ee;color:#c3c8ff;box-shadow:0 5px 0 var(--mur2);cursor:default}
+.defile .lien{display:block;margin:4px auto 0}.lien[hidden]{display:none!important}
 .lien{min-height:44px;background:none;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:0 6px}
 .note{text-align:center;font-size:17px}.discret{visibility:hidden}
 

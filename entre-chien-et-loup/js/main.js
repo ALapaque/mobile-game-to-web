@@ -3,6 +3,7 @@ import { CONTES, PHRASES, prenom, repliques } from './recits.js';
 import { save, persist } from './save.js';
 import { maison, portrait, vignette, dessin, COEUR } from './dessins.js';
 import * as V from './narrateur.js';
+import { scores } from '../../js/scores.js';
 
 const $ = id => document.getElementById(id), ecran = $('ecran'), TEXTES = repliques();
 
@@ -10,6 +11,7 @@ const colle = s => String(s).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g,
 const DIT = Object.fromEntries(Object.entries(TEXTES).map(([k, t]) => [k, colle(t)]));
 const nom = i => save.joueurs[i].nom.trim() || `Joueur ${i + 1}`, N = i => html(nom(i)), P = () => save.partie, conte = () => CONTES.find(c => c.id === P().conte);
 const hasard = (a, b) => a + Math.random() * (b - a), pris = l => l[Math.floor(Math.random() * l.length)];
+const raz = scores({ joueurs: () => save.joueurs, cle: 'v', nom: 'victoires', zero: '0<small>victoire</small>', persist, son: () => { V.reveille(); V.joue('touche'); } });
 const CIELS = { soir: '#f0894f', nuit: '#0c2c37', aube: '#f6cfa8', jour: '#a5d8d4' };
 const heure = h => { document.body.dataset.heure = h; document.querySelector('meta[name=theme-color]').content = CIELS[h]; };
 
@@ -74,7 +76,7 @@ const interrupteur = (cle, titre, texte, dessus = '') => `<label class="choix">$
 function village(garde) {
   accueilli = false; const y = garde ? ecran.querySelector('.defile')?.scrollTop : 0, n = save.joueurs.length, simples = n - save.loups - save.speciaux.length;
   montre(`<h2 class="titre2">Le village</h2><div class="defile"><ul class="liste">${save.joueurs.map((j, i) => `<li><button class="toit" data-a="look" data-v="${i}" aria-label="Changer la maison de ${N(i)}">${maison(j.k)}</button><input data-nom="${i}" maxlength="12" value="${html(j.nom)}" placeholder="Joueur ${i + 1}" aria-label="Nom du joueur ${i + 1}" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="next">${n > R.MIN ? `<button class="ote" data-a="ote" data-v="${i}" aria-label="Retirer ${N(i)}">×</button>` : ''}</li>`).join('')}</ul>
-${n < R.MAX ? '<button class="ajout" data-a="ajoute">Ajouter un joueur</button>' : ''}<p class="note">Le narrateur appelle par leur nom ceux qui ont mis leur prénom.</p>
+${n < R.MAX ? '<button class="ajout" data-a="ajoute">Ajouter un joueur</button>' : ''}${raz.bouton(true)}<p class="note">Le narrateur appelle par leur nom ceux qui ont mis leur prénom.</p>
 <h3>Les rôles</h3><div class="carte"><div class="choix">${vignette('loup')}<span><b>Loups-garous</b><small>Ils dévorent quelqu’un chaque nuit</small></span><div class="pas"><button data-a="moins" aria-label="Un loup de moins" ${save.loups > 1 ? '' : 'disabled'}>−</button><span>${save.loups}</span><button data-a="plus" aria-label="Un loup de plus" ${save.loups < R.maxLoups(n) && save.loups + save.speciaux.length < n ? '' : 'disabled'}>+</button></div></div>
 ${[['voyante', 'Regarde une carte par nuit'], ['berger', 'Son chien protège une maison'], ['herboriste', 'Un remède et un poison'], ['braconnier', 'Tire en partant'], ['fou', 'Gagne s’il se fait chasser']].map(([r, t]) => interrupteur('s.' + r, R.ROLES[r][0], t, vignette(r))).join('')}
 <div class="choix">${vignette('villageois')}<span><b>Villageois</b><small>Tous les autres joueurs</small></span><strong>${simples}</strong></div></div>
@@ -242,8 +244,8 @@ async function fin(neuf) {
     page(titre, h, '<button class="lien" data-a="bilan">Voir les cartes</button>'); decor(PLACE(c.id)); V.ambiance(...(p.camp === 'loups' ? ['vent'] : [])); V.joue(p.camp === 'loups' ? 'hurle' : 'gagne'); await attends(save.humain ? 300 : 2600);
     await dis({ village: 'finVillage', loups: 'finLoups', amoureux: 'finAmoureux', fou: 'finFou', personne: 'finPersonne' }[p.camp]); if (c[p.camp]) { await attends(400); await dis(`${c.id}.${p.camp}.0`); } await attends(1500);
   }
-  montre(`<div class="haut"><h1>${titre}</h1></div><div class="defile"><ul class="liste bilan">${[...g, ...tous().filter(i => !g.includes(i))].map(i => `<li class="${g.includes(i) ? 'gagne' : ''}">${vignette(p.roles[i])}<div><b>${N(i)}</b><small>${R.ROLES[p.roles[i]][0]}${p.coeurs?.includes(i) ? ', cœur pris' : ''}</small></div><strong>${save.joueurs[i].v}<small>victoire${save.joueurs[i].v > 1 ? 's' : ''}</small></strong></li>`).join('')}</ul></div>
-<div class="bas"><button class="gros" data-a="rejouer">Une autre histoire</button><button class="lien" data-a="village">Changer le village</button></div>`, h); decor(VIDE); if (neuf !== true) V.ambiance();
+  montre(`<div class="haut"><h1>${titre}</h1></div><div class="defile"><ul class="liste bilan">${[...g, ...tous().filter(i => !g.includes(i))].map(i => `<li class="${g.includes(i) ? 'gagne' : ''}">${vignette(p.roles[i])}<div><b>${N(i)}</b><small>${R.ROLES[p.roles[i]][0]}${p.coeurs?.includes(i) ? ', cœur pris' : ''}</small></div><strong data-total>${save.joueurs[i].v}<small>victoire${save.joueurs[i].v > 1 ? 's' : ''}</small></strong></li>`).join('')}</ul></div>
+<div class="bas"><button class="gros" data-a="rejouer">Une autre histoire</button><div class="liens"><button class="lien" data-a="village">Changer le village</button>${raz.bouton()}</div></div>`, h); decor(VIDE); if (neuf !== true) V.ambiance();
 }
 const ECRANS = { cartes, place, conte: lisConte, nuit, aube, debat, vote, verdict, fin };
 
@@ -272,12 +274,11 @@ ecran.addEventListener('input', e => { const i = e.target.dataset.nom; if (i != 
 ecran.addEventListener('change', e => { const k = e.target.dataset.r; if (!k) return; if (k.startsWith('s.')) { const r = k.slice(2); save.auto = false; save.speciaux = R.SPECIAUX.filter(x => x === r ? e.target.checked : save.speciaux.includes(x)); regler(); village(true); } else { save[k] = e.target.checked; persist(); } });
 ecran.addEventListener('keydown', e => { const i = e.target.dataset?.nom; if (i != null && e.key === 'Enter') { e.preventDefault(); const s = ecran.querySelector(`[data-nom="${+i + 1}"]`); s ? s.focus() : e.target.blur(); } });
 const dlg = $('reglages'); $('roles').innerHTML = Object.entries(R.ROLES).map(([r, [t, d]]) => `<li>${vignette(r)}<div><b>${t}</b><small>${d}</small></div></li>`).join('') + `<li>${COEUR}<div><b>Les amoureux</b><small>Si l’un part, l’autre aussi. Un loup et une autre âme amoureux gagnent à deux, s’ils restent les derniers.</small></div></li>`;
-$('ouvrir').onclick = () => { $('arreter').hidden = !P() || P().phase === 'fin' || accueilli; $('son').checked = save.son; dlg.showModal(); dlg.scrollTop = 0; if (raconte()) { enPause = true; V.endors(); } };
+$('ouvrir').onclick = () => { $('arreter').hidden = !P() || P().phase === 'fin' || accueilli; $('son').checked = save.son; raz.peindre(); dlg.showModal(); dlg.scrollTop = 0; if (raconte()) { enPause = true; V.endors(); } };
 dlg.addEventListener('close', () => { if (enPause && $('pause').hidden && !document.hidden) $('reprendre').onclick(); });
 $('fermer').onclick = () => dlg.close(); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 $('son').onchange = e => { save.son = e.target.checked; V.bruits(save.son); persist(); };
 $('arreter').onclick = () => { save.partie = null; persist(); dlg.close(); accueil(); };
-$('zero').onclick = () => { save.joueurs.forEach(j => { j.v = 0; }); persist(); dlg.close(); if (P()?.phase === 'fin' && !accueilli) fin(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (raconte()) suspend(); else V.endors(); } else { veille(); if (!enPause) V.reveille(); } });
 document.addEventListener('gesturestart', e => e.preventDefault()); document.addEventListener('dblclick', e => e.preventDefault());
 V.bruits(save.son); accueil();
