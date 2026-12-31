@@ -4,6 +4,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 
 | Dossier | Jeu |
 | --- | --- |
+| [`froid-de-canard/`](froid-de-canard/README.md) | Froid de Canard : survie dans la neige en 3D, une gare à rebâtir |
 | [`dernier-pont/`](dernier-pont/README.md) | Dernier Pont : tir contre des zombies, en 3D |
 | [`chats-perches/`](chats-perches/README.md) | Chats Perchés : puzzle de logique, 150 niveaux |
 | [`casse-carreaux/`](casse-carreaux/README.md) | Casse-Carreaux : puzzle de blocs, sans fin ou par chantiers |
