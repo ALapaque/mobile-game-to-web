@@ -80,7 +80,8 @@ function aim() {
   if (best?.x === drag.ghost?.x && best?.y === drag.ghost?.y) return; drag.ghost = best; drag.lines = best ? full(g.board, cellsOf(p, best.x, best.y)) : null;
 }
 function follow(e) {
-  const p = SHAPES[g.tray[drag.i].s], touch = e.pointerType !== 'mouse', up = touch ? L.cell * 1.5 : 0, gain = touch ? 1.18 : 1;
+  // Au doigt, la pièce flotte au-dessus pour rester visible. Sur téléphone elle prend un peu d'avance ; sur tablette elle suit le doigt exactement.
+  const p = SHAPES[g.tray[drag.i].s], touch = e.pointerType !== 'mouse', large = Math.min(L.W, L.H) >= 600, up = touch ? large ? 36 : L.cell * 1.5 : 0, gain = touch && !large ? 1.18 : 1;
   drag.x = e.clientX + (e.clientX - from.x) * (gain - 1) - p.w * L.cell / 2; drag.y = e.clientY + (e.clientY - from.y) * (gain - 1) - up - (touch ? p.h * L.cell : p.h * L.cell / 2); aim(); V.tick();
 }
 const pad = $('jeu');
