@@ -353,6 +353,18 @@ b{display:inline-block;margin-top:5px;padding:12px 20px 11px;border-radius:14px;
 #pic h2{font-family:Chelsea,Georgia,serif;font-weight:400;font-size:clamp(38px,11.500vw,58px)}
 #pic p{font-size:18px}
 #pic b{background:#ffd83d;color:#2b1a2c}
+@font-face{font-family:Oi;src:url(../portrait-crache/fonts/oi.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Onest;font-weight:100 900;src:url(../portrait-crache/fonts/onest.woff2) format("woff2");font-display:swap}
+#portraits{background:linear-gradient(#0000 47%,#07493b 47%),repeating-linear-gradient(90deg,#0d7a63 0 46px,#0a6a56 46px 50px);color:#fff8e8;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Onest,"Trebuchet MS",sans-serif;font-weight:600}
+#portraits:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
+#galerie{position:absolute;inset:0 0 53%;z-index:-1}
+#galerie .lever{inset:0}#galerie .lever svg{display:block;height:100%;overflow:visible}
+#galerie .tache{position:absolute;left:38%;top:26%;height:62%!important}
+#galerie .lama{position:absolute;left:50%;bottom:0;height:74%;translate:-50% 0;overflow:visible}
+#portraits h2{font-family:Oi,Rockwell,serif;font-weight:400;font-size:clamp(33px,10.500vw,54px);line-height:1}
+#portraits p{font-size:17px}
+#portraits b{background:#ffd22e;color:#1a1440;font-weight:800}
+@media (min-width:760px){#portraits{padding-bottom:30px!important}}
 /* Le décor qui se lève au défilement */
 /* Sur un petit écran, le texte prend plus de place : le décor monte d'autant */
 .lever{position:absolute;inset:0 0 max(0px,calc((var(--texte,183px) - .45*(var(--haut) + var(--slant)))*1.700));z-index:-1;perspective:800px;pointer-events:none}
