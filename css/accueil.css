@@ -91,6 +91,18 @@ b{display:inline-block;margin-top:5px;padding:12px 20px 11px;border-radius:14px;
 #mouton h2{font-family:Chango,Impact,sans-serif;font-size:clamp(25px,8vw,44px)}
 #mouton p{font-size:18px}
 #mouton b{background:#e0245e;font-weight:800}
+@font-face{font-family:Knewave;src:url(../croute-que-croute/fonts/knewave.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;font-weight:100 900;src:url(../croute-que-croute/fonts/hanken.woff2) format("woff2");font-display:swap}
+#croute{background:#2433e8;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Hanken,"Trebuchet MS",sans-serif;font-weight:700}
+#croute:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
+#atelier{position:absolute;inset:0 0 max(0px,calc((var(--texte,183px) - .45*(var(--haut) + var(--slant)))*1.700));z-index:-1}
+#atelier::before{content:"";position:absolute;inset:53.500% 0 -400px;background:#1722b4;border-top:7px solid #ffc21a}
+#atelier .lever{inset:0}#atelier .lever svg{display:block;height:100%;overflow:visible}
+#atelier .expo svg{border:6px solid #ffc21a;background:#fff;fill:none;stroke-width:19;stroke-linecap:round;stroke-linejoin:round;overflow:hidden}
+#croute h2{font-family:Knewave,Impact,sans-serif;font-size:clamp(32px,10vw,54px)}
+#croute p{font-size:18px}
+#croute b{background:#ffc21a;color:#14123a;font-weight:850}
+@media (min-width:760px){#croute{padding-bottom:30px!important}}
 @font-face{font-family:Saira;src:url(../taupe-secret/fonts/saira-stencil.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Sofia;font-weight:1 1000;src:url(../taupe-secret/fonts/sofia-semi.woff2) format("woff2");font-display:swap}
 #taupe{background:linear-gradient(#6fd3b8 49%,#3f9e4f 49% 51%,#6b3a35 51%);padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Sofia,"Arial Narrow",sans-serif;font-weight:700}
