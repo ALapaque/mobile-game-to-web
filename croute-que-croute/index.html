@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Croûte que Croûte</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un jeu à plusieurs sur un seul téléphone : tout le monde peint le même tableau, mais un faussaire ne sait pas ce qu’il représente.">
+<meta name="theme-color" content="#2433e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="../js/rideau.js"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a class="rond" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+  <button id="ouvrir" class="rond" aria-label="Règles et réglages"><svg viewBox="0 0 24 24"><path d="M8.500 9.200C8.500 4.500 15.800 4.600 15.700 9.100 15.600 12 12 12 12 15"/><path d="M12 19.300v.1"/></svg></button>
+</header>
+<main id="ecran"></main>
+<div id="compte" hidden aria-live="assertive"></div>
+<dialog id="reglages">
+  <h2>Comment jouer</h2>
+  <ol>
+    <li><b>Le mot.</b> Chacun regarde en secret ce qu’il faut peindre. Le faussaire, lui, ne voit que le thème.</li>
+    <li><b>Les traits.</b> À tour de rôle, ajoutez un seul trait au même tableau, sans lever le doigt.</li>
+    <li><b>Le vote.</b> Pointez le suspect, puis pressez son tube : de la peinture, ou du dentifrice ?</li>
+  </ol>
+  <p>Un trait trop clair donne le mot au faussaire. Un trait trop vague te rend suspect.</p>
+  <p>Si le faussaire est pris, il lui reste une chance : dire le mot. S’il le trouve, ou si vous accusez quelqu’un d’autre, il gagne.</p>
+  <p>Points : 2 pour chaque artiste, ou 3 pour le faussaire.</p>
+  <label>Sons <input type="checkbox" id="son"></label>
+  <button id="arreter" class="lien">Arrêter cette partie</button>
+  <button id="zero" class="lien">Remettre les scores à zéro</button>
+  <button id="fermer" class="gros">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="../js/maj.js"></script>
+</body>
+</html>
