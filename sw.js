@@ -103,7 +103,7 @@ const FILES = [
   'images/pignon-sur-rue.jpg',
   ...under('pignon-sur-rue/', ['', 'css/style.css', 'fonts/gorditas.woff2', 'fonts/overlock-700.woff2', 'fonts/overlock-900.woff2',
     'js/main.js', 'js/regles.js', 'js/quartiers.js', 'js/dessins.js', 'js/vue.js', 'js/save.js', 'js/audio.js',
-    'sounds/ancre.mp3', 'sounds/caisse.mp3', 'sounds/cloche.mp3', 'sounds/gagne.mp3', 'sounds/grince.mp3', 'sounds/grue.mp3', 'sounds/jeton.mp3', 'sounds/lache.mp3', 'sounds/marteau.mp3', 'sounds/musique.mp3', 'sounds/note.mp3', 'sounds/parapluie.mp3', 'sounds/perdu.mp3', 'sounds/pose.mp3', 'sounds/surgit.mp3', 'sounds/toit.mp3', 'sounds/tombe.mp3']),
+    'sounds/gel.mp3', 'sounds/vent.mp3', 'sounds/caisse.mp3', 'sounds/cloche.mp3', 'sounds/gagne.mp3', 'sounds/grince.mp3', 'sounds/grue.mp3', 'sounds/jeton.mp3', 'sounds/lache.mp3', 'sounds/marteau.mp3', 'sounds/musique.mp3', 'sounds/note.mp3', 'sounds/parapluie.mp3', 'sounds/perdu.mp3', 'sounds/pose.mp3', 'sounds/surgit.mp3', 'sounds/toit.mp3', 'sounds/tombe.mp3']),
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
 

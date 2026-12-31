@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Pignon sur Rue</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="description" content="Une grue livre des étages : empile-les bien droit, regarde le coefficient grimper et pose le toit avant que tout ne s’écroule. Jetons fictifs.">
+<meta name="description" content="Une grue livre des étages : empile-les, multiplie les cotes et encaisse avant que tout ne s’écroule. Jetons fictifs.">
 <meta name="theme-color" content="#4fa9bd">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -26,20 +26,22 @@
   <button id="open-settings" class="round" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
 </header>
 <p id="coef" hidden></p>
+<aside id="cotes" aria-label="Résultats"><h2 id="cotes-titre">Résultats</h2><ol id="colonne"></ol></aside>
+<div id="roue" hidden><div id="disque"></div><i></i></div>
+<p id="gagne" role="status" hidden></p>
 <section id="panneau">
   <p id="say" role="status"></p>
-  <div id="miser"><button id="moins" class="pas" aria-label="Baisser la mise">−</button><p>Mise <b id="mise">50</b></p><button id="plusse" class="pas" aria-label="Monter la mise">+</button></div>
-  <div id="niveau" role="img" aria-label="Équilibre de la tour" hidden><i></i></div>
-  <button id="batir" class="grand">Bâtir</button>
-  <button id="encaisser" class="grand or" hidden>Encaisser</button>
+  <div id="miser"><button id="moins" class="pas" aria-label="Baisser la mise">−</button><p><small>Mise</small><b id="mise">50</b></p><button id="plusse" class="pas" aria-label="Monter la mise">+</button><button id="double" class="pas">×2</button><button id="tapis" class="pas large">Tapis</button></div>
+  <div id="actions"><button id="encaisser" class="grand or" disabled><span>Encaisser</span><b id="somme">0</b></button><button id="batir" class="grand">Bâtir</button></div>
 </section>
 <dialog id="carte" aria-labelledby="carte-titre"><h2 id="carte-titre">Quartiers</h2><div id="liste"></div><p id="records"></p><button class="grand ferme">Fermer</button></dialog>
 <dialog id="settings" aria-labelledby="reglages-titre">
   <h2 id="reglages-titre">Réglages</h2>
   <label>Sons <input type="checkbox" id="set-sound"></label>
   <label>Musique <input type="checkbox" id="set-music"></label>
-  <p>Touche l’écran pour que la grue lâche l’étage. Chaque étage posé fait grimper le coefficient. Encaisse pour poser le toit : ta mise est multipliée. Si la tour s’écroule, la mise est perdue.</p>
-  <p>Surveille le niveau à bulle : dans le rouge, la tour va basculer. Un étage posé pile la redresse.</p>
+  <p>Bâtir amène un étage au bout de la grue. Un second appui le lâche. Chaque étage posé a sa cote, et les cotes se multiplient : sous ×1, ton gain baisse. Encaisse quand tu veux.</p>
+  <p>Un étage bien centré a une meilleure cote et moins de risque de tomber. Mais le hasard joue toujours : le vent peut emporter même un étage bien visé, et la mise est alors perdue.</p>
+  <p>Certains étages cachent un bonus. Étage gelé : ton gain est gardé même si tout tombe. Temple : une roue multiplie ton gain. Trois d’un coup : trois étages à ×1 ou plus. À ×100, la partie s’encaisse toute seule.</p>
   <p>Les jetons sont fictifs : ils ne s’achètent pas et ne valent pas d’argent.</p>
   <button id="wipe" class="plain">Effacer ma progression</button>
   <button class="grand ferme">Fermer</button>

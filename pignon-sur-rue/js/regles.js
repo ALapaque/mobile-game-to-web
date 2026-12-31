@@ -1,42 +1,30 @@
 // Les règles, sans aucun dessin. Une unité = la largeur d'un étage.
-// Rien n'est tiré au sort dans la chute : la tour ne tombe que si l'étage est mal posé ou si l'ensemble penche trop.
-export const H = .62, SOCLE = .84, PILE = .07, CHUTE = .33;   // hauteur d'un étage, du rez-de-chaussée, tolérance d'un étage pile, durée de la chute
-export const MISES = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000];
+// Chaque étage posé a sa propre cote, et les cotes se multiplient. Mieux il est centré, meilleure est la cote et plus faible est le risque,
+// mais le hasard compte toujours : même un étage bien visé peut être emporté par le vent.
+export const H = .62, SOCLE = .84, PILE = .07, BORD = .5, CHUTE = .36;   // hauteur d'un étage, du rez-de-chaussée, tolérance d'un étage pile, décalage qui fait tout tomber, durée de la chute
+export const MISES = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000], MIN = MISES[0], MAX = MISES.at(-1);
+export const PLAFOND = 100;   // coefficient maximal : la partie s'encaisse alors toute seule
 export const SECOURS = 200;   // la mairie complète la bourse quand elle passe sous la plus petite mise
-const LOTS = [[1.2, 40], [1.5, 34], [2, 20], [3, 6]];
+/** La roue du temple, dix secteurs égaux, dans l'ordre du dessin. 0 : gel du gain. */
+export const ROUE = [1.5, 3, 2, 5, 0, 1.5, 7, 2, 3, 5];
+export const AMPLE = .74;     // amplitude du balancement de la grue
+export const allure = n => 2.1 + Math.min(1.1, .07 * n);   // radians par seconde
 
-export const nouvelle = mise => ({ mise, xs: [0], ks: [''], n: 0, plus: 0, fois: 1, serie: 0, garde: 0, depuis: 0 });
-export const coef = t => Math.round((1 + .14 * t.n + .014 * t.n * t.n + t.plus) * t.fois * 100) / 100;
-export const gain = (t, c = coef(t)) => Math.floor(t.mise * c + 1e-6);
+export const nouvelle = mise => ({ mise, xs: [0], ks: [''], cs: [1], n: 0, coef: 1, garde: 0 });
+export const gain = (t, c = t.coef) => Math.floor(t.mise * c + 1e-6);
+export const justesse = dx => Math.max(0, 1 - Math.abs(dx) / BORD);
+const cinq = v => Math.round(v * 20) / 20, gauss = rnd => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
 
-/** Le point le plus fragile : pour chaque étage, où tombe le poids de tout ce qu'il porte. 1 = la tour bascule. */
-export function equilibre(xs) {
-  let r = 0, at = 0, side = 1, s = 0;
-  for (let j = xs.length - 2; j >= 0; j--) { s += xs[j + 1]; const d = s / (xs.length - 1 - j) - xs[j], q = Math.abs(d) / (j ? .5 : .62); if (q > r) { r = q; at = j; side = Math.sign(d); } }
-  return { r, at, side };
-}
-/** Vitesse du balancement (radians par seconde) et amplitude de la grue. */
-export const allure = n => 2 + Math.min(5, .3 * n);
-export const AMPLE = .92;
-/** Balancement de la tour elle-même, en haut. */
-export const roulis = (n, r) => Math.min(.17, .006 * Math.max(0, n - 3) + .05 * r * Math.min(1, n / 5));
-
-/** Pose un étage à dx du précédent. */
-export function poser(t, dx, k = '', aide = false) {
-  const pile = !aide && Math.abs(dx) <= PILE; if (pile) dx = 0;
-  t.xs.push(t.xs.at(-1) + dx); t.ks.push(k);
-  if (pile || aide) { do t.xs = t.xs.map(x => x * .9); while (equilibre(t.xs).r > .94); }   // un étage pile, ou posé par les compagnons, redresse un peu la tour et ne la fait donc jamais tomber
-  if (!aide) t.serie = pile ? t.serie + 1 : 0;
-  const e = equilibre(t.xs); if (e.r >= 1) return { pile, chute: e };
-  t.n++; t.depuis++; if (pile) t.plus += .05 * Math.min(4, t.serie);
-  if (k === 'ancre') t.garde = coef(t);
-  return { pile, chute: null, e };
-}
-/** Genre du prochain étage que la grue apporte. */
-export function tirage(t, rnd = Math.random) {
-  if (t.n < 2 || t.depuis < 3 || rnd() > .3) return '';
-  t.depuis = 0; const q = rnd(); return q < .36 ? 'ancre' : q < .7 ? 'carillon' : 'compagnons';
-}
-export function sonner(rnd = Math.random) { let q = rnd() * 100; for (const [f, p] of LOTS) if ((q -= p) < 0) return f; return LOTS[0][0]; }
-/** Où les compagnons posent leur étage : le plus droit possible, sans jamais faire basculer la tour. */
-export const aplomb = t => { const m = t.xs.reduce((a, x) => a + x, 0) / t.xs.length; return Math.max(-.12, Math.min(.12, m - t.xs.at(-1))); };
+/** Chance que l'étage soit emporté par le vent. Le premier étage est presque sûr. */
+export const risque = (n, q) => n ? .115 + .3 * (1 - q) ** 1.5 : .03 + .2 * (1 - q) ** 1.5;
+/** Cote d'un étage posé, de 5 en 5 centièmes. */
+export const cote = (n, q, rnd = Math.random) => Math.min(4, Math.max(.4, cinq((n ? .76 + .32 * q : .6 + .42 * q) * Math.exp(.32 * gauss(rnd)))));
+/** Étage bonus, révélé une fois posé. Plus aucun bonus après un gel. */
+export function bonus(t, rnd = Math.random) { if (t.garde || !t.n) return ''; const q = rnd(); return q < .03 ? 'gel' : q < .055 ? 'temple' : q < .085 ? 'triple' : ''; }
+export const tourne = (rnd = Math.random) => Math.floor(rnd() * ROUE.length);   // secteur de la roue
+export const multiplie = (t, c) => { t.coef = Math.min(PLAFOND, Math.round(t.coef * c * 100) / 100); return t.coef; };
+export const gele = t => { t.garde = Math.max(t.garde, t.coef); };
+/** Pose un étage à dx du précédent avec sa cote. */
+export function poser(t, dx, c, k = '') { t.xs.push(t.xs.at(-1) + dx); t.ks.push(k); t.cs.push(c); t.n++; multiplie(t, c); if (k === 'gel') gele(t); }
+/** Les trois étages offerts valent au moins ×1. */
+export const offert = (rnd = Math.random) => Math.max(1, cinq(1.02 * Math.exp(.22 * gauss(rnd))));

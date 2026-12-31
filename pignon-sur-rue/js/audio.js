@@ -1,5 +1,5 @@
 // Bruitages et musique : voir sounds/CREDITS.md.
-const VOL = { pose: .7, lache: .45, grue: .4, surgit: .5, note: .5, ancre: .6, cloche: .6, marteau: .6, caisse: .7, jeton: .5, toit: .7, grince: .5, tombe: .9, parapluie: .5, gagne: .7, perdu: .6, musique: .2 }, buf = {}, last = {};
+const VOL = { pose: .7, lache: .45, grue: .4, surgit: .5, note: .5, gel: .6, vent: .8, cloche: .6, marteau: .6, caisse: .7, jeton: .5, toit: .7, grince: .5, tombe: .9, parapluie: .5, gagne: .7, perdu: .6, musique: .2 }, buf = {}, last = {};
 let ac, out, tune, on = true, song = true, loading;
 export function enable(sound, music) { on = sound; song = music; music && ac ? start() : stop(); }
 export function load() {
