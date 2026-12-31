@@ -73,6 +73,18 @@ const out = await p.evaluate(async root => {
   };
   const tv = await import(root + 'tapis-volant/js/dessins.js'), voyageur = k => svg(tv.tete(k), '.clos{display:none}');
   sets.tapis = await Promise.all([voyageur('lievre'), voyageur('chouette'), voyageur('crapaud'), svg(tv.ART.montgolfiere()), svg(tv.ART.phare())]);
+  // Tombe à Pic : un bout de tronc plein de rondins, les bêtes d'automne et le pic en vol
+  const bois = await import(root + 'tombe-a-pic/js/dessins.js'), { FORMES } = await import(root + 'tombe-a-pic/js/regles.js');
+  const tronc = () => {
+    const c = cv(560, 640), g = c.getContext('2d'), s = 64, X = 88, Y = 40; g.fillStyle = '#4b2029'; g.beginPath(); g.moveTo(34, 34); g.lineTo(60, 8); g.lineTo(86, 30); g.lineTo(474, 30); g.lineTo(498, 4); g.lineTo(528, 32); g.quadraticCurveTo(512, 400, 534, 560); g.lineTo(560, 640); g.lineTo(0, 640); g.lineTo(28, 560); g.quadraticCurveTo(48, 400, 34, 34); g.fill();
+    g.fillStyle = '#7c3f33'; g.beginPath(); g.moveTo(42, 36); g.lineTo(60, 18); g.lineTo(82, 38); g.lineTo(478, 38); g.lineTo(499, 15); g.lineTo(520, 36); g.quadraticCurveTo(502, 400, 526, 562); g.lineTo(546, 632); g.lineTo(14, 632); g.lineTo(36, 562); g.quadraticCurveTo(58, 400, 42, 36); g.fill();
+    g.strokeStyle = '#ab6547'; g.lineWidth = 5; g.lineCap = 'round'; for (let i = 0; i < 15; i++) { g.strokeStyle = i % 3 ? '#4b2029' : '#ab6547'; for (const x of [58, 498]) { g.beginPath(); g.moveTo(x + (i * 7) % 14, 60 + i * 36); g.lineTo(x + 3 + (i * 7) % 14, 78 + i * 36); g.stroke(); } }
+    g.fillStyle = '#2b1a2c'; g.beginPath(); g.roundRect(X - 6, 30, s * 6 + 12, s * 8 + 16, [0, 0, 16, 16]); g.fill(); g.fillStyle = '#35213a'; for (let i = 0; i < 6; i += 2) g.fillRect(X + i * s, 30, s, s * 8 + 10);
+    for (const [k, r, x, y] of [[3, 0, 0, 6], [2, 0, 4, 6], [7, 0, 1, 5], [6, 3, 4, 3], [1, 0, 0, 3], [5, 0, 1, 0]]) for (const [a, b, m] of FORMES[k][r]) { g.save(); g.translate(X + (x + a) * s, Y + (y + b) * s); bois.rondin(g, k, m, s); g.restore(); }
+    return trim(c);
+  };
+  const volant = async () => { const im = async f => { const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(f().replace(/viewBox="0 0 (\d+) (\d+)"/, (m, w, h) => `width="${w * 4}" height="${h * 4}" ${m}`)); await i.decode(); return i; }, [corps, tete, aile] = await Promise.all([bois.PIC.corps, bois.PIC.tete, bois.PIC.aile].map(im)), c = cv(760, 760), g = c.getContext('2d'), pose = (i, x, y, w, h) => g.drawImage(i, x, y, w, h); g.translate(360, 440); g.scale(2.6, 2.6); g.rotate(-.35); pose(corps, -65, -58, 130, 150); g.save(); g.translate(-12, -14); g.rotate(.25); pose(tete, -62, -62, 100, 80); g.restore(); g.translate(8, 4); pose(aile, 0, -88, 120, 90); return trim(c); };
+  sets.pic = [tronc(), ...await Promise.all([svg(bois.ART.renard()), svg(bois.ART.cerf()), svg(bois.ART.champignon()), svg(bois.ART.hibou()), volant()])];
   const res = {};
   for (const [id, list] of Object.entries(sets)) { const h = Math.max(...list.map(c => c.height)), w = list.reduce((s, c) => s + c.width + GAP, -GAP), c = cv(w, h), g = c.getContext('2d'); let x = 0; const at = list.map(q => { g.drawImage(q, x, h - q.height); const r = [x, q.width, q.height]; x += q.width + GAP; return r; }); res[id] = { url: c.toDataURL('image/webp', .86), w, h, at }; }
   return res;

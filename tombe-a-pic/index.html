@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tombe à Pic</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Des rondins tombent dans un tronc creux : remplis les étages, un pic-vert les picore et la forêt se peuple.">
+<meta name="theme-color" content="#1c5540">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="../js/rideau.js"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/chelsea.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="load"></div>
+<div id="app" class="titre">
+  <canvas id="decor" aria-hidden="true"></canvas>
+  <div id="sol" aria-hidden="true"></div>
+  <canvas id="jeu" tabindex="0" role="application" aria-label="Tronc creux de 9 colonnes. Flèches gauche et droite : déplacer. Flèche haut : tourner. Flèche bas : descendre. Espace : lâcher. C : nid. B : coup de bec. P : pause."></canvas>
+  <button id="nid" aria-label="Mettre au nid"></button><button id="pic" aria-label="Coup de bec"></button>
+  <header>
+    <button id="pause" class="rond" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5.500v13M16 5.500v13"/></svg></button>
+    <div id="score"><b id="points">0</b><span id="etat"></span></div>
+    <button id="ouvre-reglages" class="rond" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+  </header>
+  <a id="accueil" class="rond" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+  <section id="titre">
+    <h1>Tombe<br>à Pic</h1>
+    <button class="planche" data-mode="grimpe"><b>La grimpe</b><span></span></button>
+    <button class="planche" data-mode="flanerie"><b>La flânerie</b><span></span></button>
+    <button class="planche" data-mode="sprint"><b>Le sprint</b><span></span></button>
+  </section>
+  <section id="fin" hidden><h2></h2><p></p><button id="encore" class="planche"></button><button id="menu" class="lien">Menu</button></section>
+  <ul id="aide" hidden><li><svg viewBox="0 0 48 32"><path d="M4 16h40M12 8l-8 8 8 8M36 8l8 8-8 8"/></svg>Glisse pour déplacer</li><li><svg viewBox="0 0 48 32"><path d="M34 6a13 13 0 1 0 3 12M37 4v9h-9"/></svg>Touche pour tourner</li><li><svg viewBox="0 0 48 32"><path d="M24 3v25M14 18l10 10 10-10"/></svg>Balaie vers le bas pour lâcher</li><li><svg viewBox="0 0 48 32"><path d="M24 29V4M14 14L24 4l10 10"/></svg>Balaie vers le haut pour le nid</li></ul>
+  <p id="dit" role="status"></p>
+</div>
+<dialog id="reglages" aria-labelledby="reglages-titre">
+  <h2 id="reglages-titre">Pause</h2>
+  <label>Sons <input type="checkbox" id="sons"></label>
+  <label>Musique <input type="checkbox" id="musique"></label>
+  <p>Remplis un étage du tronc sans laisser de trou : le pic-vert le picore. Tous les huit étages, la saison change et les rondins tombent plus vite.</p>
+  <p>Glisse le doigt pour déplacer le rondin, touche pour le tourner, balaie vers le bas pour le lâcher et vers le haut pour le garder au nid. Descends lentement le doigt pour le faire descendre.</p>
+  <p>Trois étages d’un coup font tomber un gland, qui bouche un petit trou. Quand les dix points rouges sont pleins, touche le pic-vert : il vide les trois étages du bas.</p>
+  <button id="recommence" class="lien">Recommencer la partie</button>
+  <button id="efface" class="lien">Effacer ma progression</button>
+  <button id="quitte" class="planche sobre">Menu</button>
+  <button id="ferme" class="planche">Reprendre</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="../js/maj.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+@font-face{font-family:Chelsea;src:url(../fonts/chelsea.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Livvic;font-weight:600;src:url(../fonts/livvic-600.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--haut:env(safe-area-inset-top,0px);--bas:env(safe-area-inset-bottom,0px);--sol:100px;--nuit:#2b1a2c;--creme:#fff3dc;--or:#ffd83d;--rouge:#dc3d33}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overscroll-behavior:none;touch-action:none}
+body{position:fixed;inset:0;overflow:hidden;background:#1c5540;color:var(--nuit);font:600 19px/1.300 Livvic,"Trebuchet MS",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--or);outline-offset:2px}
+#app,#decor,#jeu{position:absolute;inset:0;width:100%;height:100%}
+#jeu{display:block;touch-action:none;outline:none;z-index:2}
+h1,h2,#points,.planche b,#encore,#ferme,#quitte{font-family:Chelsea,Georgia,serif;font-weight:400}
+/* La clairière : les habitants sont pliés à plat et se lèvent */
+#sol{position:absolute;inset:auto 0 0;height:calc(var(--sol) + var(--bas)*.1);perspective:700px;z-index:1;pointer-events:none}
+.pop{position:absolute;bottom:calc(var(--bas)*.3 + 6px);transform:translateX(-50%) rotateX(-92deg);transform-origin:50% 100%;opacity:0;transition:transform .3s ease-in calc((7 - var(--i))*.03s),opacity .05s calc(.25s + (7 - var(--i))*.03s)}
+.pop.up{transform:translateX(-50%);opacity:1;transition:transform .75s cubic-bezier(.3,1.900,.5,1),opacity .05s}
+.pop i,.pop svg{display:block;height:100%;width:auto}
+.fete .pop.up i{animation:saute .5s calc(var(--i)*.06s) 3;transform-origin:50% 100%}
+@keyframes saute{0%,100%{transform:scale(1.080,.9)}45%{transform:translateY(-26%) scale(.96,1.050)}}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(var(--haut) + 8px) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));pointer-events:none}
+.rond{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--nuit);color:var(--creme);pointer-events:auto}
+.rond svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
+.rond:active{transform:scale(.92)}
+#accueil{position:absolute;z-index:3;top:calc(var(--haut) + 8px);left:max(12px,env(safe-area-inset-left))}
+#score{min-width:150px;padding:3px 18px 6px;border-radius:14px;background:var(--creme);text-align:center;line-height:1.050}
+#points{display:block;font-size:27px;font-variant-numeric:tabular-nums}#etat{font-size:16px;white-space:nowrap}
+#points.saute{animation:grossit .3s}@keyframes grossit{40%{transform:scale(1.200)}}
+#nid,#pic{position:absolute;z-index:3;border-radius:16px}
+#titre,#fin{position:absolute;z-index:3;left:50%;top:50%;width:min(300px,80vw);translate:-50% -46%;display:flex;flex-direction:column;align-items:stretch;gap:13px;text-align:center}
+h1{color:var(--creme);font-size:clamp(50px,17vw,74px);line-height:.92;margin-bottom:8px;rotate:-3deg}
+.planche{position:relative;min-height:62px;padding:7px 16px 9px;border-radius:9px 14px 8px 15px;background:#e9a154;color:var(--nuit);box-shadow:0 5px 0 #8a4a26;line-height:1.150}
+.planche:nth-of-type(2){background:#8fd06a;box-shadow:0 5px 0 #2f7d4f;border-radius:14px 8px 15px 9px}.planche:nth-of-type(3){background:#ff9dbb;box-shadow:0 5px 0 #a83a66}
+.planche b,#encore,#ferme,#quitte{display:block;font-size:26px}.planche span{font-size:17px}
+#encore.planche,#ferme.planche{background:var(--or);box-shadow:0 5px 0 #a87c12}
+#quitte.planche{background:#e6d3b0;box-shadow:0 5px 0 #a8957f}
+.planche:active{transform:translateY(4px);box-shadow:none!important}
+#fin{color:var(--creme);animation:arrive .5s cubic-bezier(.3,1.500,.5,1)}#fin h2{font-size:38px;line-height:1.050}#fin p{font-size:21px;margin-bottom:6px;white-space:pre-line}
+@keyframes arrive{from{transform:translateY(30px);opacity:0}}
+.lien{min-height:46px;font-size:19px;text-decoration:underline;text-underline-offset:4px}
+#aide{position:absolute;z-index:3;left:50%;bottom:calc(var(--sol) + 18px);translate:-50% 0;width:max-content;max-width:94vw;white-space:nowrap;list-style:none;padding:12px 18px 12px 12px;border-radius:14px;background:var(--creme);display:grid;gap:7px;pointer-events:none;font-size:18px;line-height:1.150;transition:opacity .3s}
+#aide li{display:flex;align-items:center;gap:12px}#aide svg{flex:none;width:42px;height:28px;fill:none;stroke:var(--rouge);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#dit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.titre header,.titre #nid,.titre #pic{display:none}#app:not(.titre) #titre,#app:not(.titre) #accueil{display:none}
+dialog{position:fixed;inset:auto 0 0;margin:auto auto 0;width:100%;max-width:560px;max-height:92%;overflow:auto;padding:20px 18px calc(var(--bas) + 22px);border:0;border-radius:22px 22px 0 0;background:var(--creme);color:var(--nuit);touch-action:pan-y;overscroll-behavior:contain;font-size:18px}
+dialog[open]{display:grid;gap:11px}dialog::backdrop{background:#2b1a2cb0}h2{font-size:32px;line-height:1.100}
+dialog label{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:21px;cursor:pointer}
+dialog input{appearance:none;-webkit-appearance:none;flex:none;width:60px;height:34px;border-radius:17px;background:#a8957f;position:relative;cursor:pointer;margin:0}
+dialog input::after{content:"";position:absolute;inset:4px auto 4px 4px;width:26px;border-radius:50%;background:var(--creme);transition:transform .15s}
+dialog input:checked{background:#2f7d4f}dialog input:checked::after{transform:translateX(26px)}
+dialog .lien{text-align:left;min-height:42px}
+@media (max-height:560px){#titre,#fin{gap:8px}h1{font-size:40px}h1 br{display:none}.planche{min-height:50px;padding:3px 14px 5px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}

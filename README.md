@@ -7,6 +7,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`dernier-pont/`](dernier-pont/README.md) | Dernier Pont : tir contre des zombies, en 3D |
 | [`chats-perches/`](chats-perches/README.md) | Chats Perchés : puzzle de logique, 150 niveaux |
 | [`casse-carreaux/`](casse-carreaux/README.md) | Casse-Carreaux : puzzle de blocs, sans fin ou par chantiers |
+| [`tombe-a-pic/`](tombe-a-pic/README.md) | Tombe à Pic : rondins qui tombent dans un tronc creux, trois modes |
 | [`gelees-pressees/`](gelees-pressees/README.md) | Gelées Pressées : blocs à glisser vers leur porte, 120 niveaux |
 | [`drole-de-mouton/`](drole-de-mouton/README.md) | Drôle de Mouton : jeu de l'intrus, de 3 à 12 joueurs sur un téléphone |
 | [`nom-dune-quille/`](nom-dune-quille/README.md) | Nom d'une Quille ! : quiz en équipes, de 2 à 6 équipes sur un téléphone |
