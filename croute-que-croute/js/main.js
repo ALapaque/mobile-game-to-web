@@ -3,11 +3,13 @@ import { THEMES } from './mots.js';
 import { save, persist, MURS } from './save.js';
 import { COULEURS, EXPOS, ETAGERE, MARTEAU, tube, corps, toile, objet, jet } from './dessins.js';
 import { play, wake, sleep, enable, frotte, marteau, gicle } from './audio.js';
+import { scores } from '../../js/scores.js';
 
 const $ = id => document.getElementById(id), ecran = $('ecran');
 const html = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const nom = i => save.joueurs[i].nom.trim() || `Joueur ${i + 1}`, N = i => html(nom(i));
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const raz = scores({ joueurs: () => save.joueurs, persist, son: () => { wake(); play('touche'); } });
 const P = () => save.partie, ton = i => save.joueurs[i].k, teinte = i => `--k:${COULEURS[ton(i)][0]};--k2:${COULEURS[ton(i)][1]}`;
 const hasard = (a, b) => a + Math.random() * (b - a);
 const colores = p => p.traits.map(t => ({ k: ton(t.j), d: t.d }));
@@ -59,7 +61,7 @@ function joueurs(garde) {
   montre('liste', {
     haut: '<h1 class="petit">Les artistes</h1>',
     coeur: `<div class="defile"><ul class="noms">${save.joueurs.map((j, i) => `<li><button class="pot" data-a="couleur" data-v="${i}" aria-label="Changer la couleur de ${N(i)}, ${COULEURS[j.k][2]}">${tube(j.k)}</button><input data-nom="${i}" maxlength="12" value="${html(j.nom)}" placeholder="Joueur ${i + 1}" aria-label="Nom du joueur ${i + 1}" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="next">${n > R.MIN ? `<button class="ote" data-a="ote" data-v="${i}" aria-label="Retirer ${N(i)}">×</button>` : ''}</li>`).join('')}</ul>
-${n < R.MAX ? '<button class="ajout" data-a="ajoute">Ajouter un joueur</button>' : ''}
+${n < R.MAX ? '<button class="ajout" data-a="ajoute">Ajouter un joueur</button>' : ''}${raz.bouton(true)}
 <div class="reglage"><div><b>Traits par joueur</b><small>${n * save.tours} traits en tout sur le tableau</small></div><button data-a="moins" aria-label="Moins" ${save.tours > 1 ? '' : 'disabled'}>−</button><output>${save.tours}</output><button data-a="plus" aria-label="Plus" ${save.tours < R.TOURS ? '' : 'disabled'}>+</button></div>
 <div class="reglage themes"><b>Thèmes</b>${Object.entries(THEMES).map(([k, t]) => `<button data-a="theme" data-v="${k}" aria-pressed="${save.themes.includes(k)}">${t.nom}</button>`).join('')}</div></div>`,
     bas: '<p id="alerte" role="alert" hidden></p><button class="gros" data-a="commencer">Commencer</button>',
@@ -229,8 +231,8 @@ function fin(fete) {
   const [t, s] = { artistes: ['Les artistes gagnent !', `${f} n’a pas trouvé le mot.`], fuite: [`${f} gagne !`, 'Le faussaire vous a bien eus.'], mot: [`${f} gagne !`, 'Pris, mais le mot est trouvé.'] }[p.gagne];
   montre('liste fin', {
     haut: `<h1>${html(t)}</h1><p>${html(s)}</p>`,
-    coeur: `<div class="defile"><div class="oeuvre"><span class="cadre">${toile(colores(p))}</span><span class="cartel dit">${html(p.mot)}</span></div><ul class="score">${rang.map((i, r) => { const x = R.gain(p, i); return `<li class="${x ? 'gagne' : ''}" style="--i:${r}">${tube(ton(i), i === p.faux ? .8 : 0)}<div><b>${N(i)}</b><small>${i === p.faux ? 'Faussaire' : 'Artiste'}</small></div><strong>${x ? `<i>+${x}</i>` : ''}${save.joueurs[i].pts}</strong></li>`; }).join('')}</ul></div>`,
-    bas: '<button class="gros" data-a="rejouer">Nouveau tableau</button><div class="deux"><button class="lien" data-a="partage">Garder l’image</button><button class="lien" data-a="joueurs">Les joueurs</button></div>',
+    coeur: `<div class="defile"><div class="oeuvre"><span class="cadre">${toile(colores(p))}</span><span class="cartel dit">${html(p.mot)}</span></div><ul class="score">${rang.map((i, r) => { const x = R.gain(p, i); return `<li class="${x ? 'gagne' : ''}" style="--i:${r}">${tube(ton(i), i === p.faux ? .8 : 0)}<div><b>${N(i)}</b><small>${i === p.faux ? 'Faussaire' : 'Artiste'}</small></div><strong data-total>${x ? `<i>+${x}</i>` : ''}${save.joueurs[i].pts}</strong></li>`; }).join('')}</ul></div>`,
+    bas: '<button class="gros" data-a="rejouer">Nouveau tableau</button><div class="deux"><button class="lien" data-a="partage">Garder l’image</button><button class="lien" data-a="joueurs">Les joueurs</button>' + raz.bouton() + '</div>',
   });
   rejoue(ecran.querySelector('.toile'), p); preparer(p);
   if (fete) { play('gagne'); if (!calme) confettis(); }
@@ -295,11 +297,10 @@ document.addEventListener('contextmenu', stop);
 
 /* ---------- règles et réglages ---------- */
 const boite = $('reglages');
-$('ouvrir').onclick = () => { wake(); $('son').checked = save.son; $('arreter').hidden = !P() || P().phase === 'fin' || !!$('titre'); $('zero').hidden = !save.joueurs.some(j => j.pts); boite.showModal(); boite.scrollTop = 0; };
+$('ouvrir').onclick = () => { wake(); $('son').checked = save.son; $('arreter').hidden = !P() || P().phase === 'fin' || !!$('titre'); raz.peindre(); boite.showModal(); boite.scrollTop = 0; };
 $('fermer').onclick = () => boite.close(); boite.onclick = e => { if (e.target === boite && e.clientY < boite.getBoundingClientRect().top) boite.close(); };
 $('son').onchange = e => { save.son = e.target.checked; enable(save.son); persist(); wake(); };
 $('arreter').onclick = () => { save.partie = null; persist(); $('compte').hidden = true; boite.close(); joueurs(); };
-$('zero').onclick = () => { save.joueurs.forEach(j => { j.pts = 0; }); persist(); $('zero').hidden = true; if (P()?.phase === 'fin') fin(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) { etat.lache?.(); sleep(); } else wake(); });
 
 enable(save.son); accueil();

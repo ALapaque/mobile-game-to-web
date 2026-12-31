@@ -4,6 +4,7 @@ import { save, persist } from './save.js';
 import { LOOKS, mouton, tete, teteRole, corps, devoile, ciseaux, meches } from './dessins.js';
 import { pousse, danse, feux, TOUT } from './pre.js';
 import { play, bele, wake, sleep, enable } from './audio.js';
+import { scores } from '../../js/scores.js';
 
 const $ = id => document.getElementById(id), ecran = $('ecran');
 const html = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -11,6 +12,7 @@ const nom = i => save.joueurs[i].nom.trim() || `Joueur ${i + 1}`, N = i => html(
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CIELS = ['#ffd54a', '#ff9d4d', '#a92f78', '#1d2560'];
 const hasard = (a, b) => a + Math.random() * (b - a);
+const raz = scores({ joueurs: () => save.joueurs, persist, son: () => { wake(); play('touche'); } });
 const P = () => save.partie;
 let vue = 0, etat = {};   // vue : change à chaque écran, pour abandonner les minuteries de l'écran précédent
 const plus = (ms, f) => { const v = vue; setTimeout(() => { if (v === vue) f(); }, ms); };
@@ -40,7 +42,7 @@ function troupeau(garde) {
   const y = garde ? ecran.querySelector('.defile')?.scrollTop : 0, n = save.joueurs.length, max = R.maxIntrus(n);
   const pas = (cle, tete, titre, texte) => `<div class="regle">${tete}<div><b>${titre}</b><small>${texte}</small></div><div class="pas"><button data-a="moins" data-v="${cle}" aria-label="Moins" ${save[cle] ? '' : 'disabled'}>−</button><span>${save[cle]}</span><button data-a="plus" data-v="${cle}" aria-label="Plus" ${save[cle] >= max ? 'disabled' : ''}>+</button></div></div>`;
   montre(`<h2 class="titre2">Le troupeau</h2><div class="defile"><ul class="liste">${save.joueurs.map((j, i) => `<li><button class="tete-b" data-a="look" data-v="${i}" aria-label="Changer le mouton de ${N(i)}">${mouton(j.k)}</button><input data-nom="${i}" maxlength="12" value="${html(j.nom)}" placeholder="Joueur ${i + 1}" aria-label="Nom du joueur ${i + 1}" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="next">${n > R.MIN ? `<button class="ote" data-a="ote" data-v="${i}" aria-label="Retirer ${N(i)}">×</button>` : ''}</li>`).join('')}</ul>
-${n < R.MAX ? '<button class="ajout" data-a="ajoute">Ajouter un joueur</button>' : ''}
+${n < R.MAX ? '<button class="ajout" data-a="ajoute">Ajouter un joueur</button>' : ''}${raz.bouton(true)}
 <div class="carte">${pas('loups', teteRole('loup'), 'Loups', 'Un mot proche, sans le savoir')}${pas('renards', teteRole('renard'), 'Renards', 'Aucun mot, il faut bluffer')}</div>
 <div class="carte"><b>Mots</b><div class="themes">${Object.entries(THEMES).map(([k, t]) => `<button data-a="theme" data-v="${k}" aria-pressed="${save.themes.includes(k)}">${t.nom}</button>`).join('')}</div></div></div>
 <div class="bas"><p id="alerte" role="alert" hidden></p><button class="gros" data-a="distribuer">Distribuer les mots</button></div>`, 0);
@@ -199,8 +201,8 @@ function fin() {
   const titre = g.camp === 'mouton' ? 'Les moutons gagnent !' : g.camp === 'renard' ? 'Le renard gagne !' : n('loup') && n('renard') ? 'Les intrus gagnent !' : n('loup') ? (n('loup') > 1 ? 'Les loups gagnent !' : 'Le loup gagne !') : n('renard') > 1 ? 'Les renards gagnent !' : 'Le renard gagne !';
   const rang = save.joueurs.map((_, i) => i).sort((a, b) => save.joueurs[b].pts - save.joueurs[a].pts);
   montre(`<div class="haut"><h1 class="petit">${titre}</h1><p>Bravo ${html(qui)}.</p></div><div class="defile"><div class="mots"><div><small>Mot des moutons</small><b>${html(p.mots[0])}</b></div>${n('loup') ? `<div><small>${n('loup') > 1 ? 'Mot des loups' : 'Mot du loup'}</small><b>${html(p.mots[1])}</b></div>` : ''}</div>
-<ul class="liste score">${rang.map((i, r) => { const x = gain(p, i); return `<li class="${x ? 'gagne' : ''}" style="--i:${r}">${teteRole(p.roles[i], save.joueurs[i].k)}<div><b>${N(i)}</b><small>${{ mouton: 'Mouton', loup: 'Loup', renard: 'Renard' }[p.roles[i]]}</small></div><strong>${x ? `<i>+${x}</i>` : ''}${save.joueurs[i].pts}</strong></li>`; }).join('')}</ul></div>
-<div class="bas"><button class="gros" data-a="rejouer">Rejouer avec de nouveaux mots</button><button class="lien" data-a="troupeau">Changer le troupeau</button></div>`, nuit(1));
+<ul class="liste score">${rang.map((i, r) => { const x = gain(p, i); return `<li class="${x ? 'gagne' : ''}" style="--i:${r}">${teteRole(p.roles[i], save.joueurs[i].k)}<div><b>${N(i)}</b><small>${{ mouton: 'Mouton', loup: 'Loup', renard: 'Renard' }[p.roles[i]]}</small></div><strong data-total>${x ? `<i>+${x}</i>` : ''}${save.joueurs[i].pts}</strong></li>`; }).join('')}</ul></div>
+<div class="bas"><button class="gros" data-a="rejouer">Rejouer avec de nouveaux mots</button><div class="liens"><button class="lien" data-a="troupeau">Changer le troupeau</button>${raz.bouton()}</div></div>`, nuit(1));
   setTimeout(danse, 1500); feux();
   play('gagne'); if (g.camp === 'intrus' && n('loup')) play('loup', 1, .9); else bele(1.1, 1);
   if (!calme) for (let i = 0; i < 26; i++) { const f = document.createElement('i'), t = hasard(22, 52); f.className = 'flocon'; f.style.cssText = `left:${hasard(-4, 98)}%;width:${t}px;height:${t}px`; f.innerHTML = i % 3 ? LAINE() : LAINE(LOOKS[i % 12].teinte, fonce(LOOKS[i % 12].teinte)); document.body.append(f); f.animate([{ transform: 'none' }, { transform: `translate(${hasard(-90, 90)}px,${innerHeight + 140}px) rotate(${hasard(-500, 500)}deg)` }], { duration: hasard(2400, 4600), delay: hasard(0, 900), easing: 'cubic-bezier(.3,.2,.7,1)', fill: 'forwards' }).onfinish = () => f.remove(); }
@@ -243,11 +245,10 @@ document.addEventListener('contextmenu', stop);
 
 /* ---------- règles et réglages ---------- */
 const boite = $('reglages');
-$('ouvrir').onclick = () => { wake(); $('son').checked = save.son; $('arreter').hidden = !P() || P().phase === 'fin' || !!$('titre'); $('zero').hidden = !save.joueurs.some(j => j.pts); boite.showModal(); boite.scrollTop = 0; };
+$('ouvrir').onclick = () => { wake(); $('son').checked = save.son; $('arreter').hidden = !P() || P().phase === 'fin' || !!$('titre'); raz.peindre(); boite.showModal(); boite.scrollTop = 0; };
 $('fermer').onclick = () => boite.close(); boite.onclick = e => { if (e.target === boite && e.clientY < boite.getBoundingClientRect().top) boite.close(); };
 $('son').onchange = e => { save.son = e.target.checked; enable(save.son); persist(); wake(); };
 $('arreter').onclick = () => { save.partie = null; persist(); $('compte').hidden = true; boite.close(); troupeau(); };
-$('zero').onclick = () => { save.joueurs.forEach(j => { j.pts = 0; }); persist(); $('zero').hidden = true; if (P()?.phase === 'fin') fin(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) { etat.baisser?.(); sleep(); } else wake(); });
 
 enable(save.son); accueil();

@@ -3,12 +3,14 @@ import { PAQUETS, LIEUX, QUESTIONS, court, image } from './lieux.js';
 import { save, persist } from './save.js';
 import { AGENTS, agent, taupe, devoile, creuseur, taupiniere, scenetaupe, affiche, enterres } from './dessins.js';
 import { play, wake, sleep, enable } from './audio.js';
+import { scores } from '../../js/scores.js';
 
 const $ = id => document.getElementById(id), ecran = $('ecran'), corps = document.body;
 const html = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const nom = i => save.joueurs[i].nom.trim() || `Joueur ${i + 1}`, N = i => html(nom(i)), K = i => save.joueurs[i].k;
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasard = (a, b) => a + Math.random() * (b - a);
+const raz = scores({ joueurs: () => save.joueurs, persist, son: () => { wake(); play('touche'); } });
 const P = () => save.partie;
 let vue = 0, etat = {};   // vue : change à chaque écran, pour abandonner les minuteries de l'écran précédent
 const plus = (ms, f) => { const v = vue; setTimeout(() => { if (v === vue) f(); }, ms); };
@@ -36,7 +38,7 @@ function accueil() {
 function equipe(garde) {
   const y = garde ? ecran.querySelector('.defile')?.scrollTop : 0, n = save.joueurs.length;
   montre(`<h2 class="titre2">Les agents</h2><div class="defile"><ul class="liste">${save.joueurs.map((j, i) => `<li><button class="tete-b" data-a="look" data-v="${i}" aria-label="Changer l’agent de ${N(i)}">${agent(j.k, true)}</button><input data-nom="${i}" maxlength="12" value="${html(j.nom)}" placeholder="Joueur ${i + 1}" aria-label="Nom du joueur ${i + 1}" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="next">${n > R.MIN ? `<button class="ote" data-a="ote" data-v="${i}" aria-label="Retirer ${N(i)}">×</button>` : ''}</li>`).join('')}</ul>
-${n < R.MAX ? '<button class="ajout" data-a="ajoute">Ajouter un joueur</button>' : ''}
+${n < R.MAX ? '<button class="ajout" data-a="ajoute">Ajouter un joueur</button>' : ''}${raz.bouton(true)}
 <div class="carte"><div class="regle"><div><b>Durée de l’enquête</b><small>En minutes</small></div><div class="pas"><button data-a="duree" data-v="-1" aria-label="Moins" ${save.duree <= R.DUREE[0] ? 'disabled' : ''}>−</button><span>${save.duree}</span><button data-a="duree" data-v="1" aria-label="Plus" ${save.duree >= R.DUREE[1] ? 'disabled' : ''}>+</button></div></div>
 <label class="regle"><div><b>Jouer un personnage</b><small>Chacun reçoit un rôle à tenir dans le lieu</small></div><input type="checkbox" class="bascule" data-roles ${save.roles ? 'checked' : ''}></label></div>
 <div class="carte"><b>Lieux</b><div class="themes">${Object.entries(PAQUETS).map(([k, t]) => `<button data-a="paquet" data-v="${k}" aria-pressed="${save.paquets.includes(k)}">${t.nom}</button>`).join('')}</div></div></div>
@@ -151,8 +153,8 @@ function fin() {
   const p = P(), g = p.gagne, t = p.taupe, l = LIEUX[p.lieu], [titre, phrase] = g.par === 'lieu' ? g.camp === 'taupe' ? ['La taupe a tout compris !', 'Elle a trouvé le lieu.'] : ['La taupe s’est trompée !', `Elle a dit : ${html(LIEUX[p.essai]?.nom ?? '')}.`] : FINS[g.par];
   const rang = save.joueurs.map((_, i) => i).sort((a, b) => save.joueurs[b].pts - save.joueurs[a].pts);
   montre(`<div class="haut"><h1>${titre}</h1><p>${phrase}</p></div><div class="defile"><div class="bilan"><figure class="carton">${image(p.lieu)}<figcaption><small>Le lieu</small>${html(l.nom)}</figcaption></figure><figure class="carton mole">${taupe(K(t))}<figcaption><small>La taupe</small>${N(t)}</figcaption></figure></div>
-<ul class="liste score">${rang.map((i, r) => { const x = R.gain(p, i); return `<li class="${x ? 'gagne' : ''}" style="--i:${r}">${i === t ? taupe(K(i)) : agent(K(i), true)}<div><b>${N(i)}</b>${save.roles || i === t ? `<small>${i === t ? 'La taupe' : html(l.roles[p.roles[i]])}</small>` : ''}</div><strong>${x ? `<i>+${x}</i>` : ''}${save.joueurs[i].pts}</strong></li>`; }).join('')}</ul></div>
-<div class="bas"><button class="gros" data-a="rejouer">Rejouer dans un autre lieu</button><button class="lien" data-a="equipe">Changer les agents</button></div>`, 'fin');
+<ul class="liste score">${rang.map((i, r) => { const x = R.gain(p, i); return `<li class="${x ? 'gagne' : ''}" style="--i:${r}">${i === t ? taupe(K(i)) : agent(K(i), true)}<div><b>${N(i)}</b>${save.roles || i === t ? `<small>${i === t ? 'La taupe' : html(l.roles[p.roles[i]])}</small>` : ''}</div><strong data-total>${x ? `<i>+${x}</i>` : ''}${save.joueurs[i].pts}</strong></li>`; }).join('')}</ul></div>
+<div class="bas"><button class="gros" data-a="rejouer">Rejouer dans un autre lieu</button><div class="liens"><button class="lien" data-a="equipe">Changer les agents</button>${raz.bouton()}</div></div>`, 'fin');
   creuse(1); play('tampon'); if (g.par !== 'lampe') play(g.camp === 'taupe' && g.par !== 'lieu' ? 'rate' : 'gagne', 1, .3);
   if (!calme) for (let i = 0; i < 18; i++) { const f = document.createElement('i'), w = hasard(38, 66); f.className = 'vole'; f.innerHTML = image(p.planche[i % p.planche.length]); f.style.cssText = `left:${hasard(-4, 92)}%;width:${w}px`; corps.append(f); f.animate([{ transform: `rotate(${hasard(-40, 40)}deg)` }, { transform: `translate(${hasard(-90, 90)}px,${innerHeight + 140}px) rotate(${hasard(-400, 400)}deg)` }], { duration: hasard(2200, 4200), delay: hasard(0, 800), easing: 'cubic-bezier(.3,.2,.7,1)', fill: 'forwards' }).onfinish = () => f.remove(); }
 }
@@ -198,11 +200,10 @@ document.addEventListener('contextmenu', stop);
 
 /* ---------- règles et réglages ---------- */
 const boite = $('reglages');
-$('ouvrir').onclick = () => { wake(); $('son').checked = save.son; $('arreter').hidden = !P() || P().phase === 'fin' || !!$('titre'); $('zero').hidden = !save.joueurs.some(j => j.pts); boite.showModal(); boite.scrollTop = 0; };
+$('ouvrir').onclick = () => { wake(); $('son').checked = save.son; $('arreter').hidden = !P() || P().phase === 'fin' || !!$('titre'); raz.peindre(); boite.showModal(); boite.scrollTop = 0; };
 $('fermer').onclick = () => boite.close(); boite.onclick = e => { if (e.target === boite && e.clientY < boite.getBoundingClientRect().top) boite.close(); };
 $('son').onchange = e => { save.son = e.target.checked; enable(save.son); persist(); wake(); };
 $('arreter').onclick = () => { save.partie = null; persist(); boite.close(); equipe(); };
-$('zero').onclick = () => { save.joueurs.forEach(j => { j.pts = 0; }); persist(); $('zero').hidden = true; if (P()?.phase === 'fin') fin(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) { etat.baisser?.(); etat.garde?.(); sleep(); } else { wake(); if (etat.horloge) eveille(); } });
 
 $('terre').innerHTML = enterres.map((d, i) => `<span class="t${i}">${d}</span>`).join('');
