@@ -115,3 +115,4 @@ dl{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}dl div{padding:8px 4
 @media (max-height:600px){h1{transform:scale(.55);height:74px;margin-top:4px}}
 @media (max-width:360px){.infos{font-size:16px}#et-img{display:none}.money{padding-right:8px;font-size:17px}}
 @media (prefers-reduced-motion:reduce){.gars.pret,.plaque.plein::after,.place.vise,#chef.rage i{animation:none}}
+#settings label{text-align:left}
