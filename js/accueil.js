@@ -82,9 +82,10 @@ const LEVER = {
   tapis: [[4, 95, 42, 58], [0, 25, 27, 53], [1, 50, 27, 55], [2, 75, 27, 53], [3, 9, 26, 70, 'ciel']],
   fete: [[1, 7, 30, 43], [0, 96, 40, 43], [2, 73, 24, 71, 'ciel']],
 };
+const morceau = (id, k) => { const [w, h, at] = DECOR[id], [px, pw, ph] = at[k]; return [pw / ph, `background-size:${w / pw * 100}% ${h / ph * 100}%;background-position:${w > pw ? px / (w - pw) * 100 : 0}% ${h > ph ? 100 : 0}%`]; };
 for (const [id, set] of Object.entries(LEVER)) {
-  const [w, h, at] = DECOR[id], box = document.createElement('span'); box.className = 'lever'; box.ariaHidden = true;
-  box.innerHTML = set.map(([k, x, tall, y, how = ''], i) => { const [px, pw, ph] = at[k], dy = h > ph ? 100 : 0; return `<span class="${how}" style="left:${x}%;bottom:${y}%;height:${tall}%;aspect-ratio:${pw}/${ph};--i:${i}"><i style="background-size:${w / pw * 100}% ${h / ph * 100}%;background-position:${w > pw ? px / (w - pw) * 100 : 0}% ${dy}%"></i></span>`; }).join('');
+  const box = document.createElement('span'); box.className = 'lever'; box.ariaHidden = true;
+  box.innerHTML = set.map(([k, x, tall, y, how = ''], i) => { const [ratio, fond] = morceau(id, k); return `<span class="${how}" style="left:${x}%;bottom:${y}%;height:${tall}%;aspect-ratio:${ratio};--i:${i}"><i style="${fond}"></i></span>`; }).join('');
   const a = $(id), under = a.querySelector('#pre'); under ? under.firstElementChild.after(box) : a.lastElementChild.before(box);
 }
 // Levé quand l'affiche est à moitié là, replié quand elle est repartie : l'animation rejoue à chaque passage.
@@ -107,29 +108,39 @@ document.querySelector('main').addEventListener('click', e => {
 });
 
 /* ---------- les catégories ---------- */
-// La barre du bas choisit les affiches montrées ; les autres attendent dans #reserve. « Reprendre » garde les derniers jeux ouverts et ceux déjà commencés.
-const main = document.querySelector('main'), bar = $('rayons'), RECENTS = 'salle-de-jeux.recents', ICI = 'salle-de-jeux.ici';
-if (bar) {
-  const posters = [...main.children], tab = k => bar.querySelector(`[data-va="${k}"]`);
+// L'accueil est une page de catégories, avec le dernier jeu ouvert au-dessus. Toucher une catégorie montre ses affiches ; les autres attendent dans #reserve.
+// « Mes parties » garde les derniers jeux ouverts et ceux déjà commencés. Le dessin de chaque catégorie : un dessin de jeu, ou [jeu, morceau de images/decor].
+const RAYONS = { tete: () => cat(0), mots: ['bouillon', 1], action: ['foot', 2], musique: ['mesure', 3], casino: ['poule', 5], amis: () => mouton(0), detente: ['bazar', 1] };
+const main = document.querySelector('main'), nav = $('rayons'), retour = $('retour'), RECENTS = 'salle-de-jeux.recents', ICI = 'salle-de-jeux.ici';
+if (nav && retour) {
+  const posters = [...main.children], tab = k => nav.querySelector(`[data-va="${k}"]`), titre = document.querySelector('h1'), nom = titre.textContent;
   const read = (store, key) => { try { return JSON.parse(store.getItem(key)); } catch { } }, write = (store, key, v) => { try { store.setItem(key, JSON.stringify(v)); } catch { } };
   const recents = () => { const l = read(localStorage, RECENTS); return Array.isArray(l) ? l : []; };
   const started = () => { const last = recents().map(id => posters.find(a => a.id === id)).filter(Boolean); return [...new Set([...last, ...posters.filter(a => a.querySelector('[data-go]').textContent !== 'Jouer')])].slice(0, 6); };
+  const list = k => k === 'reprendre' ? started() : k === 'tous' ? posters : k === 'menu' ? started().slice(0, 1) : posters.filter(a => a.dataset.rayon?.split(' ').includes(k));
+  [...nav.children].forEach((b, i) => {
+    const d = b.querySelector('.dessin'), r = RAYONS[b.dataset.va]; b.style.setProperty('--i', i); b.dataset.nom = b.childNodes[1].textContent;
+    if (typeof r === 'function') d.innerHTML = r(); else if (r) { const [ratio, fond] = morceau(...r); d.innerHTML = `<i style="aspect-ratio:${ratio};background-image:url(images/decor/${r[0]}.webp);${fond}"></i>`; }
+  });
   let here;
   const show = k => {
-    const mine = started(); tab('reprendre').hidden = !mine.length;
-    if (!tab(k) || tab(k).hidden) k = 'tous';
-    const list = k === 'reprendre' ? mine : k === 'tous' ? posters : posters.filter(a => a.dataset.rayon?.split(' ').includes(k));
-    $('reserve').append(...posters.filter(a => !list.includes(a))); main.append(...list); main.dataset.montre = here = k;
-    for (const b of bar.children) b.toggleAttribute('aria-current', b.dataset.va === k);
-    const b = tab(k); bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    if (k === 'reprendre' && started().length < 2 || !tab(k)) k = 'menu';
+    here = k; const l = list(k), menu = k === 'menu';
+    $('reserve').append(...posters.filter(a => !l.includes(a))); main.append(...l); main.dataset.montre = k; main.hidden = !l.length;
+    nav.hidden = !menu; retour.hidden = menu; document.body.classList.toggle('rayon', !menu); titre.textContent = menu ? nom : tab(k).dataset.nom;
+    if (menu) for (const b of nav.children) { const n = list(b.dataset.va).length; b.querySelector('small').textContent = `${n} jeu${n > 1 ? 'x' : ''}`; b.hidden = b.dataset.va === 'reprendre' && n < 2; }
     tiles();
   };
-  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show(b.dataset.va); write(sessionStorage, ICI, { va: here }); scrollTo(0, 0); });
+  const va = k => { show(k); write(sessionStorage, ICI, { va: here }); scrollTo(0, 0); };
+  // Le geste « retour » du téléphone ramène aussi aux catégories
+  nav.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; history.pushState({ va: b.dataset.va }, ''); va(b.dataset.va); retour.focus({ preventScroll: true }); });
+  retour.addEventListener('click', () => { if (history.state?.va) history.back(); else va('menu'); });
+  addEventListener('popstate', e => va(e.state?.va || 'menu'));
   main.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; write(localStorage, RECENTS, [a.id, ...recents().filter(id => id !== a.id)].slice(0, 6)); write(sessionStorage, ICI, { va: here, jeu: a.id }); });
-  // De retour d'un jeu : la même catégorie, à la hauteur de ce jeu. À l'ouverture de l'app : « Reprendre ».
-  const back = read(sessionStorage, ICI); show(back?.va || 'reprendre');
-  if (back?.jeu && here !== 'reprendre' && main.contains($(back.jeu))) $(back.jeu).scrollIntoView({ block: 'center' });
-  addEventListener('pageshow', e => { if (e.persisted && here === 'reprendre') { show(here); scrollTo(0, 0); } });
+  // De retour d'un jeu : la même catégorie, à la hauteur de ce jeu
+  const back = read(sessionStorage, ICI); show(back?.va || 'menu');
+  if (back?.jeu && here !== 'menu' && here !== 'reprendre' && main.contains($(back.jeu))) $(back.jeu).scrollIntoView({ block: 'center' });
+  addEventListener('pageshow', e => { if (e.persisted && (here === 'menu' || here === 'reprendre')) { show(here); scrollTo(0, 0); } });
 }
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
