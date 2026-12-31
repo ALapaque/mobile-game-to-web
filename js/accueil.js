@@ -1,6 +1,7 @@
 import { cat } from '../chats-perches/js/chat.js';
 import { bake, mortar, wallColor } from '../casse-carreaux/js/carreaux.js';
 import { mouton } from '../drole-de-mouton/js/dessins.js';
+import { affiche as lecteur } from '../taupe-secret/js/dessins.js';
 import { dessin, village, quille, chien } from '../nom-dune-quille/js/dessins.js';
 import { patate, ART as LEGUMES } from '../patate-chaude/js/dessins.js';
 import { CHAPTERS, scene, fairy } from '../compte-de-fees/js/decor.js';
@@ -14,6 +15,8 @@ const $ = id => document.getElementById(id);
 const level = key => { try { const d = JSON.parse(localStorage.getItem(key)); return Math.max(1, Math.floor(d?.last === 'free' ? 1 : d?.level) || 1); } catch { return 1; } };
 function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['froid', 'froid-de-canard.v1', 'étape'], ['mesure', 'saute-mesure.v1', 'morceau'], ['nains', 'nain-porte-quoi.v1', 'étape'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1'], ['fronde', 'vent-de-fronde.v1'], ['croque', 'croque-notes.v1', 'morceau'], ['bazar', 'sacre-bazar.v1'], ['panier', 'panier-perce.v1'], ['broc', 'bric-et-broc.v1'], ['famille', 'reunion-de-famille.v1'], ['foot', 'pied-de-poule.v1', 'match']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre ${/^[éa]/.test(word) ? 'à l’' : 'au '}${word} ${l}` : 'Jouer'; } }
 function troupeau() { let p; try { p = JSON.parse(localStorage.getItem('drole-de-mouton.v1'))?.partie; } catch { } $('mouton').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
+function mission() { let p; try { p = JSON.parse(localStorage.getItem('taupe-secret.v1'))?.partie; } catch { } $('taupe').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
+mission(); addEventListener('pageshow', mission);
 function fete() { let p; try { p = JSON.parse(localStorage.getItem('nom-dune-quille.v1'))?.partie; } catch { } $('quilles').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
 function braise() { let p; try { p = JSON.parse(localStorage.getItem('patate-chaude.v1'))?.partie; } catch { } $('patates').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
 braise(); addEventListener('pageshow', braise);
@@ -51,6 +54,9 @@ tiles(); let sized; addEventListener('resize', () => { clearTimeout(sized); size
 // Le pré de Drôle de Mouton, où l'un des moutons a une drôle de queue
 $('pre').innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 70C70 0 150 10 220 60S350 90 400 30V300H0Z" fill="#8fc93f"/><path d="M0 120C110 70 260 80 400 115V300H0Z" fill="#23713f"/></svg>` + [1, 0, 3, 9].map((k, i) => mouton(k, i === 3 ? 'loup' : '')).join('');
 
+// La taupe de Taupe Secret derrière son journal
+$('journal').innerHTML = lecteur;
+
 // La fête de Nom d'une Quille : ses baraques sont dessinées par le jeu, sans image à part
 $('jeu-quilles').innerHTML = village + `<span class="lever">${[['roue', 80, 74, 0], ['chapiteau', 54, 44, 0], ['frites', 97, 44, 0], ['kiosque', 28, 44, 0], ['platane', 7, 56, 0], ['lampions', 36, 20, 56, 'ciel']].map(([k, x, h, y, how = ''], i) => `<span class="${how}" style="left:${x}%;bottom:${y}%;height:${h}%;--i:${i}"><i>${dessin(k)}</i></span>`).join('')}</span><span class="rang">${chien()}${[0, 4, 1, 3, 2].map(k => quille(k)).join('')}</span>`;
 
@@ -72,6 +78,7 @@ const LEVER = {
   carreaux: [[2, 82, 38, 43], [0, 14, 34, 43], [4, 62, 20, 72, 'ciel'], [3, 44, 20, 43], [1, 97, 32, 42], [5, 30, 11, 78, 'ciel']],
   gelees: [[0, 7, 38, 42], [1, 88, 32, 41], [4, 66, 26, 66, 'ciel'], [2, 70, 34, 43], [3, 98, 40, 43]],
   mouton: [[0, 20, 30, 53], [1, 84, 36, 55], [2, 56, 29, 56], [3, 38, 21, 72, 'ciel']],
+  taupe: [[0, 11, 23, 50], [1, 89, 23, 50], [2, 25, 14, 50], [3, 75, 16, 50]],
   sirops: [[0, 8, 44, 42], [1, 91, 42, 42], [2, 71, 27, 42], [4, 34, 12, 76, 'ciel']],
   carpes: [[1, 13, 40, 43], [3, 38, 17, 44], [0, 86, 30, 43], [4, 60, 28, 44], [2, 71, 14, 43]],
   nains: [[1, 88, 34, 45], [0, 10, 27, 45], [2, 58, 24, 74, 'ciel']],
