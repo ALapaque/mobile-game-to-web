@@ -2,6 +2,7 @@ import { cat } from '../chats-perches/js/chat.js';
 import { bake, mortar, wallColor } from '../casse-carreaux/js/carreaux.js';
 import { mouton } from '../drole-de-mouton/js/dessins.js';
 import { dessin, village, quille, chien } from '../nom-dune-quille/js/dessins.js';
+import { patate, ART as LEGUMES } from '../patate-chaude/js/dessins.js';
 import { CHAPTERS, scene, fairy } from '../compte-de-fees/js/decor.js';
 import { LIEUX, croco, scene as kiosque } from '../croque-notes/js/scene.js';
 import './installer.js';
@@ -14,6 +15,8 @@ const level = key => { try { const d = JSON.parse(localStorage.getItem(key)); re
 function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['froid', 'froid-de-canard.v1', 'étape'], ['mesure', 'saute-mesure.v1', 'morceau'], ['nains', 'nain-porte-quoi.v1', 'étape'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1'], ['fronde', 'vent-de-fronde.v1'], ['croque', 'croque-notes.v1', 'morceau'], ['bazar', 'sacre-bazar.v1'], ['panier', 'panier-perce.v1'], ['broc', 'bric-et-broc.v1'], ['famille', 'reunion-de-famille.v1'], ['foot', 'pied-de-poule.v1', 'match']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre ${/^[éa]/.test(word) ? 'à l’' : 'au '}${word} ${l}` : 'Jouer'; } }
 function troupeau() { let p; try { p = JSON.parse(localStorage.getItem('drole-de-mouton.v1'))?.partie; } catch { } $('mouton').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
 function fete() { let p; try { p = JSON.parse(localStorage.getItem('nom-dune-quille.v1'))?.partie; } catch { } $('quilles').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
+function braise() { let p; try { p = JSON.parse(localStorage.getItem('patate-chaude.v1'))?.partie; } catch { } $('patates').querySelector('[data-go]').textContent = p && p.phase !== 'fin' ? 'Reprendre la partie' : 'Jouer'; }
+braise(); addEventListener('pageshow', braise);
 function course() { let b; try { b = Math.floor(JSON.parse(localStorage.getItem('cours-filou.v1'))?.best); } catch { } $('filou').querySelector('[data-go]').textContent = b > 0 ? `Battre ${b.toLocaleString('fr-FR')} points` : 'Jouer'; }
 function nuage() { let n; try { n = JSON.parse(localStorage.getItem('petit-nuage.v1'))?.nom; } catch { } $('nuage').querySelector('[data-go]').textContent = typeof n === 'string' && n ? `Retrouver ${n.slice(0, 12)}` : 'Jouer'; }
 nuage(); addEventListener('pageshow', nuage);
@@ -50,6 +53,9 @@ $('pre').innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="none"><pat
 
 // La fête de Nom d'une Quille : ses baraques sont dessinées par le jeu, sans image à part
 $('jeu-quilles').innerHTML = village + `<span class="lever">${[['roue', 80, 74, 0], ['chapiteau', 54, 44, 0], ['frites', 97, 44, 0], ['kiosque', 28, 44, 0], ['platane', 7, 56, 0], ['lampions', 36, 20, 56, 'ciel']].map(([k, x, h, y, how = ''], i) => `<span class="${how}" style="left:${x}%;bottom:${y}%;height:${h}%;--i:${i}"><i>${dessin(k)}</i></span>`).join('')}</span><span class="rang">${chien()}${[0, 4, 1, 3, 2].map(k => quille(k)).join('')}</span>`;
+
+// Le potager de Patate Chaude, dessiné par le jeu lui aussi : les légumes se lèvent autour de la patate allumée
+$('potager').innerHTML = `<span class="lever">${[['tomates', 9, 62], ['citrouille', 27, 34], ['mais', 78, 76], ['carotte', 93, 48]].map(([k, x, h], i) => `<span style="left:${x}%;bottom:0;height:${h}%;--i:${i}"><i>${LEGUMES[k]()}</i></span>`).join('')}</span>${patate(0)}`;
 
 // Le livre animé de Compte de Fées
 { const l = document.querySelector('#comptes .livre'); l.innerHTML = scene(CHAPTERS[0]) + `<span class="fee">${fairy()}</span>`; l.querySelectorAll('.pop').forEach((p, i) => { p.style.transitionDelay = i * .07 + 's'; }); }
@@ -100,7 +106,7 @@ document.querySelectorAll('main a').forEach(a => { seen.observe(a); if (LEVER[a.
 
 /* ---------- l'affiche s'ouvre et le jeu se charge derrière ---------- */
 // Le dessin qui sautille pendant le chargement : le premier du décor ou celui choisi dans HEROS, ou un dessin du jeu quand l'affiche n'a pas d'image
-const SVG = { chats: () => cat(0), quilles: () => quille(0), comptes: () => fairy(), croque: () => croco() }, HEROS = { filou: 2, panier: 2, pic: 5 };
+const SVG = { chats: () => cat(0), quilles: () => quille(0), patates: () => patate(0), comptes: () => fairy(), croque: () => croco() }, HEROS = { filou: 2, panier: 2, pic: 5 };
 async function sauteur(id) {
   if (SVG[id]) return SVG[id]();
   const [w, h, at] = DECOR[id], k = HEROS[id] ?? LEVER[id][0][0], [px, pw, ph] = at[k], img = new Image(); img.src = `images/decor/${id}.webp`; await img.decode();
