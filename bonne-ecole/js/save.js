@@ -5,11 +5,13 @@ export const hasard = (n, abc = 'abcdefghijklmnopqrstuvwxyz0123456789') => [...c
 const pour = v => Number.isFinite(v) ? Math.min(100, Math.max(-1, v)) : -1;
 /** Une leçon : lu (le cours), a et b (le meilleur pourcentage de l'entraînement et du défi, -1 tant qu'ils ne sont pas faits). */
 const fait = f => ({ lu: f.lu ? 1 : 0, a: pour(f.a ?? (f.essais ? f.mieux : -1)), b: pour(f.b ?? (f.essais ? f.mieux : -1)), mieux: Math.min(100, Math.max(0, num(f.mieux))), essais: num(f.essais), le: num(f.le), rate: Array.isArray(f.rate) ? f.rate.filter(t => typeof t === 'string').slice(0, 3).map(t => t.slice(0, 90)) : [] });
+/** Une petite image carrée, rangée dans la sauvegarde elle-même. */
+const photoPropre = p => typeof p === 'string' && p.length < 60000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(p) ? p : '';
 /** Relit un enfant avec prudence : il peut venir d'une vieille sauvegarde ou d'un autre téléphone. */
 export function enfantPropre(e) {
   if (!objet(e)) return null; const nom = texte(e.nom, 20).trim(); if (!nom) return null;
   return {
-    id: texte(e.id, 20) || hasard(8), nom, classe: CLASSES.includes(e.classe) ? e.classe : '6e', couleur: num(e.couleur) % 6,
+    id: texte(e.id, 20) || hasard(8), nom, classe: CLASSES.includes(e.classe) ? e.classe : '6e', couleur: num(e.couleur) % 6, photo: photoPropre(e.photo),
     faits: Object.fromEntries(Object.entries(objet(e.faits) ? e.faits : {}).filter(([k, f]) => /^[a-z0-9/-]{5,90}$/.test(k) && objet(f)).map(([k, f]) => [k, fait(f)])),
     journal: (Array.isArray(e.journal) ? e.journal : []).filter(j => objet(j) && typeof j.l === 'string').slice(0, 200).map(j => ({ t: num(j.t), l: j.l.slice(0, 90), q: j.q === 'exos' ? 'exos' : 'cours', bon: num(j.bon), sur: num(j.sur) })),
     jours: Object.fromEntries(Object.entries(objet(e.jours) ? e.jours : {}).filter(([k, v]) => /^\d{4}-\d\d-\d\d$/.test(k) && Number.isFinite(v)).sort().slice(-60)),

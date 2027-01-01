@@ -22,8 +22,8 @@ export async function dechiffre(code, s) { const { k } = await cle(code), b = de
 /* ---------- côté enfant ---------- */
 /** Les questions ratées ne partent que pour les soixante dernières leçons : le reste tient en quelques chiffres. */
 const allege = f => Object.fromEntries(Object.entries(f).sort((a, b) => b[1].le - a[1].le).map(([k, v], i) => [k, i < 60 ? v : { ...v, rate: [] }]));
-/** Ce que le parent verra : le prénom, la classe, les leçons faites, le temps et les étapes par jour, et l'exercice en cours. Rien d'autre. */
-export const resume = (e, ici) => ({ v: 1, le: Date.now(), ici: ici || null, push: S.push, enfant: { id: e.id, nom: e.nom, classe: e.classe, couleur: e.couleur, tenue: e.tenue, coq: e.coq, etapes: e.etapes, coffres: e.coffres, faits: allege(e.faits), journal: e.journal.slice(0, 40), jours: Object.fromEntries(Object.entries(e.jours).sort().slice(-30)) } });
+/** Ce que le parent verra : le prénom, l'image, la classe, les leçons faites, le temps et les étapes par jour, et l'exercice en cours. Rien d'autre. */
+export const resume = (e, ici) => ({ v: 1, le: Date.now(), ici: ici || null, push: S.push, enfant: { id: e.id, nom: e.nom, classe: e.classe, couleur: e.couleur, photo: e.photo, tenue: e.tenue, coq: e.coq, etapes: e.etapes, coffres: e.coffres, faits: allege(e.faits), journal: e.journal.slice(0, 40), jours: Object.fromEntries(Object.entries(e.jours).sort().slice(-30)) } });
 const attente = {}, dernier = {}, surplace = {};
 async function envoie(e, keepalive) {
   clearTimeout(attente[e.id]); delete attente[e.id]; dernier[e.id] = Date.now();

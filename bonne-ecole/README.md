@@ -52,7 +52,7 @@ export default {
 
 ## Suivi par le parent
 
-Le parent crée un code de douze signes ; l'enfant l'accepte en scannant le QR code, en ouvrant le lien ou en le tapant dans « Ma fiche ». Le téléphone de l'enfant chiffre alors un résumé (prénom, classe, leçons, résultats, temps) avec une clé tirée du code, et `api/suivi.js` garde ce paquet illisible, sans compte ni adresse.
+Le parent crée un code de douze signes ; l'enfant l'accepte en scannant le QR code, en ouvrant le lien ou en le tapant dans « Ma fiche ». Le téléphone de l'enfant chiffre alors un résumé (prénom, image, classe, leçons, résultats, temps) avec une clé tirée du code, et `api/suivi.js` garde ce paquet illisible, sans compte ni adresse.
 
 - **Stockage durable** : un espace Vercel Blob **privé** relié au projet (Vercel, projet, Storage, Create Storage, Blob, Private). Rien d'autre à régler. L'offre gratuite bloque tout pendant 30 jours au-delà de 2 000 écritures ou 10 000 lectures par mois, d'où une écriture toutes les dix minutes au plus, et une à la fin d'une séance.
 - **En direct** : le cache de Vercel, qui suffit aussi si le stockage manque ou déborde. La réponse porte `x-garde: durable` ou `cache`.
