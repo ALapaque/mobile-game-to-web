@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Dire ce qu’il y a dans une ville et indiquer un chemin.',
+  tuto: [
+    { t: 'There is, there are', texte: '« Il y a » se dit ==[[there is]]== devant une seule chose, ==[[there are]]== devant plusieurs.',
+      schema: exemples(['[[There is a castle.]]', '[[There are two museums.]]', '[[Is there a bank near here?]]']),
+      dit: 'Il y a, en français, ne change jamais. En anglais, il faut compter. Une chose : [[There is a castle.]] Plusieurs choses : [[There are two museums.]] Et pour poser la question, on inverse : [[Is there a bank near here?]] Y a-t-il une banque près d’ici ?' },
+    { t: 'Les lieux de la ville', texte: 'Quelques lieux utiles pour un voyage.',
+      schema: tableau([['En anglais', 'En français'], ['[[station]]', 'la gare'], ['[[church]]', 'l’église'], ['[[library]]', 'la bibliothèque'], ['[[bookshop]]', 'la librairie'], ['[[chemist’s]]', 'la pharmacie']]),
+      dit: 'Voici quelques lieux. [[The station]], la gare. [[The church]], l’église. Et un faux ami célèbre : [[the library]] n’est pas la librairie, c’est la bibliothèque ! La librairie, c’est [[the bookshop]], la boutique de livres. La pharmacie, c’est [[the chemist’s.]]' },
+    { t: 'Où est-ce ?', texte: 'Les prépositions de lieu disent où se trouve une chose.',
+      schema: tableau([['En anglais', 'En français'], ['[[next to]]', 'à côté de'], ['[[opposite]]', 'en face de'], ['[[between]]', 'entre'], ['[[behind]]', 'derrière'], ['[[in front of]]', 'devant']]),
+      dit: 'Où se trouve la gare ? [[The station is next to the park]] : à côté du parc. [[Opposite the church]] : en face de l’église. [[Between the bank and the school]] : entre la banque et l’école. [[Behind]], c’est derrière, et [[in front of]], devant.' },
+    { t: 'Donner le chemin', texte: 'On donne le chemin à l’**impératif** : le verbe tout seul, sans sujet.',
+      schema: tableau([['En anglais', 'En français'], ['[[Go straight on.]]', 'Va tout droit.'], ['[[Turn left.]]', 'Tourne à gauche.'], ['[[Turn right.]]', 'Tourne à droite.'], ['[[Take the first street.]]', 'Prends la première rue.']]),
+      dit: 'Pour guider quelqu’un, utilise le verbe tout seul. [[Go straight on]] : va tout droit. [[Turn left]] : tourne à gauche. [[Turn right]] : tourne à droite. Et pour interdire, ajoute [[don’t]] devant. [[Don’t turn left!]]' },
+    { t: 'Demander poliment', texte: '[[Excuse me, where is the station, please?]]\n\nLes Britanniques tiennent à la politesse : [[please]] et [[thank you]] à chaque fois.',
+      dit: 'Et si c’est toi qui es perdu ? [[Excuse me, where is the station, please?]] On commence par s’excuser, on finit par s’il te plaît. Et après la réponse : [[Thank you very much!]] À toi de trouver ton chemin.' },
+  ],
+  retenir: ['[[there is]] + une chose, [[there are]] + plusieurs.', '[[library]] : bibliothèque. [[bookshop]] : librairie.', 'Le chemin se donne avec le verbe seul : [[Turn left. Go straight on.]]'],
+  exos: [
+    { type: 'trous', q: 'There is ou there are ?', texte: '[[There]] {is|are} [[a park and there]] {are|is} [[three schools.]]', aide: 'Compte les choses.', explique: 'Un parc : *is*. Trois écoles : *are*.' },
+    { type: 'choix', q: 'Où emprunte-t-on des livres gratuitement ?', choix: ['[[At the library.]]', '[[At the bookshop.]]', '[[At the station.]]', '[[At the chemist’s.]]'], bon: 0, aide: 'Attention au faux ami.', explique: '[[library]] est la bibliothèque. La librairie, où l’on achète, est [[bookshop]].' },
+    { type: 'paires', q: 'Relie les contraires ou les paires.', paires: [['[[left]]', '[[right]]'], ['[[in front of]]', '[[behind]]'], ['[[first]]', '[[last]]'], ['[[near]]', '[[far]]']], aide: 'Left est la gauche, near veut dire près.', explique: 'Gauche et droite, devant et derrière, premier et dernier, près et loin.' },
+    { type: 'choix', q: 'Écoute. Que faut-il faire ?', ecoute: 'Turn right, then go straight on.', choix: ['Tourner à droite, puis aller tout droit', 'Tourner à gauche, puis aller tout droit', 'Aller tout droit, puis tourner à droite', 'Tourner à droite, puis à gauche'], bon: 0, aide: 'Deux étapes, dans l’ordre où tu les entends.', explique: '[[turn right]], à droite. [[then]], ensuite. [[go straight on]], tout droit.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Y a-t-il une banque près d’ici ? »', bon: ['Is', 'there', 'a bank', 'near here?'], pieges: ['are'], aide: 'Une seule banque, et c’est une question.', explique: 'On inverse : [[Is there]], puis ce qu’on cherche.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le mot qui manque : « La gare est entre le parc et l’église. » [[The station is]] … [[the park and the church.]]', bon: 'between', aide: 'Il commence par b et finit par n.', explique: '[[between]] … [[and]] : entre … et.' },
+    { type: 'trous', q: 'Le plan du village.', texte: '[[The bakery is]] {next to|next} [[the school. The pool is]] {opposite|front} [[the church. Don’t]] {turn|turning} [[left!]]', aide: 'À côté de, en face de, puis un ordre négatif.', explique: '[[next to]] en deux mots, [[opposite]] tout seul, et *don’t* + verbe simple.' },
+    { type: 'ordre', q: 'Écoute, puis remets la phrase dans l’ordre.', ecoute: 'Excuse me, where is the post office, please?', bon: ['Excuse me,', 'where', 'is', 'the', 'post office,', 'please?'], aide: 'On s’excuse au début, on remercie d’avance à la fin.', explique: '[[Excuse me]] pour aborder quelqu’un, [[please]] pour finir. [[post office]] : la poste.' },
+    { type: 'choix', q: 'Le château est en face de la gare. Comment le dire ?', choix: ['[[The castle is opposite the station.]]', '[[The castle is next to the station.]]', '[[The castle is behind the station.]]', '[[The castle is in front the station.]]'], bon: 0, aide: 'Ni à côté, ni derrière.', explique: '[[opposite]] : de l’autre côté de la rue, en face. [[in front]] a besoin de [[of]].' },
+  ],
+};

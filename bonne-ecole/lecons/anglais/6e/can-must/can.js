@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Dire ce que l’on sait faire et demander une permission.',
+  tuto: [
+    { t: 'Savoir faire', texte: '==[[can]]== + verbe : on **sait** ou on **peut** faire quelque chose.',
+      schema: exemples(['[[I can swim.]]', '[[She can speak English.]]', '[[Birds can fly.]]']),
+      dit: '[[Can]] est un mot magique. Il dit ce que tu sais faire. [[I can swim]] : je sais nager. [[She can speak English]] : elle sait parler anglais. En français, il y a savoir et pouvoir. En anglais, un seul mot suffit.' },
+    { t: 'Il ne change jamais', texte: 'Pas de -s avec *he* ou *she*. Et le verbe qui suit reste ==tout simple== : pas de *to*.',
+      schema: tableau([['Juste', 'Faux'], ['[[He can run.]]', 'He cans run'], ['[[He can run.]]', 'He can to run'], ['[[He can run.]]', 'He can runs']]),
+      dit: '[[Can]] est têtu : il ne change jamais. [[I can, she can, they can.]] Pas de s ! Et le verbe qui vient après reste tout simple, sans rien devant, sans rien derrière. [[He can run.]]' },
+    { t: 'Ne pas pouvoir', texte: '==[[can’t]]==, ou [[cannot]] en un seul mot à l’écrit.',
+      schema: exemples(['[[I can’t swim.]]', '[[Penguins can’t fly.]]']),
+      dit: 'Pour dire non : [[can’t]]. [[Penguins can’t fly]] : les pingouins ne savent pas voler. En anglais, [[penguins]] désigne en fait les manchots. À l’écrit soigné, on trouve [[cannot]], en un seul mot.' },
+    { t: 'Demander', texte: '**Can** passe devant le sujet. Il sert aussi à demander une **permission** ou un **service**.',
+      schema: exemples(['[[Can you swim? Yes, I can.]]', '[[Can I open the window, please?]]', '[[Can you help me?]]']),
+      dit: 'Pour la question, [[can]] passe devant. [[Can you swim? Yes, I can.]] Et il sert à demander une permission : [[Can I open the window, please?]] Ou un service : [[Can you help me?]] Voilà de quoi survivre en classe !' },
+    { t: 'Bien l’entendre', texte: '[[can]] se dit vite et faible. [[can’t]] se dit fort et plus long.',
+      schema: exemples(['[[I can swim.]]', '[[I can’t swim.]]']),
+      dit: 'À l’oral, comment distinguer les deux ? [[Can]] est tout petit, presque avalé : [[I can swim.]] [[Can’t]] est plus long et plus fort : [[I can’t swim.]] Écoute encore. [[I can swim. I can’t swim.]]' },
+  ],
+  retenir: ['**can** ne change jamais et le verbe qui suit est tout simple : [[She can swim]].', 'Négation : **can’t** ou **cannot**.', 'Permission : [[Can I open the window, please?]]'],
+  exos: [
+    { type: 'trous', q: 'Choisis la bonne forme.', texte: '[[My sister]] {can|cans} {play|plays|to play} [[the guitar.]]', aide: 'Can est têtu, et le verbe qui suit aussi.', explique: '*can* sans -s, puis le verbe tout simple : [[can play]].' },
+    { type: 'choix', q: 'Comment dit-on « Je ne sais pas nager » ?', choix: ['[[I can’t swim.]]', '[[I don’t can swim.]]', '[[I can’t to swim.]]', '[[I no can swim.]]'], bon: 0, aide: 'La négation se colle à can.', explique: '*can’t* + verbe tout simple. Jamais *don’t* avec *can*.' },
+    { type: 'paires', q: 'Relie chaque animal à ce qu’il sait faire.', paires: [['[[A fish can]]', '[[swim.]]'], ['[[A kangaroo can]]', '[[jump.]]'], ['[[An eagle can]]', '[[fly.]]'], ['[[A parrot can]]', '[[talk.]]']], aide: 'An eagle est un aigle.', explique: 'Le verbe après *can* ne prend jamais de -s, même avec *a fish*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Peux-tu m’aider ? »', bon: ['Can', 'you', 'help', 'me?'], pieges: ['do'], aide: 'Can passe devant le sujet.', explique: '*can* fait la question tout seul, sans *do*.' },
+    { type: 'choix', q: 'Écoute bien. Que dit cette personne ?', ecoute: 'I can’t find my shoes.', choix: ['Elle ne trouve pas ses chaussures.', 'Elle a trouvé ses chaussures.', 'Elle n’a pas de chaussures.', 'Elle peut prêter ses chaussures.'], bon: 0, aide: 'can ou can’t ? Le mot est long et fort.', explique: '[[I can’t find]] : je n’arrive pas à trouver.' },
+    { type: 'choix', q: 'Tu veux aller aux toilettes. Que demandes-tu en classe ?', choix: ['[[Can I go to the toilet, please?]]', '[[I can go to the toilet, please?]]', '[[Do I can go to the toilet, please?]]', '[[Can I to go to the toilet, please?]]'], bon: 0, aide: 'C’est une question : qui passe devant ?', explique: '[[Can I]] + verbe tout simple, et *please* à la fin.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète la réponse : [[Can elephants fly? No, they]] …', bon: ['can’t', 'cannot', 'can not'], aide: 'On reprend can, avec la négation.', explique: '[[No, they can’t.]] Sauf Dumbo.' },
+    { type: 'trous', q: 'Deux champions.', texte: '[[Leo]] {can’t|doesn’t can} [[cook but he]] {can|cans} [[run very fast.]] {Can|Does} [[his sister cook? Yes, she]] {can|does}!', aide: 'Partout le même verbe têtu.', explique: 'Avec *can*, jamais de *do* ni de -s. La réponse courte reprend *can*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il sait parler trois langues. »', bon: ['He', 'can', 'speak', 'three', 'languages.'], pieges: ['speaks'], aide: 'Le verbe après can reste tout simple.', explique: '[[He can speak three languages.]] Pas de -s à *speak*.' },
+  ],
+};

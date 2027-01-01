@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Dire ce que quelqu’un est en train de faire.',
+  tuto: [
+    { t: 'En train de…', texte: 'Pour une action qui se passe **maintenant**, on utilise ==be + verbe en -ing==.',
+      schema: exemples(['[[I am reading.]]', '[[She is sleeping.]]', '[[They are playing.]]']),
+      dit: 'Que fais-tu en ce moment ? Tu es en train de lire, ou d’écouter. En anglais, on dit : être, plus le verbe en i, n, g. [[I am reading]] : je suis en train de lire. [[She is sleeping]] : elle dort. [[They are playing]] : ils jouent.' },
+    { t: 'Il faut les deux !', texte: '**be** sans -ing ne marche pas, **-ing** sans be non plus.',
+      schema: tableau([['Juste', 'Faux'], ['[[He is eating.]]', 'He eating'], ['[[We are running.]]', 'We are run']]),
+      dit: 'Attention, il faut toujours les deux morceaux. L’erreur classique, c’est d’oublier être. [[He is eating]] : il y a [[is]], et il y a [[eating]]. Si l’un des deux manque, la phrase boite.' },
+    { t: 'L’orthographe du -ing', texte: 'La plupart du temps, on ajoute simplement -ing. Deux cas à connaître.',
+      schema: tableau([['Le cas', 'Exemple'], ['Le verbe finit par -e : il tombe', '[[make]], [[making]]'], ['Petit verbe, voyelle + consonne : on double', '[[run]], [[running]]'], ['Les autres', '[[play]], [[playing]]']]),
+      dit: 'Pour l’orthographe, deux cas. Si le verbe finit par un e, ce e tombe : [[make, making]]. Si c’est un petit verbe qui finit par une voyelle et une consonne, on double la consonne : [[run, running]], avec deux n. [[Swim, swimming]], avec deux m.' },
+    { t: 'Non et questions', texte: 'Comme avec *be* : **not** après, et le verbe be **devant** pour la question.',
+      schema: exemples(['[[I’m not sleeping.]]', '[[He isn’t listening.]]', '[[What are you doing?]]']),
+      dit: 'Comme il y a le verbe être, tu sais déjà tout faire ! Pour dire non : [[He isn’t listening]], il n’écoute pas. Pour la question, être passe devant : [[Are you listening?]] Et la question la plus utile : [[What are you doing?]] Qu’est-ce que tu fais ?' },
+    { t: 'Les mots qui mettent sur la piste', texte: '[[now]] : maintenant. [[at the moment]] : en ce moment. [[Look!]] : regarde !',
+      schema: exemples(['[[Look! The baby is walking!]]', '[[I’m cooking now.]]']),
+      dit: 'Certains mots te mettent sur la piste. [[Now]], maintenant. [[At the moment]], en ce moment. Ou bien [[look]], regarde ! [[Look! The baby is walking!]] Regarde, le bébé marche ! Ça se passe sous tes yeux, donc be et i, n, g.' },
+  ],
+  retenir: ['Maintenant : **be + verbe en -ing**. Les deux sont obligatoires.', '[[make]], [[making]] : le e tombe. [[run]], [[running]] : on double.', '[[What are you doing?]] : que fais-tu en ce moment ?'],
+  exos: [
+    { type: 'trous', q: 'Choisis la bonne forme.', texte: '[[Look! The cat]] {is|are} {climbing|climb|climbs} [[the curtains!]]', aide: 'Un seul chat, et ça se passe maintenant.', explique: '*is* + *climbing* : il faut les deux.' },
+    { type: 'choix', q: 'Comment dit-on « Je suis en train de manger » ?', choix: ['[[I’m eating.]]', '[[I eating.]]', '[[I’m eat.]]', '[[I eat now am.]]'], bon: 0, aide: 'Deux morceaux : be, et -ing.', explique: '[[I’m]], c’est *I am*, puis *eating*.' },
+    { type: 'paires', q: 'Relie chaque verbe à sa forme en -ing.', paires: [['[[swim]]', '[[swimming]]'], ['[[write]]', '[[writing]]'], ['[[play]]', '[[playing]]'], ['[[sit]]', '[[sitting]]']], aide: 'Un e qui tombe, deux consonnes doublées.', explique: '[[write]] perd son e. [[swim]] et [[sit]] doublent leur consonne. [[play]] ne change pas.' },
+    { type: 'choix', q: 'Écoute. Que font les enfants ?', ecoute: 'The children are running.', choix: ['Ils courent.', 'Ils nagent.', 'Ils pleurent.', 'Ils mangent.'], bon: 0, aide: 'Le verbe commence par un r.', explique: '[[run]], courir : [[running]], en train de courir.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Qu’est-ce que tu fais ? »', bon: ['What', 'are', 'you', 'doing?'], pieges: ['do'], aide: 'Be passe devant le sujet.', explique: '[[What are you doing?]] : à l’instant même.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le verbe : [[She is]] … [[a cake.]] (*make*)', bon: 'making', aide: 'Que devient le -e final ?', explique: 'Le *e* tombe : [[making]].' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[My sister singing.]]', '[[My sister is singing.]]', '[[My sister isn’t singing.]]', '[[Is my sister singing?]]'], bon: 0, aide: 'Compte les deux morceaux dans chaque phrase.', explique: 'Il manque *is* : *-ing* ne marche jamais seul.' },
+    { type: 'trous', q: 'Au téléphone.', texte: '[[Hi! What]] {are|do} [[you doing? I]] {am|is} {writing|writting} [[a postcard. And Tom? He]] {isn’t|doesn’t} [[working, he’s asleep!]]', aide: 'Il y a -ing partout : quel verbe l’accompagne ?', explique: '*be* partout. *write* perd son e et garde un seul t : [[writing]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il ne pleut pas en ce moment. »', bon: ['It', 'isn’t', 'raining', 'at the', 'moment.'], pieges: ['doesn’t'], aide: 'La pluie tombe ou pas, maintenant.', explique: '*be* + *not* + verbe en *-ing* : [[It isn’t raining]].' },
+  ],
+};

@@ -39,5 +39,17 @@ export default {
   }),
 };
 export const LECONS = {
-  '6e/present-simple': [['s-troisieme', 'Le -s de he, she et it', 9]],
+  '6e/personnes': [['se-presenter', 'Se présenter', 9], ['decrire', 'Décrire quelqu’un', 9]],
+  '6e/quotidien': [['heure', 'Dire l’heure', 9], ['ecole-loisirs', 'École et loisirs', 9]],
+  '6e/pays': [['itineraire', 'En ville : demander son chemin', 9], ['meteo', 'Météo et paysages', 9]],
+  '6e/contes': [['raconter', 'Il était une fois', 10]],
+  '6e/arts': [['emotions', 'Goûts et émotions', 9]],
+  '6e/be-have': [['be', 'Be : am, is, are', 9], ['have-got', 'Have got : avoir', 9]],
+  '6e/present-simple': [['s-troisieme', 'Le -s de he, she et it', 9], ['do-does', 'Dire non, poser une question', 10], ['frequence', 'Toujours, souvent, jamais', 9]],
+  '6e/present-be-ing': [['en-ce-moment', 'En ce moment : be + -ing', 10]],
+  '6e/can-must': [['can', 'Can : pouvoir et savoir', 9], ['must', 'Must : il faut, il est interdit', 9]],
+  '6e/nom': [['articles', 'A, an, the ou rien', 9], ['pluriels', 'Un, plusieurs', 9], ['possessifs', 'My, your, his, her et ’s', 10]],
+  '6e/preterit': [['was-were', 'Was et were : être au passé', 9], ['actions', 'Ce que j’ai fait hier', 10]],
+  '6e/questions': [['mots-interrogatifs', 'Who, what, where, when…', 10]],
+  '6e/sons': [['th-h', 'Les sons th et h', 8], ['s-voyelles', 'Le -s final et les voyelles', 9]],
 };

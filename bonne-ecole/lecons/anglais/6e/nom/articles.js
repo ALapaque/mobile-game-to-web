@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir le bon article devant un nom.',
+  tuto: [
+    { t: 'A ou an ?', texte: '« Un » et « une » se disent ==[[a]]==. Devant un **son de voyelle**, on dit ==[[an]]==.',
+      schema: exemples(['[[a dog, a cat, a house]]', '[[an apple, an egg, an umbrella]]']),
+      dit: 'Un ou une, en anglais, c’est pareil : [[a]]. [[A dog, a cat.]] Pas de masculin ni de féminin, quel repos ! Mais devant un son de voyelle, on ajoute un n pour que ça glisse mieux. [[An apple, an egg, an umbrella.]]' },
+    { t: 'C’est le son qui compte', texte: 'On écoute le **son**, on ne regarde pas la lettre.',
+      schema: tableau([['On écrit', 'Parce qu’on entend'], ['[[an hour]]', 'le h est muet : une voyelle'], ['[[a uniform]]', '« you » : une consonne']]),
+      dit: 'Attention, c’est l’oreille qui décide, pas l’œil. [[Hour]], une heure : le h est muet, donc on dit [[an hour]]. Et [[uniform]] commence par le son you, qui compte comme une consonne : [[a uniform.]]' },
+    { t: 'Les métiers', texte: 'Devant un métier, on met toujours ==[[a]]== ou ==[[an]]==. Le français ne met rien.',
+      schema: exemples(['[[She is a baker.]]', '[[He is an actor.]]', '[[I want to be a vet.]]']),
+      dit: 'Avec les métiers, le français et l’anglais ne sont pas d’accord. En français, on dit : elle est boulangère. En anglais : [[She is a baker.]] Il faut l’article. [[He is an actor]] : il est acteur.' },
+    { t: 'The : celui-là', texte: '==[[the]]== veut dire « le, la, les » quand on sait **de qui** ou **de quoi** on parle.',
+      schema: exemples(['[[I’ve got a dog. The dog is called Rex.]]', '[[The sun is hot.]]']),
+      dit: 'Et [[the]] ? On l’utilise quand tout le monde sait de quoi on parle. [[I’ve got a dog]] : un chien, tu ne le connais pas encore. [[The dog is called Rex]] : maintenant, tu sais duquel je parle.' },
+    { t: 'Parfois, rien du tout', texte: 'Pour parler **en général**, pas d’article. Pareil devant les langues, les sports et les matières.',
+      schema: tableau([['En français', 'En anglais'], ['J’aime **les** chats.', '[[I like cats.]]'], ['J’aime **le** tennis.', '[[I like tennis.]]'], ['**La** vie est belle.', '[[Life is beautiful.]]']]),
+      dit: 'Dernière surprise. Quand on parle en général, l’anglais ne met rien. J’aime les chats, tous les chats du monde : [[I like cats.]] J’aime le tennis : [[I like tennis.]] C’est l’erreur la plus fréquente des Français. Maintenant, tu es prévenu !' },
+  ],
+  retenir: ['**a** devant un son de consonne, **an** devant un son de voyelle.', 'Métier : [[She is a doctor]].', 'En général : **pas d’article**. [[I like cats]].'],
+  exos: [
+    { type: 'trous', q: 'A ou an ?', texte: '[[I’ve got]] {an|a} [[orange,]] {a|an} [[banana and]] {an|a} [[egg.]]', aide: 'Écoute le début du mot qui suit.', explique: '*orange* et *egg* commencent par un son de voyelle : *an*.' },
+    { type: 'choix', q: 'Comment dit-on « Elle est actrice » ?', choix: ['[[She is an actress.]]', '[[She is actress.]]', '[[She is a actress.]]', '[[She is the actress.]]'], bon: 0, aide: 'Devant un métier, il faut un petit mot.', explique: 'Métier : article obligatoire. Et *an* devant la voyelle de *actress*.' },
+    { type: 'choix', q: 'Comment dit-on « J’adore les pizzas » en général ?', choix: ['[[I love pizza.]]', '[[I love the pizza.]]', '[[I love a pizza.]]'], bon: 0, aide: 'Toutes les pizzas du monde.', explique: 'En général, pas d’article. [[I love the pizza]] parlerait d’une pizza précise.' },
+    { type: 'trous', q: 'Ce qu’on entend compte plus que ce qu’on voit.', texte: '[[I wear]] {a|an} [[uniform at school and I have lunch in]] {an|a} [[hour.]]', aide: 'Dis les deux mots à voix haute.', explique: '[[uniform]] commence par le son « you », [[hour]] par une voyelle car le h est muet.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Mon père est professeur. »', bon: ['My', 'father', 'is', 'a', 'teacher.'], pieges: ['the', 'an'], aide: 'Il y a un mot de plus qu’en français.', explique: 'Le métier prend l’article : [[a teacher]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec le bon article : [[She has got]] … [[umbrella.]]', bon: 'an', aide: 'Quel son entends-tu au début du mot ?', explique: '*umbrella* commence par un son de voyelle : *an*.' },
+    { type: 'trous', q: 'A, an ou the ?', texte: '[[Once there was]] {a|the} [[king.]] {The|A} [[king had]] {an|a|the} [[old horse.]]', aide: 'La première fois, on ne le connaît pas. La deuxième fois, si.', explique: 'Première fois : *a*. Ensuite on sait duquel on parle : *the*. Et *an* devant *old*.' },
+    { type: 'choix', q: 'Une phrase est mal traduite. Laquelle ?', choix: ['J’aime la musique : [[I like the music.]]', 'J’aime la musique : [[I like music.]]', 'La musique est trop forte : [[The music is too loud.]]', 'J’aime les chiens : [[I like dogs.]]'], bon: 0, aide: 'Cherche celle qui parle en général avec un article de trop.', explique: 'En général, pas d’article : [[I like music]]. En revanche, [[the music]] convient pour celle qu’on entend en ce moment.' },
+    { type: 'trous', q: 'Les vacances de Noah.', texte: '[[Noah plays]] {Ø|the} [[tennis every day. He has got]] {a|an} [[new racket. His mum is]] {a|Ø} [[dentist.]]', aide: 'Ø veut dire : pas d’article du tout.', explique: 'Devant un sport, rien. *a* devant *new*, même si le nom *racket* vient après. Un métier prend *a*.' },
+  ],
+};

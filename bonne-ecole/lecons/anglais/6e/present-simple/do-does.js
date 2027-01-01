@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Utiliser do et does pour la négation et la question au présent simple.',
+  tuto: [
+    { t: 'Un assistant : do', texte: 'Pour dire non ou poser une question, le présent simple appelle un petit assistant : ==[[do]]==.\n\nIl ne se traduit pas.',
+      schema: exemples(['[[I like fish.]]', '[[I do not like fish.]]', '[[Do you like fish?]]']),
+      dit: 'Au présent simple, le verbe ne sait pas dire non tout seul. Il appelle un assistant : [[do]]. [[I like fish]], j’aime le poisson. [[I do not like fish]], je n’aime pas le poisson. [[Do you like fish?]] Aimes-tu le poisson ? Cet assistant ne se traduit pas.' },
+    { t: 'Dire non : don’t', texte: '[[do not]] se raccourcit en ==[[don’t]]==. Il se place **avant** le verbe.',
+      schema: exemples(['[[I don’t like fish.]]', '[[We don’t live in Paris.]]', '[[They don’t play tennis.]]']),
+      dit: 'À l’oral, on dit [[don’t]]. [[I don’t like fish. We don’t live in Paris.]] Le sujet, [[don’t]], puis le verbe. Toujours dans cet ordre.' },
+    { t: 'Avec he, she, it : doesn’t', texte: 'L’assistant devient ==[[does]]==. Il prend le **-s**… et le verbe le **perd** !',
+      schema: tableau([['Affirmation', 'Négation'], ['[[She likes fish.]]', '[[She doesn’t like fish.]]'], ['[[He plays chess.]]', '[[He doesn’t play chess.]]']]),
+      dit: 'Avec he, she, it, l’assistant devient [[does]], et [[doesn’t]] pour la négation. Et regarde bien : il vole le s du verbe ! [[She likes fish]], avec un s. [[She doesn’t like fish]] : plus de s sur le verbe. Il y a un seul s, et l’assistant le garde.' },
+    { t: 'La question', texte: '**Do** ou **Does** + sujet + verbe tout simple.',
+      schema: exemples(['[[Do you play football?]]', '[[Does he play football?]]', '[[Where do you live?]]']),
+      dit: 'Pour la question, l’assistant passe devant. [[Do you play football? Does he play football?]] Et si tu as un mot interrogatif, il se met encore avant : [[Where do you live?]] Où habites-tu ?' },
+    { t: 'Répondre court', texte: 'On répond avec l’assistant, pas avec le verbe.',
+      schema: exemples(['[[Do you like tea? Yes, I do.]]', '[[Does she like tea? No, she doesn’t.]]']),
+      dit: 'Et pour répondre, c’est l’assistant qui parle. [[Do you like tea? Yes, I do.]] [[Does she like tea? No, she doesn’t.]] Pas besoin de répéter le verbe. À toi !' },
+  ],
+  retenir: ['Négation : [[I don’t play]], [[she doesn’t play]].', 'Question : [[Do you play?]] [[Does she play?]]', 'Après **does**, le verbe n’a **jamais de -s**.'],
+  exos: [
+    { type: 'trous', q: 'Don’t ou doesn’t ?', texte: '[[I]] {don’t|doesn’t} [[like spiders. My dad]] {doesn’t|don’t} [[like spiders.]]', aide: 'I, puis he.', explique: '*I don’t*, *he doesn’t*.' },
+    { type: 'choix', q: 'Comment dit-on « Elle n’aime pas le thé » ?', choix: ['[[She doesn’t like tea.]]', '[[She doesn’t likes tea.]]', '[[She don’t like tea.]]', '[[She not likes tea.]]'], bon: 0, aide: 'L’assistant a déjà pris le -s.', explique: '*doesn’t* porte le -s : le verbe reste *like*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Aimes-tu la pizza ? »', bon: ['Do', 'you', 'like', 'pizza?'], pieges: ['are'], aide: 'L’assistant passe devant.', explique: '*Do* + sujet + verbe. *are* ne va pas avec *like*.' },
+    { type: 'choix', q: 'Écoute la question. Quelle réponse convient ?', ecoute: 'Does your sister play the piano?', choix: ['[[Yes, she does.]]', '[[Yes, she plays.]]', '[[Yes, she is.]]', '[[Yes, I do.]]'], bon: 0, aide: 'On répond avec l’assistant de la question.', explique: 'La question commence par *does* : la réponse aussi reprend *does*.' },
+    { type: 'trous', q: 'Complète les questions.', texte: '{Do|Does} [[your parents work on Sundays?]] {Does|Do} [[your school have a pool?]]', aide: 'Les parents : they. L’école : it.', explique: '*they do*, *it does*.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets à la forme négative : [[He watches TV.]] [[He doesn’t]] … [[TV.]]', bon: 'watch', aide: 'Que devient le -es ?', explique: 'Après *doesn’t*, le verbe redevient tout simple : [[watch]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Où habite-t-il ? »', bon: ['Where', 'does', 'he', 'live?'], pieges: ['lives'], aide: 'Le mot interrogatif d’abord, puis l’assistant.', explique: '*does* a pris le -s : le verbe est *live*.' },
+    { type: 'choix', q: 'Une seule phrase est juste. Laquelle ?', choix: ['[[Does Tom like rugby?]]', '[[Does Tom likes rugby?]]', '[[Do Tom likes rugby?]]', '[[Is Tom like rugby?]]'], bon: 0, aide: 'Un seul -s dans la phrase, et au bon endroit.', explique: '*Does* porte le -s, *like* n’en a pas.' },
+    { type: 'trous', q: 'L’interview d’un vampire.', texte: '{Do|Are} [[you sleep at night? No, I]] {don’t|am not}[[. And your wife? She]] {doesn’t|don’t} {sleep|sleeps} [[at night either.]]', aide: 'Il y a le verbe sleep : il faut l’assistant.', explique: '*Do you sleep*, *No, I don’t*, *She doesn’t sleep*. [[either]] veut dire « non plus ».' },
+  ],
+};

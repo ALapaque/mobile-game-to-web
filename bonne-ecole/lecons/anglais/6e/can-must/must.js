@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Exprimer une obligation, une interdiction et donner un ordre.',
+  tuto: [
+    { t: 'Il faut !', texte: '==[[must]]== + verbe : c’est **obligatoire**.',
+      schema: exemples(['[[You must wear a helmet.]]', '[[I must finish my homework.]]']),
+      dit: '[[Must]] exprime une obligation forte. [[You must wear a helmet]] : tu dois porter un casque. [[I must finish my homework]] : je dois finir mes devoirs. Il fonctionne exactement comme [[can]].' },
+    { t: 'Comme can', texte: '**must** ne change jamais, et le verbe qui suit est tout simple.',
+      schema: tableau([['Juste', 'Faux'], ['[[She must go.]]', 'She musts go'], ['[[She must go.]]', 'She must to go']]),
+      dit: '[[Must]] est le cousin de [[can]], et il est aussi têtu. Pas de s avec she : [[she must go]]. Et rien entre [[must]] et le verbe. Si tu sais utiliser [[can]], tu sais utiliser [[must]].' },
+    { t: 'C’est interdit !', texte: '==[[mustn’t]]== : il est **interdit** de. Le premier t est muet.',
+      schema: exemples(['[[You mustn’t run.]]', '[[You mustn’t use your phone.]]']),
+      dit: 'Et la forme négative ? [[Mustn’t]]. Elle veut dire : c’est interdit. [[You mustn’t run]] : il est interdit de courir. Écoute bien la prononciation, le premier t ne s’entend pas : [[mustn’t.]]' },
+    { t: 'Donner un ordre', texte: 'L’**impératif**, c’est le verbe tout seul. Pour interdire, on met ==[[Don’t]]== devant.',
+      schema: tableau([['Un ordre', 'Une interdiction'], ['[[Sit down.]]', '[[Don’t sit down.]]'], ['[[Be quiet.]]', '[[Don’t be late.]]']]),
+      dit: 'Il y a encore plus direct : l’impératif, le verbe tout seul. [[Sit down!]] Assieds-toi ! [[Be quiet!]] Silence ! Et pour interdire, on met [[don’t]] devant. [[Don’t run! Don’t be late!]]' },
+    { t: 'Can, can’t, must, mustn’t', texte: 'Pense aux panneaux.',
+      schema: tableau([['Le panneau', 'En anglais'], ['c’est permis', '[[you can]]'], ['ce n’est pas permis', '[[you can’t]]'], ['c’est obligatoire', '[[you must]]'], ['c’est interdit', '[[you mustn’t]]']]),
+      dit: 'Pour tout mettre en ordre, pense aux panneaux. C’est permis : [[you can]]. C’est obligatoire : [[you must]]. C’est interdit : [[you mustn’t]], ou bien [[you can’t]], qu’on entend très souvent aussi. À toi de faire les règles !' },
+  ],
+  retenir: ['**must** : c’est obligatoire. **mustn’t** : c’est interdit.', 'Après must, le verbe est **tout simple**.', 'Ordre : [[Sit down!]] Interdiction : [[Don’t run!]]'],
+  exos: [
+    { type: 'trous', q: 'Must ou mustn’t ?', texte: '[[In the library, you]] {must|mustn’t} [[be quiet. You]] {mustn’t|must} [[shout.]]', aide: 'to shout, c’est crier.', explique: 'Être silencieux est obligatoire, crier est interdit.' },
+    { type: 'choix', q: 'Que veut dire [[You mustn’t touch this]] ?', choix: ['Il est interdit de toucher.', 'Il faut toucher.', 'Tu ne sais pas toucher.', 'Tu n’es pas obligé de toucher.'], bon: 0, aide: 'mustn’t, c’est fort.', explique: '[[mustn’t]] est une interdiction, pas une simple absence d’obligation.' },
+    { type: 'paires', q: 'Relie chaque phrase à son sens.', paires: [['[[You can eat here.]]', 'c’est permis'], ['[[You must eat.]]', 'c’est obligatoire'], ['[[You mustn’t eat here.]]', 'c’est interdit'], ['[[I can’t cook.]]', 'je ne sais pas faire']], aide: 'Cherche le mot entre le sujet et le verbe.', explique: '*can* : permis. *must* : obligatoire. *mustn’t* : interdit. *can’t* dit ici qu’on ne sait pas.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Tu dois porter un uniforme. »', bon: ['You', 'must', 'wear', 'a uniform.'], pieges: ['to'], aide: 'Rien entre must et le verbe.', explique: '[[must wear]] : pas de *to*. Dans beaucoup d’écoles britanniques, c’est vrai !' },
+    { type: 'choix', q: 'Écoute. Que faut-il faire ?', ecoute: 'Don’t open the door!', choix: ['Laisser la porte fermée', 'Ouvrir la porte', 'Frapper à la porte', 'Fermer la fenêtre'], bon: 0, aide: 'Un ordre négatif.', explique: '[[Don’t]] + verbe : une interdiction.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris l’ordre contraire : [[Run!]] … [[run!]]', bon: ['don’t', 'do not'], aide: 'Un seul mot devant le verbe.', explique: '[[Don’t run!]] : ne cours pas !' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['[[He must do his homework.]]', '[[He musts do his homework.]]', '[[He must does his homework.]]', '[[He must to do his homework.]]'], bon: 0, aide: 'Deux pièges : le -s et le to.', explique: '*must* ne change pas, et le verbe qui suit est tout simple.' },
+    { type: 'trous', q: 'Le règlement de l’école des sorciers.', texte: '[[You]] {must|mustn’t} [[bring your magic wand every day. You]] {mustn’t|must} [[turn your teacher into a frog.]] {Don’t|Doesn’t} {feed|feeds|feeding} [[the dragon!]]', aide: 'Le premier est obligatoire, le second vivement déconseillé.', explique: '*must* oblige, *mustn’t* interdit, et [[Don’t feed]] est un ordre : ne nourrissez pas le dragon.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ne sois pas en retard ! »', bon: ['Don’t', 'be', 'late!'], pieges: ['are'], aide: 'Après don’t, le verbe be garde sa forme de base.', explique: 'La forme simple de *am, is, are* est *be* : [[Don’t be late!]]' },
+  ],
+};

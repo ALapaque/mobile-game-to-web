@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Lire et dire l’heure, et raconter sa journée.',
+  tuto: [
+    { t: 'Les heures pleines', texte: 'Heure pile : le nombre + ==[[o’clock]]==.\n\nPour demander l’heure : [[What time is it?]]',
+      schema: exemples(['[[It’s seven o’clock.]]', '[[It’s ten o’clock.]]']),
+      dit: 'Quelle heure est-il ? [[What time is it?]] Quand l’heure est pile, on dit le nombre, puis [[o’clock]]. [[It’s seven o’clock.]] Il est sept heures. [[It’s ten o’clock.]] Il est dix heures.' },
+    { t: 'Et demie : half past', texte: '7 h 30 se dit [[half past seven]], « une moitié après sept ». On nomme l’heure **déjà passée**.',
+      schema: exemples(['7 h 30 : [[half past seven]]', '9 h 30 : [[half past nine]]']),
+      dit: 'Pour la demie, on dit : une moitié après. Sept heures et demie, [[half past seven]]. Neuf heures et demie, [[half past nine]]. Remarque bien l’ordre : la demie d’abord, l’heure ensuite. C’est l’inverse du français.' },
+    { t: 'Les quarts : past et to', texte: 'Et quart : ==[[quarter past]]==. Moins le quart : ==[[quarter to]]==.\n\n*past* regarde derrière, *to* va vers l’heure suivante.',
+      schema: tableau([['L’heure', 'En anglais'], ['8 h 15', '[[quarter past eight]]'], ['8 h 30', '[[half past eight]]'], ['8 h 45', '[[quarter to nine]]'], ['9 h 00', '[[nine o’clock]]']]),
+      dit: 'Huit heures et quart : [[quarter past eight]], un quart après huit. Et huit heures quarante-cinq ? On va vers neuf heures. [[Quarter to nine]], un quart avant neuf. [[Past]], c’est passé. [[To]], on y va.' },
+    { t: 'Matin ou soir ?', texte: 'Les Anglais comptent de 1 à 12. Ils ajoutent ==a.m.== avant midi, ==p.m.== après midi.\n\n20 h, c’est [[8 p.m.]] On dit aussi [[in the morning]], [[in the afternoon]], [[in the evening]].',
+      dit: 'Un Anglais dit rarement : il est vingt heures. Il dit huit heures, [[eight p.m.]] Les lettres a, m, c’est le matin. Les lettres p, m, c’est l’après-midi et le soir. Tu peux aussi dire : [[in the morning]], le matin, ou [[in the evening]], le soir.' },
+    { t: 'Raconter sa journée', texte: 'Pour dire **à** quelle heure on fait quelque chose, on utilise ==[[at]]==.',
+      schema: exemples(['[[I get up at seven o’clock.]]', '[[I have lunch at half past twelve.]]', '[[I go to bed at nine.]]']),
+      dit: 'Et pour raconter ta journée, un petit mot suffit : [[at]]. [[I get up at seven o’clock.]] Je me lève à sept heures. [[I have lunch at half past twelve.]] Je déjeune à midi et demi. [[I go to bed at nine.]] Et au lit !' },
+  ],
+  retenir: ['[[half past seven]] : 7 h 30. [[quarter past]] : et quart. [[quarter to]] : moins le quart.', '**a.m.** : avant midi. **p.m.** : après midi.', '**À** quelle heure : [[at seven o’clock]].'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque heure à sa lecture.', paires: [['6 h 00', '[[six o’clock]]'], ['6 h 15', '[[quarter past six]]'], ['6 h 30', '[[half past six]]'], ['6 h 45', '[[quarter to seven]]']], aide: 'past : après. to : avant l’heure qui arrive.', explique: 'À 6 h 45, on va vers sept heures : [[quarter to seven]].' },
+    { type: 'choix', q: 'Écoute. Quelle heure est-il ?', ecoute: 'It’s half past four.', choix: ['4 h 30', '5 h 30', '3 h 30', '4 h 15'], bon: 0, aide: 'half past : une moitié après.', explique: '[[half past four]] : une demi-heure après quatre heures, donc 4 h 30.' },
+    { type: 'trous', q: 'Complète.', texte: '[[I get up]] {at|in|on} [[seven o’clock]] {in|at|on} [[the morning.]]', aide: 'À une heure précise, puis dans un moment de la journée.', explique: '*at* devant l’heure, *in* devant [[the morning]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Quelle heure est-il ? »', bon: ['What', 'time', 'is', 'it?'], pieges: ['hour'], aide: 'Hour est une durée, pas l’heure de la montre.', explique: 'On dit [[What time is it?]] Le mot [[hour]] désigne une durée de soixante minutes.' },
+    { type: 'choix', q: 'Le film commence à [[8 p.m.]] Quelle heure est-ce en France ?', choix: ['20 h', '8 h', '18 h', '22 h'], bon: 0, aide: 'p.m. : après midi.', explique: '[[8 p.m.]] est le soir : huit plus douze, 20 h.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris l’heure en lettres : 10 h 45. [[It’s quarter to]] …', bon: 'eleven', aide: 'Vers quelle heure va-t-on ?', explique: 'Un quart d’heure avant onze heures : [[quarter to eleven]].' },
+    { type: 'choix', q: 'Écoute. À quelle heure commence l’école ?', ecoute: 'School starts at quarter to nine.', choix: ['8 h 45', '9 h 15', '9 h 45', '8 h 15'], bon: 0, aide: 'to : il manque un quart d’heure.', explique: '[[quarter to nine]] : un quart d’heure avant neuf heures, 8 h 45.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je déjeune à midi et demi. »', bon: ['I', 'have', 'lunch', 'at', 'half', 'past', 'twelve.'], aide: 'La demie vient avant l’heure.', explique: '[[have lunch]], déjeuner. Puis *at*, puis [[half past twelve]].' },
+    { type: 'trous', q: 'La journée de Leo.', texte: '[[Leo]] {gets|get} [[up at seven. He]] {has|have} [[breakfast at quarter]] {past|to} [[seven: it is 7:15. He]] {goes|go} [[to bed]] {at|in} [[nine.]]', aide: 'Leo, c’est he. Et 7:15, c’est après sept heures.', explique: 'Avec *he*, le verbe prend -s. 7 h 15 : [[quarter past seven]]. *at* devant l’heure.' },
+  ],
+};

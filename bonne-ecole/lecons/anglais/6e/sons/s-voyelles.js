@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Prononcer le -s final et distinguer voyelles longues et courtes.',
+  tuto: [
+    { t: 'Le -s final s’entend toujours', texte: 'Celui du pluriel, celui de *she plays*, celui de *Tom’s*. Mais il a ==trois prononciations==.',
+      schema: exemples(['[[cats]] : s', '[[dogs]] : z', '[[buses]] : iz']),
+      dit: 'En français, le s du pluriel est muet. En anglais, il s’entend toujours. Mais il a trois prononciations. Écoute la fin : [[cats]], un s. [[Dogs]], un z. [[Buses]], iz. Tu les entends ?' },
+    { t: 'Comment choisir ?', texte: 'C’est le **son d’avant** qui décide.',
+      schema: tableau([['Après…', 'On entend', 'Exemples'], ['p, t, k, f', 's', '[[cats, books, stops]]'], ['s, z, sh, ch, j', 'iz', '[[buses, watches, oranges]]'], ['tous les autres', 'z', '[[dogs, plays, bees]]']]),
+      dit: 'C’est le son d’avant qui décide. Après un p, un t, un k, un f, on entend s : [[cats, books, stops]]. Après un son qui siffle, comme ch ou s, on ajoute une syllabe : [[watches, buses]]. Et partout ailleurs, c’est un z : [[dogs, plays, bees.]]' },
+    { t: 'Long ou court ?', texte: 'Certaines voyelles durent. Ce n’est pas un détail : le mot change !',
+      schema: tableau([['Court', 'Long'], ['[[ship]] : un bateau', '[[sheep]] : un mouton'], ['[[sit]] : s’asseoir', '[[seat]] : un siège'], ['[[full]] : plein', '[[fool]] : un idiot']]),
+      dit: 'En anglais, la longueur d’une voyelle change le mot. [[Ship]], un bateau, c’est court. [[Sheep]], un mouton, c’est long. [[Sit]], s’asseoir. [[Seat]], un siège. Étire bien le son long, et souris en le disant : [[sheep.]]' },
+    { t: 'Ce que l’orthographe annonce', texte: '**ee** et **ea** annoncent souvent le i long. Un **e muet** à la fin donne à la voyelle son « nom ».',
+      schema: tableau([['Sans e', 'Avec e muet'], ['[[hat]]', '[[hate]]'], ['[[not]]', '[[note]]'], ['[[kit]]', '[[kite]]']]),
+      dit: 'L’orthographe aide un peu. Deux e, ou e, a, c’est souvent le i long : [[see, tea]]. Et un e muet à la fin change la voyelle d’avant. [[Hat, hate. Not, note. Kit, kite.]] Ce e ne se dit pas, mais il travaille en silence.' },
+    { t: 'La musique d’un mot', texte: 'Dans un mot anglais, une syllabe est **plus forte** que les autres.',
+      schema: exemples(['[[ba**NA**na]]', '[[**TEA**cher]]', '[[to**MO**rrow]]']),
+      dit: 'Dernière chose. Dans chaque mot anglais, une syllabe est plus forte que les autres, et on avale presque le reste. [[Banana. Teacher. Tomorrow.]] Écoute, répète, et n’aie pas peur d’en faire trop.' },
+  ],
+  retenir: ['Le **-s** final s’entend : s ([[cats]]), z ([[dogs]]) ou iz ([[buses]]).', '[[ship]] est court, [[sheep]] est long.', 'Un **e muet** final change la voyelle : [[hat]], [[hate]].'],
+  exos: [
+    { type: 'choix', q: 'Écoute. Que vois-tu ?', ecoute: 'sheep', choix: ['Un mouton', 'Un bateau', 'Une boutique'], bon: 0, aide: 'Le son est-il long ou court ?', explique: '[[sheep]] : voyelle longue, un mouton. [[ship]] : voyelle courte, un bateau.' },
+    { type: 'paires', q: 'Relie chaque mot au son de son -s.', paires: [['[[books]]', 's'], ['[[dogs]]', 'z'], ['[[watches]]', 'iz']], aide: 'Écoute le son juste avant le -s.', explique: 'Après k : s. Après g : z. Après ch : une syllabe de plus, iz.' },
+    { type: 'choix', q: 'Écoute. Quel mot entends-tu ?', ecoute: 'Please sit here.', choix: ['[[sit]]', '[[seat]]', '[[set]]'], bon: 0, aide: 'Le son est court.', explique: '[[sit]] est court : assieds-toi. [[seat]] est long : un siège.' },
+    { type: 'choix', q: 'Quel mot gagne une syllabe au pluriel ?', choix: ['[[box]]', '[[book]]', '[[car]]', '[[bag]]'], bon: 0, aide: 'Cherche un son qui siffle à la fin.', explique: '[[box]], [[boxes]] : après le son s, il faut dire iz.' },
+    { type: 'choix', q: 'Combien de syllabes dans [[oranges]] ?', choix: ['Trois', 'Deux', 'Une', 'Quatre'], bon: 0, aide: 'Le -s vient après un son j.', explique: '[[o-ran-ges]] : au pluriel, on ajoute une syllabe.' },
+    { type: 'choix', q: 'Écoute. Que dit cette personne ?', ecoute: 'I hate this hat.', choix: ['Elle déteste ce chapeau.', 'Elle adore ce chapeau.', 'Elle a ce chapeau.', 'Elle veut ce chapeau.'], bon: 0, aide: 'Les deux mots ne diffèrent que par un e muet.', explique: '[[hate]], détester. [[hat]], chapeau. Le *e* muet change le son du *a*.' },
+    { type: 'choix', q: 'Quel mot n’a pas le même son final que les autres ?', choix: ['[[cats]]', '[[dogs]]', '[[bees]]', '[[plays]]'], bon: 0, aide: 'Un seul finit par un vrai s.', explique: '[[cats]] : s, après un t. Les trois autres finissent par z.' },
+    { type: 'ordre', q: 'Écoute, puis remets la phrase dans l’ordre.', ecoute: 'Three sheep sleep on the ship.', bon: ['Three', 'sheep', 'sleep', 'on the', 'ship.'], aide: 'sheep dort, ship flotte.', explique: '[[sheep]] ne prend pas de -s au pluriel : [[one sheep, three sheep]].' },
+    { type: 'choix', q: 'Dans [[banana]], quelle syllabe est la plus forte ?', choix: ['La deuxième : ba-**NA**-na', 'La première : **BA**-na-na', 'La troisième : ba-na-**NA**'], bon: 0, aide: 'Les Français ont tendance à appuyer sur la dernière.', explique: '[[banana]] : on appuie au milieu, et on avale les deux autres.' },
+  ],
+};

@@ -52,5 +52,18 @@ export default {
   }),
 };
 export const LECONS = {
+  '6e/debuts': [['premiers-humains', 'Les premiers humains', 10]],
+  '6e/neolithique': [['agriculteurs', 'Quand les humains deviennent paysans', 10]],
+  '6e/ecritures': [['naissance-ecriture', 'Des cités, des rois et l’écriture', 10]],
+  '6e/grece': [['un-monde-de-cites', 'Un monde de cités', 10], ['citoyen-a-athenes', 'Être citoyen à Athènes', 11]],
+  '6e/rome': [['mythe-et-fouilles', 'Romulus : légende ou histoire ?', 10], ['republique', 'La République romaine', 9]],
+  '6e/judaisme': [['un-seul-dieu', 'Le peuple d’un seul Dieu', 10]],
+  '6e/empire': [['auguste-et-la-paix', 'D’Auguste à la paix romaine', 10], ['devenir-romain', 'Devenir romain', 9]],
+  '6e/chretiens': [['de-jesus-a-constantin', 'Des chrétiens dans l’Empire', 10]],
+  '6e/han': [['routes-de-la-soie', 'Rome et la Chine des Han', 9]],
+  '6e/metropole': [['vivre-en-metropole', 'Vivre dans une métropole', 10], ['ville-de-demain', 'La ville de demain', 8]],
+  '6e/faible-densite': [['peu-nombreux', 'Habiter là où l’on est peu nombreux', 10]],
+  '6e/littoraux': [['ports-et-plages', 'Habiter les littoraux', 10]],
+  '6e/monde': [['ou-vivent-les-humains', 'Où vivent les humains ?', 9]],
   '4e/revolution': [['1789', '1789, l’année où tout bascule', 10]],
 };
