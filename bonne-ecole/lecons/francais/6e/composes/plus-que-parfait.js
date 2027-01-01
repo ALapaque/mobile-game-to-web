@@ -1,0 +1,32 @@
+import { exemples, tableau, frise } from '../../../../js/schemas.js';
+export default {
+  but: 'Raconter ce qui s’était passé avant.',
+  tuto: [
+    { t: 'Le passé du passé', texte: 'Deux actions passées, mais l’une a eu lieu **avant** l’autre : on la met au **plus-que-parfait**.',
+      schema: exemples(['Quand j’arrivai, le train ==était parti==.']),
+      dit: 'Quand j’arrivai, le train était parti. Deux actions, toutes les deux dans le passé. Mais laquelle a eu lieu en premier ? Le départ du train. Pour montrer cette avance, on utilise le plus-que-parfait. C’est le passé du passé.' },
+    { t: 'Comment le former', texte: 'Auxiliaire à l’**imparfait** + participe passé.',
+      schema: tableau([['Passé composé', 'Plus-que-parfait'], ['j’ai fini', 'j’**avais** fini'], ['elle est venue', 'elle **était** venue'], ['ils ont vu', 'ils **avaient** vu']]),
+      dit: 'Tu sais former le passé composé ? Alors c’est presque fait. Mets l’auxiliaire à l’imparfait. J’ai fini devient j’avais fini. Elle est venue devient elle était venue. Le participe passé ne change pas.' },
+    { t: 'Les accords ne changent pas', texte: 'Avec *être* : accord avec le sujet. Avec *avoir* : accord avec le COD placé avant.',
+      schema: exemples(['Elles étaient sort==ies==.', 'La lettre qu’il avait écri==te== était longue.']),
+      dit: 'Pour l’accord, mêmes règles qu’au passé composé. Elles étaient sorties : être, donc on accorde avec le sujet. La lettre qu’il avait écrite : avoir, mais le complément, la lettre, est placé avant. On accorde.' },
+    { t: 'Sur une ligne du temps', texte: 'Trois temps, trois moments.',
+      schema: frise([['avant', 'Il **avait plu** toute la nuit : plus-que-parfait'], ['décor', 'Le sol **était** mouillé : imparfait'], ['action', 'Il **glissa** : passé simple', 1]]),
+      dit: 'Regarde cette histoire. Il avait plu toute la nuit. Le sol était mouillé. Il glissa. La pluie est venue en premier : plus-que-parfait. Le sol mouillé, c’est le décor : imparfait. La chute, c’est l’action : passé simple.' },
+    { t: 'Après « si »', texte: 'Le plus-que-parfait exprime aussi un **regret**.',
+      schema: exemples(['Si j’==avais su== !', 'Si tu m’==avais écouté==…']),
+      dit: 'Il sert encore à une chose : regretter. Si j’avais su ! Si tu m’avais écouté ! On imagine un passé qui n’a pas eu lieu. Attention, on ne dit jamais : si j’aurais su. À toi !' },
+  ],
+  retenir: ['Auxiliaire à l’**imparfait** + **participe passé**.', 'Il raconte une action passée **avant** une autre action passée.', '*Si j’**avais** su*, jamais « si j’aurais su ».'],
+  exos: [
+    { type: 'choix', q: 'Quelle phrase est au plus-que-parfait ?', choix: ['Il avait oublié.', 'Il a oublié.', 'Il oubliait.', 'Il oublia.'], bon: 0, aide: 'L’auxiliaire est à l’imparfait.', explique: '*avait* (imparfait) + *oublié* (participe).' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au plus-que-parfait : « nous (partir) » → « nous … partis ». Écris l’auxiliaire.', bon: 'étions', aide: 'Partir prend être. Mets-le à l’imparfait.', explique: 'nous **étions** partis.' },
+    { type: 'paires', q: 'Relie chaque forme à son temps.', paires: [['j’ai vu', 'passé composé'], ['j’avais vu', 'plus-que-parfait'], ['je voyais', 'imparfait'], ['je vis', 'passé simple']], aide: 'Un ou deux morceaux ?', explique: 'Temps composés : deux morceaux. Temps simples : un seul.' },
+    { type: 'trous', q: 'Qu’est-ce qui s’est passé en premier ?', texte: 'Elle retrouva la clé qu’elle {avait perdue|perdit}.', aide: 'On perd avant de retrouver.', explique: 'La perte est antérieure : plus-que-parfait. « qu’ » (la clé) est COD placé avant : *perdue*.' },
+    { type: 'choix', q: 'Vrai ou faux : Dans « Quand il rentra, nous avions mangé », le repas a eu lieu après son retour.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Quel verbe est au plus-que-parfait ?', explique: '« avions mangé » est antérieur : le repas était déjà fini à son retour.' },
+    { type: 'choix', q: 'Quelle phrase exprime un regret sans faute ?', choix: ['Si j’avais su !', 'Si j’aurais su !', 'Si j’aurai su !', 'Si je saurais !'], bon: 0, aide: 'Les « si » n’aiment pas les « rais ».', explique: 'Après « si », on met le plus-que-parfait.' },
+    { type: 'trous', q: 'Accorde bien.', texte: 'Les invités étaient {repartis|repartit} et la fête était {finie|finit}.', aide: 'Avec être, accorde avec le sujet.', explique: '« Les invités » : masculin pluriel. « la fête » : féminin singulier.' },
+    { type: 'ordre', q: 'Range ces actions de la plus ancienne à la plus récente : « Il sortit la tarte qu’il avait préparée avec les pommes qu’il avait cueillies. »', bon: ['cueillir les pommes', 'préparer la tarte', 'sortir la tarte'], aide: 'Peut-on préparer sans pommes ?', explique: 'Les deux plus-que-parfaits viennent avant le passé simple, et la cueillette avant la préparation.' },
+  ],
+};

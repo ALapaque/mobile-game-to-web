@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Donner un ordre ou un conseil sans faute.',
+  tuto: [
+    { t: 'Ordonner, conseiller, inviter', texte: 'Le verbe est à l’**impératif**. Il n’a **pas de sujet exprimé** et seulement **trois personnes** : *tu, nous, vous*.',
+      schema: exemples(['==Ferme== la porte.', '==Goûtons== ce gâteau !']),
+      dit: 'Ferme la porte. Goûtons ce gâteau. Écoutez bien. Ici, le verbe est à l’impératif. On donne un ordre, un conseil, une invitation. Remarque deux choses : le sujet a disparu, et il n’y a que trois personnes, celles de tu, de nous et de vous.' },
+    { t: 'Les formes', texte: 'Ce sont presque les formes du présent.',
+      schema: tableau([['Avec', 'chanter', 'prendre'], ['(tu)', 'chant**e**', 'prends'], ['(nous)', 'chantons', 'prenons'], ['(vous)', 'chantez', 'prenez']]),
+      dit: 'Les formes sont presque celles du présent : finis, finissons, finissez. Prends, prenons, prenez. Mais regarde bien la première : chante. Il y a une différence, et c’est le grand piège.' },
+    { t: 'Pas de s en -er', texte: 'Les verbes en **-er** perdent le **s** à la personne de *tu*.\nLes autres verbes le gardent : *Finis ! Viens ! Prends !*',
+      schema: exemples(['Tu chantes. → ==Chante== !', 'Tu vas. → ==Va== !']),
+      dit: 'Les verbes en e r perdent leur s. Tu chantes, mais : chante ! Tu vas, mais : va ! Les autres gardent le leur : finis, viens, prends. Retiens ceci : e r, pas de s.' },
+    { t: 'Être, avoir, et l’exception', texte: 'On dit *Va==s==-y*, *Mange==s==-en* : le **s** revient devant *y* et *en*, pour la prononciation.',
+      schema: tableau([['être', 'avoir'], ['sois', 'aie'], ['soyons', 'ayons'], ['soyez', 'ayez']]),
+      dit: 'Deux verbes à part. Être : sois, soyons, soyez. Avoir : aie, ayons, ayez. Et une curiosité : on dit va, mais vas-y. Mange, mais manges-en. Le s revient devant y et en, juste parce que c’est plus facile à dire.' },
+    { t: 'Le pronom change de place', texte: 'Ordre affirmatif : pronom **après**, avec un trait d’union. Ordre négatif : pronom **avant**.',
+      schema: exemples(['Regarde==-moi==. Ne ==me== regarde pas.', 'Prends==-le==. Ne ==le== prends pas.']),
+      dit: 'Enfin, les pronoms. Quand l’ordre est positif, le pronom passe derrière, avec un trait d’union : prends-le, regarde-moi. Quand l’ordre est négatif, il repasse devant : ne le prends pas, ne me regarde pas. À toi !' },
+  ],
+  retenir: ['L’impératif n’a pas de sujet et **trois** personnes.', 'Verbes en **-er** : pas de **s** avec *tu*. *Mange ! Va !*', '*Vas-y, manges-en* : le **s** revient devant *y* et *en*.'],
+  exos: [
+    { type: 'trous', q: 'Choisis la bonne forme.', texte: '{Range|Ranges} ta chambre et {finis|fini} ton livre.', aide: 'Ranger est en -er. Finir, non.', explique: '-er : pas de « s ». *Finir* garde le sien.' },
+    { type: 'choix', q: 'Quelle phrase est à l’impératif ?', choix: ['Partons maintenant.', 'Nous partons maintenant.', 'Partirons-nous ?', 'Il faut partir.'], bon: 0, aide: 'Cherche le verbe sans sujet.', explique: '« Partons » n’a pas de sujet exprimé.' },
+    { type: 'saisie', clavier: 'texte', q: 'Donne l’ordre à un ami : « (écouter) la consigne ». Écris seulement le verbe.', bon: 'écoute', aide: 'Verbe en -er, avec « tu ».', explique: '*Écoute* : pas de « s ».' },
+    { type: 'paires', q: 'Relie chaque infinitif à son impératif.', paires: [['être', 'sois'], ['avoir', 'aie'], ['aller', 'va'], ['venir', 'viens']], aide: '« … sage ! » « … confiance ! »', explique: '*Sois sage, aie confiance, va voir, viens ici.*' },
+    { type: 'choix', q: 'Transforme : « Tu ne me parles pas. » en ordre.', choix: ['Ne me parle pas.', 'Ne parle-moi pas.', 'Ne me parles pas.', 'Pas me parle.'], bon: 0, aide: 'Ordre négatif : où va le pronom ?', explique: 'Le pronom reste avant le verbe, et *parler* perd son « s ».' },
+    { type: 'trous', q: 'Attention à « y » et « en ».', texte: '{Vas|Va}-y sans peur, mais {va|vas} doucement.', aide: 'Le « s » ne revient que devant « y » et « en ».', explique: '*Vas-y* avec un « s », *va doucement* sans.' },
+    { type: 'saisie', clavier: 'texte', q: 'Transforme en ordre poli à plusieurs personnes : « (être) patients ». Écris seulement le verbe.', bon: 'soyez', aide: '« … les bienvenus ! »', explique: '*être* à l’impératif avec vous : **soyez**.' },
+    { type: 'ordre', q: 'Construis l’ordre affirmatif.', bon: ['Donne', '-moi', 'ta', 'main.'], pieges: ['me', 'Donnes'], aide: 'Le pronom passe après le verbe.', explique: '*Donne-moi* : pas de « s », et un trait d’union.' },
+  ],
+};

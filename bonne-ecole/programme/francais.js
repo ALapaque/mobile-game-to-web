@@ -46,5 +46,22 @@ export default {
   }),
 };
 export const LECONS = {
-  '6e/homophones': [['a-accent', '« a » ou « à » ?', 8]],
+  '6e/origines': [['mythe', 'Reconnaître un récit des origines', 9]],
+  '6e/aventure': [['etapes', 'Les cinq étapes d’un récit', 9], ['suspense', 'Comment naît le suspense ?', 8], ['monstre', 'Face au monstre', 8]],
+  '6e/poesie': [['vers', 'Vers, strophes et rimes', 9], ['images', 'La comparaison et la métaphore', 8]],
+  '6e/ruse': [['scene', 'Lire une scène de théâtre', 8], ['ruses', 'La ruse, arme du plus faible', 9]],
+  '6e/classes': [['variables', 'Les mots qui changent', 9], ['invariables', 'Les mots qui ne changent jamais', 8]],
+  '6e/phrase': [['types-formes', 'Types et formes de phrases', 8], ['simple-complexe', 'Phrase simple, phrase complexe', 8]],
+  '6e/sujet': [['trouver', 'Trouver le sujet du verbe', 8], ['attribut', 'L’attribut du sujet', 8]],
+  '6e/complements': [['cod-coi', 'COD et COI', 9], ['circonstanciels', 'Les compléments circonstanciels', 7]],
+  '6e/groupe-nominal': [['expansions', 'Enrichir le groupe nominal', 8]],
+  '6e/present': [['er-ir', 'Le présent : verbes en -er et en -ir', 8], ['irreguliers', 'Le présent : les verbes irréguliers', 9]],
+  '6e/passe': [['imparfait', 'L’imparfait', 7], ['passe-simple', 'Le passé simple', 9]],
+  '6e/futur': [['futur-simple', 'Le futur simple', 7], ['imperatif', 'L’impératif présent', 7], ['conditionnel', 'Le conditionnel présent', 7]],
+  '6e/composes': [['passe-compose', 'Le passé composé', 8], ['plus-que-parfait', 'Le plus-que-parfait', 7]],
+  '6e/accords-gn': [['accorder', 'Accorder le nom et l’adjectif', 9]],
+  '6e/accord-verbe': [['accorder', 'Accorder le verbe avec son sujet', 8]],
+  '6e/homophones': [['a-accent', '« a » ou « à » ?', 8], ['et-son', '« et » ou « est », « son » ou « sont » ?', 7], ['ces-ses', '« ces », « ses », « c’est » ou « s’est » ?', 8]],
+  '6e/mots': [['prefixes', 'Préfixe, radical, suffixe', 8], ['sens', 'Synonymes, contraires et registres', 7]],
+  '6e/raconter': [['recit', 'Écrire un récit, étape par étape', 9], ['dialogue', 'Écrire un dialogue', 7]],
 };

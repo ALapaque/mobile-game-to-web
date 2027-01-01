@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Connaître par cœur les verbes les plus fréquents au présent.',
+  tuto: [
+    { t: 'Les rois : être et avoir', texte: 'On les utilise partout. Il faut les connaître par cœur.',
+      schema: tableau([['Personne', 'être', 'avoir'], ['je', 'suis', 'ai'], ['tu', 'es', 'as'], ['il, on', 'est', 'a'], ['nous', 'sommes', 'avons'], ['vous', 'êtes', 'avez'], ['ils', 'sont', 'ont']]),
+      dit: 'Commençons par les deux rois des verbes : être et avoir. Je suis, tu es, il est, nous sommes, vous êtes, ils sont. J’ai, tu as, il a, nous avons, vous avez, ils ont. Redis-les avec moi, jusqu’à les savoir sans réfléchir.' },
+    { t: 'Aller, faire, dire', texte: 'On ne dit jamais « vous faisez » ni « vous disez ».',
+      schema: tableau([['Personne', 'aller', 'faire', 'dire'], ['je', 'vais', 'fais', 'dis'], ['tu', 'vas', 'fais', 'dis'], ['il, on', 'va', 'fait', 'dit'], ['nous', 'allons', 'faisons', 'disons'], ['vous', 'allez', '**faites**', '**dites**'], ['ils', 'vont', 'font', 'disent']]),
+      dit: 'Aller : je vais, tu vas, il va, nous allons, vous allez, ils vont. Faire et dire ont un point commun amusant avec être : vous êtes, vous faites, vous dites. Trois verbes, trois exceptions. Jamais vous faisez, jamais vous disez !' },
+    { t: 'La règle du 3e groupe', texte: 'Le plus souvent : ==s, s, t, ons, ez, ent==.',
+      schema: exemples(['je par==s==, tu par==s==, il par==t==', 'je viens, tu viens, il vient, ils viennent', 'je vois, il voit, nous voyons, ils voient']),
+      dit: 'Les autres verbes du troisième groupe suivent souvent la même règle : s, s, t, o n s, e z, e n t. Je pars, tu pars, il part. Je viens, il vient, ils viennent. Je vois, il voit, nous voyons.' },
+    { t: 'Pouvoir et vouloir : un x', texte: 'Puis : *nous pouvons, ils peuvent ; nous voulons, ils veulent*.',
+      schema: exemples(['je peu==x==, tu peu==x==, il peut', 'je veu==x==, tu veu==x==, il veut']),
+      dit: 'Deux verbes préfèrent le x. Je peux, tu peux. Je veux, tu veux. Mais il peut et il veut finissent par un t. Et au pluriel : nous pouvons, ils peuvent, nous voulons, ils veulent.' },
+    { t: 'Prendre garde le d', texte: 'De même : *il attend, il répond, il vend, il perd*.',
+      schema: exemples(['je prends, tu prends, il pren==d==', 'nous prenons, ils pre==nn==ent']),
+      dit: 'Et pour finir, prendre et sa famille. Je prends, tu prends, il prend : avec un d, et sans t. Nous prenons, ils prennent, avec deux n. Attendre, répondre, vendre et perdre gardent aussi leur d : il attend, il répond. À toi !' },
+  ],
+  retenir: ['Souvent au 3e groupe : **s, s, t, ons, ez, ent**.', 'Vous **êtes**, vous **faites**, vous **dites**.', 'Je **peux**, tu **veux** : avec un **x**.', 'Il **prend**, il **attend** : avec un **d**, sans *t*.'],
+  exos: [
+    { type: 'trous', q: 'Choisis la bonne forme.', texte: 'Vous {faites|faisez} du bruit et vous {dites|disez} n’importe quoi.', aide: 'Comme « vous êtes ».', explique: 'Vous êtes, vous faites, vous dites : les trois exceptions.' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue au présent : « ils (aller) ». Écris seulement le verbe.', bon: 'vont', aide: 'Il rime avec « sont » et « font ».', explique: 'ils **vont**, comme ils sont, ils ont, ils font.' },
+    { type: 'choix', q: 'Quelle forme est correcte ?', choix: ['tu veux', 'tu veus', 'tu veut', 'tu veu'], bon: 0, aide: 'Pense à « pouvoir ».', explique: '*Pouvoir* et *vouloir* prennent un **x** avec « je » et « tu ».' },
+    { type: 'paires', q: 'Relie chaque forme à son infinitif.', paires: [['je suis', 'être'], ['je vais', 'aller'], ['je vois', 'voir'], ['je viens', 'venir']], aide: 'Essaie avec « demain je vais… ».', explique: 'Les irréguliers changent beaucoup de radical : il faut les apprendre un par un.' },
+    { type: 'trous', q: 'Regarde bien la fin.', texte: 'Il {prend|prent} le bus et elle {part|pard} à pied.', aide: 'Prendre garde une lettre de son infinitif. Partir la perd.', explique: '*Prendre* garde le « d » : il prend. *Partir* : il part, avec un « t ».' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue au présent : « elles (prendre) ». Écris seulement le verbe.', bon: 'prennent', aide: 'Deux « n ».', explique: 'elles pre**nn**ent, mais nous pre**n**ons.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Ils voient que tu peux le faire.', 'Ils voyent que tu peux le faire.', 'Ils voient que tu peut le faire.', 'Ils voit que tu peux le faire.'], bon: 0, aide: 'Deux verbes à vérifier.', explique: 'ils **voient** (avec un i), tu **peux** (avec un x).' },
+    { type: 'trous', q: 'Choisis entre être et avoir.', texte: 'Tu {es|as} en retard, mais tu {as|es} une bonne excuse. Il {est|ait} dehors.', aide: 'Posséder, ou être ?', explique: '« es » vient d’être, « as » vient d’avoir. « est » est le verbe être avec il.' },
+    { type: 'ordre', q: 'Remets la phrase dans l’ordre.', bon: ['Nous', 'disons', 'que vous', 'venez', 'demain.'], pieges: ['disez'], aide: '« Dire » avec nous.', explique: 'nous **disons**, vous **venez**. « disez » n’existe pas.' },
+  ],
+};

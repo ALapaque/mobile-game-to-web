@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Former le passé composé avec le bon auxiliaire.',
+  tuto: [
+    { t: 'Un verbe en deux morceaux', texte: 'Auxiliaire **avoir** ou **être** au présent + **participe passé**.\n\nC’est le temps du passé le plus utilisé à l’oral.',
+      schema: exemples(['J’==ai mangé==. Elle ==est partie==.']),
+      dit: 'J’ai mangé. Elle est partie. Ce temps est composé de deux morceaux, d’où son nom. D’abord un auxiliaire, avoir ou être, au présent. Ensuite, le participe passé : mangé, partie. C’est le temps du passé que tu utilises le plus en parlant.' },
+    { t: 'Le participe passé', texte: 'Autres à savoir : *être → été, avoir → eu*.',
+      schema: tableau([['Infinitif', 'Participe passé'], ['chanter', 'chant**é**'], ['finir', 'fin**i**'], ['vendre, voir', 'vend**u**, v**u**'], ['prendre, mettre', 'pr**is**, m**is**'], ['dire, faire', 'd**it**, f**ait**']]),
+      dit: 'Le participe passé finit le plus souvent par é, i ou u. Chanté, fini, vendu. Certains cachent une lettre : pris, mis, dit, fait. Pour l’entendre, mets-le au féminin : prise, mise, dite, faite. Et retiens : être fait été, avoir fait eu.' },
+    { t: 'Avoir ou être ?', texte: 'La plupart des verbes prennent **avoir**. Prennent **être** :',
+      schema: exemples(['des verbes de mouvement ou d’état : ==aller, venir, partir, arriver, entrer, sortir, tomber, naître, mourir, rester, devenir==', 'les verbes avec ==se== : elle s’est levée']),
+      dit: 'Quel auxiliaire choisir ? La plupart du temps, avoir. Mais quelques verbes veulent être : aller, venir, partir, arriver, entrer, sortir, tomber, naître, mourir, rester. Et tous les verbes avec se : elle s’est levée, ils se sont trompés.' },
+    { t: 'Avec être, on accorde', texte: 'Avec **être**, le participe s’accorde avec le **sujet**.',
+      schema: exemples(['Il est tomb==é==. Elle est tomb==ée==.', 'Ils sont tomb==és==. Elles sont tomb==ées==.']),
+      dit: 'Avec l’auxiliaire être, le participe passé s’accorde avec le sujet, exactement comme un adjectif. Il est tombé. Elle est tombée, avec un e. Ils sont tombés, avec un s. Elles sont tombées, avec e et s.' },
+    { t: 'Avec avoir, prudence', texte: 'Avec **avoir**, le participe ne s’accorde **jamais avec le sujet**.\nIl s’accorde avec le COD seulement si celui-ci est placé **avant** : *les pommes que j’ai mang**ées***.',
+      schema: exemples(['Elle a chant==é==. Ils ont chant==é==.']),
+      dit: 'Avec avoir, jamais d’accord avec le sujet : elles ont chanté, sans e ni s. Il y a une exception, quand le complément d’objet direct est placé avant le verbe : les pommes que j’ai mangées. Qu’est-ce que j’ai mangé ? Les pommes, et elles sont devant. Alors j’accorde. À toi !' },
+  ],
+  retenir: ['Passé composé = **avoir** ou **être** au présent + **participe passé**.', 'Avec **être** : accord avec le **sujet**.', 'Avec **avoir** : jamais avec le sujet, seulement avec un **COD placé avant**.'],
+  exos: [
+    { type: 'trous', q: 'Choisis l’auxiliaire.', texte: 'Elle {est|a} arrivée tôt et elle {a|est} préparé le repas.', aide: 'Arriver est un verbe de mouvement.', explique: '*arriver* prend être, *préparer* prend avoir.' },
+    { type: 'paires', q: 'Relie chaque infinitif à son participe passé.', paires: [['prendre', 'pris'], ['voir', 'vu'], ['faire', 'fait'], ['être', 'été']], aide: '« J’ai … »', explique: 'Les participes irréguliers s’apprennent par cœur.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passé composé : « Nous (finir). » → « Nous avons … »', bon: 'fini', aide: 'Verbe du 2e groupe.', explique: '*finir* donne **fini**, sans « s » ni « t ».' },
+    { type: 'trous', q: 'Accorde avec le sujet quand il le faut.', texte: 'Mes sœurs sont {parties|parti|partis}. Mes sœurs ont {dansé|dansées}.', aide: 'Être ou avoir ?', explique: 'Avec être : féminin pluriel, *parties*. Avec avoir : pas d’accord avec le sujet.' },
+    { type: 'choix', q: 'Quelle est la dernière lettre du participe passé de « mettre » (au masculin) ?', choix: ['s', 't', 'i', 'u'], bon: 0, aide: 'Mets-le au féminin : « la table est m… »', explique: '*mise* : on entend le « s », donc **mis**.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Elle s’est levée tard.', 'Elle s’a levé tard.', 'Elle s’est levé tard.', 'Elle s’est levées tard.'], bon: 0, aide: 'Verbe avec « se » : quel auxiliaire ?', explique: 'Les verbes avec « se » prennent *être*. Ici, on accorde avec « elle ».' },
+    { type: 'trous', q: 'Où est le COD ?', texte: 'Les photos que tu as {prises|pris} sont belles. Tu as {pris|prises} de belles photos.', aide: 'Le COD est-il avant ou après le verbe ?', explique: '« que » (les photos) est avant : accord. « de belles photos » est après : pas d’accord.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passé composé : « Les filles (tomber). » → « Les filles sont … »', bon: 'tombées', aide: 'Avec être : qui est tombé ?', explique: '« Les filles » : féminin pluriel, donc **tombées**.' },
+    { type: 'ordre', q: 'Remets la phrase dans l’ordre.', bon: ['Mes cousines', 'sont', 'venues', 'hier.'], pieges: ['ont', 'venu'], aide: 'Venir : avoir ou être ?', explique: '*venir* prend être et s’accorde : *elles sont venues*.' },
+  ],
+};

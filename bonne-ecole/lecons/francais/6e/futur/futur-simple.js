@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Conjuguer le futur et éviter ses pièges.',
+  tuto: [
+    { t: 'Parler de demain', texte: 'Le **futur simple** parle de ce qui arrivera. Ses terminaisons ressemblent au verbe *avoir* au présent :\n\n==rai, ras, ra, rons, rez, ront==',
+      schema: exemples(['Demain, je ==partirai== tôt.']),
+      dit: 'Demain, je partirai tôt. Le futur parle de ce qui va arriver. Ses terminaisons sont les mêmes pour tous les verbes : rai, ras, ra, rons, rez, ront. Écoute bien, on dirait le verbe avoir : j’ai, tu as, il a.' },
+    { t: 'L’infinitif en entier', texte: 'Le plus souvent, on part de l’**infinitif**.',
+      schema: exemples(['chanter → je chante==rai==', 'finir → tu fini==ras==', 'prendre → il prend==ra== (sans le e)']),
+      dit: 'Comment le former ? Prends l’infinitif en entier, et ajoute la terminaison. Chanter, je chanterai. Finir, tu finiras. Si l’infinitif finit par e, on l’enlève : prendre, il prendra.' },
+    { t: 'Le e qu’on n’entend pas', texte: '*Jouer, crier, oublier, continuer* : l’infinitif est en **-er**, le **e** reste.',
+      schema: exemples(['je jou==e==rai, tu cri==e==ras, il oubli==e==ra']),
+      dit: 'Le grand piège du futur, c’est le e muet. Je jouerai, tu crieras, il oubliera. On ne l’entend pas, mais il est là, parce que l’infinitif finit par e r : jouer, crier, oublier. Pense toujours à l’infinitif !' },
+    { t: 'Les irréguliers', texte: 'Une seule forme à retenir : le radical ne change pas.',
+      schema: tableau([['Infinitif', 'Futur'], ['être', 'je **serai**'], ['avoir', 'j’**aurai**'], ['aller', 'j’**irai**'], ['faire', 'je **ferai**'], ['venir', 'je **viendrai**'], ['voir', 'je **verrai**'], ['pouvoir', 'je **pourrai**'], ['vouloir', 'je **voudrai**']]),
+      dit: 'Quelques verbes changent de radical. Être, je serai. Avoir, j’aurai. Aller, j’irai. Faire, je ferai. Venir, je viendrai. Voir, je verrai, et pouvoir, je pourrai, avec deux r. Vouloir, je voudrai. Le radical reste le même à toutes les personnes.' },
+    { t: 'Futur simple ou futur proche ?', texte: 'Le futur proche se forme avec *aller* au présent + infinitif. On l’emploie beaucoup à l’oral.',
+      schema: exemples(['Je ==vais partir==. → futur proche', 'Je ==partirai==. → futur simple']),
+      dit: 'On peut aussi dire : je vais partir. C’est le futur proche, avec le verbe aller, puis un infinitif. Il s’emploie beaucoup en parlant, pour ce qui est tout près. À l’écrit, le futur simple est souvent plus élégant. À toi !' },
+  ],
+  retenir: ['Terminaisons : **rai, ras, ra, rons, rez, ront**.', 'Verbes en -er : garde le **e**, *je jouerai*.', 'À savoir : *serai, aurai, irai, ferai, viendrai, verrai, pourrai, voudrai*.'],
+  exos: [
+    { type: 'saisie', clavier: 'texte', q: 'Mets au futur simple : « nous (chanter) ». Écris seulement le verbe.', bon: 'chanterons', aide: 'Infinitif + rons (un seul r).', explique: 'chante- + rons = **chanterons**.' },
+    { type: 'trous', q: 'Choisis la bonne forme.', texte: 'Tu {crieras|criras} victoire et il {finira|finiera} second.', aide: 'Crier ou crir ? Finir ou finier ?', explique: '*crier* garde son « e » : crieras. *finir* n’en a pas : finira.' },
+    { type: 'paires', q: 'Relie chaque forme à son infinitif.', paires: [['je serai', 'être'], ['j’irai', 'aller'], ['j’aurai', 'avoir'], ['je ferai', 'faire']], aide: 'Essaie avec « demain ».', explique: 'Ces radicaux sont irréguliers : il faut les connaître.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au futur simple : « ils (venir) ». Écris seulement le verbe.', bon: 'viendront', aide: 'Je viendrai.', explique: 'viend- + ront = **viendront**.' },
+    { type: 'choix', q: 'Quelle forme est correcte ?', choix: ['je verrai', 'je verai', 'je voirai', 'je voirrai'], bon: 0, aide: 'Deux « r ».', explique: '*voir* : je **verrai**, comme *pouvoir* : je pourrai.' },
+    { type: 'choix', q: '« Je vais dormir. » À quel temps est cette phrase ?', choix: ['Futur proche', 'Futur simple', 'Passé composé', 'Imparfait'], bon: 0, aide: 'Aller + infinitif.', explique: '*vais* (aller au présent) + *dormir* (infinitif) : futur proche.' },
+    { type: 'saisie', clavier: 'texte', q: 'Change le futur proche en futur simple : « Tu vas oublier. » → « Tu … »', bon: 'oublieras', aide: 'L’infinitif est « oublier ».', explique: 'oublie- + ras = **oublieras**, avec le « e » muet.' },
+    { type: 'trous', q: 'Un message à compléter.', texte: 'Nous {irons|allerons} au stade, il y {aura|ora} du monde et on {pourra|poura} crier.', aide: 'Aller, avoir, pouvoir : trois irréguliers.', explique: 'nous irons, il y aura, on pourra (deux r).' },
+    { type: 'ordre', q: 'Remets la phrase dans l’ordre.', bon: ['Quand tu', 'seras', 'grand,', 'tu', 'conduiras.'], pieges: ['es'], aide: 'Les deux verbes sont au futur.', explique: 'En français, après « quand », on met le futur si l’action est à venir : *quand tu seras*.' },
+  ],
+};

@@ -1,0 +1,30 @@
+import { exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Repérer les procédés qui donnent envie de tourner la page.',
+  tuto: [
+    { t: 'Le lecteur retient son souffle', texte: 'Le **suspense**, c’est l’attente inquiète du lecteur : que va-t-il se passer ?\n\nL’auteur le fabrique avec des outils que tu peux apprendre à voir, et à utiliser.',
+      dit: 'Tu lis le soir, et tu te dis : encore une page, juste une. C’est le suspense qui te tient ! Le suspense, c’est cette attente un peu inquiète. Il ne tombe pas du ciel. L’auteur le fabrique avec des outils, et tu vas apprendre à les reconnaître.' },
+    { t: 'Outil 1 : en dire peu', texte: 'Des mots vagues cachent qui agit : le lecteur imagine le pire.',
+      schema: exemples(['==Quelque chose== bougea derrière la porte.', '==On== l’observait.', '==Une ombre== traversa le couloir.']),
+      dit: 'Premier outil : en dire peu. Quelque chose bougea derrière la porte. Quoi ? On ne sait pas. On l’observait. Qui donc ? Avec des mots vagues, l’auteur te laisse imaginer. Et l’on imagine toujours le pire !' },
+    { t: 'Outil 2 : ralentir', texte: 'Juste avant le danger, l’auteur **ralentit**. Il décrit chaque bruit, chaque geste.\nLes **phrases courtes** font battre le cœur plus vite.',
+      schema: exemples(['La poignée tourna. Lentement. Un grincement. Puis plus rien.']),
+      dit: 'Deuxième outil : ralentir. Juste avant le danger, l’auteur prend tout son temps. La poignée tourna. Lentement. Un grincement. Puis plus rien. Tu sens comme c’est long ? Et les phrases très courtes donnent l’impression d’un cœur qui bat.' },
+    { t: 'Outil 3 : les sens et la peur', texte: 'Le lecteur entend, sent, touche avec le héros : un craquement, une odeur de fumée, une main glacée.\n\nLe **vocabulaire de la peur** aide aussi : *trembler, blême, sueur froide, angoisse*.',
+      dit: 'Troisième outil : les sens. Un craquement, une odeur de fumée, une main glacée. Tu es à la place du héros. Ajoute le vocabulaire de la peur, trembler, blême, angoisse, et l’atmosphère est là.' },
+    { t: 'Outil 4 : couper au bon moment', texte: 'L’auteur termine le chapitre à l’instant le plus important. Dans une série, on parle de *cliffhanger* : le héros reste « suspendu à la falaise ».',
+      schema: exemples(['Elle ouvrit le coffre et poussa un cri.']),
+      dit: 'Quatrième outil, le plus cruel : couper au bon moment. Elle ouvrit le coffre et poussa un cri. Fin du chapitre ! Tu connais cela dans les séries : tout s’arrête à l’instant le plus important. Maintenant, à toi de repérer ces outils.' },
+  ],
+  retenir: ['Le **suspense** est une attente inquiète, créée exprès par l’auteur.', 'Ses outils : mots vagues, ralenti, phrases courtes, sensations, coupure.', 'Pour l’expliquer, **cite** les mots du texte.'],
+  exos: [
+    { type: 'choix', q: 'Qu’est-ce que le suspense ?', choix: ['Une attente inquiète du lecteur', 'La fin heureuse d’une histoire', 'La description d’un paysage', 'Le nom du héros'], bon: 0, aide: 'C’est ce qui donne envie de lire la suite.', explique: 'Le lecteur attend, avec un peu d’inquiétude, de savoir ce qui va arriver.' },
+    { type: 'choix', q: 'Quelle phrase cache volontairement qui agit ?', choix: ['Quelqu’un marchait au grenier.', 'Le chat marchait au grenier.', 'Papi marchait au grenier.', 'Ma sœur marchait au grenier.'], bon: 0, aide: 'Cherche le mot vague.', explique: '« Quelqu’un » ne dit pas qui : le lecteur s’interroge.' },
+    { type: 'paires', q: 'Relie chaque exemple à l’outil utilisé.', paires: [['« On le suivait. »', 'mot vague'], ['« Un pas. Un autre. Rien. »', 'phrases courtes'], ['« une odeur de brûlé »', 'sensation'], ['« À suivre… »', 'coupure']], aide: 'Regarde la longueur des phrases et les cinq sens.', explique: 'Un même passage peut combiner plusieurs de ces outils.' },
+    { type: 'trous', q: 'Choisis le mot qui fait le plus peur.', texte: 'La porte {grinça|s’ouvrit} dans le noir. Une main {glacée|propre} se posa sur son épaule.', aide: 'Pense au bruit et au toucher.', explique: '« Grinça » fait entendre un bruit inquiétant, « glacée » fait ressentir un frisson.' },
+    { type: 'choix', q: 'Pourquoi l’auteur écrit-il : « Il avança. Un pas. Deux pas. Le silence. » ?', choix: ['Pour ralentir et faire monter la tension', 'Pour résumer vite l’histoire', 'Pour faire rire', 'Pour présenter un nouveau personnage'], bon: 0, aide: 'Lis la phrase à voix haute, avec les points.', explique: 'Chaque point oblige à faire une pause : le temps s’étire, la tension monte.' },
+    { type: 'ordre', q: 'Range ce passage pour que la tension monte jusqu’à la coupure.', bon: ['Inès entra dans la cave.', 'Un bruit léger la fit s’arrêter.', 'Le bruit se rapprocha.', 'Une main saisit la sienne…'], aide: 'Du plus calme au plus effrayant.', explique: 'Entrée, premier signe, danger plus proche, puis coupure au pire moment.' },
+    { type: 'saisie', clavier: 'texte', q: 'Quel verbe du vocabulaire de la peur signifie « être agité de petites secousses » ? (à l’infinitif)', bon: ['trembler', 'frissonner', 'grelotter'], aide: 'On le fait de froid ou de peur.', explique: '**Trembler** appartient au vocabulaire de la peur, tout comme frissonner.' },
+    { type: 'choix', q: 'Un élève écrit : « Le texte fait peur. » Que lui manque-t-il ?', choix: ['Une citation du texte pour le prouver', 'Un titre', 'Une rime', 'Le nom de son professeur'], bon: 0, aide: 'Comment prouver ce qu’on affirme ?', explique: 'Par exemple : « Le texte fait peur, car l’auteur écrit *une main glacée*. » On affirme, puis on prouve.' },
+  ],
+};

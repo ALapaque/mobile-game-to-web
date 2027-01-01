@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître l’attribut et ne plus le confondre avec le COD.',
+  tuto: [
+    { t: 'Dire comment est le sujet', texte: '*Gris* et *pilote* donnent une information **sur le sujet**. Ce sont des **attributs du sujet**.',
+      schema: exemples(['Le ciel ==est gris==.', 'Ma sœur ==deviendra pilote==.']),
+      dit: 'Le ciel est gris. Gris parle de qui ? Du ciel. Ma sœur deviendra pilote. Pilote parle de ma sœur. Ces mots disent comment est le sujet, ou qui il est. On les appelle attributs du sujet.' },
+    { t: 'Les verbes attributifs', texte: 'L’attribut suit un **verbe d’état**, qu’on appelle aussi verbe attributif :\n\n*être, paraître, sembler, devenir, demeurer, rester, avoir l’air*.\n\nCes verbes fonctionnent comme le signe **=**.',
+      dit: 'L’attribut vient après certains verbes : être, paraître, sembler, devenir, demeurer, rester, avoir l’air. Ces verbes marchent comme un signe égal. Le ciel, égal gris. Ma sœur, égal pilote.' },
+    { t: 'L’attribut s’accorde', texte: 'Quand l’attribut est un adjectif, il s’accorde avec le **sujet**.',
+      schema: exemples(['Le chemin semble long==.==', 'Les routes semblent long==ues==.']),
+      dit: 'L’attribut adjectif s’accorde avec le sujet. Le chemin semble long. Les routes semblent longues. Cherche toujours le sujet avant d’écrire la fin de l’adjectif.' },
+    { t: 'Attribut ou COD ?', texte: 'Si les deux mots désignent **la même** personne ou chose, c’est un attribut.',
+      schema: tableau([['Phrase', 'Test', 'C’est'], ['Léo *est* un champion.', 'Léo = champion', 'attribut'], ['Léo *félicite* un champion.', 'deux personnes', 'COD']]),
+      dit: 'Ne confonds pas. Léo est un champion : Léo et le champion sont la même personne, c’est un attribut. Léo félicite un champion : il y a deux personnes, c’est un complément d’objet direct. Demande-toi : peut-on mettre le signe égal ?' },
+    { t: 'Le test du pronom', texte: 'On remplace souvent l’attribut par **le** (ou **l’**), qui ne s’accorde pas.\nUn COD, lui, donne *le, la* ou *les* : *Elle cueille les fleurs. Elle les cueille.*',
+      schema: exemples(['Elles sont ==fières==. Elles ==le== sont.']),
+      dit: 'Un dernier test. Elles sont fières. Elles le sont. Le pronom reste le, même au féminin pluriel : c’est un attribut. Elle cueille les fleurs. Elle les cueille : le pronom change, c’est un complément d’objet direct. À toi !' },
+  ],
+  retenir: ['L’**attribut** donne une information sur le **sujet**.', 'Il suit un verbe attributif : *être, sembler, devenir, rester…*', 'L’adjectif attribut **s’accorde avec le sujet**.', 'Attribut : même personne. COD : une autre.'],
+  exos: [
+    { type: 'choix', q: 'Dans « Cette histoire semble vraie », quel est l’attribut ?', choix: ['vraie', 'Cette histoire', 'semble'], bon: 0, aide: 'Comment est l’histoire ?', explique: '« vraie » donne une qualité au sujet par l’intermédiaire de « semble ».' },
+    { type: 'choix', q: 'Quel verbe peut introduire un attribut ?', choix: ['devenir', 'manger', 'regarder', 'lancer'], bon: 0, aide: 'Lequel fonctionne comme le signe égal ?', explique: '« devenir » est un verbe attributif : *il devient grand*.' },
+    { type: 'trous', q: 'Accorde l’attribut.', texte: 'Mes amies sont {contentes|contents|contente}. Le lac reste {calme|calmes}.', aide: 'Cherche le sujet.', explique: '« Mes amies » : féminin pluriel. « Le lac » : masculin singulier.' },
+    { type: 'paires', q: 'Relie chaque groupe souligné à sa fonction.', paires: [['Il est *boulanger*.', 'attribut du sujet'], ['Il salue *le boulanger*.', 'COD'], ['*Le boulanger* chante.', 'sujet']], aide: 'Peut-on mettre le signe égal ?', explique: 'Le même nom peut avoir trois fonctions selon la phrase.' },
+    { type: 'choix', q: 'Dans quelle phrase « un héros » est-il attribut ?', choix: ['Il est devenu un héros.', 'Il a rencontré un héros.', 'Il admire un héros.'], bon: 0, aide: 'Une seule personne, ou deux ?', explique: '« Il » et « un héros » désignent la même personne, avec le verbe « devenir ».' },
+    { type: 'saisie', clavier: 'texte', q: 'Accorde : « Les nuits deviennent … » (adjectif « froid »)', bon: 'froides', aide: '« une nuit » : féminin.', explique: 'Le sujet « Les nuits » est féminin pluriel : **froides**.' },
+    { type: 'choix', q: 'Remplace l’attribut par un pronom : « Ces enfants sont heureux. »', choix: ['Ils le sont.', 'Ils les sont.', 'Ils la sont.', 'Ils leur sont.'], bon: 0, aide: 'Ce pronom ne s’accorde pas.', explique: 'L’attribut se remplace par « le », qui reste invariable.' },
+    { type: 'ordre', q: 'Construis une phrase avec un attribut du sujet.', bon: ['Ces montagnes', 'paraissent', 'immenses.'], pieges: ['immense', 'grimpent'], aide: 'Le verbe doit être attributif, et l’adjectif accordé.', explique: '« paraissent » est attributif, « immenses » s’accorde avec « Ces montagnes ».' },
+  ],
+};

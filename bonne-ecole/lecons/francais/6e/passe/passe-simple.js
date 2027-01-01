@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître et écrire le passé simple à la 3e personne.',
+  tuto: [
+    { t: 'Le temps des récits', texte: 'Le **passé simple** s’emploie surtout **à l’écrit**, dans les récits. Il raconte des actions qui se succèdent et font avancer l’histoire.',
+      schema: exemples(['Le chevalier ==leva== son épée et ==frappa==.']),
+      dit: 'Ouvre un roman, et tu le rencontreras : le chevalier leva son épée et frappa. C’est le passé simple. On ne l’utilise presque jamais en parlant, mais il règne dans les récits. Chaque verbe fait avancer l’histoire d’un pas.' },
+    { t: 'Les verbes en -er', texte: 'Terminaisons : ==ai, as, a, âmes, âtes, èrent==.\n*Aller* suit cette règle.',
+      schema: exemples(['il chant==a==, ils chant==èrent==', 'il all==a==, ils all==èrent==']),
+      dit: 'Pour les verbes en e r, à la troisième personne, c’est facile : il chanta, ils chantèrent. Le verbe aller fait pareil : il alla, ils allèrent. Attention, pas de t à la fin de chanta !' },
+    { t: 'Les verbes en -it et en -ut', texte: 'Les autres verbes ont le plus souvent un **i** ou un **u**.',
+      schema: tableau([['Infinitif', 'il, elle', 'ils, elles'], ['finir', 'fin**it**', 'fin**irent**'], ['prendre', 'pr**it**', 'pr**irent**'], ['voir', 'v**it**', 'v**irent**'], ['vouloir', 'voul**ut**', 'voul**urent**'], ['pouvoir', 'p**ut**', 'p**urent**']]),
+      dit: 'Les autres verbes ont le plus souvent un i, ou un u. Un i : il finit, il prit, il vit. Ils finirent, ils prirent, ils virent. Un u : il voulut, il put. Ils voulurent, ils purent. À toi de les apprendre en lisant.' },
+    { t: 'Les plus fréquents', texte: 'Cinq verbes que tu croiseras dans chaque récit.',
+      schema: tableau([['Infinitif', 'il, elle', 'ils, elles'], ['être', 'fut', 'furent'], ['avoir', 'eut', 'eurent'], ['faire', 'fit', 'firent'], ['dire', 'dit', 'dirent'], ['venir', 'v**int**', 'v**inrent**']]),
+      dit: 'Les stars du récit, maintenant. Il fut, ils furent. Il eut, ils eurent. Il fit, ils firent. Il dit, ils dirent. Et un drôle de verbe, venir : il vint, ils vinrent. Tenir fait pareil : il tint, ils tinrent.' },
+    { t: 'Imparfait ou passé simple ?', texte: 'Imparfait : le **décor**. Passé simple : l’**événement** qui surgit.\n\nLes deux travaillent ensemble dans un récit.',
+      schema: exemples(['La forêt ==dormait==. Soudain, une branche ==craqua==.']),
+      dit: 'Pour finir, regarde-les travailler ensemble. La forêt dormait : c’est l’imparfait, le décor. Soudain, une branche craqua : c’est le passé simple, l’événement. L’imparfait peint le fond, le passé simple fait bouger les personnages. À toi !' },
+  ],
+  retenir: ['Verbes en -er : il chant**a**, ils chant**èrent**.', 'Autres verbes : souvent **-it / -irent** ou **-ut / -urent**.', '*Venir* : il **vint**, ils **vinrent**.', 'Imparfait : **décor**. Passé simple : **action** qui avance.'],
+  exos: [
+    { type: 'trous', q: 'Mets au passé simple.', texte: 'Le loup {approcha|approchat} et les moutons {reculèrent|reculères}.', aide: 'Pas de « t » après le « a ».', explique: 'il approch**a**, ils recul**èrent**.' },
+    { type: 'choix', q: 'Quelle phrase est au passé simple ?', choix: ['Elle prit la clé.', 'Elle prenait la clé.', 'Elle prend la clé.', 'Elle a pris la clé.'], bon: 0, aide: 'Cherche une forme qu’on entend surtout dans les livres.', explique: '*prit* est le passé simple de *prendre*.' },
+    { type: 'paires', q: 'Relie chaque forme à son infinitif.', paires: [['il fut', 'être'], ['il eut', 'avoir'], ['il fit', 'faire'], ['il vint', 'venir']], aide: 'Mets « il » devant chaque infinitif conjugué au présent.', explique: 'Ces quatre formes reviennent sans cesse dans les récits.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passé simple : « Les enfants (trouver) un trésor. » Écris seulement le verbe.', bon: 'trouvèrent', aide: 'Verbe en -er, sujet au pluriel.', explique: 'ils trouv**èrent**, avec un accent grave.' },
+    { type: 'trous', q: 'Décor ou événement ?', texte: 'Il {faisait|fit} nuit depuis des heures. Tout à coup, un cri {retentit|retentissait}.', aide: '« Tout à coup » annonce un événement.', explique: 'Le décor est à l’imparfait, l’événement soudain au passé simple.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passé simple : « Elle (voir) une ombre. » Écris seulement le verbe.', bon: 'vit', aide: 'Le même son que « il vit » dans une maison.', explique: '*voir* : elle **vit**, ils virent.' },
+    { type: 'choix', q: '« Ils (venir) de loin. » Quel est le passé simple ?', choix: ['vinrent', 'venèrent', 'viendrent', 'venirent'], bon: 0, aide: 'Au singulier : il vint.', explique: 'il vint, ils **vinrent**. Même modèle : *tenir*, ils tinrent.' },
+    { type: 'ordre', q: 'Remets ce petit récit dans l’ordre.', bon: ['Il neigeait.', 'Soudain, on frappa.', 'Il ouvrit la porte.', 'Il ne vit personne.'], aide: 'Le décor d’abord.', explique: 'L’imparfait plante le décor, puis trois passés simples font avancer l’action.' },
+    { type: 'choix', q: 'Pourquoi l’auteur écrit-il « Il ouvrit, regarda, sortit » au passé simple ?', choix: ['Les actions se suivent', 'C’est une habitude', 'C’est une description', 'L’action dure longtemps'], bon: 0, aide: 'Combien d’actions, et dans quel ordre ?', explique: 'Trois actions courtes, l’une après l’autre : c’est le rôle du passé simple.' },
+  ],
+};

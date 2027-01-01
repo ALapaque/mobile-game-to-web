@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Préparer, écrire et relire une histoire au passé.',
+  tuto: [
+    { t: 'Avant d’écrire : le brouillon', texte: 'Réponds à cinq questions :\n\n**Qui ? Où ? Quand ? Quel problème ? Comment ça finit ?**\n\nQuelques mots suffisent. Le brouillon est là pour chercher.',
+      dit: 'Une bonne histoire se prépare. Prends un brouillon, et réponds à cinq questions. Qui est le héros ? Où sommes-nous ? Quand ? Quel problème surgit ? Comment cela finit-il ? Quelques mots suffisent. Et le brouillon a le droit d’être plein de ratures !' },
+    { t: 'Le plan en cinq étapes', texte: 'Une phrase par étape suffit pour commencer.',
+      schema: tableau([['Étape', 'Mon histoire'], ['Situation', 'Ali vit dans une ville sans couleurs.'], ['Déclencheur', 'Il trouve un pot de peinture.'], ['Péripéties', 'Les gardes le poursuivent.'], ['Dénouement', 'La pluie répand la couleur partout.'], ['Situation finale', 'La ville fête Ali.']]),
+      dit: 'Ensuite, pose ton plan. Ali vit dans une ville sans couleurs. Un jour, il trouve un pot de peinture. Les gardes le poursuivent. La pluie répand la couleur partout. Et la ville fête Ali. En cinq phrases, ton histoire tient debout.' },
+    { t: 'Les bons temps', texte: 'Imparfait pour le **décor**, passé simple pour les **actions**.\nGarde le même système du début à la fin : ne saute pas au présent.',
+      schema: exemples(['La ville ==était== grise. Ali ==trouva== un pot.']),
+      dit: 'Choisis tes temps, et n’en change pas. L’imparfait pour le décor : la ville était grise. Le passé simple pour les actions : Ali trouva un pot. L’erreur la plus fréquente, c’est de glisser vers le présent au milieu du texte. Surveille-toi !' },
+    { t: 'Relier les phrases', texte: 'Un paragraphe par étape.',
+      schema: tableau([['Pour', 'Connecteurs'], ['commencer', 'un matin, ce jour-là'], ['continuer', 'puis, ensuite, alors'], ['surprendre', 'soudain, tout à coup'], ['finir', 'enfin, finalement']]),
+      dit: 'Aide ton lecteur avec des petits mots. Un matin, pour commencer. Puis, ensuite, pour continuer. Soudain, pour surprendre. Enfin, pour conclure. Et va à la ligne à chaque étape : un paragraphe pour chaque moment.' },
+    { t: 'Se relire trois fois', texte: '**1. Le sens** : comprend-on tout ?\n\n**2. Les répétitions** : *il, Ali, le garçon, le peintre…*\n\n**3. L’orthographe** : accords du verbe, du nom, homophones.',
+      dit: 'Dernière étape : relis-toi trois fois, avec une seule chose en tête à chaque fois. D’abord le sens. Ensuite les répétitions : remplace Ali par il, le garçon, le peintre. Enfin l’orthographe. Trois petites relectures valent mieux qu’une grande. À toi !' },
+  ],
+  retenir: ['Prépare : **qui, où, quand, quel problème, quelle fin**.', '**Imparfait** pour le décor, **passé simple** pour les actions.', 'Un **paragraphe** par étape, des **connecteurs** entre elles.', 'Relis : sens, répétitions, orthographe.'],
+  exos: [
+    { type: 'ordre', q: 'Remets les étapes du travail dans l’ordre.', bon: ['Chercher des idées', 'Faire un plan', 'Rédiger', 'Relire', 'Recopier'], aide: 'On ne recopie qu’un texte corrigé.', explique: 'Chercher et organiser d’abord rend l’écriture beaucoup plus facile.' },
+    { type: 'trous', q: 'Décor ou action ?', texte: 'Le vent {soufflait|souffla} depuis l’aube. Soudain, la porte {claqua|claquait}.', aide: '« depuis l’aube » dure, « soudain » surprend.', explique: 'Imparfait pour ce qui dure, passé simple pour ce qui surgit.' },
+    { type: 'choix', q: 'Quelle est la meilleure première phrase ?', choix: ['Ce soir-là, Maya entendit chanter sous le plancher.', 'Je vais vous raconter une histoire.', 'Il était une personne qui faisait des choses.', 'C’est l’histoire de Maya et c’est bien.'], bon: 0, aide: 'Laquelle donne envie de lire la suite ?', explique: 'Un moment, un personnage, un mystère : le lecteur est accroché.' },
+    { type: 'paires', q: 'Relie chaque connecteur à son rôle.', paires: [['Un matin', 'commencer'], ['Ensuite', 'continuer'], ['Tout à coup', 'surprendre'], ['Finalement', 'conclure']], aide: 'Quel mot fait sursauter ?', explique: 'Les connecteurs guident le lecteur dans le temps du récit.' },
+    { type: 'choix', q: '« Tom prit la lampe. Tom descendit. Tom ouvrit la trappe. » Que faut-il corriger ?', choix: ['La répétition de « Tom »', 'Le temps des verbes', 'L’ordre des actions', 'Les majuscules'], bon: 0, aide: 'Lis à voix haute.', explique: '*Tom prit la lampe. Il descendit, puis le garçon ouvrit la trappe.*' },
+    { type: 'choix', q: 'Quelle phrase casse le système des temps ?', choix: ['Elle courut vers le pont et elle voit un cygne.', 'Elle courut vers le pont et vit un cygne.', 'Elle courait souvent vers le pont.'], bon: 0, aide: 'Cherche un présent égaré.', explique: '« voit » est au présent au milieu d’un récit au passé : il faut « vit ».' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passé simple : « Ali (grimper) sur le toit. » Écris seulement le verbe.', bon: 'grimpa', aide: 'Verbe en -er, avec « il ».', explique: 'il grimp**a**, sans « t ».' },
+    { type: 'choix', q: 'Dans quelle étape écris-tu : « Mais au fond du puits, quelque chose brillait. » ?', choix: ['L’élément déclencheur', 'La situation finale', 'Le titre', 'Le dénouement'], bon: 0, aide: '« Mais… quelque chose » : un mystère commence.', explique: 'Ce détail intrigue et lance l’aventure.' },
+    { type: 'choix', q: 'Vrai ou faux : Faire un brouillon, c’est perdre du temps.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Où cherches-tu tes idées ?', explique: 'Le brouillon permet de chercher, de barrer, de déplacer : on écrit ensuite plus vite et mieux.' },
+  ],
+};
