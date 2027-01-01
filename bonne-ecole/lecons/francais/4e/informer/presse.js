@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Identifier un article, ses sources et son intention.',
+  tuto: [
+    { t: 'La une et l’article', texte: 'La **une** est la première page d’un journal. Un article commence par un **titre**, puis un **chapeau**, court résumé en gras.\n\nAu-dessus du titre, le **surtitre** précise le sujet.',
+      dit: 'Ouvre un journal. La première page s’appelle la une. Chaque article a un titre, qui accroche. Sous le titre, quelques lignes en gras résument l’essentiel : c’est le chapeau. En lisant le titre et le chapeau, tu sais déjà beaucoup de choses.' },
+    { t: 'Les cinq questions', texte: 'Une information complète répond à :\n\n**Qui ? Quoi ? Où ? Quand ? Pourquoi ?** (et souvent *Comment ?*)',
+      schema: exemples(['Hier, à Brest, un phoque a bloqué une route : il dormait.']),
+      dit: 'Une bonne information répond à cinq questions. Qui, quoi, où, quand, pourquoi. Écoute : hier, à Brest, un phoque a bloqué une route, il dormait. Tout y est. Si une réponse manque, demande-toi pourquoi.' },
+    { t: 'Plusieurs genres d’articles', texte: 'Informer et donner son avis sont deux choses différentes.',
+      schema: tableau([['Genre', 'But'], ['brève', 'informer en quelques lignes'], ['reportage', 'raconter sur le terrain'], ['interview', 'questions et réponses'], ['éditorial', 'donner l’avis du journal'], ['critique', 'juger un livre, un film']]),
+      dit: 'Tous les articles n’ont pas le même but. La brève informe vite. Le reportage raconte ce que le journaliste a vu sur place. L’interview fait parler quelqu’un. L’éditorial et la critique, eux, donnent un avis. Informer et juger, ce n’est pas la même chose.' },
+    { t: 'Fait ou opinion ?', texte: 'Un **fait** se vérifie. Une **opinion** se discute.\nIndices : adjectifs qui jugent, *je pense, heureusement, hélas*.',
+      schema: exemples(['Le match a duré deux heures. → fait', 'Le match fut ==ennuyeux==. → opinion']),
+      dit: 'La distinction la plus importante. Le match a duré deux heures : on peut vérifier, c’est un fait. Le match fut ennuyeux : on peut discuter, c’est une opinion. Repère les mots qui jugent : ennuyeux, heureusement, scandaleux. Ils trahissent l’avis de celui qui écrit.' },
+    { t: 'D’où vient l’information ?', texte: 'Une **source** est l’origine de l’information : un témoin, un expert, une **agence de presse** (comme l’AFP), un document.\n\nUn journaliste **cite** ses sources et les **croise**.',
+      dit: 'Dernière question, la plus importante : d’où vient l’information ? D’un témoin, d’un expert, d’une agence de presse, d’un document officiel ? C’est la source. Un bon journaliste cite ses sources, et il en vérifie plusieurs avant de publier. On dit qu’il les croise. À toi !' },
+  ],
+  retenir: ['**Qui, quoi, où, quand, pourquoi** : les cinq questions.', 'Un **fait** se vérifie, une **opinion** se discute.', 'La **source** est l’origine de l’information ; on en **croise** plusieurs.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa définition.', paires: [['une', 'première page'], ['chapeau', 'résumé en gras'], ['éditorial', 'avis du journal'], ['source', 'origine de l’information']], aide: 'Lequel donne un avis ?', explique: 'Le vocabulaire de la presse aide à savoir ce qu’on lit.' },
+    { type: 'choix', q: 'Quelle phrase est un fait ?', choix: ['La tour mesure 330 mètres.', 'La tour est magnifique.', 'La tour est trop haute.', 'Il faudrait peindre la tour en bleu.'], bon: 0, aide: 'Laquelle peux-tu vérifier avec un mètre ?', explique: 'Une mesure se contrôle. *Magnifique* et *trop* sont des jugements.' },
+    { type: 'choix', q: '« Jeudi, une troupe a joué *Antigone* au collège de Foix. » Quelle question reste sans réponse ?', choix: ['Pourquoi ?', 'Qui ?', 'Où ?', 'Quand ?'], bon: 0, aide: 'Coche mentalement les cinq questions.', explique: 'Une troupe (qui), jeudi (quand), à Foix (où), a joué (quoi) : la raison manque.' },
+    { type: 'trous', q: 'Complète.', texte: 'Un {fait|avis} se vérifie, une {opinion|preuve} se discute.', aide: 'Peut-on contrôler ?', explique: 'C’est la distinction de base de toute lecture de la presse.' },
+    { type: 'choix', q: 'Quel mot trahit l’opinion du journaliste : « Hélas, la piscine a fermé lundi. » ?', choix: ['Hélas', 'piscine', 'fermé', 'lundi'], bon: 0, aide: 'Lequel exprime un regret ?', explique: 'Sans « Hélas », la phrase serait un simple fait.' },
+    { type: 'choix', q: 'Un journaliste interroge un seul témoin, très en colère. Que doit-il faire avant de publier ?', choix: ['Chercher d’autres sources', 'Recopier ses paroles sans le dire', 'Publier tout de suite', 'Inventer la suite'], bon: 0, aide: '« Croiser »…', explique: 'Un témoin peut se tromper : on compare plusieurs sources indépendantes.' },
+    { type: 'ordre', q: 'Range du plus visible au plus détaillé.', bon: ['le titre', 'le chapeau', 'le corps de l’article'], aide: 'Ce que l’œil voit d’abord.', explique: 'Le titre accroche, le chapeau résume, l’article développe.' },
+    { type: 'choix', q: 'Quel titre est neutre ?', choix: ['Le pont rouvre lundi', 'Enfin ! Le pont rouvre', 'Un pont scandaleux rouvre', 'Le pont de la honte'], bon: 0, aide: 'Cherche celui qui ne juge pas.', explique: '*Enfin, scandaleux, honte* expriment un jugement.' },
+    { type: 'choix', q: 'Vrai ou faux : Un éditorial donne seulement des faits.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'À quoi sert l’éditorial ?', explique: 'Il défend une position, signée au nom du journal ou de son auteur.' },
+  ],
+};

@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser une relative et choisir le bon pronom relatif.',
+  tuto: [
+    { t: 'Une phrase dans un groupe nominal', texte: '*Qui part* complète le nom *train*. C’est une **proposition subordonnée relative**. Le mot qu’elle complète est son **antécédent**.',
+      schema: exemples(['Le train ==qui part== est bondé.']),
+      dit: 'Le train qui part est bondé. Quel train ? Celui qui part. Ce petit morceau contient un verbe, et il complète le nom train. C’est une proposition subordonnée relative. Le nom qu’elle complète s’appelle l’antécédent.' },
+    { t: 'Le pronom relatif', texte: 'Il **relie** les deux propositions et il **remplace** l’antécédent.\n\n*Le train est bondé. ==Le train== part.* → *Le train ==qui== part est bondé.*\n\nSimples : **qui, que, quoi, dont, où**. Composés : **lequel, auquel, duquel…**',
+      dit: 'Le pronom relatif fait deux choses à la fois. Il relie, et il remplace. Le train est bondé, le train part : le train qui part est bondé. Les pronoms simples sont qui, que, quoi, dont, où. Les composés : lequel, auquel, duquel.' },
+    { t: 'Sa fonction dans la relative', texte: 'C’est elle qui décide du pronom.',
+      schema: tableau([['Pronom', 'Fonction', 'Exemple'], ['qui', 'sujet', 'l’ami **qui** rit'], ['que', 'COD', 'l’ami **que** j’attends'], ['où', 'lieu, temps', 'la rue **où** je vis'], ['dont', 'remplace *de…*', 'le film **dont** je parle']]),
+      dit: 'Comment choisir ? Regarde la fonction du pronom à l’intérieur de la relative. L’ami qui rit : qui est sujet de rit. L’ami que j’attends : que est complément direct. La rue où je vis : le lieu. Le film dont je parle : je parle de ce film, donc dont.' },
+    { t: 'Dont, le mal-aimé', texte: '*Dont* remplace un groupe avec **de**.\nOn ne dit pas « le livre que j’ai besoin ».',
+      schema: exemples(['le livre ==dont== j’ai besoin (besoin **de** ce livre)', 'la fille ==dont== le père est marin (le père **de** la fille)']),
+      dit: 'Dont fait peur, et pourtant c’est simple. Il remplace de. J’ai besoin de ce livre : le livre dont j’ai besoin. Le père de la fille est marin : la fille dont le père est marin. L’erreur classique, c’est : le livre que j’ai besoin. Cherche le de caché !' },
+    { t: 'Qui n’est pas toujours relatif', texte: 'Test : y a-t-il un **nom juste avant** qu’il complète ?',
+      schema: exemples(['Le garçon ==qui== chante. → relatif, avec antécédent', '==Qui== chante ? → interrogatif', 'Je dis ==que== tu mens. → conjonction, pas d’antécédent']),
+      dit: 'Un dernier piège. Qui chante ? Ici, qui est interrogatif. Je dis que tu mens : ici, que est une conjonction, il ne remplace rien. Pour être relatif, le mot doit reprendre un nom placé avant lui. Cherche l’antécédent. À toi !' },
+  ],
+  retenir: ['La **relative** complète un nom, son **antécédent**.', '**qui** sujet, **que** COD, **où** lieu ou temps, **dont** = *de*.', '*Le livre **dont** j’ai besoin* : avoir besoin **de**.'],
+  exos: [
+    { type: 'choix', q: 'Quel est l’antécédent dans « La lettre que tu as reçue est longue » ?', choix: ['La lettre', 'que', 'tu', 'longue'], bon: 0, aide: 'Quel nom est complété ?', explique: '« que » reprend « La lettre ».' },
+    { type: 'trous', q: 'Choisis le pronom relatif.', texte: 'Le chien {qui|que} aboie. Le chien {que|qui} je promène. La ville {où|dont} je suis né.', aide: 'Sujet, COD, lieu.', explique: '*le chien aboie* : sujet. *je promène le chien* : COD. *né dans la ville* : lieu.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['C’est le film dont je t’ai parlé.', 'C’est le film que je t’ai parlé.', 'C’est le film où je t’ai parlé.', 'C’est le film dont je t’en ai parlé.'], bon: 0, aide: 'Parler de quelque chose.', explique: '*parler **de** ce film* : dont. Il remplace déjà « de ce film », donc pas de « en ».' },
+    { type: 'ordre', q: 'Réunis les deux phrases : « J’ai lu un roman. Son héros est un chat. »', bon: ['J’ai lu', 'un roman', 'dont', 'le héros', 'est un chat.'], pieges: ['que', 'son'], aide: 'Le héros *du* roman.', explique: '« dont » contient déjà l’idée de possession : on écrit « le héros », pas « son héros ».' },
+    { type: 'paires', q: 'Relie chaque pronom à sa fonction.', paires: [['la mer *qui* monte', 'sujet'], ['la mer *que* je vois', 'COD'], ['la mer *où* je nage', 'complément de lieu'], ['la mer *dont* je rêve', 'COI']], aide: 'Remplace par « la mer » dans chaque relative.', explique: 'la mer monte, je vois la mer, je nage dans la mer, je rêve de la mer.' },
+    { type: 'choix', q: 'Dans quelle phrase « que » est-il un pronom relatif ?', choix: ['Le gâteau que tu manges est à moi.', 'Je crois que tu as raison.', 'Que veux-tu ?', 'Il faut que tu partes.'], bon: 0, aide: 'Cherche un nom juste avant.', explique: '« que » reprend « Le gâteau ». Ailleurs, il est conjonction ou interrogatif.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : « Voici l’outil … tu te sers. »', bon: 'dont', aide: 'Se servir *de*.', explique: '*se servir de* : **dont**.' },
+    { type: 'trous', q: 'Accorde bien.', texte: 'C’est moi qui {ai|a} gagné. Ce sont eux qui {ont|a} perdu.', aide: 'Le verbe prend la personne de l’antécédent.', explique: '*moi* : j’ai. *eux* : ils ont.' },
+    { type: 'choix', q: 'Quelle est la relative dans « L’homme dont la voix tremblait posa son sac » ?', choix: ['dont la voix tremblait', 'L’homme posa son sac', 'la voix', 'posa son sac'], bon: 0, aide: 'Elle commence par le pronom relatif et finit avec son verbe.', explique: 'Elle est enchâssée au milieu de la principale « L’homme posa son sac ».' },
+  ],
+};

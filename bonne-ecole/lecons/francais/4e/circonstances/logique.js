@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Exprimer un rapport logique de plusieurs façons.',
+  tuto: [
+    { t: 'Trois liens à ne pas confondre', texte: '**Cause** : il pleut. **Conséquence** : elle déborde.\n**But** : ce qu’on **veut** obtenir.',
+      schema: exemples(['Il pleut, la rivière déborde.', 'Il construit un mur ==pour arrêter l’eau==.']),
+      dit: 'Il pleut, la rivière déborde. La pluie est la cause, le débordement est la conséquence. On construit un mur pour arrêter l’eau : voici le but, ce qu’on veut obtenir. La conséquence est réelle, le but est espéré.' },
+    { t: 'Exprimer la cause', texte: 'De plusieurs façons.\n*Grâce à* : cause **favorable**. *À cause de* : souvent défavorable.',
+      schema: tableau([['Moyen', 'Exemple'], ['subordonnée', '**parce qu’**il pleut'], ['groupe avec préposition', '**à cause de** la pluie'], ['coordination', '**car** il pleut'], ['verbe', 'la pluie **provoque**…']]),
+      dit: 'Pour dire la cause, tu as le choix. Parce qu’il pleut. À cause de la pluie. Car il pleut. Ou un verbe : la pluie provoque. Nuance utile : grâce à présente une cause heureuse, à cause de, une cause plutôt malheureuse.' },
+    { t: 'Exprimer la conséquence', texte: '*Si bien que, de sorte que, tellement… que, donc, c’est pourquoi, entraîner*.\nLe verbe est à l’**indicatif** : le résultat est réel.',
+      schema: exemples(['Il crie ==si fort que== les vitres tremblent.']),
+      dit: 'La conséquence : si bien que, de sorte que, donc, c’est pourquoi. Ou une intensité : il crie si fort que les vitres tremblent. Le verbe est à l’indicatif, parce que le résultat est constaté. Les vitres tremblent vraiment.' },
+    { t: 'Exprimer le but', texte: '**Pour que, afin que** + **subjonctif**. **Pour, afin de** + **infinitif**.\nInfinitif si le **sujet est le même**.',
+      schema: exemples(['Je parle fort ==pour que tu entendes==.', 'Je parle fort ==pour être entendu==.']),
+      dit: 'Le but : pour que et afin que demandent le subjonctif. Je parle fort pour que tu entendes. Si le sujet est le même dans les deux parties, on met l’infinitif : je parle fort pour être entendu. Le but n’est pas encore réalisé, d’où le subjonctif.' },
+    { t: 'Changer d’outil', texte: 'Une même idée, trois phrases :\nVarier les outils enrichit tes textes.',
+      schema: exemples(['Il est absent ==parce qu’==il est malade.', 'Il est malade, ==si bien qu’==il est absent.', '==Sa maladie== explique son absence.']),
+      dit: 'Le meilleur entraînement : dire la même chose autrement. Il est absent parce qu’il est malade. Il est malade, si bien qu’il est absent. Sa maladie explique son absence. Cause, conséquence, ou nom et verbe. À toi de jongler !' },
+  ],
+  retenir: ['**Cause** : *parce que, puisque, à cause de, grâce à, car*.', '**Conséquence** : *si bien que, si… que, donc* + indicatif.', '**But** : *pour que, afin que* + **subjonctif**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à son rapport logique.', paires: [['parce que', 'cause'], ['si bien que', 'conséquence'], ['afin que', 'but']], aide: 'Raison, résultat, objectif.', explique: 'La conjonction suffit à reconnaître le lien.' },
+    { type: 'trous', q: 'Cause heureuse ou non ?', texte: '{Grâce à|À cause de} ton aide, j’ai réussi. {À cause de|Grâce à} la grève, je suis en retard.', aide: 'L’une te rend service.', explique: '*Grâce à* présente la cause comme favorable.' },
+    { type: 'choix', q: 'Dans « Il a tant couru qu’il est épuisé », qu’exprime la subordonnée ?', choix: ['La conséquence', 'Le but', 'La cause', 'Le temps'], bon: 0, aide: 'Qu’est-ce qui résulte de la course ?', explique: '*tant… que* : l’intensité produit un résultat.' },
+    { type: 'trous', q: 'Choisis le mode.', texte: 'Elle écrit gros pour que tu {puisses|peux} lire. Il neige, si bien que l’école {est|soit} fermée.', aide: 'But, puis conséquence.', explique: 'But : subjonctif. Conséquence constatée : indicatif.' },
+    { type: 'choix', q: 'Transforme la cause en conséquence : « Les routes sont coupées parce que la neige tombe. »', choix: ['La neige tombe, si bien que les routes sont coupées.', 'La neige tombe pour que les routes soient coupées.', 'La neige tombe parce que les routes sont coupées.', 'Les routes sont coupées afin que la neige tombe.'], bon: 0, aide: 'Ce qui vient d’abord, c’est la neige.', explique: 'On inverse l’ordre : cause en tête, puis le résultat.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec un seul mot : « Il s’entraîne … gagner. »', bon: ['pour', 'afin de'], aide: 'Même sujet : infinitif.', explique: '*pour* + infinitif exprime le but.' },
+    { type: 'ordre', q: 'Construis une phrase qui exprime le but.', bon: ['Je baisse', 'la musique', 'pour que', 'le bébé', 'dorme.'], pieges: ['dort'], aide: 'Pour que + …', explique: '*pour que* demande le subjonctif : *dorme*.' },
+    { type: 'choix', q: 'Quel verbe exprime un lien de cause à conséquence ?', choix: ['entraîner', 'précéder', 'ressembler', 'contenir'], bon: 0, aide: '« La sécheresse … des incendies. »', explique: '*entraîner, provoquer, causer* expriment la conséquence sans conjonction.' },
+    { type: 'choix', q: '« De peur qu’on le reconnaisse, il mit un masque. » Quel rapport ?', choix: ['Un but négatif : il veut éviter cela', 'Une conséquence', 'Une condition', 'Une opposition'], bon: 0, aide: 'Que cherche-t-il à éviter ?', explique: '*de peur que* signifie « pour que… ne… pas ».' },
+  ],
+};

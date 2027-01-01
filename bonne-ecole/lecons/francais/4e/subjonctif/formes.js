@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Conjuguer les verbes au subjonctif présent.',
+  tuto: [
+    { t: 'Le mode du « il faut que »', texte: 'Pour le conjuguer, place **il faut que** devant.',
+      schema: exemples(['Il faut que je ==parte==.', 'Je veux que tu ==sois== là.']),
+      dit: 'Le subjonctif, tu l’utilises tous les jours sans le savoir. Il faut que je parte. Je veux que tu sois là. Pour trouver la forme, fais toujours précéder le verbe de : il faut que.' },
+    { t: 'Des terminaisons uniques', texte: '==e, es, e, ions, iez, ent==, pour tous les verbes sauf *être* et *avoir*.',
+      schema: tableau([['Personne', 'finir'], ['que je', 'finisse'], ['que tu', 'finisses'], ['qu’il, elle', 'finisse'], ['que nous', 'finissions'], ['que vous', 'finissiez'], ['qu’ils, elles', 'finissent']]),
+      dit: 'Excellente nouvelle : les terminaisons sont les mêmes pour presque tous les verbes. E, e s, e, i o n s, i e z, e n t. Que je finisse, que tu finisses, qu’il finisse, que nous finissions. Seuls être et avoir font bande à part.' },
+    { t: 'Trouver le radical', texte: 'Prends **ils** au présent, enlève **-ent**.\nAvec *nous* et *vous*, le radical de l’imparfait : *que nous **pren**ions, que nous **buv**ions*.',
+      schema: exemples(['ils prenn-ent → que je ==prenn==e', 'ils boiv-ent → que tu ==boiv==es', 'ils voi-ent → qu’il ==voi==e']),
+      dit: 'Le radical vient du présent, avec ils. Ils prennent : que je prenne. Ils boivent : que tu boives. Pour nous et vous, on reprend la forme de l’imparfait : que nous prenions, que nous buvions.' },
+    { t: 'Les irréguliers', texte: 'À savoir par cœur.',
+      schema: tableau([['Infinitif', 'que je', 'que nous'], ['être', 'sois', 'soyons'], ['avoir', 'aie', 'ayons'], ['aller', 'aille', 'allions'], ['faire', 'fasse', 'fassions'], ['pouvoir', 'puisse', 'puissions'], ['savoir', 'sache', 'sachions'], ['vouloir', 'veuille', 'voulions']]),
+      dit: 'Quelques verbes sont irréguliers. Que je sois, que j’aie, que j’aille, que je fasse, que je puisse, que je sache, que je veuille. Avec être et avoir, attention à la troisième personne : qu’il soit, qu’il ait, avec un t.' },
+    { t: 'Les pièges de l’écrit', texte: 'Test : remplace par **faire**. *Il faut que je le **fasse*** → subjonctif.',
+      schema: exemples(['que nous cri==i==ons, que vous pay==i==ez : le **i** est obligatoire', 'qu’il ==voie== (subjonctif) / il ==voit== (indicatif)', 'que j’==aie== / j’==ai==']),
+      dit: 'À l’oreille, certains verbes ne changent pas. Il voit, qu’il voie. Comment savoir ? Remplace par le verbe faire. Je crois qu’il le fait : indicatif, il voit. Il faut qu’il le fasse : subjonctif, qu’il voie. Ce test ne rate jamais. À toi !' },
+  ],
+  retenir: ['Terminaisons : **e, es, e, ions, iez, ent**.', '*Que je sois, qu’il soit ; que j’aie, qu’il ait*.', '*Aille, fasse, puisse, sache, veuille*.', 'Test : remplace par **faire** (*fait* ou *fasse*).'],
+  exos: [
+    { type: 'saisie', clavier: 'texte', q: '« Il faut que tu (finir). » Écris seulement le verbe.', bon: 'finisses', aide: 'Ils finissent.', explique: 'finiss- + es.' },
+    { type: 'trous', q: 'Fais le test avec « faire ».', texte: 'Je crois qu’il {voit|voie} bien. Il faut qu’il {voie|voit} un médecin.', aide: 'Qu’il fait, ou qu’il fasse ?', explique: '*croire* : indicatif. *il faut que* : subjonctif.' },
+    { type: 'paires', q: 'Relie chaque infinitif à son subjonctif.', paires: [['aller', 'que j’aille'], ['faire', 'que je fasse'], ['savoir', 'que je sache'], ['pouvoir', 'que je puisse']], aide: 'Mets « il faut que » devant.', explique: 'Ces formes très fréquentes s’apprennent par l’usage.' },
+    { type: 'saisie', clavier: 'texte', q: '« Je veux que vous (être) à l’heure. » Écris seulement le verbe.', bon: 'soyez', aide: 'Comme à l’impératif.', explique: 'que vous **soyez**, sans « i » après le « y ».' },
+    { type: 'choix', q: 'Quelle forme est correcte ?', choix: ['qu’il ait', 'qu’il aie', 'qu’il aies', 'qu’il est'], bon: 0, aide: '« Avoir » avec « il ».', explique: 'que j’**aie**, que tu **aies**, qu’il **ait**.' },
+    { type: 'saisie', clavier: 'texte', q: '« Il faut que nous (crier) plus fort. » Écris seulement le verbe.', bon: 'criions', aide: 'Deux « i ».', explique: 'cri- + ions = cr**ii**ons.' },
+    { type: 'trous', q: 'Choisis la forme.', texte: 'Il faut que tu {prennes|prends} ton temps et que nous {prenions|prenons} le nôtre.', aide: 'Subjonctif partout.', explique: 'que tu *prennes* (ils prennent), que nous *prenions* (comme l’imparfait).' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Il faut que j’aie fini avant que tu ailles dormir.', 'Il faut que j’ai fini avant que tu ailles dormir.', 'Il faut que j’aie fini avant que tu vas dormir.', 'Il faut que j’aies fini avant que tu ailles dormir.'], bon: 0, aide: 'Deux subjonctifs à vérifier.', explique: '*que j’aie*, *avant que tu ailles*.' },
+    { type: 'ordre', q: 'Remets la phrase dans l’ordre.', bon: ['Il est temps', 'que', 'chacun', 'fasse', 'un effort.'], pieges: ['fait'], aide: '« Il est temps que » exprime un souhait.', explique: 'Le subjonctif de *faire* : que chacun **fasse**.' },
+  ],
+};

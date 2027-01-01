@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre un dilemme et ce qui oppose l’individu à la société.',
+  tuto: [
+    { t: 'Deux devoirs, une seule vie', texte: 'Au théâtre, les personnages défendent des **valeurs** : l’honneur, l’amour, la liberté, la loi, la famille. Que faire quand elles se contredisent ?\n\nC’est le **conflit**, le moteur de la pièce.',
+      dit: 'Une pièce de théâtre, ce sont des gens qui ne sont pas d’accord. Chacun défend ce qui compte pour lui : l’honneur, l’amour, la liberté, la loi. Et parfois, le conflit est à l’intérieur d’une seule personne. C’est là que le théâtre devient passionnant.' },
+    { t: 'Le dilemme de Rodrigue', texte: 'Dans *Le Cid* (**Corneille**, 1637), le père de Chimène a giflé le père de Rodrigue. Rodrigue aime Chimène.\nUn **dilemme** : deux choix, et chacun fait **perdre** quelque chose.',
+      schema: exemples(['Faut-il laisser un affront impuni ?', 'Faut-il punir le père de Chimène ?']),
+      dit: 'Rodrigue aime Chimène. Mais le père de Chimène a giflé le sien, un vieil homme. S’il se venge, il perd Chimène. S’il ne se venge pas, il perd son honneur. Faut-il laisser un affront impuni ? Faut-il punir le père de Chimène ? Voilà un dilemme : quoi qu’il fasse, il perdra.' },
+    { t: 'Antigone contre Créon', texte: 'Antigone veut **enterrer son frère**. Le roi Créon l’a **interdit**.\n**Sophocle** écrit cette histoire au Ve siècle avant J.-C. Elle est toujours rejouée.',
+      schema: tableau([['Personnage', 'Valeur défendue'], ['Antigone', 'la famille, les lois sacrées'], ['Créon', 'l’ordre, la loi de la cité']]),
+      dit: 'Dans l’Antiquité, Sophocle raconte l’histoire d’Antigone. Son frère est mort en ennemi de la ville. Le roi Créon interdit de l’enterrer. Antigone désobéit, au nom de la famille et des dieux. Créon défend la loi de la cité. Qui a raison ? Le public hésite encore, vingt-cinq siècles plus tard.' },
+    { t: 'Tragédie, comédie, tragi-comédie', texte: 'Le même conflit peut prendre plusieurs tons.',
+      schema: tableau([['Genre', 'On y voit'], ['tragédie', 'des rois, des héros, une fin souvent malheureuse'], ['comédie', 'des gens ordinaires, une fin heureuse'], ['tragi-comédie', 'des nobles en danger, une fin heureuse']]),
+      dit: 'Le genre change le ton. La tragédie met en scène des rois et des héros écrasés par leur destin. La comédie, des gens ordinaires, et tout s’arrange. La tragi-comédie mêle les deux : de grands dangers, mais une issue heureuse. À sa création, Le Cid est une tragi-comédie.' },
+    { t: 'La stichomythie', texte: 'Quand le conflit s’échauffe, les répliques deviennent très **courtes**, vers contre vers : c’est une **stichomythie**.',
+      schema: exemples(['ALMA. Tu obéiras.', 'NOÉ. Jamais.', 'ALMA. C’est la loi.', 'NOÉ. C’est la tienne.']),
+      dit: 'Écoute comme le rythme change quand la dispute monte. Tu obéiras. Jamais. C’est la loi. C’est la tienne. Les répliques se répondent comme des coups d’épée. Cet échange rapide porte un drôle de nom : la stichomythie. À toi de défendre tes valeurs !' },
+  ],
+  retenir: ['**Dilemme** : deux choix, chacun avec une perte.', 'Le **conflit** oppose des **valeurs** : amour, honneur, loi, liberté.', '**Stichomythie** : échange de répliques très brèves.'],
+  exos: [
+    { type: 'choix', q: 'Qu’est-ce qu’un dilemme ?', choix: ['Un choix où l’on perd quelque chose dans les deux cas', 'Un choix facile', 'Une longue tirade', 'Un décor double'], bon: 0, aide: 'Pense à Rodrigue.', explique: '*Di-* : deux. Chaque solution a un prix.' },
+    { type: 'paires', q: 'Relie chaque personnage à la valeur qu’il défend.', paires: [['Antigone', 'la famille'], ['Créon', 'la loi de la cité'], ['Rodrigue', 'l’honneur']], aide: 'Qui enterre son frère ? Qui gouverne ?', explique: 'Chacun a ses raisons : c’est ce qui rend le conflit intéressant.' },
+    { type: 'choix', q: 'Que perd Rodrigue s’il venge son père ?', choix: ['L’amour de Chimène', 'L’honneur de sa famille', 'Sa fortune', 'Son royaume'], bon: 0, aide: 'Qui a donné la gifle ?', explique: 'Il devra affronter et tuer le père de Chimène.' },
+    { type: 'trous', q: 'Complète.', texte: 'Dans une {tragédie|comédie}, des héros sont écrasés par le destin. Dans une {comédie|tragédie}, des gens ordinaires font rire.', aide: 'L’une finit mal, le plus souvent.', explique: 'La tragédie émeut et effraie, la comédie amuse et critique.' },
+    { type: 'choix', q: '« Sors ! - Non. - Sors ! - Oblige-moi. » Comment s’appelle cet échange ?', choix: ['Une stichomythie', 'Un monologue', 'Une tirade', 'Un aparté'], bon: 0, aide: 'Les répliques sont très brèves.', explique: 'La brièveté accélère le rythme et fait monter la tension.' },
+    { type: 'ordre', q: 'Remets l’action du *Cid* dans l’ordre.', bon: ['Le père de Rodrigue est giflé', 'Rodrigue hésite entre amour et honneur', 'Il tue le père de Chimène en duel', 'Chimène demande justice au roi'], aide: 'La cause, le dilemme, l’acte, la conséquence.', explique: 'L’affront déclenche tout : le dilemme de Rodrigue devient ensuite celui de Chimène.' },
+    { type: 'choix', q: 'Une élève découvre que sa meilleure amie a triché. Elle hésite entre la loyauté et la justice. De quoi s’agit-il ?', choix: ['Un conflit de valeurs', 'Un quiproquo', 'Une stichomythie', 'Une didascalie'], bon: 0, aide: 'Deux valeurs s’affrontent.', explique: 'Le dilemme n’existe pas qu’au théâtre : on y perd toujours quelque chose.' },
+    { type: 'choix', q: 'Pourquoi rejoue-t-on encore *Antigone* ?', choix: ['Sa question reste actuelle : peut-on désobéir à une loi injuste ?', 'Le texte est très court', 'Elle finit bien', 'On ne connaît pas d’autre pièce'], bon: 0, aide: 'Qu’est-ce qui oppose Antigone à Créon ?', explique: 'Chaque époque y retrouve ses propres débats sur la loi et la conscience.' },
+    { type: 'choix', q: 'Vrai ou faux : Dans un conflit de théâtre, il y a toujours un personnage qui a entièrement tort.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Créon n’a-t-il aucune raison ?', explique: 'Les meilleurs conflits opposent deux positions défendables.' },
+  ],
+};

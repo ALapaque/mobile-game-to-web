@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Construire un paragraphe argumenté solide.',
+  tuto: [
+    { t: 'Thèse, argument, exemple', texte: 'Trois mots à ne pas confondre.',
+      schema: tableau([['Mot', 'Définition'], ['thèse', 'l’opinion défendue'], ['argument', 'une **raison** générale'], ['exemple', 'un **cas** précis qui illustre']]),
+      dit: 'Défendre un avis, c’est ranger trois choses. La thèse : ce que je pense. L’argument : pourquoi je le pense. L’exemple : un cas précis qui le montre. Il faut lire, car la lecture enrichit le vocabulaire. Ainsi, j’ai appris tel mot dans tel roman.' },
+    { t: 'Le paragraphe argumenté', texte: 'Un paragraphe = **un seul** argument.',
+      schema: exemples(['==D’abord==, … (argument)', '==En effet==, … (explication)', '==Par exemple==, … (exemple)', '==Donc==, … (bilan)']),
+      dit: 'Un bon paragraphe suit un chemin. D’abord, l’argument. En effet, l’explication. Par exemple, un cas concret. Donc, un petit bilan. Un paragraphe, un argument, pas deux. Et un alinéa au début.' },
+    { t: 'Les connecteurs', texte: 'Ils montrent la route.',
+      schema: tableau([['Rôle', 'Connecteurs'], ['ajouter', 'de plus, en outre'], ['expliquer', 'en effet, car'], ['opposer', 'mais, cependant, en revanche'], ['conclure', 'donc, ainsi, en somme']]),
+      dit: 'Les connecteurs sont les panneaux de ta route. De plus, pour ajouter. En effet, pour expliquer. Cependant, pour opposer. Donc, pour conclure. Attention : car et en effet expliquent, donc conclut. Ne les échange pas.' },
+    { t: 'Concéder pour mieux convaincre', texte: '**Concession** : je reconnais une part de vérité à l’autre, puis j’affirme mon idée.',
+      schema: exemples(['==Certes==, les écrans distraient, ==mais== ils permettent aussi d’apprendre.']),
+      dit: 'Une arme de maître : la concession. Certes, les écrans distraient, mais ils permettent aussi d’apprendre. Je reconnais d’abord que mon adversaire a un peu raison. Puis je reprends la main avec mais. J’ai l’air honnête, et je suis plus convaincant.' },
+    { t: 'Éviter les pièges', texte: '- **« Tout le monde sait que… »** : ce n’est pas un argument.\n- **« C’est bien parce que c’est bien »** : on tourne en rond.\n- Un **exemple seul** ne prouve pas tout.\n- Attaquer la **personne** n’est pas répondre à l’**idée**.',
+      dit: 'Enfin, évite les faux arguments. Tout le monde le sait : ce n’est pas une preuve. C’est bien parce que c’est bien : tu tournes en rond. Et si tu attaques la personne au lieu de l’idée, tu as déjà perdu. À toi de convaincre !' },
+  ],
+  retenir: ['**Thèse** : l’avis. **Argument** : la raison. **Exemple** : le cas précis.', '*D’abord, en effet, par exemple, donc* : un argument par paragraphe.', '**Concession** : *certes… mais…*'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque phrase à son rôle.', paires: [['Le sport devrait être quotidien.', 'thèse'], ['Il améliore la concentration.', 'argument'], ['Après le sport, ma classe est calme.', 'exemple']], aide: 'Opinion, raison, cas précis.', explique: 'Les trois ensemble forment un raisonnement complet.' },
+    { type: 'ordre', q: 'Remets le paragraphe dans l’ordre.', bon: ['D’abord, voyager ouvre l’esprit.', 'En effet, on découvre d’autres façons de vivre.', 'Par exemple, au Japon, on retire ses chaussures en entrant.', 'Ainsi, on comprend mieux ses propres habitudes.'], aide: 'Argument, explication, exemple, bilan.', explique: 'Chaque connecteur annonce son rôle.' },
+    { type: 'trous', q: 'Choisis le connecteur.', texte: '{Certes|Donc}, le train est lent, {mais|car} il pollue moins. {De plus|Cependant}, on peut y lire.', aide: 'Concéder, opposer, ajouter.', explique: '*Certes… mais* : concession. *De plus* ajoute un argument dans le même sens.' },
+    { type: 'choix', q: 'Quelle phrase est un argument, et non un exemple ?', choix: ['Les animaux apaisent les personnes stressées.', 'Mon chat ronrona pendant mes révisions.', 'Hier, un chien a joué avec Léo.', 'Ma voisine a trois perruches.'], bon: 0, aide: 'Laquelle est générale ?', explique: 'Un argument vaut pour beaucoup de cas, un exemple en raconte un seul.' },
+    { type: 'choix', q: '« Ce livre est mauvais, parce que son auteur est désagréable. » Quel est le défaut ?', choix: ['On attaque la personne, pas l’œuvre', 'L’exemple est trop long', 'Il n’y a pas de thèse', 'C’est une concession'], bon: 0, aide: 'Parle-t-on du livre ?', explique: 'Un argument doit porter sur le sujet.' },
+    { type: 'choix', q: 'Quel argument convient à la thèse « Il faut des espaces verts en ville » ?', choix: ['Les arbres font baisser la température.', 'Les villes sont grandes.', 'J’aime le vert.', 'Les campagnes sont vertes.'], bon: 0, aide: 'Lequel donne une vraie raison, valable pour tous ?', explique: 'Une raison générale et vérifiable convainc mieux qu’un goût personnel.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète la concession : « … , c’est cher, mais cela dure vingt ans. » (un mot, six lettres)', bon: 'Certes', aide: 'Il commence par « c » et reconnaît un point à l’autre.', explique: '**Certes** introduit la concession, *mais* reprend l’avantage.' },
+    { type: 'choix', q: 'Que penser de : « Tout le monde pense comme moi, donc j’ai raison » ?', choix: ['Le nombre ne prouve pas la vérité', 'C’est un excellent argument', 'C’est un exemple précis', 'C’est une concession'], bon: 0, aide: 'La Terre plate…', explique: 'Une opinion répandue peut être fausse : il faut une raison.' },
+  ],
+};

@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître une apposition et l’utiliser pour enrichir une phrase.',
+  tuto: [
+    { t: 'Une information détachée', texte: 'L’**apposition** donne une information sur un nom. Elle en est **séparée par une virgule** et désigne **la même** personne ou chose.',
+      schema: exemples(['Paris, ==capitale de la France==, attire les touristes.']),
+      dit: 'Paris, capitale de la France, attire les touristes. Entre les virgules, une information sur Paris. Paris et la capitale de la France, c’est la même chose. Ce groupe détaché s’appelle une apposition.' },
+    { t: 'Ses différentes formes', texte: 'Elle peut être…',
+      schema: tableau([['Forme', 'Exemple'], ['un GN', 'Ali, **mon voisin**, chante.'], ['un adjectif', '**Furieuse**, elle sortit.'], ['un participe', '**Épuisé**, il s’assit.'], ['une relative', 'Léa, **qui dormait**, sursauta.']]),
+      dit: 'L’apposition prend plusieurs formes. Un groupe nominal : Ali, mon voisin, chante. Un adjectif : furieuse, elle sortit. Un participe : épuisé, il s’assit. Une relative entre virgules : Léa, qui dormait, sursauta. Le point commun : elle est détachée.' },
+    { t: 'Elle est mobile', texte: 'Chaque place change le **rythme**.',
+      schema: exemples(['==Inquiet==, le gardien écouta.', 'Le gardien, ==inquiet==, écouta.', 'Le gardien écouta, ==inquiet==.']),
+      dit: 'Et elle voyage ! Inquiet, le gardien écouta. Le gardien, inquiet, écouta. Le gardien écouta, inquiet. Trois places, trois rythmes. En tête, elle met tout de suite l’émotion en avant. Pense-y dans tes rédactions.' },
+    { t: 'Épithète ou apposition ?', texte: 'Les virgules changent le **sens** !',
+      schema: exemples(['Les élèves ==attentifs== ont compris. → certains seulement', 'Les élèves, ==attentifs==, ont compris. → tous']),
+      dit: 'Regarde bien ces deux phrases. Les élèves attentifs ont compris : seulement ceux-là. Les élèves, virgule, attentifs, virgule, ont compris : ils étaient tous attentifs. Deux virgules, et le sens change. La première trie, la seconde commente.' },
+    { t: 'Récapitulons les expansions', texte: 'Quatre façons d’enrichir un nom.',
+      schema: tableau([['Expansion', 'Exemple'], ['épithète', 'une nuit **froide**'], ['complément du nom', 'une nuit **de neige**'], ['relative', 'une nuit **qui glace**'], ['apposition', 'la nuit, **glaciale**,']]),
+      dit: 'Te voilà avec quatre outils pour enrichir un nom. L’épithète, collée. Le complément du nom, avec une préposition. La relative, avec un pronom relatif. Et l’apposition, entre virgules. Mélange-les, mais pas tous à la fois ! À toi.' },
+  ],
+  retenir: ['L’**apposition** est détachée par une **virgule** et désigne la même chose.', 'Elle peut être un GN, un adjectif, un participe, une relative.', '*Les élèves attentifs* (certains) ≠ *les élèves, attentifs,* (tous).'],
+  exos: [
+    { type: 'choix', q: 'Quelle est l’apposition dans « Mozart, génie précoce, composait à cinq ans » ?', choix: ['génie précoce', 'Mozart', 'à cinq ans', 'composait'], bon: 0, aide: 'Entre les virgules.', explique: 'Mozart = génie précoce.' },
+    { type: 'paires', q: 'Relie chaque expansion à sa fonction.', paires: [['un roi *cruel*', 'épithète'], ['un roi *de légende*', 'complément du nom'], ['le roi, *furieux*,', 'apposition']], aide: 'Une virgule ? Une préposition ?', explique: 'La même idée peut se placer de trois façons.' },
+    { type: 'choix', q: '« Les invités, affamés, se jetèrent sur le buffet. » Qui avait faim ?', choix: ['Tous les invités', 'Certains invités', 'Le buffet', 'Personne'], bon: 0, aide: 'Les virgules trient-elles, ou commentent-elles ?', explique: 'Entre virgules, l’information vaut pour tous.' },
+    { type: 'trous', q: 'Accorde l’apposition.', texte: '{Ravies|Ravi}, les deux sœurs applaudirent. Le vent, {glacé|glacée}, hurlait.', aide: 'Avec quel nom ?', explique: '*les deux sœurs* : féminin pluriel. *le vent* : masculin singulier.' },
+    { type: 'ordre', q: 'Construis une phrase avec une apposition en tête.', bon: ['Trempé', 'jusqu’aux os,', 'le facteur', 'sonna.'], pieges: ['trempée'], aide: 'Qui est trempé ?', explique: '« Trempé jusqu’aux os » se rapporte au facteur.' },
+    { type: 'choix', q: 'Quelle phrase contient une erreur de construction ?', choix: ['Fatiguée, son lit attendait Léa.', 'Fatiguée, Léa retrouva son lit.', 'Léa, fatiguée, retrouva son lit.', 'Léa retrouva son lit, fatiguée.'], bon: 0, aide: 'À quoi se rapporte « Fatiguée » ?', explique: 'En tête de phrase, l’apposition se rapporte au sujet : ici, ce serait le lit !' },
+    { type: 'choix', q: 'Quelle est la nature de l’apposition dans « Victor Hugo, qui vécut en exil, écrivit *Les Misérables* » ?', choix: ['une proposition relative', 'un groupe nominal', 'un adjectif', 'un adverbe'], bon: 0, aide: 'Par quel mot commence-t-elle ?', explique: 'La relative entre virgules apporte une information en plus : elle est détachée.' },
+    { type: 'saisie', clavier: 'texte', q: 'Transforme la relative en adjectif : « Un bruit, qui faisait peur, retentit. » → « Un bruit, ef… , retentit. »', bon: 'effrayant', aide: 'De la famille de « effrayer ».', explique: '*qui faisait peur* = **effrayant**.' },
+  ],
+};

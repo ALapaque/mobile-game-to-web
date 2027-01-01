@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Passer de l’actif au passif et choisir la bonne voix.',
+  tuto: [
+    { t: 'Qui fait l’action ?', texte: 'Active : le sujet **fait** l’action. Passive : il la **subit**.',
+      schema: exemples(['Le chat ==mange== la souris. → voix **active**', 'La souris ==est mangée== par le chat. → voix **passive**']),
+      dit: 'Le chat mange la souris : le sujet fait l’action, la voix est active. La souris est mangée par le chat : le sujet subit l’action, la voix est passive. La scène est la même. C’est la caméra qui a changé de côté.' },
+    { t: 'La transformation', texte: 'Trois changements.\nLe **complément d’agent** est introduit par **par**, parfois par *de*.',
+      schema: tableau([['Actif', 'Passif'], ['le COD', 'devient sujet'], ['le sujet', 'devient complément d’agent'], ['le verbe', '*être* + participe passé']]),
+      dit: 'Pour transformer, trois changements. Le complément d’objet direct devient sujet. Le sujet devient complément d’agent, avec par. Et le verbe devient être, plus participe passé. Sans complément d’objet direct, pas de passif possible !' },
+    { t: 'Garder le temps', texte: '*Être* se met **au temps du verbe actif**.\nEt le participe s’accorde avec le **sujet**.',
+      schema: tableau([['Actif', 'Passif'], ['il **lit** la lettre', 'elle **est lue**'], ['il **lisait**', 'elle **était lue**'], ['il **lira**', 'elle **sera lue**'], ['il **a lu**', 'elle **a été lue**']]),
+      dit: 'Le piège, c’est le temps. Être prend le temps du verbe actif. Il lit, présent : elle est lue. Il lira, futur : elle sera lue. Il a lu, passé composé : elle a été lue. Et comme toujours avec être, le participe s’accorde avec le sujet.' },
+    { t: 'Passif ou passé composé ?', texte: 'Test : peut-on ajouter **par quelqu’un** ? *Il est poussé par quelqu’un* : oui.',
+      schema: exemples(['Il ==est tombé==. → passé composé actif', 'Il ==est poussé==. → présent passif']),
+      dit: 'Attention au déguisement. Il est tombé : c’est le passé composé de tomber, voix active. Il est poussé : c’est le présent passif de pousser. Le test : ajoute par quelqu’un. Il est poussé par quelqu’un, ça marche. Il est tombé par quelqu’un, impossible.' },
+    { t: 'Pourquoi le passif ?', texte: 'Pour mettre en avant **celui qui subit**, ou pour **taire le responsable**.',
+      schema: exemples(['Le tableau a été volé. (par qui ? on l’ignore)', 'Des erreurs ont été commises. (par qui ? on le cache !)']),
+      dit: 'À quoi sert le passif ? D’abord, à mettre en lumière celui qui subit. Ensuite, à ne pas dire qui a agi. Le tableau a été volé : on ne sait pas par qui. Des erreurs ont été commises : là, on sait peut-être, mais on préfère ne pas le dire ! Les journaux et les politiques l’adorent. À toi.' },
+  ],
+  retenir: ['Passif : ***être* au temps voulu + participe passé**.', 'Le **COD** devient sujet, le **sujet** devient complément d’agent.', 'Test : on peut ajouter **par quelqu’un**.'],
+  exos: [
+    { type: 'choix', q: 'Quelle phrase est à la voix passive ?', choix: ['Le pont fut détruit par la crue.', 'La crue détruisit le pont.', 'Le pont est tombé.', 'Le pont résiste.'], bon: 0, aide: 'Qui subit l’action ?', explique: '*fut détruit* : être au passé simple + participe, avec le complément d’agent « par la crue ».' },
+    { type: 'trous', q: 'Garde le temps.', texte: 'Léa arrosait les fleurs : les fleurs {étaient|sont|seront} {arrosées|arrosés} par Léa.', aide: 'Temps du verbe actif ? Genre du sujet ?', explique: 'Imparfait : *étaient*. *fleurs* : féminin pluriel.' },
+    { type: 'choix', q: 'Mets au passif : « Le jury choisira la gagnante. »', choix: ['La gagnante sera choisie par le jury.', 'La gagnante est choisie par le jury.', 'La gagnante a été choisie par le jury.', 'Le jury sera choisi par la gagnante.'], bon: 0, aide: 'Futur.', explique: '*choisira* est au futur : *sera choisie*.' },
+    { type: 'choix', q: 'Quelle phrase est active ?', choix: ['Elle est venue hier.', 'Elle est aimée de tous.', 'Elle est suivie par un chat.', 'Elle fut élue reine.'], bon: 0, aide: 'Ajoute « par quelqu’un ».', explique: '*est venue* est le passé composé de *venir*.' },
+    { type: 'choix', q: 'Quel est le complément d’agent dans « Il fut salué par la foule par politesse » ?', choix: ['par la foule', 'par politesse', 'Il', 'salué'], bon: 0, aide: 'Qui salue ?', explique: '*La foule le salua* : elle fait l’action. « par politesse » est un CC de cause.' },
+    { type: 'choix', q: 'Quelle phrase ne peut pas se mettre au passif ?', choix: ['Les enfants dorment.', 'Le vent casse la branche.', 'Tu lis ce livre.', 'On ouvre la porte.'], bon: 0, aide: 'Cherche celle qui n’a pas de COD.', explique: 'Sans COD, rien ne peut devenir sujet.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passif : « On a retrouvé la clé. » → « La clé a été … »', bon: 'retrouvée', aide: 'Accorde avec le sujet.', explique: '*La clé* : féminin singulier. « On » disparaît au passif.' },
+    { type: 'ordre', q: 'Mets à la voix passive : « Un orage interrompit le match. »', bon: ['Le match', 'fut', 'interrompu', 'par un orage.'], pieges: ['était', 'interrompit'], aide: 'Passé simple d’« être ».', explique: '*interrompit* est au passé simple : *fut interrompu*.' },
+    { type: 'choix', q: 'Un ministre déclare : « Des promesses n’ont pas été tenues. » Quel est l’effet du passif ?', choix: ['Il évite de dire qui est responsable', 'Il précise le coupable', 'Il rend la phrase plus courte', 'Il pose une question'], bon: 0, aide: 'Par qui ?', explique: 'Sans complément d’agent, la responsabilité disparaît de la phrase.' },
+  ],
+};

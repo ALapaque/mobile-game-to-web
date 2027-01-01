@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Accorder avec avoir, et avec les verbes en « se ».',
+  tuto: [
+    { t: 'La règle avec avoir', texte: 'Cherche le **COD**. Est-il **avant** le verbe ?',
+      schema: exemples(['J’ai lu ==ces lettres==. → après : pas d’accord', 'Ces lettres, je ==les== ai lu==es==. → avant : accord']),
+      dit: 'On repart du cas le plus connu. Avec avoir, on cherche le complément d’objet direct. J’ai lu ces lettres : il est après, je n’accorde pas. Ces lettres, je les ai lues : il est avant, j’accorde. Le sujet n’a jamais son mot à dire.' },
+    { t: 'Les faux COD', texte: 'Certains mots placés avant ne sont **pas** des COD.',
+      schema: tableau([['Phrase', 'Pourquoi pas d’accord'], ['Je **leur** ai parlé', '*leur* est COI'], ['J’**en** ai mangé', '*en* : pas d’accord'], ['les deux heures qu’il a **dormi**', 'durée, pas COD'], ['la tempête qu’il y a **eu**', 'verbe impersonnel']]),
+      dit: 'Méfie-toi des imposteurs. Je leur ai parlé : leur est un complément indirect, pas d’accord. J’en ai mangé : avec en, on n’accorde pas. Les deux heures qu’il a dormi : c’est une durée. La tempête qu’il y a eu : verbe impersonnel, invariable.' },
+    { t: 'Les verbes pronominaux', texte: 'Ils se conjuguent avec **être** : *se laver, se souvenir, s’évanouir*.\n\n**Cas simple** : le verbe n’existe qu’avec *se*, ou *se* ne s’analyse pas → accord avec le **sujet**.',
+      schema: exemples(['Elles se sont ==souvenues==, ==enfuies==, ==évanouies==.']),
+      dit: 'Passons aux verbes avec se. Ils prennent l’auxiliaire être. Certains n’existent qu’avec se : se souvenir, s’évanouir, s’enfuir. Alors c’est simple : on accorde avec le sujet. Elles se sont souvenues. Elles se sont évanouies.' },
+    { t: 'Quand « se » est un complément', texte: 'Remplace *être* par *avoir* et cherche le COD.',
+      schema: exemples(['Elle s’est ==lavée==. (elle a lavé **elle-même** : *se* = COD) → accord', 'Elle s’est ==lavé== **les mains**. (elle a lavé quoi ? *les mains*, après) → pas d’accord', 'Ils se sont ==parlé==. (parler **à** : *se* = COI) → pas d’accord']),
+      dit: 'Pour les autres, pense avoir. Elle s’est lavée : elle a lavé qui ? Elle-même. Se est complément direct, placé avant : j’accorde. Elle s’est lavé les mains : elle a lavé quoi ? Les mains, placées après : pas d’accord. Ils se sont parlé : parler à quelqu’un, se est indirect, pas d’accord.' },
+    { t: 'La méthode en trois questions', texte: '1. Verbe qui n’existe qu’avec *se* ? → accord avec le **sujet**.\n2. Sinon : « a fait **quoi** ? » → où est le COD ?\n3. Avant → accord. Après, ou aucun → pas d’accord.',
+      dit: 'Résumons. Première question : le verbe existe-t-il sans se ? Si non, accorde avec le sujet. Si oui, cherche le complément direct comme avec avoir. Avant : accord. Après, ou nulle part : rien. Prends ton temps, c’est l’une des règles les plus difficiles du français. À toi !' },
+  ],
+  retenir: ['Avec **avoir** : accord avec le **COD placé avant**.', '*En, leur, lui*, une durée : **pas** d’accord.', '*Elles se sont **souvenues*** : accord avec le sujet.', '*Elle s’est **lavée*** / *elle s’est **lavé** les mains*.'],
+  exos: [
+    { type: 'trous', q: 'Cherche le COD.', texte: 'La photo que j’ai {prise|pris}. J’ai {pris|prise} une photo. Je leur ai {souri|souris}.', aide: 'Avant, après, aucun.', explique: '« que » est COD avant : *prise*. Après : *pris*. « leur » est COI : *souri*.' },
+    { type: 'choix', q: '« Des cerises, j’en ai … trop. »', choix: ['mangé', 'mangées', 'mangés', 'manger'], bon: 0, aide: 'Règle de « en ».', explique: 'Avec *en*, le participe reste invariable.' },
+    { type: 'trous', q: 'Verbes pronominaux.', texte: 'Elles se sont {évanouies|évanoui}. Ils se sont {enfuis|enfui}.', aide: 'Ces verbes n’existent qu’avec « se ».', explique: 'Accord avec le sujet.' },
+    { type: 'choix', q: '« Lina s’est … les cheveux. »', choix: ['coupé', 'coupée', 'coupés', 'couper'], bon: 0, aide: 'Elle a coupé quoi ?', explique: '*les cheveux* est COD, placé après : pas d’accord.' },
+    { type: 'choix', q: '« Lina s’est … au doigt. »', choix: ['coupée', 'coupé', 'coupés', 'couper'], bon: 0, aide: 'Elle a coupé qui ?', explique: '« s’ » est COD (elle a coupé elle-même), placé avant : accord.' },
+    { type: 'paires', q: 'Relie chaque phrase à la règle.', paires: [['Elles se sont écrit.', '« se » est COI'], ['Elles se sont vues.', '« se » est COD'], ['Elles se sont repenties.', 'verbe toujours pronominal']], aide: 'Écrire à, voir quelqu’un.', explique: '*écrire à* : COI, pas d’accord. *voir* : COD, accord. *se repentir* n’existe qu’avec « se ».' },
+    { type: 'saisie', clavier: 'texte', q: '« Les deux amies se sont (téléphoner). » Écris le participe.', bon: 'téléphoné', aide: 'Téléphoner *à* quelqu’un.', explique: '« se » est COI : pas d’accord.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Les robes qu’elle s’est achetées sont bleues.', 'Les robes qu’elle s’est acheté sont bleues.', 'Les robes qu’elle s’est achetée sont bleues.', 'Les robes qu’elle s’est achetés sont bleues.'], bon: 0, aide: 'Elle a acheté quoi ? Où est ce COD ?', explique: '« que » (les robes) est COD et placé avant : féminin pluriel.' },
+    { type: 'choix', q: 'Vrai ou faux : Dans « Elle s’est lavé les mains », il manque un « e ».', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Où est le COD ?', explique: 'Le COD « les mains » est placé après : on écrit bien *lavé*.' },
+  ],
+};

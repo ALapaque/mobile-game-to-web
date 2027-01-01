@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Dire pourquoi un auteur a choisi ce temps.',
+  tuto: [
+    { t: 'Forme et valeur', texte: 'La **forme** : à quel temps est le verbe ? La **valeur** : à quoi sert ce temps ici ?\n\nUn même temps a **plusieurs** valeurs.',
+      dit: 'Attention à la question. Quel est le temps de ce verbe ? On répond par la forme : présent, imparfait. Quelle est sa valeur ? On dit à quoi il sert dans ce texte. Un même temps peut avoir plusieurs valeurs, c’est le contexte qui décide.' },
+    { t: 'Récit ou discours ?', texte: 'Deux systèmes de temps.\nUne énonciation **coupée** ou **ancrée** dans la situation.',
+      schema: tableau([['Système', 'Temps de base', 'Indices'], ['récit', 'passé simple, imparfait', 'il, ce jour-là'], ['discours', 'présent, passé composé, futur', 'je, tu, aujourd’hui']]),
+      dit: 'Deux systèmes organisent les temps. Le récit est coupé du moment où l’on parle : il, ce jour-là, passé simple. Le discours est ancré dans la situation : je, tu, aujourd’hui, présent, passé composé, futur. Un dialogue au milieu d’un récit fait passer de l’un à l’autre.' },
+    { t: 'Les valeurs du présent', texte: 'Le temps le plus riche.',
+      schema: tableau([['Valeur', 'Exemple'], ['énonciation', 'Je t’écris de Lyon.'], ['habitude', 'Il fume après dîner.'], ['vérité générale', 'L’argent ne fait pas le bonheur.'], ['narration', 'Il court, il tombe.'], ['passé ou futur proche', 'Il sort à l’instant.']]),
+      dit: 'Le présent sait tout faire. Le moment où je parle : je t’écris de Lyon. L’habitude : il fume après dîner. La vérité générale : l’argent ne fait pas le bonheur. La narration, au milieu d’un récit. Et même un passé tout proche : il sort à l’instant.' },
+    { t: 'Imparfait et passé simple', texte: 'L’imparfait montre l’action **de l’intérieur**, le passé simple **de l’extérieur**.',
+      schema: exemples(['Il ==marchait== depuis une heure. → **durée**, arrière-plan', 'Il ==trébucha==. → action **délimitée**, premier plan', 'Chaque soir, il ==relisait== sa lettre. → **répétition**']),
+      dit: 'L’imparfait nous place à l’intérieur de l’action : il marchait, on est avec lui, sans voir la fin. Le passé simple la regarde de l’extérieur, entière : il trébucha, c’est fait. Et l’imparfait dit aussi la répétition : chaque soir, il relisait sa lettre.' },
+    { t: 'L’antériorité', texte: 'Les temps **composés** disent ce qui est **accompli** ou **antérieur**.',
+      schema: exemples(['Il rendit le livre qu’il ==avait lu==.', 'Dès qu’il ==eut lu==, il dormit.', 'Quand tu ==auras lu==, tu me le rendras.']),
+      dit: 'Les temps composés, eux, indiquent ce qui est déjà fini, ou ce qui vient avant. Il avait lu, il eut lu, tu auras lu. À chaque fois, la lecture est terminée avant l’autre action. On parle d’antériorité. À toi d’expliquer les choix de l’auteur !' },
+  ],
+  retenir: ['**Forme** : le temps. **Valeur** : son rôle dans le texte.', 'Présent : énonciation, habitude, vérité générale, **narration**.', 'Imparfait : durée, description, **répétition**. Passé simple : action **délimitée**.', 'Temps composés : **antériorité**, action accomplie.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque présent à sa valeur.', paires: [['Qui vole un œuf vole un bœuf.', 'vérité générale'], ['Je t’appelle du train.', 'énonciation'], ['Il joue au foot le jeudi.', 'habitude']], aide: 'Toujours, maintenant, ou régulièrement ?', explique: 'Un proverbe est au présent de vérité générale.' },
+    { type: 'trous', q: 'Récit ou discours ?', texte: '« Ce jour-là, il partit » : {récit|discours}. « Je pars demain » : {discours|récit}.', aide: 'Coupé du présent, ou ancré ?', explique: '*Ce jour-là* et le passé simple : récit. *je*, *demain* : discours.' },
+    { type: 'choix', q: '« Le brouillard *enveloppait* le port. » Valeur de l’imparfait ?', choix: ['Description', 'Répétition', 'Action brève', 'Politesse'], bon: 0, aide: 'Est-ce un décor ?', explique: 'L’imparfait installe l’arrière-plan.' },
+    { type: 'choix', q: '« Tous les dimanches, ils *déjeunaient* chez elle. » Valeur ?', choix: ['Répétition', 'Description', 'Action unique', 'Vérité générale'], bon: 0, aide: 'Quel groupe te renseigne ?', explique: '« Tous les dimanches » signale une habitude passée.' },
+    { type: 'choix', q: '« Les soldats avançaient. Soudain, une bombe *éclate*, tout *tremble*. » Pourquoi le présent ?', choix: ['Pour rendre la scène plus vivante', 'Pour donner une règle', 'Par erreur', 'Pour parler d’aujourd’hui'], bon: 0, aide: 'Le récit était au passé.', explique: 'C’est un présent de narration : le lecteur vit l’action.' },
+    { type: 'trous', q: 'Antériorité.', texte: 'Elle relut la lettre qu’elle {avait reçue|reçut}. Quand il {aura fini|finira}, il sortira.', aide: 'L’action est terminée avant l’autre.', explique: 'Plus-que-parfait avant un passé, futur antérieur avant un futur.' },
+    { type: 'choix', q: 'À la question « Quelle est la valeur du présent ? », quelle réponse est bonne ?', choix: ['C’est un présent de vérité générale, car la phrase vaut pour tous.', 'C’est du présent de l’indicatif.', 'C’est un verbe du premier groupe.', 'Le sujet est au singulier.'], bon: 0, aide: 'Valeur, pas forme.', explique: 'On nomme la valeur, puis on la justifie.' },
+    { type: 'ordre', q: 'Range de l’action la plus ancienne à la plus récente : « Il vendit la maison que son père avait bâtie et où il avait grandi. »', bon: ['bâtir la maison', 'y grandir', 'vendre la maison'], aide: 'Les plus-que-parfaits viennent avant.', explique: 'On grandit dans une maison déjà bâtie, puis on la vend.' },
+  ],
+};
