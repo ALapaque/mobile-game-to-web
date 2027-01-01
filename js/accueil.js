@@ -16,7 +16,7 @@ import './rideau.js';
 import './reseau.js';
 import './sauvegarde.js';
 import { DECOR } from './decor.js';
-import { DESSINS } from '../bonne-ecole/js/dessins.js';
+import { pince } from '../bonne-ecole/js/pince.js';
 const $ = id => document.getElementById(id);
 const level = key => { try { const d = JSON.parse(localStorage.getItem(key)); return Math.max(1, Math.floor(d?.last === 'free' ? 1 : d?.level) || 1); } catch { return 1; } };
 function progress() { for (const [id, key, word = 'niveau'] of [['pont', 'dernier-pont.v1'], ['froid', 'froid-de-canard.v1', 'étape'], ['mesure', 'saute-mesure.v1', 'morceau'], ['nains', 'nain-porte-quoi.v1', 'étape'], ['chats', 'chats-perches.v1'], ['carreaux', 'casse-carreaux.v1', 'chantier'], ['gelees', 'gelees-pressees.v1'], ['sirops', 'bar-a-sirops.v1'], ['carpes', 'carpe-duo.v1'], ['anneaux', 'anneaux-siffleurs.v1'], ['epingles', 'quatre-epingles.v1'], ['comptes', 'compte-de-fees.v1'], ['bouillon', 'bouillon-de-mots.v1'], ['fronde', 'vent-de-fronde.v1'], ['croque', 'croque-notes.v1', 'morceau'], ['bazar', 'sacre-bazar.v1'], ['panier', 'panier-perce.v1'], ['broc', 'bric-et-broc.v1'], ['famille', 'reunion-de-famille.v1'], ['foot', 'pied-de-poule.v1', 'match']]) { const l = level(key); $(id).querySelector('[data-go]').textContent = l > 1 ? `Reprendre ${/^[éa]/.test(word) ? 'à l’' : 'au '}${word} ${l}` : 'Jouer'; } }
@@ -99,10 +99,9 @@ $('potager').innerHTML = `<span class="lever">${[['tomates', 9, 62], ['citrouill
 // Le crocodile de Croque-Notes et son orchestre, qui se lèvent au défilement
 { const l = document.querySelector('#croque .scene'); l.innerHTML = kiosque(LIEUX.kiosque); l.querySelectorAll('.pop').forEach((p, i) => { p.style.transitionDelay = i * .07 + 's'; }); }
 
-// Les cahiers de Bonne École, et l'élève qui reprend où il en était
-const cahierDe = (m, c) => `<svg viewBox="0 0 170 210"><path fill="${c}" d="M0 4a4 4 0 0 1 4-4H158a12 12 0 0 1 12 12V198a12 12 0 0 1-12 12H4a4 4 0 0 1-4-4Z"/><path fill="#0000004d" d="M0 4a4 4 0 0 1 4-4H14V210H4a4 4 0 0 1-4-4Z"/><path fill="#fff" d="M34 20H152V74H34Z"/><path fill="none" stroke="#1a2466" stroke-width="5" stroke-linecap="round" d="M50 40H136M64 57H122"/><svg x="62" y="102" width="104" height="104" viewBox="0 0 100 100">${DESSINS[m].replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg></svg>`;
-$('pupitre').innerHTML = `<span class="lever">${[['francais', '#d3202f', 19, 62], ['physique-chimie', '#6d2fc0', 81, 62], ['maths', '#2447d8', 50, 76]].map(([m, c, x, h], i) => `<span style="left:${x}%;bottom:0;height:${h}%;--i:${i}"><i>${cahierDe(m, c)}</i></span>`).join('')}</span>`;
-function classe() { let d; try { d = JSON.parse(localStorage.getItem('bonne-ecole.v1')); } catch { } const e = Array.isArray(d?.enfants) ? d.enfants.find(x => x.id === d.moi) : 0; $('ecole').querySelector('[data-go]').textContent = e && typeof e.nom === 'string' ? `Le bureau de ${e.nom.slice(0, 12)}` : 'Ouvrir'; }
+// Bonne École : Pince et ses amis sur la plage, et l'élève qui reprend où il en était
+$('pupitre').innerHTML = `<span class="lever">${[[1, 'lunettes', 19, 62], [2, 'paille', 81, 62], [0, 'diplome', 50, 88]].map(([couleur, tenue, x, h], i) => `<span style="left:${x}%;bottom:0;height:${h}%;--i:${i}"><i>${pince({ couleur, tenue, humeur: i === 2 ? 'joie' : 'content' })}</i></span>`).join('')}</span>`;
+function classe() { let d; try { d = JSON.parse(localStorage.getItem('bonne-ecole.v1')); } catch { } const e = Array.isArray(d?.enfants) ? d.enfants.find(x => x.id === d.moi) : 0; $('ecole').querySelector('[data-go]').textContent = e && typeof e.nom === 'string' ? `L’aventure de ${e.nom.slice(0, 12)}` : 'Ouvrir'; }
 classe(); addEventListener('pageshow', classe);
 
 /* ---------- le décor se lève au défilement ---------- */
@@ -149,7 +148,7 @@ document.querySelectorAll('main a').forEach(a => { seen.observe(a); if (LEVER[a.
 
 /* ---------- l'affiche s'ouvre et le jeu se charge derrière ---------- */
 // Le dessin qui sautille pendant le chargement : le premier du décor ou celui choisi dans HEROS, ou un dessin du jeu quand l'affiche n'a pas d'image
-const SVG = { chats: () => cat(0), hameau: () => portrait('loup'), meute: () => papier('phare'), diner: () => rampante, quilles: () => quille(0), portraits: () => lamaSeul(), croute: () => tube(0), patates: () => patate(0), comptes: () => fairy(), croque: () => croco(), ecole: () => cahierDe('maths', '#2447d8') }, HEROS = { filou: 2, panier: 2, pic: 5 };
+const SVG = { chats: () => cat(0), hameau: () => portrait('loup'), meute: () => papier('phare'), diner: () => rampante, quilles: () => quille(0), portraits: () => lamaSeul(), croute: () => tube(0), patates: () => patate(0), comptes: () => fairy(), croque: () => croco(), ecole: () => pince({ tenue: 'diplome', humeur: 'joie' }) }, HEROS = { filou: 2, panier: 2, pic: 5 };
 async function sauteur(id) {
   if (SVG[id]) return SVG[id]();
   const [w, h, at] = DECOR[id], k = HEROS[id] ?? LEVER[id][0][0], [px, pw, ph] = at[k], img = new Image(); img.src = `images/decor/${id}.webp`; await img.decode();
@@ -164,7 +163,7 @@ document.querySelector('main').addEventListener('click', e => {
 /* ---------- les catégories ---------- */
 // L'accueil est une page de catégories, avec le dernier jeu ouvert au-dessus. Toucher une catégorie montre ses affiches ; les autres attendent dans #reserve.
 // « Mes parties » garde les derniers jeux ouverts et ceux déjà commencés. Le dessin de chaque catégorie : un dessin de jeu, ou [jeu, morceau de images/decor].
-const RAYONS = { tete: () => cat(0), mots: ['bouillon', 1], action: ['foot', 2], musique: ['mesure', 3], casino: ['poule', 5], amis: () => mouton(0), detente: ['bazar', 1], ecole: () => cahierDe('maths', '#2447d8') };
+const RAYONS = { tete: () => cat(0), mots: ['bouillon', 1], action: ['foot', 2], musique: ['mesure', 3], casino: ['poule', 5], amis: () => mouton(0), detente: ['bazar', 1], ecole: () => pince({ tenue: 'diplome', humeur: 'joie' }) };
 const main = document.querySelector('main'), nav = $('rayons'), retour = $('retour'), RECENTS = 'salle-de-jeux.recents', ICI = 'salle-de-jeux.ici';
 if (nav && retour) {
   const posters = [...main.children], tab = k => nav.querySelector(`[data-va="${k}"]`), titre = document.querySelector('h1'), nom = titre.textContent;

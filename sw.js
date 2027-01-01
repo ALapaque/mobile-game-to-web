@@ -130,8 +130,8 @@ const FILES = [
   ...under('patate-chaude/', ['', 'css/style.css', 'fonts/rammetto.woff2', 'fonts/lexend.woff2',
     'js/main.js', 'js/themes.js', 'js/regles.js', 'js/dessins.js', 'js/save.js', 'js/audio.js',
     'sounds/allume.mp3', 'sounds/boum.mp3', 'sounds/couic.mp3', 'sounds/debut.mp3', 'sounds/flac.mp3', 'sounds/gagne.mp3', 'sounds/meche.mp3', 'sounds/pop.mp3', 'sounds/siffle.mp3', 'sounds/surgit.mp3', 'sounds/tic.mp3', 'sounds/toc.mp3', 'sounds/touche.mp3']),
-  ...under('bonne-ecole/', ['', 'css/style.css', 'fonts/atkinson.woff2', 'fonts/atkinson-italic.woff2', 'fonts/playwrite-fr.woff2',
-    ...['dessins', 'exos', 'hasard', 'main', 'save', 'schemas', 'suivi', 'texte', 'voix'].map(f => `js/${f}.js`),
+  ...under('bonne-ecole/', ['', 'css/style.css', 'fonts/atkinson.woff2', 'fonts/atkinson-italic.woff2', 'fonts/gabarito.woff2', 'fonts/playwrite-fr.woff2',
+    ...['dessins', 'exos', 'fete', 'hasard', 'main', 'parcours', 'pince', 'progres', 'save', 'schemas', 'suivi', 'texte', 'voix'].map(f => `js/${f}.js`),
     ...['index', 'format', 'maths', 'francais', 'anglais', 'espagnol', 'histoire-geo', 'physique-chimie'].map(f => `programme/${f}.js`)]),   // les leçons s'ajoutent toutes seules (tools/version.mjs), leurs voix restent à part
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil

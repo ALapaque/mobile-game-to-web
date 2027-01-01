@@ -3,7 +3,7 @@
 // Les formules suivent l'écriture de LaTeX pour ce qui sert de la 6ème à la terminale, et deviennent du MathML, que le téléphone dessine seul.
 const ech = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Espaces insécables du français, et vrai signe moins devant un nombre. */
-const typo = s => s.replace(/ ([!?;:»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(^|[\s(=])-(?=\d)/g, '$1−').replace(/(\d) (?=\d{3}\b)/g, '$1\u202f');
+const typo = s => s.replace(/ ([!?;:»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(^|[\s(=])-(?=\d)/g, '$1−').replace(/(^|[\s*=])-(?=[a-z])/g, '$1-\u2060').replace(/(\d) (?=\d{3}\b)/g, '$1\u202f');
 const SYM = { times: '×', div: '÷', cdot: '⋅', leq: '≤', geq: '≥', neq: '≠', approx: '≈', pm: '±', infty: '∞', in: '∈', notin: '∉', subset: '⊂', cup: '∪', cap: '∩', to: '→', rightarrow: '→', Rightarrow: '⇒', Leftrightarrow: '⇔', rightleftharpoons: '⇌', perp: '⊥', parallel: '∥', int: '∫', sum: '∑', prod: '∏', degree: '°', prime: '′', forall: '∀', exists: '∃', ldots: '…', quad: '\u2003', emptyset: '∅', sim: '∼', equiv: '≡' };
 const GREC = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', varphi: 'φ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', Delta: 'Δ', Omega: 'Ω', Sigma: 'Σ', Phi: 'Φ', Gamma: 'Γ', R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', D: '𝔻' };
 const NOMS = ['cos', 'sin', 'tan', 'ln', 'log', 'exp', 'lim', 'min', 'max', 'arccos', 'arcsin', 'arctan'];
@@ -59,4 +59,4 @@ export function riche(s, langue = 'en') {
 }
 export const paragraphes = (s, langue) => `<p>${riche(s, langue)}</p>`;
 /** Le même texte sans mise en forme, pour la voix et pour le résumé envoyé au parent. */
-export const nu = s => String(s).replace(/\[\[(.+?)\]\]/g, '$1').replace(/\*\*|==|\*/g, '').replace(/\$([^$]+)\$/g, (_, f) => f.replace(/\\frac\{(.+?)\}\{(.+?)\}/g, '$1/$2').replace(/\\times/g, '×').replace(/\\(?:text|ch|mathrm)\{(.+?)\}/g, '$1').replace(/[\\{}]/g, '')).replace(/\{([^|{}]+)(\|[^{}]*)?\}/g, '…').replace(/\s+/g, ' ').trim();
+export const nu = s => String(s).replace(/\[\[(.+?)\]\]/g, '$1').replace(/\*\*|==|\*/g, '').replace(/\$([^$]+)\$/g, (_, f) => f.replace(/\\frac\{(.+?)\}\{(.+?)\}/g, '$1/$2').replace(/\\times/g, '×').replace(/\\(?:text|ch|mathrm)\{(.+?)\}/g, '$1').replace(/[\\{}]/g, '').replace(/-/g, '−')).replace(/\{([^|{}]+)(\|[^{}]*)?\}/g, '…').replace(/\s+/g, ' ').trim();

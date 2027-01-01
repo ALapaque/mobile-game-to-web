@@ -19,8 +19,8 @@ export async function chiffre(code, o) { const { k } = await cle(code), iv = cry
 export async function dechiffre(code, s) { const { k } = await cle(code), b = deb64(s); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, k, b.subarray(12)))); }
 
 /* ---------- côté enfant ---------- */
-/** Ce que le parent verra : le prénom, la classe, les leçons faites, le temps par jour, et l'exercice en cours. Rien d'autre. */
-export const resume = (e, ici) => ({ v: 1, le: Date.now(), ici: ici || null, enfant: { id: e.id, nom: e.nom, classe: e.classe, couleur: e.couleur, faits: e.faits, journal: e.journal.slice(0, 40), jours: Object.fromEntries(Object.entries(e.jours).sort().slice(-30)) } });
+/** Ce que le parent verra : le prénom, la classe, les leçons faites, le temps et les étapes par jour, et l'exercice en cours. Rien d'autre. */
+export const resume = (e, ici) => ({ v: 1, le: Date.now(), ici: ici || null, enfant: { id: e.id, nom: e.nom, classe: e.classe, couleur: e.couleur, tenue: e.tenue, coq: e.coq, etapes: Object.fromEntries(Object.entries(e.etapes).sort().slice(-30)), faits: e.faits, journal: e.journal.slice(0, 40), jours: Object.fromEntries(Object.entries(e.jours).sort().slice(-30)) } });
 const attente = {}, dernier = {}, surplace = {};
 async function envoie(e, keepalive) {
   clearTimeout(attente[e.id]); delete attente[e.id]; dernier[e.id] = Date.now();

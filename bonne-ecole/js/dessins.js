@@ -10,9 +10,7 @@ export const DESSINS = {
 };
 const i = c => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${c}</svg>`;
 export const I = {
+  livre: i('<path d="M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v13"/>'), haltere: i('<path d="M7 12h10M4 9v6M7 6v12M17 6v12M20 9v6"/>'), eclair: i('<path class="p" d="M13 3 5 14h6l-1 7 9-12h-6Z"/>'), cadenas: i('<path class="p" d="M6 11h12v9H6Z"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>'), vague: i('<path d="M2 9c3-4 5-4 8 0s5 4 8 0c1.500-2 2.500-2.700 4-3M2 17c3-4 5-4 8 0s5 4 8 0c1.500-2 2.500-2.700 4-3"/>'),
   retour: i('<path d="M15 4 7 12l8 8"/>'), fermer: i('<path d="M5 5l14 14M19 5 5 19"/>'), lire: i('<path class="p" d="M7 4.500v15l12-7.500Z"/>'), pause: i('<path d="M8 5v14M16 5v14"/>'), son: i('<path d="M4 9.500v5h3.500L13 19V5L7.500 9.500ZM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>'),
   muet: i('<path d="M4 9.500v5h3.500L13 19V5L7.500 9.500ZM17 9.500l5 5M22 9.500l-5 5"/>'), plus: i('<path d="M12 5v14M5 12h14"/>'), suite: i('<path d="M9 4l8 8-8 8"/>'), fiche: i('<path d="M4 20l1-4L16 5l3 3L8 19ZM14 7l3 3"/>'), coche: i('<path d="M4 13l5 5L20 6"/>'), maison: i('<path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/>'), aide: i('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V15h7v-1.100A6 6 0 0 0 12 3Z"/>'), partage: i('<path d="M12 15V4M8 7.500L12 3.500l4 4M6 11v9h12v-9"/>'),
 };
-/** Un bon point : le petit carton que l'on gagnait à l'école. */
-export const bonPoint = gagne => `<svg class="bp${gagne ? ' gagne' : ''}" viewBox="0 0 34 24" aria-hidden="true"><path class="carton" d="M2 2H32V22H2Z"/><path class="cadre" d="M5 5H29V19H5Z"/><path class="signe" d="M11 12l4 4 8-8"/></svg>`;
-export const bonsPoints = n => `<span class="bps" role="img" aria-label="${n} bon${n > 1 ? 's' : ''} point${n > 1 ? 's' : ''} sur 3">${[0, 1, 2].map(k => bonPoint(k < n)).join('')}</span>`;
