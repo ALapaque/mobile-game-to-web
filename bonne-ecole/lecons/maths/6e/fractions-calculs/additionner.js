@@ -1,0 +1,30 @@
+import { bande, F, irr, pgcd } from '../../_outils.js';
+export default {
+  but: 'Additionner et soustraire des fractions.',
+  tuto: [
+    { t: 'Compter des parts', texte: '3 huitièmes et 2 huitièmes, cela fait **5 huitièmes**, comme 3 pommes et 2 pommes font 5 pommes.\n\n$\\frac{3}{8} + \\frac{2}{8} = \\frac{5}{8}$',
+      schema: bande(5, 8),
+      dit: 'Additionner des fractions, c’est compter des parts. Trois huitièmes plus deux huitièmes, cela fait cinq huitièmes. C’est comme trois pommes et deux pommes : cela fait cinq pommes. Les huitièmes restent des huitièmes.' },
+    { t: 'Le piège', texte: 'On n’ajoute **jamais** les dénominateurs !\n\n$\\frac{1}{2} + \\frac{1}{2}$ ne fait pas $\\frac{2}{4}$. Deux moitiés font **un entier**.\n\nLe dénominateur est le nom des parts : il ne s’additionne pas.',
+      dit: 'Attention au piège ! On n’ajoute jamais les dénominateurs. Un demi plus un demi, si on ajoute tout, on trouve deux quarts, c’est-à-dire une moitié. Absurde : deux moitiés font un entier ! Le dénominateur, c’est juste le nom des parts.' },
+    { t: 'Des parts différentes', texte: 'Pour $\\frac{1}{2} + \\frac{1}{4}$, les parts n’ont pas la même taille. On transforme les demies en quarts :\n\n$\\frac{1}{2} + \\frac{1}{4} = \\frac{2}{4} + \\frac{1}{4} = \\frac{3}{4}$',
+      schema: bande(3, 4),
+      dit: 'Et si les parts sont différentes ? Un demi plus un quart. On ne peut pas compter ensemble des demies et des quarts. Alors on transforme : un demi, c’est deux quarts. Deux quarts plus un quart, trois quarts. On cherche toujours le même dénominateur.' },
+    { t: 'Soustraire, pareil', texte: '$\\frac{5}{6} - \\frac{1}{3} = \\frac{5}{6} - \\frac{2}{6} = \\frac{3}{6} = \\frac{1}{2}$\n\nÀ la fin, on regarde si on peut **simplifier**.',
+      dit: 'Pour soustraire, c’est pareil. Cinq sixièmes moins un tiers. Un tiers, c’est deux sixièmes. Il reste trois sixièmes. Et trois sixièmes, c’est un demi ! À la fin, regarde toujours si tu peux simplifier.' },
+    { t: 'Avec un entier', texte: 'Un entier se coupe aussi : $1 = \\frac{5}{5}$ et $2 = \\frac{10}{5}$.\n\n$2 + \\frac{3}{5} = \\frac{10}{5} + \\frac{3}{5} = \\frac{13}{5}$\n\n$1 - \\frac{2}{5} = \\frac{5}{5} - \\frac{2}{5} = \\frac{3}{5}$',
+      dit: 'Et avec un nombre entier ? Lui aussi, on le coupe. Un, c’est cinq cinquièmes. Deux, c’est dix cinquièmes. Donc deux plus trois cinquièmes, treize cinquièmes. Et si tu manges deux cinquièmes d’un gâteau, il en reste trois cinquièmes.' },
+  ],
+  retenir: ['**Même dénominateur** : on ajoute ou on soustrait les numérateurs, le dénominateur ne change pas.', '**Dénominateurs différents** : on écrit d’abord les fractions avec le même dénominateur.', 'Un entier s’écrit aussi en fraction : $1 = \\frac{7}{7}$, $3 = \\frac{6}{2}$.'],
+  exos: [
+    h => { const b = h.un([5, 7, 9, 11]), a = h.entier(1, b - 3), c = h.entier(1, b - a - 1); return { type: 'saisie', q: `$${F(a, b)} + ${F(c, b)} =$`, bon: `${a + c}/${b}`, aide: 'Les parts ont la même taille : compte-les. La touche / écrit la barre de fraction.', explique: `${a} + ${c} = ${a + c} parts, toujours des $\\frac{1}{${b}}$.` }; },
+    { type: 'choix', q: '$\\frac{2}{5} + \\frac{1}{5} =$', choix: ['$\\frac{3}{5}$', '$\\frac{3}{10}$', '$\\frac{2}{25}$', '$\\frac{2}{5}$'], bon: 0, aide: 'Le dénominateur est le nom des parts.', explique: '2 cinquièmes et 1 cinquième font 3 cinquièmes.' },
+    h => { const b = h.un([5, 7, 8, 9]), a = h.entier(1, b - 1); return { type: 'saisie', q: `On a mangé $${F(a, b)}$ d’une tarte. Quelle fraction reste-t-il ?`, bon: `${b - a}/${b}`, aide: `La tarte entière, c’est $${F(b, b)}$.`, explique: `$${F(b, b)} - ${F(a, b)} = ${F(b - a, b)}$.` }; },
+    h => { const b = h.entier(2, 5), k = h.entier(2, 3), a = h.entier(1, b - 1), c = h.entier(1, b * k - 1), s = a * k + c; return { type: 'saisie', q: `$${F(a, b)} + ${F(c, b * k)} =$`, bon: `${s}/${b * k}`, aide: `Écris $${F(a, b)}$ avec le dénominateur ${b * k}.`, explique: `$${F(a * k, b * k)} + ${F(c, b * k)} = ${F(s, b * k)}$${pgcd(s, b * k) > 1 ? `, soit $${irr(s, b * k)}$` : ''}.` }; },
+    { type: 'paires', q: 'Relie chaque calcul à son résultat.', paires: [['$\\frac{1}{2} + \\frac{1}{4}$', '$\\frac{3}{4}$'], ['$1 - \\frac{3}{4}$', '$\\frac{1}{4}$'], ['$\\frac{1}{4} + \\frac{1}{4}$', '$\\frac{1}{2}$'], ['$1 + \\frac{1}{4}$', '$\\frac{5}{4}$']], aide: 'Écris tout en quarts.', explique: 'En quarts : 2 + 1, puis 4 − 3, puis 1 + 1, puis 4 + 1.' },
+    h => { const b = h.entier(3, 7), e = h.entier(2, 4), a = h.entier(1, b - 1); return { type: 'saisie', q: `$${e} - ${F(a, b)} =$`, bon: `${e * b - a}/${b}`, aide: `${e}, c’est combien de parts de $${F(1, b)}$ ?`, explique: `$${F(e * b, b)} - ${F(a, b)} = ${F(e * b - a, b)}$.` }; },
+    { type: 'saisie', q: 'Dans une bouteille, on verse $\\frac{1}{2}$ L de jus d’orange et $\\frac{3}{10}$ L de jus de mangue. Combien de litres y a-t-il ?', unite: 'L', bon: '8/10', aide: 'Un demi, c’est 5 dixièmes.', explique: '$\\frac{5}{10} + \\frac{3}{10} = \\frac{8}{10}$, soit 0,8 L.' },
+    { type: 'choix', q: 'Élio écrit $\\frac{1}{3} + \\frac{1}{6} = \\frac{2}{9}$. Comment voir vite que c’est faux ?', choix: ['$\\frac{2}{9}$ est plus petit que $\\frac{1}{3}$, alors qu’on a ajouté quelque chose', '9 n’est pas un multiple de 6', 'C’est juste'], bon: 0, aide: 'Compare $\\frac{2}{9}$ et $\\frac{1}{3} = \\frac{3}{9}$.', explique: 'Le bon calcul : $\\frac{2}{6} + \\frac{1}{6} = \\frac{3}{6} = \\frac{1}{2}$.' },
+    { type: 'saisie', q: 'Un randonneur marche $\\frac{1}{3}$ du chemin le matin et $\\frac{5}{12}$ l’après-midi. Quelle fraction lui **reste**-t-il à parcourir ?', bon: '1/4', aide: 'Tout en douzièmes : $\\frac{1}{3} = \\frac{4}{12}$.', explique: 'Il a fait $\\frac{4}{12} + \\frac{5}{12} = \\frac{9}{12}$. Il reste $\\frac{3}{12}$, c’est-à-dire $\\frac{1}{4}$.' },
+  ],
+};

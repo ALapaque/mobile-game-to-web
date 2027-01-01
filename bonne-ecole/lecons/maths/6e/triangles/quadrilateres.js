@@ -1,0 +1,32 @@
+import { tableau } from '../../../../js/schemas.js';
+import { fig, poly2, droit, egal, L } from '../../_outils.js';
+const R = [[60, 30], [240, 30], [240, 130], [60, 130]], LO = [[150, 15], [235, 90], [150, 165], [65, 90]], K = [[90, 20], [210, 20], [210, 140], [90, 140]], PA = [[100, 30], [260, 30], [200, 130], [40, 130]];
+const quatre = (p, k = 1) => p.map((q, i) => egal(q, p[(i + 1) % 4], k)).join(''), droits = p => p.map((q, i) => droit(p[(i + 3) % 4], q, p[(i + 1) % 4], 11)).join('');
+const diag = p => L(...p[0], ...p[2], 'rouge') + L(...p[1], ...p[3], 'rouge'), A = (p, plus, alt) => fig(300, 180, [poly2(p, { noms: ['A', 'B', 'C', 'D'] }), plus], alt);
+export default {
+  but: 'Reconnaître un rectangle, un losange, un carré, et utiliser leurs propriétés.',
+  tuto: [
+    { t: 'Nommer dans l’ordre', texte: 'Un quadrilatère a **quatre côtés**. On le nomme en faisant le tour : ABCD, et jamais ACBD.\n\nSes **diagonales** relient les sommets opposés : [AC] et [BD].', schema: A(R, diag(R), 'Un rectangle ABCD et ses diagonales'),
+      dit: 'Un quadrilatère a quatre côtés. Pour le nommer, fais le tour avec ton doigt, sans sauter de sommet : A, B, C, D. Ses diagonales relient les sommets opposés : A avec C, et B avec D.' },
+    { t: 'Le rectangle', texte: 'Un rectangle a **quatre angles droits**.\n\n- Ses côtés opposés sont parallèles et de même longueur.\n- Ses diagonales ont la **même longueur** et le **même milieu**.', schema: A(R, droits(R) + egal(R[0], R[1], 2) + egal(R[2], R[3], 2) + egal(R[1], R[2]) + egal(R[3], R[0]), 'Un rectangle codé'),
+      dit: 'Le rectangle a quatre angles droits. Ses côtés opposés sont parallèles, et de même longueur. Et ses diagonales ont la même longueur. C’est comme ça que les maçons vérifient qu’une pièce est bien rectangulaire : ils mesurent les deux diagonales !' },
+    { t: 'Le losange', texte: 'Un losange a **quatre côtés de même longueur**.\n\n- Ses côtés opposés sont parallèles.\n- Ses diagonales sont **perpendiculaires** et ont le même milieu.', schema: A(LO, quatre(LO) + diag(LO) + droit([150, 15], [150, 90], [235, 90]), 'Un losange et ses diagonales perpendiculaires'),
+      dit: 'Le losange a ses quatre côtés de même longueur. Ses diagonales se coupent en leur milieu, à angle droit. Mais elles n’ont pas forcément la même longueur.' },
+    { t: 'Le carré, le champion', texte: 'Un carré a **quatre angles droits** et **quatre côtés égaux**. C’est donc **à la fois** un rectangle et un losange !\n\nIl a toutes leurs propriétés : ses diagonales sont de même longueur **et** perpendiculaires.', schema: A(K, quatre(K) + droits(K), 'Un carré codé'),
+      dit: 'Et le carré ? Il a quatre angles droits, donc c’est un rectangle. Il a quatre côtés égaux, donc c’est un losange. Il est les deux à la fois ! Il possède toutes les propriétés des deux familles. Tous les carrés sont des rectangles, mais tous les rectangles ne sont pas des carrés.' },
+    { t: 'Le résumé', texte: 'Regarde ce que disent les **diagonales**. Elles se coupent toujours en leur milieu, et :',
+      schema: tableau([['', 'Même longueur', 'Perpen-diculaires'], ['Rectangle', 'oui', 'pas toujours'], ['Losange', 'pas toujours', 'oui'], ['Carré', 'oui', 'oui']]),
+      dit: 'Pour t’y retrouver, regarde les diagonales. Même longueur : rectangle. Perpendiculaires : losange. Les deux à la fois : carré ! Et ne te laisse pas tromper par un carré posé sur la pointe. C’est toujours un carré.' },
+  ],
+  retenir: ['**Rectangle** : quatre angles droits. Diagonales de même longueur.', '**Losange** : quatre côtés égaux. Diagonales perpendiculaires.', '**Carré** : à la fois rectangle et losange.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque figure à sa définition.', paires: [['rectangle', 'quatre angles droits'], ['losange', 'quatre côtés égaux'], ['carré', 'les deux à la fois']], aide: 'Le carré est le champion.', explique: 'Le carré a les quatre angles droits du rectangle et les quatre côtés égaux du losange.' },
+    { type: 'choix', q: 'D’après le codage, que peut-on affirmer ?', schema: A(LO, quatre(LO), 'Un quadrilatère avec quatre côtés codés égaux'), choix: ['C’est un losange', 'C’est un carré', 'C’est un rectangle', 'On ne peut rien dire'], bon: 0, aide: 'Que disent les petits traits rouges ?', explique: 'Les quatre côtés sont égaux : c’est un losange. Aucun angle droit n’est codé.' },
+    { type: 'choix', q: 'Dans ce quadrilatère, quelles sont les diagonales ?', schema: A(PA, '', 'Un quadrilatère ABCD'), choix: ['[AC] et [BD]', '[AB] et [CD]', '[AD] et [BC]', '[AC] et [AB]'], bon: 0, aide: 'Elles relient les sommets opposés.', explique: 'A est opposé à C, et B est opposé à D.' },
+    h => { const d = h.entier(5, 14); return { type: 'saisie', q: `ABCD est un rectangle. Sa diagonale [AC] mesure ${d} cm. Combien mesure [BD] ?`, unite: 'cm', bon: d, aide: 'Que sait-on des diagonales d’un rectangle ?', explique: `Les diagonales d’un rectangle ont la même longueur : BD = ${d} cm.` }; },
+    { type: 'trous', q: 'Vrai ou faux ?', texte: 'Un carré est un rectangle : {vrai|faux}\n\nUn losange est toujours un carré : {faux|vrai}\n\nUn carré est un losange : {vrai|faux}', aide: 'Relis les définitions.', explique: 'Le carré appartient aux deux familles, mais un losange peut être « aplati », sans angle droit.' },
+    { type: 'choix', q: 'Les diagonales d’un quadrilatère se coupent en leur milieu, ont la même longueur et sont perpendiculaires. C’est un…', choix: ['carré', 'rectangle, mais pas un carré', 'losange, mais pas un carré', 'on ne peut pas savoir'], bon: 0, aide: 'Il a les diagonales du rectangle **et** celles du losange.', explique: 'Même longueur : rectangle. Perpendiculaires : losange. Les deux : carré.' },
+    h => { const c = h.entier(3, 12); return { type: 'saisie', q: `EFGH est un losange et EF = ${c} cm. Quel est son périmètre ?`, unite: 'cm', bon: 4 * c, aide: 'Ses quatre côtés sont égaux.', explique: `4 × ${c} = ${4 * c} cm.` }; },
+    { type: 'choix', q: 'Un menuisier veut vérifier qu’une porte à côtés opposés égaux est bien rectangulaire, avec seulement un mètre. Que fait-il ?', choix: ['Il mesure les deux diagonales', 'Il mesure les quatre côtés', 'Il mesure la hauteur deux fois', 'C’est impossible sans équerre'], bon: 0, aide: 'Quelle propriété distingue le rectangle ?', explique: 'Si les deux diagonales ont la même longueur, les angles sont droits. Les côtés ne suffisent pas : la porte pourrait pencher.' },
+  ],
+};
