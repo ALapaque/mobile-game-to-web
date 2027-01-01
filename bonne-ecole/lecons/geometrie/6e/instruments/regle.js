@@ -1,0 +1,30 @@
+import { tableau } from '../../../../js/schemas.js';
+import { figure, film, coupe } from '../../../../js/geo.js';
+const P = { A: [2, 2], B: [8, 5.5] }, Q = { A: [1.5, 1.5], B: [6, 6], C: [8.5, 2] };
+export default {
+  but: 'Tracer et nommer les droites, les demi-droites et les segments.',
+  tuto: [
+    { t: 'La droite', texte: 'Une **droite** n’a ni début ni fin. On n’en dessine qu’un morceau.\n\nPar deux points A et B, il passe **une seule** droite. On la note **(AB)**, avec des parenthèses.', schema: figure({ H: 6.5, points: P, traits: ['bleu:(AB)'] }, 'La droite passant par A et B, qui dépasse des deux côtés'),
+      dit: 'Commençons par la droite. Elle n’a ni début ni fin : elle continue toujours, même hors de la feuille. Par deux points, il ne passe qu’une seule droite. Pour la nommer, on met des parenthèses.' },
+    { t: 'Le segment', texte: 'Le **segment** [AB] est le morceau de droite **entre** A et B. Il a deux bouts : ses **extrémités**.\n\nOn peut le **mesurer**. Sa longueur se note **AB**, sans rien autour.', schema: figure({ H: 6.5, points: P, traits: ['bleu:[AB]', 'cote(AB,AB = 6,9 cm)'] }, 'Le segment AB, qui s’arrête en A et en B'),
+      dit: 'Le segment, lui, s’arrête. Il va de A à B, et c’est tout. On le note avec des crochets. Comme il a deux bouts, on peut le mesurer. Une droite ne se mesure pas : elle est infinie.' },
+    { t: 'La demi-droite', texte: 'La **demi-droite** [AB) part de A, passe par B, et continue sans fin.\n\nA est son **origine**. Le crochet est du côté où elle s’arrête.', schema: figure({ H: 6.5, points: P, traits: ['bleu:[AB)'] }, 'La demi-droite d’origine A passant par B'),
+      dit: 'La demi-droite a un début, mais pas de fin. Comme un rayon de lampe : il part de la lampe et continue. Le crochet dit où elle commence, la parenthèse dit qu’elle continue.' },
+    { t: 'Regarde bien l’ordre', texte: 'On peut tout tracer avec les trois mêmes points.', schema: film({ points: Q, H: 7 }, [['On trace le segment [AC].', '[AC]'], ['On trace la droite (AB).', 'bleu:(AB)'], ['On trace la demi-droite [BC).', 'rouge:[BC)']], 'Un segment, une droite et une demi-droite'),
+      dit: 'Regarde les trois tracés. Le segment s’arrête aux deux points. La droite dépasse des deux côtés. Et la demi-droite part de B, passe par C, puis continue. Touche la figure si tu veux la revoir.' },
+    { t: 'Appartenir ou pas', texte: 'Un point **sur** un trait lui **appartient** : on écrit $M \\in [AB]$.\n\nSinon, on écrit $N \\notin [AB]$.\n\nDes points sur une même droite sont **alignés**.', schema: figure({ H: 5.5, points: { A: [1.5, 2], B: [6, 3.5], M: [4.5, 3], N: [8.4, 4.3] }, traits: ['pale:(AB)', 'bleu:[AB]'] }, 'M est sur le segment AB. N est sur la droite, mais en dehors du segment'),
+      dit: 'Dernier mot de vocabulaire : appartenir. Le point M est entre A et B : il appartient au segment. Le point N est plus loin. Il n’appartient pas au segment, mais il appartient quand même à la droite.' },
+  ],
+  retenir: ['**(AB)** : la droite, sans fin des deux côtés. **[AB]** : le segment, qu’on peut mesurer.', '**[AB)** : la demi-droite d’origine **A** qui passe par B.', 'Le crochet veut dire « **ça s’arrête** », la parenthèse « **ça continue** ».'],
+  exos: [
+    { type: 'construire', q: 'Trace le **segment** [AB].', H: 6, points: { A: [2, 4.5], B: [7.5, 1.5] }, avec: ['droite'], etapes: ['[AB]'], aide: 'Choisis « Segment », puis touche A et B.', explique: 'Le segment s’arrête exactement en A et en B.' },
+    { type: 'paires', q: 'Relie chaque notation à son nom.', paires: [['(AB)', 'la droite'], ['[AB]', 'le segment'], ['[AB)', 'la demi-droite'], ['AB', 'la longueur']], aide: 'Le crochet arrête, la parenthèse continue.', explique: 'Sans rien autour, AB est un nombre : la distance entre A et B.' },
+    { type: 'construire', q: 'Trace la **demi-droite** [EF).', H: 6, points: { E: [3, 2], F: [6, 3.5] }, avec: ['segment', 'droite'], etapes: ['[EF)'], aide: 'Elle part de E et passe par F.', explique: 'L’origine est E, du côté du crochet. Le trait dépasse F.' },
+    { type: 'touche', q: 'Touche le point qui appartient à la droite (AB), mais **pas** au segment [AB].', figure: { H: 6, points: { A: [2, 2], B: [5, 3.5], M: [3.4, 2.7], N: [8, 5], R: [6.5, 1.5] }, traits: ['pale:(AB)', 'bleu:[AB]'] }, cibles: ['.M', '.N', '.R'], bon: 1, aide: 'Il est sur le trait, mais pas entre A et B.', explique: 'N est aligné avec A et B, mais il est après B.' },
+    { type: 'choix', q: 'Quelle phrase est juste ?', choix: ['On peut mesurer un segment', 'On peut mesurer une droite', 'Une demi-droite a deux extrémités', 'Un segment n’a pas de bout'], bon: 0, aide: 'Il faut un début et une fin pour mesurer.', explique: 'Seul le segment a deux extrémités.' },
+    { type: 'construire', q: 'Trace la droite (AC) **et** le segment [BD].', points: { A: [1.5, 1.5], B: [7.5, 1.5], C: [8.5, 5.5], D: [2, 6] }, etapes: ['(AC)', '[BD]'], but: ['(AC)', '[BD]'], avec: ['demi'], aide: 'Deux tracés, avec deux instruments.', explique: '(AC) dépasse des deux côtés. [BD] s’arrête en B et en D.' },
+    { type: 'construire', q: 'Place le point **M**, là où la droite (AB) coupe le segment [CD].', points: { A: [1.5, 2.5], B: [6, 4], C: [7, 6.5], D: [8.5, 2] }, donne: ['[CD]'], cache: { M: coupe([1.5, 2.5], [6, 4], [7, 6.5], [8.5, 2]) }, etapes: ['(AB)', '.M'], but: ['.M', '(AB)'], aide: 'Trace d’abord (AB), puis cherche le croisement.', explique: 'M appartient à (AB) et à [CD] : on dit que c’est leur point d’**intersection**.' },
+    { type: 'choix', q: 'Combien de droites passent par **un** point A donné ?', choix: ['Une infinité', 'Une seule', 'Deux', 'Aucune'], bon: 0, aide: 'Fais tourner ta règle autour du point.', explique: 'Par un point, une infinité de droites. Par deux points, une seule.' },
+    { type: 'trous', q: 'Complète avec le bon mot.', texte: '[RS) a pour origine {R|S}.\n\nElle {passe par S|s’arrête en S}.\n\n[RS] a {deux|une|zéro} extrémités.', aide: 'Où est le crochet ?', explique: '[RS) : elle s’arrête côté crochet, en R, et continue après S.' },
+  ],
+};
