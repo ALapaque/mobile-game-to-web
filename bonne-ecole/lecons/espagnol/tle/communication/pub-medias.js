@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser une publicité ou un discours médiatique.',
+  tuto: [
+    { t: 'Trois intentions', texte: '[[informar]], [[convencer]] (convaincre), [[manipular]].\n\n[[el mensaje, el emisor, el destinatario]].',
+      schema: exemples(['[[¿Quién habla, a quién y para qué?]]'], 'es'),
+      dit: 'Tout message a un émetteur, un destinataire et une intention. Avant d’analyser, pose la question simple : qui parle, à qui, et pour obtenir quoi ? [[¿Quién habla, a quién y para qué?]]' },
+    { t: 'Lire une affiche', texte: '[[el cartel, el anuncio]] : l’affiche, la pub. [[el eslogan]]. [[el logotipo]]. [[la marca]] : la marque. [[el lema]] : la devise.\n\n[[dirigirse a]] : s’adresser à.',
+      schema: tableau([['Espagnol', 'Français'], ['[[el cartel]]', 'l’affiche'], ['[[el anuncio]]', 'la publicité'], ['[[la marca]]', 'la marque'], ['[[llamativo]]', 'accrocheur']], 'es'),
+      dit: 'Devant une affiche, décris, puis interprète. [[El anuncio se dirige a los jóvenes.]] La publicité s’adresse aux jeunes. Les couleurs, la place du texte, le regard du personnage : rien n’est là par hasard. [[Nada es casual.]]' },
+    { t: 'Les armes du slogan', texte: 'L’**impératif** ([[¡Atrévete!]] Ose !), le **tutoiement**, la **rime**, le **jeu de mots**, la **répétition**, la **question**.',
+      schema: exemples(['[[¡Atrévete!]] Ose !', '[[Él nunca lo haría.]] Lui ne le ferait jamais.'], 'es'),
+      dit: 'Un bon slogan se retient. Il te tutoie, il te donne un ordre : [[¡Atrévete!]] Ose ! Il rime, il joue sur les mots. Une campagne contre l’abandon des animaux disait à peu près : lui, il ne le ferait pas. [[Él nunca lo haría.]] Quatre mots, et un chien qui te regarde.' },
+    { t: 'Presse et ligne éditoriale', texte: '[[la prensa]] : la presse. [[el titular]] : le titre. [[la noticia]] : le fait. [[la opinión]] : l’opinion. [[la fuente]] : la source. [[sesgado]] : biaisé.',
+      schema: tableau([['Titre', 'Angle'], ['[[Miles de personas piden un cambio]]', 'les manifestants'], ['[[Una protesta colapsa el centro]]', 'la gêne']], 'es'),
+      dit: 'Un même fait, deux titres. [[Miles de personas piden un cambio.]] Des milliers de gens demandent un changement. [[Una protesta colapsa el centro.]] Une manifestation paralyse le centre. Aucun ne ment, mais chacun choisit son angle.' },
+    { t: 'Rédiger l’analyse', texte: '[[El autor pretende…]] : l’auteur cherche à… [[Recurre a…]] : il a recours à… [[pone de relieve]] : il met en relief. [[con el fin de]] : dans le but de.',
+      schema: exemples(['[[Recurre a la ironía con el fin de denunciar.]]'], 'es'),
+      dit: 'Une phrase d’analyse en trois temps. Le procédé : [[recurre a la ironía.]] Le but : [[con el fin de denunciar el consumismo.]] L’effet : [[el lector se siente aludido]], le lecteur se sent visé. Procédé, but, effet : tu tiens ta méthode.' },
+  ],
+  retenir: ['[[¿Quién habla, a quién y para qué?]]', '[[el cartel, el anuncio, el lema, dirigirse a]]', 'Analyse : **procédé, but, effet**.', '[[pretende, recurre a, pone de relieve, con el fin de]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[el anuncio]]', 'la publicité'], ['[[la marca]]', 'la marque'], ['[[el titular]]', 'le gros titre'], ['[[la fuente]]', 'la source']], aide: 'fuente veut aussi dire fontaine.', explique: '[[anuncio]] publicité, [[marca]] marque, [[titular]] gros titre, [[fuente]] source.' },
+    { type: 'trous', q: 'À qui parle-t-elle ?', texte: '[[El anuncio]] {se dirige|dirige} {a|para} [[los jóvenes.]]', aide: 's’adresser à.', explique: '[[dirigirse a]] : s’adresser à.' },
+    { type: 'choix', q: 'Quel procédé reconnais-tu dans [[¡Atrévete!]] ?', choix: ['L’impératif et le tutoiement', 'La rime', 'La question'], bon: 0, aide: 'atreverse : oser.', explique: 'Un ordre donné à « tu » : il interpelle directement.' },
+    { type: 'choix', q: 'Écoute. Quel est le but de la campagne ?', choix: ['Dénoncer le gaspillage', 'Vendre de la nourriture', 'Recruter des cuisiniers'], bon: 0, ecoute: 'La campaña pretende denunciar el despilfarro de comida.', aide: 'el despilfarro.', explique: '[[denunciar el despilfarro]] : dénoncer le gaspillage.' },
+    { type: 'trous', q: 'Procédé et but.', texte: '[[El autor recurre]] {a|en} [[la ironía con el]] {fin|final} [[de denunciar el consumismo.]]', aide: 'recourir à. Dans le but de.', explique: '[[recurrir a]]. [[con el fin de]] + infinitif.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « biaisé » : [[Es un artículo]] …', bon: 'sesgado', aide: 'Il commence par s, et il vient de [[sesgo]], le biais.', explique: '[[sesgado]] : biaisé, orienté.' },
+    { type: 'choix', q: 'Deux titres sur un même match : [[Heroica resistencia del Málaga]] et [[El Málaga solo supo defender]]. Qu’est-ce qui change ?', choix: ['Le point de vue', 'Le score', 'L’équipe'], bon: 0, aide: 'Le fait est le même.', explique: 'Même fait, une vision élogieuse et une vision critique.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « L’image met en relief la solitude. »', bon: ['La imagen', 'pone', 'de relieve', 'la soledad.'], pieges: ['mete'], aide: 'poner de relieve.', explique: '[[poner de relieve]] : mettre en relief.' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Débattre de la vie privée, des réseaux et de la citoyenneté numérique.',
+  tuto: [
+    { t: 'L’empreinte numérique', texte: '[[la huella digital]] : l’empreinte numérique. [[los datos personales]] : les données personnelles. [[la privacidad]] : la vie privée. [[rastrear]] : pister.',
+      schema: exemples(['[[Si es gratis, el producto eres tú.]] Si c’est gratuit, le produit, c’est toi.'], 'es'),
+      dit: 'Chaque clic laisse une trace : [[la huella digital.]] Une appli gratuite l’est rarement : on paie avec ses données, [[los datos personales.]] [[Si es gratis, el producto eres tú.]] Si c’est gratuit, le produit, c’est toi.' },
+    { t: 'Le droit à l’oubli', texte: 'En **2014**, la justice européenne donne raison à l’Espagnol **Mario Costeja** contre **Google** : on peut demander que certains liens anciens n’apparaissent plus à son nom.',
+      schema: exemples(['[[el derecho al olvido]] le droit à l’oubli'], 'es'),
+      dit: 'Mario Costeja tapait son nom et trouvait une vieille annonce sur des dettes réglées depuis longtemps. Il porte l’affaire en justice. En deux mille quatorze, l’Europe reconnaît le droit à l’oubli, [[el derecho al olvido.]] Ironie du sort : tout le monde connaît maintenant son histoire !' },
+    { t: 'Réseaux et démocratie', texte: 'Ils permettent de **mobiliser** : en **2011**, le mouvement du **15-M** ([[los indignados]]) occupe la Puerta del Sol, à Madrid.\n\nIls diffusent aussi **rumeurs** et **haine**.',
+      schema: tableau([['Ventajas', 'Riesgos'], ['[[movilizar]]', '[[difundir bulos]]'], ['[[dar voz a todos]]', '[[acosar]]'], ['[[informarse rápido]]', '[[depender del móvil]]']], 'es'),
+      dit: 'Le quinze mai deux mille onze, des milliers de jeunes occupent la Puerta del Sol. Tout s’est organisé en ligne. [[¡Democracia real ya!]] Une vraie démocratie, maintenant ! Mais les mêmes outils propagent la rumeur et la haine, [[el odio.]] Un outil n’est ni bon ni mauvais : tout dépend de l’usage.' },
+    { t: 'Le harcèlement', texte: '[[el ciberacoso]] : le cyberharcèlement. [[la víctima, el acosador, el testigo]]. [[denunciar]] : signaler, porter plainte. [[bloquear]].\n\nEn France, un numéro gratuit : le **3018**.',
+      dit: 'Derrière l’écran, il y a une personne. [[El ciberacoso]] se nourrit du silence des témoins. Il faut garder les preuves, bloquer, et en parler. En France, le trente, dix-huit est gratuit et confidentiel. [[Callar es ser cómplice.]] Se taire, c’est être complice.' },
+    { t: 'Faut-il interdire ?', texte: 'Plusieurs pays, dont l’**Espagne**, débattent d’un **âge minimal** pour les réseaux.\n\n[[proteger a los menores]] : protéger les mineurs. [[controlar la edad]] : contrôler l’âge.',
+      schema: exemples(['[[Más vale educar que prohibir.]] Mieux vaut éduquer qu’interdire.'], 'es'),
+      dit: 'Interdire ou éduquer ? Les uns veulent protéger les mineurs. Les autres craignent un contrôle généralisé de l’identité. Prépare deux arguments de chaque côté. [[Si yo fuera ministro, empezaría por educar.]] Et toi, que ferais-tu ?' },
+  ],
+  retenir: ['[[la huella digital, los datos personales, la privacidad]]', '**2014** : le droit à l’oubli, grâce à Mario Costeja.', '**15-M**, 2011 : les indignés de la Puerta del Sol.', '[[el ciberacoso, denunciar, bloquear]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[la huella]]', 'l’empreinte'], ['[[los datos]]', 'les données'], ['[[el acoso]]', 'le harcèlement'], ['[[el odio]]', 'la haine']], aide: 'datos ressemble à data.', explique: '[[huella]] empreinte, [[datos]] données, [[acoso]] harcèlement, [[odio]] haine.' },
+    { type: 'choix', q: 'Que permet [[el derecho al olvido]] ?', choix: ['De faire retirer certains liens à son nom', 'D’effacer tout internet', 'D’oublier son mot de passe'], bon: 0, aide: 'L’affaire Costeja.', explique: 'On peut demander à un moteur de recherche de ne plus afficher certains résultats anciens sur soi.' },
+    { type: 'choix', q: 'Écoute. Que conseille-t-on à la victime ?', choix: ['De garder les preuves', 'De tout effacer', 'De répondre aux messages'], bon: 0, ecoute: 'Bloquea al acosador y guarda las pruebas.', aide: 'guarda las pruebas.', explique: '[[guarda las pruebas]] : garde les preuves.' },
+    { type: 'trous', q: 'Imagine.', texte: '[[Si no]] {existieran|existen} [[las redes, ¿cómo nos]] {informaríamos|informamos}?', aide: 'Une hypothèse irréelle.', explique: '[[si]] + subjonctif imparfait, conditionnel.' },
+    { type: 'choix', q: 'Que furent [[los indignados]] ?', choix: ['Un mouvement citoyen né en 2011', 'Un parti politique de 1931', 'Des hackers'], bon: 0, aide: 'Puerta del Sol, 15 mai.', explique: 'Le mouvement du 15-M réclamait une démocratie plus réelle.' },
+    { type: 'trous', q: 'Deux positions.', texte: '[[Algunos exigen que se]] {prohíban|prohíben} [[las redes; otros creen que]] {es|sea} [[mejor educar.]]', aide: 'exigir que, creer que.', explique: '[[exigir que]] + subjonctif. [[creer que]] + indicatif.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « la vie privée » : [[la]] …', bon: ['privacidad', 'vida privada', 'intimidad'], aide: 'Un seul mot, en -dad.', explique: '[[la privacidad]]. On dit aussi [[la vida privada]] ou [[la intimidad]].' },
+    { type: 'choix', q: 'Lis : [[Publicó la foto de su compañero para reírse un rato. Cuando quiso borrarla, ya la habían compartido tres mil personas.]] Quelle leçon en tirer ?', choix: ['On ne contrôle plus ce qu’on a publié.', 'Les photos drôles plaisent toujours.', 'On peut tout effacer.'], bon: 0, aide: 'ya la habían compartido.', explique: 'Trop tard : trois mille personnes l’avaient déjà partagée.' },
+  ],
+};

@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Accorder le temps du subjonctif avec le verbe principal.',
+  tuto: [
+    { t: 'Le principe', texte: 'Le temps du subjonctif dépend du **verbe principal**.',
+      schema: tableau([['Verbe principal', 'Subjonctif'], ['présent, futur', 'présent'], ['passé, conditionnel', 'imparfait']], 'es'),
+      dit: 'Une seule question à te poser : à quel temps est le verbe principal ? S’il est au présent ou au futur, le subjonctif est au présent. S’il est au passé ou au conditionnel, le subjonctif est à l’imparfait.' },
+    { t: 'Au présent', texte: '[[Quiero que vengas.]] [[Le pediré que venga.]] [[Dile que venga.]]\n\nPrésent, passé composé, futur et impératif demandent en général le subjonctif **présent**.',
+      schema: exemples(['[[Le pediré que venga.]] Je lui demanderai de venir.'], 'es'),
+      dit: 'Je veux, je demanderai, dis-lui : on reste au présent. [[Quiero que vengas. Le pediré que venga. Dile que venga.]]' },
+    { t: 'Au passé et au conditionnel', texte: '[[Quería que vinieras.]] [[Me pidió que viniera.]] [[Me gustaría que vinieras.]]',
+      schema: exemples(['[[Me gustaría que vinieras.]] J’aimerais que tu viennes.'], 'es'),
+      dit: 'Je voulais, il m’a demandé, j’aimerais : on passe à l’imparfait du subjonctif. Attention au conditionnel, c’est lui qu’on oublie. [[Me gustaría que vinieras.]] J’aimerais que tu viennes.' },
+    { t: 'Avec les conjonctions', texte: 'Même règle après [[para que, antes de que, sin que]] :\n\n[[Lo hago para que aprendas.]] [[Lo hice para que aprendieras.]]',
+      schema: tableau([['Présent', 'Passé'], ['[[Salgo sin que me vean.]]', '[[Salí sin que me vieran.]]']], 'es'),
+      dit: 'La règle vaut aussi après [[para que, antes de que, sin que.]] [[Salgo sin que me vean.]] Je sors sans qu’on me voie. [[Salí sin que me vieran.]] Je suis sorti sans qu’on me voie.' },
+    { t: 'Une action déjà faite', texte: 'Antériorité : [[Me alegra que hayas venido]] (que tu sois venu). [[Me alegró que hubieras venido]].',
+      schema: exemples(['[[Me alegra que hayas venido.]] Je suis content que tu sois venu.'], 'es'),
+      dit: 'Et si l’action est déjà faite ? On emploie [[haya]] avec le participe. [[Me alegra que hayas venido.]] Je suis content que tu sois venu. Au passé : [[hubieras venido.]]' },
+  ],
+  retenir: ['Présent, futur, impératif : subjonctif **présent**.', 'Passé, conditionnel : subjonctif **imparfait**.', 'Action déjà faite : [[haya venido, hubiera venido]].'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque début à sa suite.', paires: [['[[Quiero que]]', '[[vengas.]]'], ['[[Quería que]]', '[[vinieras.]]'], ['[[Me alegra que]]', '[[hayas venido.]]']], aide: 'Présent, passé, action déjà faite.', explique: '[[quiero]] + présent, [[quería]] + imparfait. [[me alegra que hayas venido]] : je suis content que tu sois venu.' },
+    { type: 'trous', q: 'J’aimerais…', texte: '[[Me gustaría que]] {fuéramos|vayamos} [[juntos.]]', aide: 'Le conditionnel compte comme un passé.', explique: 'Conditionnel : subjonctif imparfait.' },
+    { type: 'trous', q: 'Je lui demanderai…', texte: '[[Le pediré que]] {espere|esperara} [[un poco.]]', aide: 'Le verbe principal est au futur.', explique: 'Futur : subjonctif présent.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec [[aprender]] : [[Nos lo repitió para que lo]] …', bon: ['aprendiéramos', 'aprendiésemos'], aide: 'repitió : passé. Et nous.', explique: '[[aprendieron]] donne [[aprendiéramos]], avec un accent.' },
+    { type: 'choix', q: 'Écoute. Le professeur parle au passé. Que voulait-il ?', choix: ['Que les élèves réfléchissent', 'Que les élèves se taisent', 'Que les élèves sortent'], bon: 0, ecoute: 'El profesor quería que pensáramos por nosotros mismos.', aide: 'pensáramos.', explique: '[[quería que pensáramos]] : il voulait que nous réfléchissions.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec [[ver]] : [[Entró sin que nadie lo]] …', bon: ['viera', 'viese'], aide: 'entró : passé. nadie est singulier.', explique: '[[vieron]] donne [[viera]].' },
+    { type: 'trous', q: 'Trois phrases.', texte: '[[Dile que]] {venga|viniera}[[. Me extrañó que no]] {estuviera|esté}[[. Me alegra que]] {hayas ganado|ganaras}.', aide: 'Impératif, passé, action déjà faite.', explique: '[[venga]] après l’impératif, [[estuviera]] après un passé, [[hayas ganado]] pour une action accomplie.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ils lui ont interdit de parler. »', bon: ['Le', 'prohibieron', 'que', 'hablara.'], pieges: ['hable'], aide: 'prohibieron : passé.', explique: '[[Le prohibieron que hablara.]]' },
+  ],
+};

@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Lire plusieurs documents, les relier et en rendre compte.',
+  tuto: [
+    { t: 'Avant de lire', texte: 'Regarde la **nature**, la **source**, la **date**, le **titre**. Formule une **hypothèse**.',
+      schema: tableau([['Nature', 'En espagnol'], ['article', '[[un artículo de prensa]]'], ['extrait de roman', '[[un fragmento de novela]]'], ['affiche', '[[un cartel]]'], ['dessin de presse', '[[una viñeta]]']], 'es'),
+      dit: 'Ne te jette pas sur le texte. Trente secondes d’abord pour le paratexte. Est-ce un article, un extrait de roman, une affiche ? Qui l’a écrit, quand, dans quel pays ? Tu en sais déjà beaucoup avant d’avoir lu une ligne.' },
+    { t: 'Lire sans tout comprendre', texte: 'Première lecture : **qui, où, quand, quoi**. Un mot inconnu ? Regarde sa **famille**, sa **fonction**, le **contexte**.',
+      schema: exemples(['[[el envejecimiento]] viejo → vieillissement', '[[inolvidable]] olvidar → inoubliable'], 'es'),
+      dit: 'Tu ne connais pas tous les mots ? Normal. [[Envejecimiento.]] Tu y vois [[viejo]], vieux, et la fin d’un nom. C’est le vieillissement ! Cherche la famille, regarde la phrase, et ne reste jamais bloqué sur un seul mot.' },
+    { t: 'L’implicite', texte: 'Relève le **ton** : [[irónico, crítico, nostálgico, esperanzado]] (plein d’espoir).\n\nUn mot, une ponctuation, un contraste trahissent l’auteur.',
+      dit: 'L’auteur ne dit pas tout. [[¡Qué maravilla de ciudad: tres horas para cruzarla!]] Quelle merveille de ville : trois heures pour la traverser ! Le contraste montre l’ironie. Cherche toujours une preuve précise dans le texte.' },
+    { t: 'Croiser les documents', texte: '[[Ambos documentos tratan de…]] : les deux documents traitent de…\n\n[[A diferencia de…]] : à la différence de… [[El documento 2 matiza…]] : le document 2 nuance…',
+      schema: tableau([['Lien', 'En espagnol'], ['illustrer', '[[ilustrar]]'], ['compléter', '[[completar]]'], ['contredire', '[[contradecir]]'], ['nuancer', '[[matizar]]']], 'es'),
+      dit: 'Un dossier, ce n’est pas trois textes côte à côte. Cherche le lien : même thème, opposition, complément, illustration ? [[El segundo documento ilustra el primero. El tercero lo contradice.]] Un tableau au brouillon t’aide.' },
+    { t: 'Rendre compte en français', texte: 'Des phrases rédigées, **tes** mots, sans traduire ligne à ligne ni donner ton avis.\n\nOrdre : thème, situation, idées, intention.',
+      dit: 'Si l’on te demande un compte rendu en français, ne traduis pas. Reformule. Commence par le thème, présente la situation, organise les idées, termine par l’intention de l’auteur. Et garde ton avis pour l’expression.' },
+  ],
+  retenir: ['D’abord **nature, source, date, titre**.', 'Un mot inconnu : sa famille, sa fonction, le contexte.', '[[ambos documentos, a diferencia de, ilustrar, contradecir, matizar]]', 'Compte rendu : reformuler, sans traduire ni juger.'],
+  exos: [
+    { type: 'choix', q: 'Que regardes-tu en premier ?', choix: ['La source, la date et le titre', 'Le dernier mot du texte', 'Les mots inconnus'], bon: 0, aide: 'Le paratexte.', explique: 'La source, la date et le titre permettent une première hypothèse.' },
+    { type: 'paires', q: 'Devine le sens grâce à la famille du mot.', paires: [['[[inolvidable]]', 'inoubliable'], ['[[el envejecimiento]]', 'le vieillissement'], ['[[la vivienda]]', 'le logement'], ['[[la pobreza]]', 'la pauvreté']], aide: 'olvidar, viejo, vivir, pobre.', explique: '[[olvidar]] oublier, [[viejo]] vieux, [[vivir]] habiter, [[pobre]] pauvre.' },
+    { type: 'choix', q: '[[« Gracias al nuevo horario, ahora solo espero el autobús dos horas. »]] Quel est le ton ?', choix: ['Ironique', 'Reconnaissant', 'Nostalgique'], bon: 0, aide: 'Gracias… dos horas.', explique: 'Le merci s’oppose aux deux heures d’attente : c’est de l’ironie.' },
+    { type: 'trous', q: 'Relier les documents.', texte: '{Ambos|Ambas} [[documentos tratan]] {de|en} [[la emigración.]]', aide: 'documento est masculin. traiter de…', explique: '[[ambos documentos]], [[tratar de]] : traiter de.' },
+    { type: 'choix', q: 'Document 1 : un article affirme que les jeunes ne lisent plus. Document 2 : un sondage montre que 7 jeunes sur 10 lisent pour le plaisir. Quel verbe relie le second au premier ?', choix: ['[[contradecir]]', '[[ilustrar]]', '[[completar]]'], bon: 0, aide: 'Disent-ils la même chose ?', explique: 'Le sondage contredit l’affirmation de l’article.' },
+    { type: 'choix', q: 'Dans un compte rendu en français, que faut-il éviter ?', choix: ['Donner son opinion', 'Indiquer le thème', 'Reformuler les idées'], bon: 0, aide: 'On rend compte, on ne juge pas.', explique: 'Le compte rendu reste neutre.' },
+    { type: 'choix', q: 'Écoute. Quel est le thème du document ?', choix: ['Le vieillissement de la population', 'Les voyages des jeunes', 'Le prix des villages'], bon: 0, ecoute: 'El artículo trata del envejecimiento de la población en los pueblos.', aide: 'envejecimiento.', explique: '[[el envejecimiento de la población]] : le vieillissement de la population.' },
+    { type: 'choix', q: 'Lis : [[Vuelvo a la casa de mi infancia. El limonero sigue en el patio, pero nadie recoge ya los limones.]] Que ressent le narrateur ?', choix: ['De la nostalgie', 'De la colère', 'De la peur'], bon: 0, aide: 'sigue, pero nadie… ya.', explique: 'Le citronnier est toujours là, mais plus personne ne cueille : la maison est vide.' },
+  ],
+};

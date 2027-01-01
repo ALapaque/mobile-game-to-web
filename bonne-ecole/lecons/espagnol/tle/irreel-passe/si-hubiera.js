@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Exprimer un regret ou une hypothèse sur le passé.',
+  tuto: [
+    { t: 'Trop tard !', texte: 'L’irréel du passé imagine ce qui **n’a pas eu lieu** : si j’avais su, je serais venu.',
+      schema: exemples(['[[Si lo hubiera sabido, habría venido.]]'], 'es'),
+      dit: 'Si j’avais su ! On refait l’histoire, mais c’est trop tard. En espagnol : [[Si lo hubiera sabido, habría venido.]] Si je l’avais su, je serais venu.' },
+    { t: 'La structure', texte: '[[Si]] + [[hubiera]] + participe, [[habría]] + participe.',
+      schema: tableau([['', 'Après si', 'Conséquence'], ['je', '[[hubiera]]', '[[habría]]'], ['tu', '[[hubieras]]', '[[habrías]]'], ['il', '[[hubiera]]', '[[habría]]'], ['nous', '[[hubiéramos]]', '[[habríamos]]'], ['ils', '[[hubieran]]', '[[habrían]]']], 'es'),
+      dit: 'Après [[si]] : [[hubiera]] et un participe. Dans la conséquence : [[habría]] et un participe. [[Si hubiera estudiado, habría aprobado.]] Si j’avais étudié, j’aurais réussi.' },
+    { t: 'Une variante courante', texte: 'On entend aussi [[hubiera]] des deux côtés : [[Si lo hubiera sabido, hubiera venido.]]',
+      dit: 'Tu entendras aussi [[hubiera]] dans les deux parties. [[Si lo hubiera sabido, hubiera venido.]] C’est correct. En revanche, [[si habría]] est toujours une faute.' },
+    { t: 'Récapitulons les trois « si »', texte: 'Possible, irréel du présent, irréel du passé.',
+      schema: tableau([['Si…', 'Conséquence'], ['[[Si puedo,]]', '[[iré.]]'], ['[[Si pudiera,]]', '[[iría.]]'], ['[[Si hubiera podido,]]', '[[habría ido.]]']], 'es'),
+      dit: 'Rassemblons. Possible : [[Si puedo, iré.]] Irréel du présent : [[Si pudiera, iría.]] Irréel du passé : [[Si hubiera podido, habría ido.]] Chaque marche nous éloigne un peu plus de la réalité.' },
+    { t: 'Regret et reproche', texte: '[[¡Ojalá lo hubiera sabido!]] Si seulement je l’avais su !\n\n[[Deberías haberlo dicho.]] Tu aurais dû le dire.\n\n[[Podrías haber llamado.]] Tu aurais pu appeler.',
+      schema: exemples(['[[Deberías haberlo dicho.]] Tu aurais dû le dire.'], 'es'),
+      dit: 'Pour regretter : [[¡Ojalá lo hubiera sabido!]] Pour reprocher : [[Deberías haberlo dicho.]] Tu aurais dû le dire. Regarde bien l’ordre : [[deberías]], puis [[haber]], puis le participe.' },
+  ],
+  retenir: ['[[Si hubiera]] + participe, [[habría]] + participe.', 'Jamais [[si habría]].', '[[Ojalá hubiera]] + participe : le regret.', '[[Deberías haber]] + participe : tu aurais dû.'],
+  exos: [
+    { type: 'trous', q: 'Si j’avais étudié…', texte: '[[Si]] {hubiera|habría} [[estudiado,]] {habría|había} [[aprobado.]]', aide: 'Pas de conditionnel après si.', explique: '[[Si hubiera estudiado, habría aprobado.]]' },
+    { type: 'paires', q: 'Relie chaque condition à sa suite.', paires: [['[[Si puedo,]]', '[[iré.]]'], ['[[Si pudiera,]]', '[[iría.]]'], ['[[Si hubiera podido,]]', '[[habría ido.]]']], aide: 'Possible, irréel du présent, irréel du passé.', explique: 'Trois degrés d’éloignement du réel.' },
+    { type: 'choix', q: '[[Si hubieras llamado, te habría ayudado.]] Que s’est-il passé ?', choix: ['Tu n’as pas appelé, je ne t’ai pas aidé.', 'Tu as appelé, je t’ai aidé.', 'Tu vas appeler, je t’aiderai.'], bon: 0, aide: 'Irréel du passé.', explique: 'Cela n’a pas eu lieu : ni l’appel, ni l’aide.' },
+    { type: 'choix', q: 'Écoute. Que regrette cette personne ?', choix: ['De ne pas avoir voyagé davantage', 'D’avoir trop voyagé', 'D’avoir manqué son train'], bon: 0, ecoute: 'Ojalá hubiera viajado más cuando era joven.', aide: 'Ojalá hubiera viajado más.', explique: '[[Ojalá hubiera viajado más]] : si seulement j’avais voyagé davantage.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec [[haber]] : [[Si vosotros]] … [[venido, lo habríais visto.]]', bon: ['hubierais', 'hubieseis'], aide: 'Vous, subjonctif imparfait de haber.', explique: '[[hubierais venido]].' },
+    { type: 'trous', q: 'Trois degrés.', texte: '[[Si]] {hubiera tenido|tuviera} [[dinero ayer, habría comprado el libro. Si lo]] {tuviera|hubiera tenido} [[ahora, lo compraría.]]', aide: 'ayer, puis ahora.', explique: 'Irréel du passé avec [[ayer]], irréel du présent avec [[ahora]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Tu aurais dû m’attendre. »', bon: ['Deberías', 'haberme', 'esperado.'], pieges: ['esperar'], aide: 'deberías + haber + participe.', explique: '[[Deberías haberme esperado.]] Le pronom se colle à [[haber]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec le participe de [[romper]] : [[Si no lo hubieras tocado, no se habría]] …', bon: 'roto', aide: 'Participe irrégulier.', explique: '[[romper]] : [[roto]].' },
+  ],
+};
