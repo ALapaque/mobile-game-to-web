@@ -15,5 +15,5 @@ for (const M of MATIERES) for (const c of CLASSES) {
     D.exos?.forEach((x, i) => { for (let g = 0; g < (typeof x === 'function' ? 60 : 1); g++) { const o = tire(x, suite(g * 977 + i)), ou = `${l.id} exercice ${i + 1}`, d = defauts(o); for (const t of d) faute(ou, t); if (o.q) equilibre(ou, o.q); equilibre(ou, o.explique); if (o.aide) equilibre(ou, o.aide); for (const t of o.choix || []) equilibre(ou, t); if (o.type === 'saisie' && !d.length && compare([o.bon].flat()[0], o.bon, o.clavier) !== 'bon') faute(ou, 'la bonne réponse est refusée'); if (d.length) break; } ex++; });
   }
 }
-(function marche(d) { for (const f of readdirSync(R + 'lecons/' + d)) { const p = d + f; if (statSync(R + 'lecons/' + p).isDirectory()) marche(p + '/'); else if (p.endsWith('.js') && !connues.has(p)) faute(p, 'leçon absente du plan (LECONS dans programme/)'); } })('');
+(function marche(d) { for (const f of readdirSync(R + 'lecons/' + d)) { const p = d + f; if (statSync(R + 'lecons/' + p).isDirectory()) marche(p + '/'); else if (p.endsWith('.js') && !f.startsWith('_') && !connues.has(p)) faute(p, 'leçon absente du plan (LECONS dans programme/)'); } })('');
 console.log(`${n} leçon${n > 1 ? 's' : ''}, ${ex} exercices, environ ${Math.round(dites / 150)} min de voix, ${fautes} défaut${fautes > 1 ? 's' : ''}`); process.exit(fautes ? 1 : 0);
