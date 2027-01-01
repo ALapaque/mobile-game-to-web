@@ -1,0 +1,27 @@
+import { tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Raisonner juste : si… alors, réciproque, contraposée.',
+  tuto: [
+    { t: 'Si… alors', texte: '« Si je suis à Lyon, alors je suis en France. »\n\nC’est une **implication**, notée $P \\Rightarrow Q$.\n\nElle ne dit rien si je ne suis **pas** à Lyon.',
+      dit: 'Si je suis à Lyon, alors je suis en France. Vrai ! Une implication est une promesse : dès que la première partie est vraie, la deuxième l’est aussi. Si je suis ailleurs, la phrase ne dit rien.' },
+    { t: 'La réciproque', texte: 'On échange les deux parties : $Q \\Rightarrow P$.\n\n« Si je suis en France, alors je suis à Lyon. » **Faux !**\n\nUne implication vraie peut avoir une réciproque fausse.',
+      dit: 'Retourne la phrase : si je suis en France, alors je suis à Lyon. Faux, je peux être à Lille. La réciproque d’une phrase vraie n’est pas toujours vraie. C’est l’erreur de raisonnement la plus courante, même dans les journaux.' },
+    { t: 'La contraposée', texte: 'On échange **et** on nie : non $Q$ $\\Rightarrow$ non $P$.\n\n« Si je ne suis pas en France, alors je ne suis pas à Lyon. » **Vrai.**\n\nElle dit **la même chose** que l’implication de départ.',
+      dit: 'Échange, et mets des négations. Si je ne suis pas en France, alors je ne suis pas à Lyon. Vrai ! La contraposée a toujours la même valeur que la phrase de départ. Parfois, c’est elle qui est la plus facile à prouver.' },
+    { t: 'L’équivalence', texte: 'Quand l’implication **et** sa réciproque sont vraies : $P \\Leftrightarrow Q$, « si et seulement si ».\n\n$x^2 = 9 \\Leftrightarrow x = 3$ **ou** $x = -3$', schema: tableau([['Phrase', 'Écriture'], ['implication', '$P \\Rightarrow Q$'], ['réciproque', '$Q \\Rightarrow P$'], ['contraposée', 'non $Q$ $\\Rightarrow$ non $P$'], ['équivalence', '$P \\Leftrightarrow Q$']]),
+      dit: 'Si les deux sens sont vrais, on dit : si et seulement si. C’est le cas de Pythagore : le théorème et sa réciproque. Résoudre une équation, c’est enchaîner des équivalences.' },
+    { t: 'Trois façons de raisonner', texte: '- **Contre-exemple** : un seul cas suffit à prouver qu’une phrase générale est fausse.\n- **Disjonction des cas** : on traite tous les cas, l’un après l’autre.\n- **Par l’absurde** : on suppose le contraire, et on arrive à une contradiction.',
+      dit: 'Trois outils. Le contre-exemple : un seul cygne noir suffit à prouver que tous les cygnes ne sont pas blancs. La disjonction des cas : pair, puis impair. Et l’absurde : je suppose le contraire, et je montre que c’est impossible. C’est ainsi qu’on prouve que racine de deux n’est pas une fraction.' },
+  ],
+  retenir: ['**Réciproque** : on échange. Elle peut être fausse.', '**Contraposée** : on échange et on nie. Même valeur que le départ.', 'Un seul **contre-exemple** suffit à réfuter.'],
+  exos: [
+    { type: 'choix', q: 'Quelle est la réciproque de « S’il pleut, alors le sol est mouillé » ?', choix: ['Si le sol est mouillé, alors il pleut', 'S’il ne pleut pas, alors le sol est sec', 'Si le sol est sec, alors il ne pleut pas', 'Il pleut et le sol est mouillé'], bon: 0, aide: 'On échange seulement.', explique: 'Et elle est fausse : quelqu’un a pu arroser.' },
+    { type: 'choix', q: 'Quelle est la **contraposée** de « S’il pleut, alors le sol est mouillé » ?', choix: ['Si le sol est sec, alors il ne pleut pas', 'Si le sol est mouillé, alors il pleut', 'S’il ne pleut pas, alors le sol est sec'], bon: 0, aide: 'On échange et on nie.', explique: 'Elle est vraie, comme la phrase de départ.' },
+    { type: 'choix', q: '« Si $x^2 = 25$, alors $x = 5$. » Cette phrase est…', choix: ['fausse, avec le contre-exemple −5', 'vraie', 'fausse, avec le contre-exemple 25'], bon: 0, aide: 'Cherche un autre nombre.', explique: '$(-5)^2 = 25$, et pourtant $-5 \\neq 5$.' },
+    { type: 'paires', q: 'Relie chaque affirmation à un contre-exemple.', paires: [['Tout nombre premier est impair', '2'], ['Tout multiple de 3 est impair', '6'], ['$x^2 \\geq x$ pour tout réel', '0,5'], ['$\\sqrt{x^2} = x$ pour tout réel', '−3']], aide: 'Essaie chaque nombre.', explique: '$0,5^2 = 0,25$ est plus petit que 0,5, et $\\sqrt{(-3)^2} = 3$.' },
+    { type: 'choix', q: '« ABCD est un carré » $\\Rightarrow$ « ABCD est un rectangle ». La réciproque est-elle vraie ?', choix: ['Non', 'Oui'], fixe: 1, bon: 0, aide: 'Tout rectangle est-il un carré ?', explique: 'Un rectangle de 2 sur 5 est un contre-exemple.' },
+    { type: 'choix', q: 'Quelle équivalence est vraie ?', choix: ['$ab = 0 \\Leftrightarrow a = 0$ ou $b = 0$', '$ab = 0 \\Leftrightarrow a = 0$ et $b = 0$', '$x > 2 \\Leftrightarrow x > 5$', '$x^2 = 4 \\Leftrightarrow x = 2$'], bon: 0, aide: 'Vérifie les deux sens.', explique: 'Un produit est nul si et seulement si l’un au moins des facteurs est nul.' },
+    { type: 'ordre', q: 'Prouve par contraposée : « si $n^2$ est pair, alors $n$ est pair ».', bon: ['Je suppose que $n$ est impair', '$n = 2k + 1$', '$n^2 = 2(2k^2 + 2k) + 1$', 'Donc $n^2$ est impair', 'La contraposée est prouvée'], aide: 'Contraposée : si $n$ est impair, alors $n^2$ est impair.', explique: 'Prouver la contraposée, c’est prouver la phrase de départ.' },
+    { type: 'choix', q: 'Une carte porte une lettre d’un côté, un nombre de l’autre. Règle : « si c’est une voyelle, alors le nombre est pair ». Tu vois **7**. Faut-il la retourner pour vérifier ?', choix: ['Oui', 'Non'], fixe: 1, bon: 0, aide: 'Et s’il y avait une voyelle derrière ?', explique: 'C’est la contraposée : un nombre impair doit cacher une consonne.' },
+  ],
+};

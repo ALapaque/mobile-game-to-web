@@ -1,0 +1,28 @@
+import { grille, V, Q, T } from '../../_outils.js';
+const g = (v, alt, pts = [], h = 6) => grille(10, h, p => [v.map(([a, b, c, d, k = 'rouge', t, dx = 0, dy = -10]) => [V(...p(a, b), ...p(c, d), k), t ? T((p(a, b)[0] + p(c, d)[0]) / 2 + dx, (p(a, b)[1] + p(c, d)[1]) / 2 + dy, t, k === 'rouge' ? 'rouge' : k === 'bleu' ? 'bleu' : '') : '']), pts.map(([x, y, t, dx = -11, dy = 4]) => Q(...p(x, y), t, dx, dy))], alt);
+export default {
+  but: 'Comprendre les vecteurs, les additionner, utiliser Chasles.',
+  tuto: [
+    { t: 'Un déplacement', texte: 'Un **vecteur** décrit un déplacement : une **direction**, un **sens**, une **longueur** (sa norme).\n\n$\\vec{AB}$ va de A vers B. C’est la translation qui transforme A en B.', schema: g([[1, 4, 4, 2], [5, 5, 8, 3]], 'Deux flèches identiques, de A vers B et de C vers D', [[1, 4, 'A'], [4, 2, 'B', 12, 0], [5, 5, 'C'], [8, 3, 'D', 12, 0]]),
+      dit: 'Tu as déjà vu la translation, ce glissement donné par une flèche. Au lycée, cette flèche devient un objet à part entière : un vecteur. Il a une direction, un sens et une longueur. Mais pas de position : les deux flèches dessinées sont le même vecteur !' },
+    { t: 'Vecteurs égaux', texte: '$\\vec{AB} = \\vec{CD}$ signifie que **ABDC** est un parallélogramme.\n\nAttention à l’ordre : A, B, puis **D**, puis C.\n\nEt $\\vec{BA} = -\\vec{AB}$ : même direction, sens opposé.',
+      dit: 'Si le vecteur A B est égal au vecteur C D, alors A B D C est un parallélogramme. Les lettres C et D s’échangent, fais bien attention. Et le vecteur B A, c’est l’opposé de A B : le chemin du retour.' },
+    { t: 'Bout à bout', texte: 'Pour ajouter deux vecteurs, on les met **bout à bout**. C’est la relation de **Chasles** :\n\n$\\vec{AB} + \\vec{BC} = \\vec{AC}$', schema: g([[1, 5, 4, 2, 'bleu', 'u', -14, 0], [4, 2, 8, 3, 'bleu', 'v', 0, -12], [1, 5, 8, 3, 'rouge', 'u + v', 4, 22]], 'De A vers B, puis de B vers C : cela revient à aller de A vers C', [[1, 5, 'A'], [4, 2, 'B', 0, -11], [8, 3, 'C', 13, 4]]),
+      dit: 'Ajouter deux vecteurs, c’est faire deux déplacements à la suite. De A à B, puis de B à C. Au total, tu es allé de A à C. C’est la relation de Chasles. La lettre du milieu doit être la même, et elle disparaît.' },
+    { t: 'Depuis le même point', texte: 'Si les deux flèches partent du **même point**, on complète le **parallélogramme**. La somme est la diagonale.', schema: g([[1, 4, 4, 1, 'bleu'], [1, 4, 6, 5, 'bleu'], [1, 4, 9, 2, 'rouge'], [4, 1, 9, 2, ''], [6, 5, 9, 2, '']], 'Deux vecteurs de même origine A, et leur somme, diagonale du parallélogramme', [[1, 4, 'A']]),
+      dit: 'Et si les deux flèches partent du même point ? Complète le parallélogramme. La somme, c’est la diagonale qui part de ce point. En physique, c’est ainsi que l’on ajoute deux forces.' },
+    { t: 'Jouer avec Chasles', texte: '$\\vec{MA} - \\vec{MB}$\n\n$= \\vec{MA} + \\vec{BM}$\n\n$= \\vec{BM} + \\vec{MA} = \\vec{BA}$\n\nUn moins se transforme : $-\\vec{MB} = \\vec{BM}$.',
+      dit: 'Chasles permet de simplifier. Un moins ? Retourne les lettres. Moins M B, c’est B M. Puis change l’ordre pour que les M se touchent. B M plus M A : B A. C’est un vrai jeu de dominos.' },
+  ],
+  retenir: ['$\\vec{AB} = \\vec{CD}$ : **ABDC** est un parallélogramme.', 'Chasles : $\\vec{AB} + \\vec{BC} = \\vec{AC}$.', '$-\\vec{AB} = \\vec{BA}$'],
+  exos: [
+    { type: 'choix', q: 'Simplifie $\\vec{EF} + \\vec{FG}$.', choix: ['$\\vec{EG}$', '$\\vec{GE}$', '$\\vec{FF}$', '$\\vec{EF}$'], bon: 0, aide: 'La lettre du milieu disparaît.', explique: 'De E à F, puis de F à G : on va de E à G.' },
+    { type: 'choix', q: 'ABCD est un parallélogramme. Quel vecteur est égal à $\\vec{AB}$ ?', choix: ['$\\vec{DC}$', '$\\vec{CD}$', '$\\vec{BC}$', '$\\vec{AD}$'], bon: 0, aide: 'Dessine, et regarde le sens.', explique: '[CD] est parallèle à [AB], mais c’est de D vers C que le sens est le même.' },
+    { type: 'paires', q: 'Relie chaque somme à son résultat.', paires: [['$\\vec{AB} + \\vec{BD}$', '$\\vec{AD}$'], ['$\\vec{AB} + \\vec{BA}$', '$\\vec{0}$'], ['$\\vec{DB} + \\vec{BA}$', '$\\vec{DA}$'], ['$\\vec{BA} + \\vec{AD}$', '$\\vec{BD}$']], aide: 'Première lettre, dernière lettre.', explique: 'Aller puis revenir : on n’a pas bougé, c’est le vecteur nul.' },
+    { type: 'choix', q: 'Quelles sont les caractéristiques d’un vecteur non nul ?', choix: ['Direction, sens, longueur', 'Origine, sens, longueur', 'Direction et longueur', 'Point de départ et d’arrivée'], bon: 0, aide: 'Deux flèches à des endroits différents peuvent être le même vecteur.', explique: 'Un vecteur n’a pas de position fixe.' },
+    { type: 'choix', q: 'Simplifie $\\vec{AB} - \\vec{CB}$.', choix: ['$\\vec{AC}$', '$\\vec{CA}$', '$\\vec{BC}$', '$\\vec{AB}$'], bon: 0, aide: '$-\\vec{CB} = \\vec{BC}$', explique: '$\\vec{AB} + \\vec{BC} = \\vec{AC}$.' },
+    { type: 'choix', q: 'I est le milieu de [AB]. Quelle égalité est vraie ?', choix: ['$\\vec{AI} = \\vec{IB}$', '$\\vec{AI} = \\vec{BI}$', '$\\vec{IA} = \\vec{IB}$', '$\\vec{AB} = \\vec{AI}$'], bon: 0, aide: 'Deux flèches de même sens.', explique: 'De A à I, puis de I à B : même déplacement. $\\vec{BI}$ va dans l’autre sens.' },
+    { type: 'choix', q: 'ABCD est un parallélogramme. Que vaut $\\vec{AB} + \\vec{AD}$ ?', choix: ['$\\vec{AC}$', '$\\vec{BD}$', '$\\vec{DB}$', '$\\vec{CA}$'], bon: 0, aide: 'Les deux partent de A.', explique: 'C’est la diagonale issue de A.' },
+    { type: 'choix', q: 'Simplifie $\\vec{MA} + \\vec{AB} + \\vec{BC} + \\vec{CM}$.', choix: ['$\\vec{0}$', '$\\vec{MC}$', '$\\vec{AM}$', '$2\\vec{MC}$'], bon: 0, aide: 'Où arrive-t-on ?', explique: 'On part de M et on revient en M.' },
+  ],
+};

@@ -1,0 +1,28 @@
+import { etude } from '../../_outils.js';
+import { inter } from '../reels/_figures.js';
+export default {
+  but: 'Résoudre une inéquation et dresser un tableau de signes.',
+  tuto: [
+    { t: 'La règle à ne pas oublier', texte: 'On peut ajouter ou enlever un même nombre, multiplier ou diviser par un nombre **positif**.\n\nMais si on multiplie ou divise par un nombre **négatif**, l’inégalité **change de sens**.\n\n$2 < 5$, mais $-2 > -5$.',
+      dit: 'Une inéquation se traite comme une équation, sauf sur un point. Si tu divises par un nombre négatif, le sens s’inverse. Deux est plus petit que cinq. Mais moins deux est plus grand que moins cinq. Le miroir retourne tout.' },
+    { t: 'Un exemple', texte: '$-3x + 4 \\leq 10$\n\n$-3x \\leq 6$\n\nOn divise par −3, on **retourne** : $x \\geq -2$\n\n$S = [-2 ; +\\infty[$', schema: inter(-4, 4, [[-2, null, 1, 1]], 'L’intervalle de moins 2 compris à plus l’infini'),
+      dit: 'Moins trois x plus quatre, inférieur ou égal à dix. J’enlève quatre. Je divise par moins trois, donc je retourne le signe. X supérieur ou égal à moins deux. Et la réponse est un intervalle.' },
+    { t: 'Le signe de ax + b', texte: '$2x - 6$ s’annule en 3.\n\nComme $a = 2$ est positif : négatif **avant** 3, positif **après**.', schema: etude(['−∞', '3', '+∞'], [['2x − 6', ['-', '0', '+']]], 'Tableau de signes : négatif avant 3, nul en 3, positif après'),
+      dit: 'Pour le signe d’une expression affine, cherche où elle s’annule. Ici en trois. Le coefficient est positif, la droite monte. Donc négatif avant, positif après. Si le coefficient est négatif, c’est le contraire.' },
+    { t: 'Le signe d’un produit', texte: '$(2x - 6)(-x + 5)$ : une ligne par facteur, puis on applique la **règle des signes** dans chaque colonne.', schema: etude(['−∞', '3', '5', '+∞'], [['2x − 6', ['-', '0', '+', '', '+']], ['−x + 5', ['+', '', '+', '0', '-']], ['produit', ['-', '0', '+', '0', '-']]], 'Tableau de signes du produit : négatif, nul en 3, positif, nul en 5, négatif'),
+      dit: 'Pour un produit, on fait un tableau. Une ligne pour chaque facteur. Puis on multiplie les signes, colonne par colonne. Moins fois plus, moins. Plus fois plus, plus. Plus fois moins, moins. Le produit est positif entre trois et cinq.' },
+    { t: 'Et un quotient', texte: 'Même tableau, mais le zéro du **dénominateur** est une valeur interdite : on met une **double barre**.\n\n$\\frac{x - 1}{x + 2} \\leq 0$ : $S = ]{-2} ; 1]$', schema: etude(['−∞', '−2', '1', '+∞'], [['x − 1', ['-', '', '-', '0', '+']], ['x + 2', ['-', '0', '+', '', '+']], ['quotient', ['+', '||', '-', '0', '+']]], 'Tableau de signes du quotient : positif, interdit en moins 2, négatif, nul en 1, positif'),
+      dit: 'Pour un quotient, c’est le même tableau. Seule différence : là où le dénominateur s’annule, on trace une double barre. Interdit ! Le quotient est négatif entre moins deux et un. Moins deux est exclu, un est compris.' },
+  ],
+  retenir: ['Diviser par un **négatif** change le sens de l’inégalité.', '$ax + b$ avec $a > 0$ : − puis +. Avec $a < 0$ : + puis −.', 'Produit ou quotient : **tableau de signes**, double barre pour la valeur interdite.'],
+  exos: [
+    { type: 'choix', q: 'Résous $-2x < 8$.', choix: ['$x > -4$', '$x < -4$', '$x > 4$', '$x < 4$'], bon: 0, aide: 'On divise par −2.', explique: 'Le sens change : $x > -4$.' },
+    h => { const a = h.entier(2, 6), x = h.entier(-5, 6), b = h.entier(1, 9); return { type: 'choix', q: `Résous $${a}x + ${b} \\geq ${a * x + b}$.`, choix: [`$[${x} ; +\\infty[$`, `$]{-\\infty} ; ${x}]$`, `$]${x} ; +\\infty[$`, `$]{-\\infty} ; ${x}[$`], bon: 0, aide: 'On divise par un nombre positif.', explique: `$${a}x \\geq ${a * x}$, donc $x \\geq ${x}$.` }; },
+    { type: 'choix', q: 'Quel est le signe de $-4x + 12$ ?', choix: ['+ avant 3, − après', '− avant 3, + après', '+ avant −3, − après', 'toujours négatif'], bon: 0, aide: 'Où s’annule-t-elle ? La droite monte ou descend ?', explique: 'Elle s’annule en 3, et $a = -4$ est négatif : elle descend.' },
+    { type: 'choix', q: 'D’après ce tableau, quand le produit est-il **strictement positif** ?', schema: etude(['−∞', '−1', '4', '+∞'], [['x + 1', ['-', '0', '+', '', '+']], ['x − 4', ['-', '', '-', '0', '+']], ['produit', ['+', '0', '-', '0', '+']]], 'Produit positif, nul en moins 1, négatif, nul en 4, positif'), choix: ['Avant −1 ou après 4', 'Entre −1 et 4', 'Après −1', 'Avant 4'], bon: 0, aide: 'Lis la dernière ligne.', explique: 'Solutions : $]{-\\infty} ; -1[ \\cup ]4 ; +\\infty[$.' },
+    { type: 'choix', q: 'Résous $(x - 2)(x - 7) < 0$.', choix: ['$]2 ; 7[$', '$[2 ; 7]$', '$]{-\\infty} ; 2[$', '$]7 ; +\\infty[$'], bon: 0, aide: 'Fais le tableau : il y a un signe moins quelque part.', explique: 'Entre 2 et 7, les facteurs sont de signes contraires. Les bornes annulent le produit, on les exclut.' },
+    { type: 'choix', q: 'Pour quelles valeurs $\\frac{x - 5}{x - 1} \\geq 0$ ?', choix: ['$]{-\\infty} ; 1[ \\cup [5 ; +\\infty[$', '$]{-\\infty} ; 1] \\cup [5 ; +\\infty[$', '$]1 ; 5]$', '$[5 ; +\\infty[$'], bon: 0, aide: '1 est une valeur interdite.', explique: '5 convient car le quotient y vaut 0. Mais 1 est interdit.' },
+    { type: 'saisie', q: 'Un forfait coûte 12 € par mois plus 0,50 € par appel. Combien d’appels **au maximum** avec 30 € ?', bon: 36, unite: 'appels', aide: '$12 + 0,5x \\leq 30$', explique: '$0,5x \\leq 18$, donc $x \\leq 36$.' },
+    { type: 'choix', q: 'On sait que $a < b$. Quelle inégalité est **toujours** vraie ?', choix: ['$5 - a > 5 - b$', '$a^2 < b^2$', '$-a < -b$', '$\\frac{1}{a} < \\frac{1}{b}$'], bon: 0, aide: 'Teste avec −3 et 2.', explique: '$-a > -b$, puis on ajoute 5. Pour $a = -3$ et $b = 2$, on a $9 > 4$.' },
+  ],
+};

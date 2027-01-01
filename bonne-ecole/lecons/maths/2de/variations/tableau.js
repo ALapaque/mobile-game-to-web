@@ -1,0 +1,28 @@
+import { repere, etude } from '../../_outils.js';
+const f = x => (x ** 3 - 3 * x) / 1, c = (pts = [], alt = 'Une courbe qui monte jusqu’à 2 en moins 1, descend jusqu’à moins 2 en 1, puis remonte') => repere({ x: [-3, 3], y: [-3, 3], courbes: [[f, 'bleu', -2.1, 2.1]], points: pts }, alt);
+export default {
+  but: 'Lire des variations, trouver un maximum, optimiser.',
+  tuto: [
+    { t: 'Monter, descendre', texte: '$f$ est **croissante** sur un intervalle si elle garde l’ordre : $a \\leq b$ donne $f(a) \\leq f(b)$.\n\n**Décroissante** si elle le renverse.\n\nOn lit toujours de **gauche à droite**.', schema: c([[-1, 2], [1, -2]]),
+      dit: 'Imagine une personne qui marche sur la courbe, de gauche à droite. Elle monte : la fonction est croissante. Elle descend : décroissante. Ici, elle monte, descend, puis remonte.' },
+    { t: 'Le tableau de variations', texte: 'Il résume la promenade. En haut, les $x$. En bas, les flèches et les valeurs $f(x)$.', schema: etude(['−2', '−1', '1', '2'], [{ nom: 'f(x)', v: ['−2', '2', '−2', '2'], s: ['+', '-', '+'] }], 'f monte de moins 2 à 2, descend de 2 à moins 2, remonte à 2'),
+      dit: 'Le tableau de variations, c’est la carte de la promenade. Sur la première ligne, les x où la direction change. Sur la deuxième, les flèches, et les hauteurs atteintes. Ne confonds pas les deux lignes !' },
+    { t: 'Maximum, minimum', texte: 'Le **maximum** de $f$ sur un intervalle est la plus grande valeur $f(x)$.\n\nOn précise **où** il est atteint : « le maximum est 2, atteint en −1 et en 2 ».',
+      dit: 'Le maximum est une hauteur, pas un endroit. On dit : le maximum vaut deux, il est atteint en moins un. La valeur d’abord, puis le lieu. Comme pour une montagne : son altitude, et sa position.' },
+    { t: 'Les fonctions affines', texte: '$f(x) = mx + p$ est croissante si $m > 0$, décroissante si $m < 0$.\n\n**Preuve** : $f(b) - f(a) = m(b - a)$. Si $a < b$, alors $b - a > 0$ : la différence a le **signe de** $m$.',
+      dit: 'Pour une fonction affine, tout dépend de la pente. La preuve est à connaître. Je calcule f de b moins f de a. Le p disparaît, il reste m fois b moins a. Comme b moins a est positif, le signe est celui de m.' },
+    { t: 'Optimiser', texte: 'Avec 20 m de clôture, quel rectangle a la plus grande aire ?\n\nLargeur $x$, longueur $10 - x$ : $A(x) = x(10 - x)$.\n\nLe maximum est **25 m²**, pour $x = 5$ : c’est le **carré**.', schema: repere({ x: [0, 10], y: [0, 30], py: 5, courbes: [[x => x * (10 - x), 'bleu']], points: [[5, 25, '(5 ; 25)', 0, -11]], nx: 'x', ny: 'aire', h: 240 }, 'Une parabole retournée, de sommet 5 et 25'),
+      dit: 'Voilà à quoi servent les maximums. Vingt mètres de clôture, et je veux le plus grand enclos. J’appelle x la largeur, j’écris l’aire en fonction de x, et je cherche le sommet de la courbe. La réponse : un carré de cinq mètres.' },
+  ],
+  retenir: ['**Croissante** : garde l’ordre. **Décroissante** : le renverse.', 'Un maximum est une **valeur** $f(x)$, atteinte **en** un certain $x$.', 'Affine : le sens de variation est donné par le signe de $m$.'],
+  exos: [
+    { type: 'choix', q: 'Quelle fonction affine est **décroissante** ?', choix: ['$5 - 2x$', '$2x - 5$', '$-5 + 2x$', '$\\frac{x}{2}$'], bon: 0, aide: 'Regarde le nombre devant $x$.', explique: '$m = -2$ est négatif.' },
+    { type: 'choix', q: 'Sur quel intervalle $f$ est-elle décroissante ?', schema: c(), choix: ['$[-1 ; 1]$', '$[-2 ; -1]$', '$[2 ; -2]$', '$[1 ; 2]$'], bon: 0, aide: 'Lis les $x$, pas les hauteurs.', explique: 'La courbe descend quand $x$ va de −1 à 1.' },
+    { type: 'saisie', q: 'D’après ce tableau, quel est le **maximum** de $f$ ?', schema: etude(['−3', '0', '4'], [{ nom: 'f(x)', v: ['1', '7', '−2'], s: ['+', '-'] }], 'f monte de 1 à 7, puis descend à moins 2'), bon: 7, aide: 'La plus grande valeur de la deuxième ligne.', explique: 'Il vaut 7, atteint en $x = 0$.' },
+    { type: 'choix', q: 'D’après ce tableau, compare $f(1)$ et $f(3)$.', schema: etude(['−3', '0', '4'], [{ nom: 'f(x)', v: ['1', '7', '−2'], s: ['+', '-'] }], 'f monte de 1 à 7, puis descend à moins 2'), choix: ['$f(1) > f(3)$', '$f(1) < f(3)$', 'On ne peut pas savoir'], bon: 0, aide: '1 et 3 sont tous les deux entre 0 et 4.', explique: '$f$ est décroissante sur $[0 ; 4]$ : l’ordre est renversé.' },
+    { type: 'choix', q: 'D’après ce tableau, peut-on comparer $f(-2)$ et $f(2)$ ?', schema: etude(['−3', '0', '4'], [{ nom: 'f(x)', v: ['1', '7', '−2'], s: ['+', '-'] }], 'f monte de 1 à 7, puis descend à moins 2'), choix: ['Non, pas avec ces informations', 'Oui, $f(-2) < f(2)$', 'Oui, $f(-2) > f(2)$'], bon: 0, aide: 'Sont-ils sur la même flèche ?', explique: 'Ils sont de part et d’autre du maximum : tout est possible.' },
+    { type: 'saisie', q: 'Un rectangle a un périmètre de 36 cm. Quelle est sa plus grande **aire** possible ?', unite: 'cm²', bon: 81, aide: 'Quel rectangle gagne toujours ?', explique: 'C’est le carré de côté 9 cm.' },
+    { type: 'saisie', q: 'La recette d’un spectacle est $R(x) = x(40 - x)$, où $x$ est le prix du billet en euros. Quel prix donne la recette maximale ?', schema: repere({ x: [0, 50], y: [0, 450], px: 10, py: 100, courbes: [[x => x * (40 - x), 'bleu', 0, 40]], nx: 'prix', ny: 'recette', h: 230 }, 'Une parabole retournée entre 0 et 40'), unite: '€', bon: 20, aide: 'La courbe est symétrique.', explique: 'Le sommet est au milieu de 0 et 40 : $R(20) = 400$.' },
+    { type: 'choix', q: 'On sait que $f$ est croissante sur $[0 ; 5]$, $f(0) = 2$ et $f(5) = 9$. Lequel est **impossible** ?', choix: ['$f(3) = 10$', '$f(3) = 2,5$', '$f(3) = 8$', '$f(3) = 5$'], bon: 0, aide: '$f(3)$ est entre…', explique: '$f(3) \\leq f(5) = 9$.' },
+  ],
+};
