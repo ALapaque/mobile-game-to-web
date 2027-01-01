@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler plus longtemps, reformuler et réagir sans paniquer.',
+  tuto: [
+    { t: 'Parler n’est pas réciter', texte: 'À l’oral, on n’attend pas un texte parfait, mais une ==parole compréhensible==. Des **notes**, pas des phrases.',
+      schema: exemples(['Mes notes : [[climate, floods, my village 2021]]', '[[So, two years ago, there were floods in my village.]]']),
+      dit: 'À l’oral, ton pire ennemi, c’est le texte rédigé. Tu le lis, ta voix s’aplatit, et la première question te fait tomber. Écris des mots, pas des phrases. Et parle aux gens. Ils te pardonneront une faute de temps, pas un endormissement.' },
+    { t: 'Gagner du temps', texte: 'Les anglophones hésitent aussi, mais ==en anglais== !',
+      schema: tableau([['En anglais', 'En français'], ['[[Well, …]]', 'Eh bien…'], ['[[Let me think.]]', 'Laissez-moi réfléchir.'], ['[[How can I put it?]]', 'Comment dire ?'], ['[[That’s a good question.]]', 'Bonne question.']]),
+      dit: 'Un trou de mémoire ? N’hésite pas en français. Le fameux euh devient [[er]], ou [[well]]. [[Let me think.]] [[How can I put it?]] Comment dire ? [[That’s a good question]] : formule de génie, qui flatte l’interlocuteur et te donne trois secondes.' },
+    { t: 'Contourner un mot', texte: 'Tu ne connais pas le mot ? **Décris-le**.',
+      schema: tableau([['La méthode', 'Exemple'], ['la catégorie + l’usage', '[[It’s a thing you use to open bottles.]]'], ['le lieu, la personne', '[[It’s a person who fixes teeth.]]'], ['le contraire', '[[It’s the opposite of noisy.]]']]) + exemples(['[[It’s a sort of…]]', '[[It looks like…]]']),
+      dit: 'La compétence la plus précieuse de toutes, c’est la périphrase. Tu as oublié tire-bouchon ? Tout le monde l’a oublié. [[It’s a thing you use to open bottles.]] Dentiste ? [[It’s a person who fixes teeth.]] Ne t’arrête jamais sur un mot : fais le tour.' },
+    { t: 'La mélodie des questions', texte: '[[It’s ready. (descend)]]\n\n[[Is it ready? (monte)]]\n\n[[Where is it? (descend)]]',
+      schema: tableau([['Le type de phrase', 'La voix'], ['affirmation', 'descend'], ['question en yes ou no', 'monte'], ['question en wh-', 'descend']]),
+      dit: 'L’intonation, maintenant. Une affirmation descend : [[It’s ready.]] Une question fermée monte : [[Is it ready?]] Mais une question avec un mot interrogatif descend : [[Where is it?]] Les Français montent partout, ce qui leur donne l’air de douter de tout.' },
+    { t: 'Réagir à l’autre', texte: 'Dialoguer, c’est aussi **écouter** et rebondir.',
+      schema: tableau([['Pour…', 'On dit'], ['faire répéter', '[[Sorry, could you say that again?]]'], ['vérifier', '[[Do you mean that…?]]'], ['être d’accord', '[[I couldn’t agree more.]]'], ['ne pas l’être, poliment', '[[I see your point, but…]]']]),
+      dit: 'Un dialogue n’est pas deux monologues. Tu n’as pas compris ? [[Could you say that again?]] Tu veux vérifier ? [[Do you mean that?]] Tu n’es pas d’accord ? [[I see your point, but]] : je vois ce que tu veux dire, mais. Et [[I couldn’t agree more]] veut dire : entièrement d’accord, malgré ses airs de négation.' },
+  ],
+  retenir: ['Des **notes**, pas un texte. Hésiter en anglais : [[Well, let me think]].', 'Mot inconnu : le **décrire**. [[It’s a thing you use to]]…', 'Question fermée : la voix **monte**. Question en wh- : elle **descend**.'],
+  exos: [
+    { type: 'choix', q: 'Tu as oublié le mot « parapluie ». Que dis-tu ?', choix: ['[[It’s a thing you hold when it rains.]]', '[[I don’t know the word, sorry.]]', '[[It’s a parapluie.]]', '[[It’s a rain.]]'], bon: 0, aide: 'Fais le tour du mot.', explique: 'La périphrase : catégorie, puis usage. L’interlocuteur te donnera sûrement le mot : [[an umbrella]].' },
+    { type: 'paires', q: 'Relie chaque intention à sa formule.', paires: [['gagner du temps', '[[Let me think.]]'], ['faire répéter', '[[Could you say that again?]]'], ['vérifier', '[[Do you mean that…?]]'], ['contredire poliment', '[[I see your point, but…]]']], aide: 'mean : vouloir dire.', explique: 'Ces formules toutes faites libèrent ton cerveau pour les idées.' },
+    { type: 'choix', q: '[[I couldn’t agree more.]] Que pense cette personne ?', choix: ['Elle est totalement d’accord.', 'Elle n’est pas d’accord.', 'Elle hésite.', 'Elle n’a pas compris.'], bon: 0, aide: 'Je ne pourrais pas être plus…', explique: 'Littéralement : « je ne pourrais pas être davantage d’accord ».' },
+    { type: 'choix', q: 'Écoute la mélodie. Que fait la voix à la fin ?', ecoute: 'Are you coming tonight?', choix: ['Elle monte.', 'Elle descend.'], bon: 0, aide: 'La réponse serait yes ou no.', explique: 'Question fermée : la voix monte en général à la fin.' },
+    { type: 'choix', q: 'Laquelle de ces questions se dit avec une voix qui **descend** à la fin ?', choix: ['[[Where do you live?]]', '[[Do you live here?]]', '[[Is it cold?]]', '[[Can you swim?]]'], bon: 0, aide: 'Cherche le mot interrogatif.', explique: 'Les questions en *wh-* descendent. Les trois autres attendent *yes* ou *no*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « C’est une personne qui répare les dents. »', bon: ['It’s', 'a person', 'who', 'fixes', 'teeth.'], pieges: ['which', 'fix'], aide: 'Une personne, donc who, et un verbe au singulier.', explique: 'Une relative suffit pour contourner un mot inconnu.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète la réaction polie : [[I see your]] … [[, but I don’t agree.]]', bon: 'point', aide: 'Le même mot qu’en français.', explique: '[[I see your point]], je vois ce que tu veux dire.' },
+    { type: 'choix', q: 'Quelles notes t’aideront le mieux à l’oral ?', choix: ['[[phones / sleep / my brother, 2 a.m.]]', '[[Nowadays, as everybody knows, mobile phones are a big problem for sleep.]]', '[[Un texte complet en français]]', '[[Rien du tout]]'], bon: 0, aide: 'Des mots, pas des phrases.', explique: 'Trois mots-clés et un exemple personnel : tu construis tes phrases en parlant.' },
+    { type: 'trous', q: 'Un échange au lycée.', texte: '[[Sorry, could you]] {say|tell} [[that again?]] {Do you mean|Are you meaning} [[that homework is useless?]] {Well|Good}[[, I see your point, but I]] {disagree|am disagree}.', aide: 'Répéter, vérifier, gagner du temps, contredire.', explique: '[[say that again]]. *mean* et *disagree* sont des verbes : *do* pour l’un, pas de *be* pour l’autre.' },
+  ],
+};

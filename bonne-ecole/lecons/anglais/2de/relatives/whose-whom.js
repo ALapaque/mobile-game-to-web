@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Enrichir ses phrases avec who, which, whose, whom et what.',
+  tuto: [
+    { t: 'Préciser ou ajouter ?', texte: 'Une relative peut être ==indispensable==, ou une simple ==parenthèse==, entre virgules.',
+      schema: tableau([['Indispensable', 'Parenthèse'], ['[[My sister who lives in Rome is a nurse.]]', '[[My sister, who lives in Rome, is a nurse.]]'], ['J’ai **plusieurs** sœurs.', 'J’ai **une seule** sœur.']]),
+      dit: 'Deux virgules peuvent agrandir ta famille. [[My sister who lives in Rome is a nurse]], sans virgules : celle de mes sœurs qui vit à Rome. J’en ai donc plusieurs. Avec des virgules : j’en ai une, et au passage, elle vit à Rome. L’information entre virgules peut être retirée.' },
+    { t: 'That ? Pas entre virgules', texte: 'Dans une parenthèse, on garde **who** ou **which**. Et on ne les supprime **jamais**.',
+      schema: exemples(['[[London, which I love, is expensive.]]', '[[The city I love is expensive.]]']),
+      dit: 'Dans une relative entre virgules, le joker [[that]] est interdit. [[London, which I love, is expensive.]] On ne peut pas non plus supprimer [[which]]. En revanche, sans virgules, tu peux alléger : [[The city I love is expensive.]]' },
+    { t: 'Whose : dont', texte: '==[[whose]] + nom==, **sans article**. Pour les personnes et aussi les choses.',
+      schema: exemples(['[[a writer whose books I love]]', '[[a house whose roof is red]]']),
+      dit: '[[Whose]] exprime la possession. [[A writer whose books I love]] : un écrivain dont j’aime les livres. Regarde l’ordre : le nom vient juste après [[whose]], sans article. En français, le livre s’éloigne : dont j’aime les livres. En anglais, il reste collé.' },
+    { t: 'Dont, sans possession', texte: 'Si **dont** vient d’un verbe avec « de », on garde la ==préposition== anglaise à la fin.',
+      schema: tableau([['En français', 'En anglais'], ['le film **dont** je parle', '[[the film I’m talking about]]'], ['l’outil **dont** j’ai besoin', '[[the tool I need]]'], ['**avec qui** je travaille', '[[the man I work with]]']]),
+      dit: 'Mais dont ne se traduit pas toujours par [[whose]] ! Le film dont je parle : parler de, [[talk about]]. Donc [[the film I’m talking about]], avec la préposition à la fin, comme un chien qui attend dehors. L’outil dont j’ai besoin : [[the tool I need]], et rien du tout. Dans un style très soutenu, tu liras [[the man with whom I work]] : voilà [[whom]].' },
+    { t: 'What ou which : ce qui, ce que', texte: '==[[what]]== annonce. ==[[, which]]== reprend toute la phrase d’avant.',
+      schema: tableau([['La phrase', 'L’emploi'], ['[[What I like is silence.]]', 'ce que, annoncé'], ['[[He was late, which annoyed me.]]', 'ce qui, reprend « il était en retard »']]),
+      dit: 'Dernière paire. Ce que j’aime, c’est le silence : [[What I like is silence.]] [[What]] annonce. Il était en retard, ce qui m’a énervé : [[He was late, which annoyed me.]] [[Which]] reprend tout ce qui précède, après une virgule. Jamais [[what]] dans ce cas.' },
+  ],
+  retenir: ['**Virgules** : information en plus, *that* interdit, pas de suppression.', '[[whose]] + nom sans article. Sinon, préposition à la fin : [[the film I’m talking about]].', '**what** annonce, **, which** reprend.'],
+  exos: [
+    { type: 'choix', q: '[[My brother, who lives in Cork, is a chef.]] Combien de frères a cette personne ?', choix: ['Un seul', 'Plusieurs', 'Aucun'], bon: 0, aide: 'Les virgules parlent.', explique: 'Entre virgules, c’est une information en plus : on savait déjà de quel frère il s’agit.' },
+    { type: 'trous', q: 'Whose ou who ?', texte: '[[I know a man]] {whose|who} [[dog can skate and a girl]] {who|whose} [[can talk to horses.]]', aide: 'Regarde le mot qui suit : un nom ou un verbe ?', explique: '[[whose]] + nom : dont le chien. [[who]] + verbe : qui peut.' },
+    { type: 'choix', q: 'Traduis : « le livre dont j’ai besoin »', choix: ['[[the book I need]]', '[[the book whose I need]]', '[[the book of which I need]]', '[[the book that I need it]]'], bon: 0, aide: 'need n’a pas de préposition.', explique: '[[need something]] : rien à ajouter, et le relatif peut disparaître.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « C’est la fille dont je t’ai parlé. »', bon: ['She’s', 'the girl', 'I', 'told', 'you', 'about.'], pieges: ['whose'], aide: 'Parler de quelqu’un : about.', explique: 'La préposition reste à la fin : [[the girl I told you about]].' },
+    { type: 'choix', q: 'Écoute. Qu’est-ce qui était gênant ?', ecoute: 'He forgot my name, which was embarrassing.', choix: ['Qu’il ait oublié son nom', 'Le nom lui-même', 'Son propre nom', 'Sa mémoire en général'], bon: 0, aide: 'which reprend toute la phrase.', explique: '[[, which]] renvoie à tout ce qui précède : l’oubli.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : … [[I need is a holiday.]] (*Ce dont j’ai besoin*)', bon: 'what', aide: 'Il annonce la suite.', explique: '[[What I need is…]] : ce dont j’ai besoin, c’est…' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[Paris, that I know well, is beautiful.]]', '[[Paris, which I know well, is beautiful.]]', '[[The city that I know best is Paris.]]', '[[The city I know best is Paris.]]'], bon: 0, aide: 'Regarde les virgules.', explique: '*that* est impossible entre virgules.' },
+    { type: 'trous', q: 'Une critique de roman.', texte: '[[The novel tells the story of a boy]] {whose|who’s} [[parents disappear. He meets an old man,]] {who|that} [[helps him.]] {What|Which} [[I liked most is the ending. But it is very long,]] {which|what} [[may bore some readers.]]', aide: 'Possession, parenthèse, annonce, reprise.', explique: '[[who’s]] veut dire *who is*. Entre virgules, pas de *that*. *what* annonce, *which* reprend.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « les gens avec qui je travaille »', bon: ['the', 'people', 'I', 'work', 'with'], pieges: ['whose', 'which'], aide: 'La préposition attend à la fin.', explique: '[[the people I work with]] : bien plus courant que [[with whom I work]].' },
+  ],
+};

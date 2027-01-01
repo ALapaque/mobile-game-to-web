@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Distinguer le réel de l’irréel et exprimer hypothèses et souhaits.',
+  tuto: [
+    { t: 'Deux mondes', texte: 'Le temps choisi après **if** dit si c’est ==possible== ou ==imaginaire==.',
+      schema: tableau([['Possible', 'Imaginaire'], ['[[If I have time, I’ll help.]]', '[[If I had time, I would help.]]'], ['présent, will', 'prétérit, would']]),
+      dit: 'Reprenons depuis le début. [[If I have time, I’ll help]] : j’aurai peut-être le temps. [[If I had time, I would help]] : je n’ai pas le temps, hélas. Une seule lettre change, et ton ami comprend s’il doit t’attendre ou non.' },
+    { t: 'Le prétérit de l’irréel', texte: 'Il ne parle **pas du passé**. On l’appelle prétérit **modal**. Avec *be* : ==[[were]]== à toutes les personnes.',
+      schema: exemples(['[[If I were rich…]]', '[[If she were here…]]', '[[If it were true…]]']),
+      dit: 'Ce prétérit-là n’a rien de passé. Il dit : je m’éloigne du réel. Et avec être, le registre soigné garde [[were]] partout : [[If I were rich, if she were here.]] Dans la conversation, [[if I was]] s’entend beaucoup. À l’écrit, garde [[were]] : ton correcteur sourira.' },
+    { t: 'Autres verbes pour rêver', texte: 'Le même prétérit modal apparaît après ==[[I wish]]==, ==[[as if]]==, ==[[it’s time]]==.',
+      schema: tableau([['En français', 'En anglais'], ['Si seulement j’avais un chien !', '[[I wish I had a dog.]]'], ['Il parle comme s’il savait tout.', '[[He talks as if he knew everything.]]'], ['Il est temps qu’on parte.', '[[It’s time we left.]]']]),
+      dit: 'Ce prétérit du rêve se retrouve ailleurs. [[I wish I had a dog]] : si seulement j’avais un chien. [[He talks as if he knew everything]] : il parle comme s’il savait tout, et il ne sait pas tout. [[It’s time we left]] : il serait temps qu’on parte. Nous reverrons [[wish]] en détail en première.' },
+    { t: 'Would a d’autres visages', texte: 'Ne traduis donc pas toujours par un conditionnel.',
+      schema: tableau([['L’emploi', 'Exemple'], ['une demande polie', '[[Would you open the door?]]'], ['une offre', '[[Would you like some tea?]]'], ['un futur vu du passé', '[[She said she would come.]]'], ['une habitude passée', '[[Every Sunday, he would tell us a story.]]']]),
+      dit: '[[Would]] n’est pas seulement le conditionnel. [[Would you open the door?]] demande poliment. [[She said she would come]] rapporte un futur. Et dans les souvenirs, il dit l’habitude : [[Every Sunday, he would tell us a story.]] Chaque dimanche, il nous racontait une histoire. Là, on traduit par un imparfait.' },
+    { t: 'Varier sa condition', texte: '[[You can come as long as you keep quiet.]]\n\n[[Hurry up, otherwise we’ll be late.]]',
+      schema: tableau([['En anglais', 'En français'], ['[[unless]]', 'sauf si'], ['[[as long as]]', 'tant que, à condition que'], ['[[provided that]]', 'pourvu que'], ['[[otherwise]]', 'sinon']]),
+      dit: 'Pour éviter dix fois [[if]], varie. [[As long as]], à condition que : [[You can come as long as you keep quiet.]] [[Provided that]], plus formel. Et [[otherwise]], sinon : [[Hurry up, otherwise we’ll be late.]] Dépêche-toi, sinon nous serons en retard.' },
+  ],
+  retenir: ['Possible : **if + présent, will**. Imaginaire : **if + prétérit, would**.', 'Prétérit modal après [[if]], [[I wish]], [[as if]], [[it’s time]].', '[[as long as]], [[provided that]], [[unless]], [[otherwise]].'],
+  exos: [
+    { type: 'paires', q: 'Possible ou imaginaire ?', paires: [['[[If it rains, …]]', 'possible'], ['[[If I were a bird, …]]', 'imaginaire'], ['[[If she calls, …]]', 'possible'], ['[[If I lived on Mars, …]]', 'imaginaire']], aide: 'Quel temps suit if ?', explique: 'Présent : possible. Prétérit : imaginaire.' },
+    { type: 'trous', q: 'Complète.', texte: '[[If I]] {spoke|speak} [[Japanese, I]] {would work|will work} [[in Tokyo. But I don’t!]]', aide: 'La fin dit la réalité.', explique: 'Irréel : prétérit et *would*.' },
+    { type: 'choix', q: 'Traduis : « Elle me regarde comme si j’étais un fantôme. »', choix: ['[[She looks at me as if I were a ghost.]]', '[[She looks at me as if I will be a ghost.]]', '[[She looks me as if I were a ghost.]]', '[[She looks at me like if I am a ghost.]]'], bon: 0, aide: 'Je ne suis pas un fantôme.', explique: '[[as if]] + prétérit modal : [[were]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Si seulement j’avais plus de temps ! »', bon: ['I', 'wish', 'I', 'had', 'more', 'time.'], pieges: ['have', 'would'], aide: 'Un souhait contraire à la réalité.', explique: '[[I wish]] + prétérit modal.' },
+    { type: 'choix', q: 'Écoute. À quelle condition peut-on prendre le vélo ?', ecoute: 'You can borrow my bike as long as you bring it back tonight.', choix: ['Le rendre ce soir', 'Le garder longtemps', 'Le réparer', 'Payer ce soir'], bon: 0, aide: 'as long as n’a rien à voir avec la longueur.', explique: '[[as long as]] : à condition que.' },
+    { type: 'choix', q: '[[When we were children, Grandpa would take us fishing.]] Comment traduire [[would take]] ?', choix: ['emmenait', 'emmènerait', 'aurait emmené', 'emmènera'], bon: 0, aide: 'C’est un souvenir répété.', explique: '*would* exprime ici une habitude du passé : un imparfait en français.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[Wear a coat,]] … [[you’ll catch a cold.]] (*sinon*)', bon: ['otherwise', 'or'], aide: 'Autrement.', explique: '[[otherwise]], sinon. [[or]] marche aussi, en plus simple.' },
+    { type: 'trous', q: 'Un avenir imaginé.', texte: '[[If everybody]] {stopped|stops} [[eating meat, farms]] {would change|change} [[completely. What]] {would happen|happened} [[to the cows? It’s time we]] {asked|ask} [[the question.]]', aide: 'On imagine, et la dernière structure suit la même logique.', explique: 'Irréel partout. [[It’s time]] + prétérit.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je ne dirais rien si j’étais toi. »', bon: ['I', 'wouldn’t', 'say', 'anything', 'if', 'I', 'were', 'you.'], pieges: ['won’t', 'nothing'], aide: 'Une seule négation.', explique: '*wouldn’t* + *anything*. Et [[if I were you]].' },
+  ],
+};

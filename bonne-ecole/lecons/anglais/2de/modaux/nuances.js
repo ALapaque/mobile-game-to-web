@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Exprimer capacité, obligation et degrés de probabilité.',
+  tuto: [
+    { t: 'Ce que les modaux ont en commun', texte: 'Invariables, suivis d’un **verbe simple**. Ils ne disent pas un fait, mais le ==regard== de celui qui parle.',
+      schema: exemples(['[[She works. : un fait]]', '[[She must work. : mon regard]]']),
+      dit: 'Un modal n’ajoute pas une information, il ajoute ton regard. [[She works]], elle travaille, c’est un fait. [[She must work]], [[she might work]], [[she should work]] : là, on entend quelqu’un juger, supposer, conseiller. Voilà pourquoi les modaux sont si précieux dans un débat.' },
+    { t: 'Deux vies', texte: 'Chaque modal a deux emplois : **agir** sur quelqu’un, ou **évaluer** une probabilité.',
+      schema: tableau([['Le modal', 'Agir', 'Évaluer'], ['[[must]]', '[[You must stop.]]', '[[She must be tired.]]'], ['[[can’t]]', '[[You can’t go.]]', '[[It can’t be true.]]'], ['[[may]]', '[[You may sit.]]', '[[It may rain.]]']]),
+      dit: 'Les modaux mènent une double vie. [[You must stop]] : tu dois t’arrêter, c’est un ordre. [[She must be tired]] : elle doit être fatiguée, c’est une déduction. Le français fait pareil avec devoir. Et [[it can’t be true]] : ce n’est pas possible que ce soit vrai.' },
+    { t: 'L’échelle des probabilités', texte: 'De sûr à impossible.',
+      schema: tableau([['Mon degré de certitude', 'La phrase'], ['presque certain que oui', '[[He must be at home.]]'], ['possible', '[[He may be at home.]]'], ['possible, moins sûr', '[[He might be at home.]]'], ['presque certain que non', '[[He can’t be at home.]]']]),
+      dit: 'La lumière est allumée, la voiture est là. [[He must be at home]] : il est sûrement chez lui. On ne sait pas trop : [[he may be at home]], [[he might be at home.]] Tout est fermé depuis un mois : [[he can’t be at home]]. Attention, le contraire de [[must]], ici, c’est [[can’t]], et pas [[mustn’t]].' },
+    { t: 'Les remplaçants', texte: 'Un modal n’a pas tous les temps. D’autres expressions prennent le relais.',
+      schema: tableau([['Le modal', 'Son remplaçant', 'Exemple'], ['[[can]]', '[[be able to]]', '[[I’ll be able to drive.]]'], ['[[must]]', '[[have to]]', '[[We had to leave.]]'], ['[[may]]', '[[be allowed to]]', '[[I was allowed to stay.]]']]),
+      dit: 'Impossible de dire [[I will can]]. Un modal ne supporte pas un autre modal. On appelle donc un remplaçant. [[I will be able to drive]], je pourrai conduire. [[We had to leave]], nous avons dû partir. [[I was allowed to stay]], j’ai eu le droit de rester.' },
+    { t: 'Could ou was able to ?', texte: 'Au passé : ==[[could]]== pour une capacité **générale**, ==[[was able to]]== pour une réussite **précise**.',
+      schema: exemples(['[[I could swim when I was five.]]', '[[The boat sank, but I was able to swim to the beach.]]']),
+      dit: 'Une finesse pour finir. [[I could swim when I was five]] : je savais nager, en général. Mais le jour où le bateau a coulé, et que j’ai réussi à rejoindre la plage : [[I was able to swim to the beach.]] Une réussite, un jour précis. À la forme négative, plus de souci : [[I couldn’t]] marche partout.' },
+  ],
+  retenir: ['Un modal dit le **regard** de celui qui parle.', '[[must be]], sûrement. [[may / might be]], peut-être. [[can’t be]], sûrement pas.', 'Autres temps : [[be able to]], [[have to]], [[be allowed to]].'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque phrase à son degré de certitude.', paires: [['[[She must be ill.]]', 'c’est presque sûr'], ['[[She might be ill.]]', 'c’est possible'], ['[[She can’t be ill.]]', 'c’est presque impossible'], ['[[She is ill.]]', 'c’est un fait']], aide: 'La dernière n’a pas de modal.', explique: '*must* déduit, *might* suppose, *can’t* écarte. Sans modal, on affirme.' },
+    { type: 'choix', q: 'Il porte une alliance. Que déduis-tu ?', choix: ['[[He must be married.]]', '[[He mustn’t be married.]]', '[[He has to marry.]]', '[[He can’t be married.]]'], bon: 0, aide: 'Un indice fort.', explique: '[[must be]] : une déduction, et non une obligation.' },
+    { type: 'trous', q: 'Ordre ou déduction ?', texte: '[[You’ve walked for ten hours: you]] {must|can’t} [[be exhausted! You]] {must|must to} [[take the sofa. The floor]] {can’t|mustn’t} [[be comfortable.]]', aide: 'Déduction, obligation, déduction négative.', explique: '[[must be]] : je déduis. [[must take]] : j’insiste. Déduction négative : [[can’t be]], jamais *mustn’t*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je pourrai voter dans deux ans. »', bon: ['I', 'will', 'be', 'able', 'to', 'vote', 'in two years.'], pieges: ['can'], aide: 'Deux modaux ne se suivent jamais.', explique: '*will* + [[be able to]] + verbe.' },
+    { type: 'choix', q: 'Écoute. Que pense cette personne ?', ecoute: 'He can’t be serious!', choix: ['Ce n’est pas possible, il plaisante.', 'Il n’a pas le droit d’être sérieux.', 'Il ne sait pas être sérieux.', 'Il est très sérieux.'], bon: 0, aide: 'Une déduction négative.', explique: '[[can’t be]] : je suis presque sûr que non.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète (deux mots) : « Nous **avons dû** partir tôt. » [[We]] … [[leave early.]]', bon: 'had to', aide: 'must n’a pas de passé.', explique: '[[had to]] remplace *must* au passé.' },
+    { type: 'choix', q: 'Le bus était en panne, mais j’ai réussi à arriver à l’heure. Traduis la seconde moitié.', choix: ['[[I was able to arrive on time.]]', '[[I could to arrive on time.]]', '[[I can arrive on time.]]', '[[I must arrive on time.]]'], bon: 0, aide: 'Une réussite précise.', explique: '[[was able to]] pour une réussite unique. [[I managed to arrive]] convient aussi.' },
+    { type: 'trous', q: 'L’enquête.', texte: '[[The window isn’t broken, so the thief]] {must have|can’t have} [[a key. He]] {might be|must to be} [[an old friend of hers. It]] {can’t be|mustn’t be} [[her husband: he was in Paris.]]', aide: 'Une déduction sûre, une simple possibilité, une impossibilité.', explique: 'Déductions : *must* pour oui, *might* pour peut-être, *can’t* pour non.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il se peut qu’ils soient en retard. »', bon: ['They', 'may', 'be', 'late.'], pieges: ['are', 'maybe'], aide: 'may be, en deux mots.', explique: 'Le modal [[may]] + *be*. [[maybe]], en un mot, est un adverbe qui se place en tête.' },
+  ],
+};
