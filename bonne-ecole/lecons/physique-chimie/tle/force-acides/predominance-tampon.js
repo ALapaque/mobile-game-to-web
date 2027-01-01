@@ -1,0 +1,32 @@
+import { dessin } from '../../../../js/schemas.js';
+import { n, graphe } from '../../_outils.js';
+const pred = (pka, a, b, alt) => dessin('0 0 320 100', `<rect class="rouge" style="fill:var(--rouge);opacity:.25;stroke:none" x="20" y="35" width="${pka * 20}" height="26"/><rect class="couleur" opacity=".3" x="${20 + pka * 20}" y="35" width="${280 - pka * 20}" height="26"/><path class="trait" d="M20 61H305"/><path class="trait" style="stroke-width:4" d="M${20 + pka * 20} 28V68"/><text x="${20 + pka * 20}" y="20">pKA = ${n(pka)}</text><text x="${20 + pka * 10}" y="54">${a}</text><text x="${160 + pka * 10}" y="54">${b}</text>${[0, 7, 14].map(v => `<text style="font-size:13px" x="${20 + v * 20}" y="84">${v}</text>`).join('')}<text style="font-size:13px" x="308" y="98">pH</text>`, alt);
+const distrib = graphe({ x: [0, 14, 2], y: [0, 100, 25], nx: 'pH', ny: '% de chaque espèce', courbes: [[p => 100 / (1 + 10 ** (p - 4.8))], [p => 100 - 100 / (1 + 10 ** (p - 4.8)), 'c']], points: [[4.8, 50, '']], alt: 'Deux courbes qui se croisent à pH 4,8 : l’acide domine avant, la base après' });
+export default {
+  but: 'Trouver l’espèce prédominante selon le pH et reconnaître une solution tampon.',
+  tuto: [
+    { t: 'Une relation utile', texte: '$\\text{pH} = \\text{p}K_A + \\log(\\frac{[\\ch{A^-}]}{[\\ch{AH}]})$\n\nSi $[\\ch{A^-}] = [\\ch{AH}]$, le logarithme est nul : $\\text{pH} = \\text{p}K_A$.',
+      dit: 'En prenant le logarithme de K A, on obtient une relation très pratique. Le pH égale le p K A, plus le logarithme du rapport base sur acide. Si les deux formes sont en quantités égales, le logarithme de un est nul : le pH est égal au p K A.' },
+    { t: 'Le diagramme de prédominance', texte: 'pH **plus petit** que $\\text{p}K_A$ : l’**acide** prédomine.\n\npH **plus grand** : la **base** prédomine.\n\n==Milieu acide, forme acide.==',
+      schema: pred(4.8, 'acide', 'base', 'L’acide prédomine avant 4,8, la base après'),
+      dit: 'On en tire un diagramme tout simple. À gauche du p K A, la forme acide est majoritaire. À droite, c’est la forme basique. C’est logique : dans un milieu acide, plein de protons, l’espèce garde son proton.' },
+    { t: 'Le diagramme de distribution', texte: 'Il donne le **pourcentage** de chaque forme. Les deux courbes se croisent à **50 %**, et on lit $\\text{p}K_A$ sur l’axe des pH.',
+      schema: distrib,
+      dit: 'Le diagramme de distribution est plus précis. En rouge, la proportion d’acide ; en bleu, celle de base. Elles se croisent à cinquante pour cent, exactement au p K A. Ici, quatre virgule huit : c’est l’acide éthanoïque.' },
+    { t: 'La solution tampon', texte: 'Une **solution tampon** contient un acide faible et sa base conjuguée en quantités **voisines**.\n\nSon pH, proche de $\\text{p}K_A$, **varie peu** si on ajoute un peu d’acide ou de base, ou si on la dilue.\n\nLe sang est tamponné à **7,4**.',
+      dit: 'Une solution tampon contient à la fois un acide faible et sa base conjuguée, en quantités proches. Si tu ajoutes un peu d’acide, la base l’absorbe. Un peu de base : l’acide s’en charge. Le pH ne bouge presque pas. C’est ce qui maintient ton sang à sept virgule quatre : une variation de quelques dixièmes serait mortelle.' },
+    { t: 'Les acides aminés et les indicateurs', texte: 'Un **acide α-aminé** porte $\\ch{-COOH}$ et $\\ch{-NH2}$ : sa forme change avec le pH.\n\nUn **indicateur coloré** est un couple dont les deux formes ont des **couleurs différentes**.',
+      dit: 'Ce diagramme sert partout. Les acides aminés, briques des protéines, portent une fonction acide et une fonction basique : leur charge change avec le pH. Et un indicateur coloré est simplement un couple dont l’acide et la base n’ont pas la même couleur. À toi !' },
+  ],
+  retenir: ['$\\text{pH} = \\text{p}K_A + \\log(\\frac{[\\ch{A^-}]}{[\\ch{AH}]})$', 'pH < p$K_A$ : **acide** majoritaire. pH > p$K_A$ : **base** majoritaire.', '**Tampon** : acide faible et base conjuguée en quantités voisines, pH proche de p$K_A$.'],
+  exos: [
+    { type: 'paires', q: 'Ammoniac : p$K_A$ = 9,2. Quelle forme prédomine ?', paires: [['pH = 3', 'NH₄⁺ seul ou presque'], ['pH = 9,2', 'autant des deux'], ['pH = 13', 'NH₃']], aide: 'Compare le pH à 9,2.', explique: 'En dessous de 9,2, la forme acide ; au-dessus, la forme basique.' },
+    { type: 'choix', q: 'Quelle est l’espèce majoritaire à pH 7 ?', schema: pred(4.8, 'CH₃COOH', 'CH₃COO⁻', 'L’acide avant 4,8 et la base après'), choix: ['$\\ch{CH3COO^-}$', '$\\ch{CH3COOH}$', 'autant des deux', '$\\ch{H3O^+}$'], bon: 0, aide: '7 est à droite de 4,8.', explique: 'pH supérieur à p$K_A$ : la base prédomine.' },
+    h => { const p = h.un([4.8, 9.2, 3.8, 7.2]); return { type: 'saisie', q: `Une solution contient autant d’acide que de base conjuguée, avec p$K_A$ = ${n(p)}. Quel est son pH ?`, bon: n(p), aide: '$\\log(1) = 0$.', explique: `pH = p$K_A$ = ${n(p)}.` }; },
+    h => { const p = h.un([4.8, 9.2, 3.8]), k = h.un([10, 100]); return { type: 'saisie', q: `p$K_A$ = ${n(p)} et $\\frac{[\\ch{A^-}]}{[\\ch{AH}]} = ${k}$. Calcule le pH.`, bon: n(p + Math.log10(k)), aide: 'Ajoute le logarithme.', explique: `$${n(p)} + \\log(${k}) = ${n(p + Math.log10(k))}$.` }; },
+    { type: 'choix', q: 'Une solution tampon est une solution :', choix: ['dont le pH varie peu', 'toujours neutre', 'très concentrée en acide fort', 'sans ions'], bon: 0, aide: 'Un tampon amortit.', explique: 'Son pH résiste à un petit ajout d’acide ou de base, et à la dilution.' },
+    { type: 'choix', q: 'Comment préparer un tampon de pH proche de 4,8 ?', choix: ['Mélanger acide éthanoïque et éthanoate de sodium en quantités égales', 'Diluer de l’acide chlorhydrique', 'Mélanger HCl et NaOH', 'Dissoudre du sel'], bon: 0, aide: 'Un acide faible et sa base conjuguée.', explique: 'À quantités égales, pH = p$K_A$ = 4,8.' },
+    { type: 'saisie', q: 'Lis le p$K_A$ sur ce diagramme de distribution.', schema: graphe({ x: [0, 14, 2], y: [0, 100, 25], nx: 'pH', ny: '%', courbes: [[p => 100 / (1 + 10 ** (p - 8))], [p => 100 - 100 / (1 + 10 ** (p - 8)), 'c']], alt: 'Les deux courbes se croisent à pH 8' }), bon: 8, aide: 'Le croisement à 50 %.', explique: 'Autant d’acide que de base : pH = p$K_A$ = 8.' },
+    { type: 'choix', q: 'Un indicateur : forme acide jaune, forme basique bleue, p$K_A$ = 7. À pH 7, la solution est :', choix: ['verte', 'jaune', 'bleue', 'incolore'], bon: 0, aide: 'Autant de chaque forme.', explique: 'Le mélange de jaune et de bleu paraît vert : c’est le bleu de bromothymol.' },
+  ],
+};

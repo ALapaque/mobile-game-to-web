@@ -1,0 +1,27 @@
+import { dessin } from '../../../../js/schemas.js';
+import { n, fleche } from '../../_outils.js';
+export default {
+  but: 'Calculer une poussée d’Archimède et prévoir si un objet flotte.',
+  tuto: [
+    { t: 'D’où vient-elle ?', texte: 'Dans l’eau, la pression est plus grande **en bas** de l’objet qu’en haut. La différence donne une force vers le **haut** : la **poussée d’Archimède**.',
+      schema: dessin('0 0 300 190', '<path class="trait" d="M40 15V175H240V15"/><path class="couleur" opacity=".22" d="M41 35H239V174H41z"/><rect class="trait" style="fill:#fff" x="100" y="75" width="80" height="55"/>' + fleche(140, 50, 140, 74, { k: 'trait' }) + fleche(120, 50, 120, 74, { k: 'trait', i: 1 }) + fleche(160, 50, 160, 74, { k: 'trait', i: 2 }) + fleche(120, 172, 120, 132, { i: 3 }) + fleche(140, 172, 140, 132, { i: 4 }) + fleche(160, 172, 160, 132, { i: 5 }), 'La pression pousse plus fort sous l’objet que sur le dessus'),
+      dit: 'Tu te sens léger dans l’eau. Pourquoi ? La pression augmente avec la profondeur. L’eau pousse donc plus fort sous l’objet que dessus. Le résultat est une force vers le haut : la poussée d’Archimède.' },
+    { t: 'La formule', texte: 'Elle est égale, en valeur, au **poids du fluide déplacé** :\n\n$F_A = \\rho_{fluide} \\times V_{immergé} \\times g$\n\n==C’est la masse volumique du fluide, pas celle de l’objet !==',
+      dit: 'Tout corps plongé dans un fluide reçoit une poussée, verticale, vers le haut, égale au poids du fluide déplacé. On la calcule avec la masse volumique du fluide, pas celle de l’objet. Et avec le volume immergé, pas le volume total.' },
+    { t: 'Flotter ou couler', texte: 'Objet **plus dense** que le fluide : il **coule**.\n\nObjet **moins dense** : il **remonte**, puis flotte. À l’équilibre, $F_A = P$.\n\nFraction immergée d’un objet qui flotte : $\\frac{V_{im}}{V} = \\frac{\\rho_{objet}}{\\rho_{fluide}}$.',
+      dit: 'On compare la poussée au poids. Si l’objet est plus dense que l’eau, il coule. S’il est moins dense, il remonte et flotte. Il s’enfonce alors juste assez pour que la poussée compense son poids. Un glaçon a une masse volumique de neuf cent dix-sept : quatre-vingt-douze pour cent de son volume est sous l’eau. C’est la partie cachée de l’iceberg.' },
+    { t: 'Un calcul', texte: 'Un cube de 1,0 L ($0,0010 \\text{ m³}$) entièrement dans l’eau, $g = 10$ :\n\n$F_A = 1000 \\times 0,0010 \\times 10 = 10 \\text{ N}$\n\nS’il pèse 27 N (aluminium), son **poids apparent** est $27 - 10 = 17 \\text{ N}$.',
+      dit: 'Un cube d’un litre, plongé dans l’eau. Il déplace un litre d’eau, qui pèse dix newtons : voilà la poussée. S’il est en aluminium, il pèse vingt-sept newtons. Dans l’eau, il semble n’en peser plus que dix-sept. À toi !' },
+  ],
+  retenir: ['$F_A = \\rho_{fluide} \\times V_{immergé} \\times g$, vers le **haut**.', 'Elle vaut le **poids du fluide déplacé**.', 'L’objet flotte s’il est **moins dense** que le fluide ; alors $F_A = P$.'],
+  exos: [
+    { type: 'choix', q: 'La poussée d’Archimède est dirigée :', choix: ['vers le haut', 'vers le bas', 'vers l’avant', 'dans le sens du mouvement'], bon: 0, aide: 'La pression est plus forte en bas.', explique: 'Verticale, vers le haut, même si l’objet coule.' },
+    h => { const V = h.un([0.002, 0.005, 0.01, 0.05]); return { type: 'saisie', q: `Un objet de ${n(V)} m³ est entièrement plongé dans l’eau (1 000 kg/m³, $g = 10$ N/kg). Calcule la poussée.`, unite: 'N', bon: n(V * 10000), aide: '$\\rho \\times V \\times g$.', explique: `$1000 \\times ${n(V)} \\times 10 = ${n(V * 10000)}$ N.` }; },
+    { type: 'paires', q: 'Flotte ou coule dans l’eau (1 000 kg/m³) ?', paires: [['liège, 240 kg/m³', 'flotte'], ['acier, 7 800 kg/m³', 'coule'], ['glace, 917 kg/m³', 'flotte']], aide: 'Compare à 1 000.', explique: 'Moins dense que l’eau : il flotte.' },
+    { type: 'choix', q: 'Un bateau en acier flotte, car :', choix: ['il est creux : sa masse volumique moyenne est inférieure à celle de l’eau', 'l’acier est léger', 'l’eau de mer est épaisse', 'son moteur le soulève'], bon: 0, aide: 'Pense à tout l’air dans la coque.', explique: 'Il déplace un grand volume d’eau, dont le poids égale le sien.' },
+    h => { const r = h.un([600, 800, 250, 500]); return { type: 'saisie', q: `Un objet de masse volumique ${r} kg/m³ flotte sur l’eau. Quel pourcentage de son volume est immergé ?`, unite: '%', bon: r / 10, aide: 'Rapport des masses volumiques.', explique: `$\\frac{${r}}{1000} = ${n(r / 1000)}$, soit ${n(r / 10)} %.` }; },
+    { type: 'saisie', q: 'Un objet pèse 30 N dans l’air, et 20 N plongé dans l’eau ($g = 10$ N/kg, 1 000 kg/m³). Quel est son volume, en **litres** ?', unite: 'L', bon: 1, aide: 'La poussée est la différence.', explique: '$30 - 20 = 10$ N, donc $V = \\frac{10}{1000 \\times 10} = 0,001$ m³, soit 1 L.' },
+    { type: 'choix', q: 'Un ballon d’hélium monte dans l’air, car :', choix: ['la poussée de l’air est plus grande que son poids', 'l’hélium repousse la Terre', 'il n’a pas de poids', 'l’air chaud l’aspire'], bon: 0, aide: 'L’air aussi est un fluide.', explique: 'L’hélium est moins dense que l’air : la poussée dépasse le poids.' },
+    { type: 'choix', q: 'Un glaçon flotte dans un verre d’eau. En fondant, il :', choix: ['ne change pas le niveau de l’eau', 'fait monter le niveau', 'fait baisser le niveau', 'fait déborder le verre'], bon: 0, aide: 'Le glaçon déplace un volume d’eau de même poids que lui.', explique: 'L’eau de fonte occupe exactement le volume qui était immergé.' },
+  ],
+};

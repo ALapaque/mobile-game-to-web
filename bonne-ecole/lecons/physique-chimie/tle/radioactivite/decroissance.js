@@ -1,0 +1,31 @@
+import { n, graphe } from '../../_outils.js';
+const dec = (T, max, pas, u, alt, pts = []) => graphe({ x: [0, max, pas], y: [0, 100, 25], nx: `temps (${u})`, ny: 'noyaux restants (%)', courbes: [[t => 100 * 2 ** (-t / T)]], points: pts, alt });
+export default {
+  but: 'Utiliser la loi de décroissance, la demi-vie et l’activité.',
+  tuto: [
+    { t: 'La loi de décroissance', texte: 'Chaque noyau a la même probabilité de se désintégrer par seconde : $\\lambda$, la **constante radioactive**, en $\\text{s}^{-1}$.\n\n$\\frac{dN}{dt} = -\\lambda \\times N$ donne $N(t) = N_0 \\times e^{-\\lambda t}$',
+      dit: 'On ne sait rien prévoir pour un noyau, mais pour des milliards, la loi est très précise. Le nombre de désintégrations est proportionnel au nombre de noyaux restants. La solution est une exponentielle décroissante. C’est la même équation que la cinétique d’ordre un.' },
+    { t: 'La demi-vie', texte: '$t_{1/2}$ : durée pour que **la moitié** des noyaux se désintègrent.\n\n$t_{1/2} = \\frac{\\ln(2)}{\\lambda}$\n\nAprès $n$ demi-vies, il en reste $\\frac{1}{2^n}$ : 50 %, 25 %, 12,5 %...',
+      schema: dec(8, 40, 8, 'jours', 'Iode 131 : 50 % après 8 jours, 25 % après 16 jours', [[8, 50, ''], [16, 25, ''], [24, 12.5, '']]),
+      dit: 'La demi-vie est la durée au bout de laquelle la moitié des noyaux ont disparu. Pour l’iode cent trente et un, c’est huit jours. Après huit jours, la moitié. Après seize jours, le quart, et non zéro ! Puis un huitième. Certaines demi-vies sont de quelques secondes, d’autres de milliards d’années.' },
+    { t: 'L’activité', texte: 'L’**activité** $A$ est le nombre de désintégrations **par seconde**, en **becquerels** (Bq) :\n\n$A(t) = \\lambda \\times N(t) = A_0 \\times e^{-\\lambda t}$\n\nElle est aussi divisée par 2 à chaque demi-vie.',
+      dit: 'L’activité d’un échantillon est le nombre de désintégrations par seconde, en becquerels. Elle est proportionnelle au nombre de noyaux, donc elle diminue exactement au même rythme. Ton propre corps a une activité d’environ huit mille becquerels, tout à fait naturelle.' },
+    { t: 'Dater au carbone 14', texte: 'Un être vivant renouvelle son carbone 14. À sa mort, il n’en reçoit plus : l’activité **décroît**, avec $t_{1/2} = 5730 \\text{ ans}$.\n\n$t = \\frac{t_{1/2}}{\\ln(2)} \\times \\ln(\\frac{A_0}{A})$',
+      schema: dec(5730, 22920, 5730, 'années', 'Carbone 14 : il en reste la moitié après 5 730 ans, le quart après 11 460 ans'),
+      dit: 'Tant qu’il vit, un être vivant échange du carbone avec l’air. À sa mort, son carbone quatorze n’est plus renouvelé, et diminue de moitié tous les cinq mille sept cent trente ans. En mesurant ce qui reste, on trouve l’âge. Au-delà de cinquante mille ans, il n’en reste presque plus : il faut un autre noyau.' },
+    { t: 'Un calcul', texte: 'Un os a une activité égale à 25 % de celle d’un os récent.\n\n$25 \\% = \\frac{1}{4} = \\frac{1}{2^2}$ : deux demi-vies.\n\n$2 \\times 5730 = 11 460 \\text{ ans}$',
+      dit: 'Un os n’a plus que vingt-cinq pour cent de l’activité d’un os récent. Un quart, c’est deux fois la moitié : deux demi-vies. L’os a donc environ onze mille cinq cents ans. Si le rapport n’est pas aussi simple, on utilise la formule avec le logarithme. À toi !' },
+  ],
+  retenir: ['$N(t) = N_0 \\times e^{-\\lambda t}$', '$t_{1/2} = \\frac{\\ln(2)}{\\lambda}$ ; après n demi-vies, il reste $\\frac{1}{2^n}$.', 'Activité : $A = \\lambda \\times N$, en **becquerels**.', 'Datation : $t = \\frac{t_{1/2}}{\\ln(2)} \\times \\ln(\\frac{A_0}{A})$'],
+  exos: [
+    { type: 'saisie', q: 'Lis la demi-vie.', schema: dec(3, 15, 3, 'h', 'Il reste 50 % après 3 heures'), unite: 'h', bon: 3, aide: 'Quand reste-t-il 50 % ?', explique: 'La courbe passe par 50 % à 3 h.' },
+    h => { const k = h.entier(2, 4), N = h.un([800, 1600, 4000]); return { type: 'saisie', q: `Un échantillon contient ${n(N)} noyaux. Combien en reste-t-il, en moyenne, après ${k} demi-vies ?`, bon: N / 2 ** k, aide: 'Divise par 2 à chaque fois.', explique: `$\\frac{${n(N)}}{2^${k}} = ${n(N / 2 ** k)}$.` }; },
+    { type: 'choix', q: 'Après deux demi-vies, il reste :', choix: ['le quart des noyaux', 'aucun noyau', 'la moitié des noyaux', 'les trois quarts'], bon: 0, aide: 'La moitié de la moitié.', explique: '$\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$.' },
+    { type: 'choix', q: 'Un becquerel correspond à :', choix: ['une désintégration par seconde', 'un noyau par gramme', 'une demi-vie', 'un joule par kilogramme'], bon: 0, aide: 'C’est l’unité de l’activité.', explique: 'A en Bq compte les désintégrations par seconde.' },
+    h => { const A = h.un([800, 400, 1200]), k = h.un([2, 3]), T = h.un([6, 8]); return { type: 'saisie', q: `Une source a une activité de ${n(A)} MBq et une demi-vie de ${T} h. Quelle est son activité après ${k * T} h ?`, unite: 'MBq', bon: A / 2 ** k, aide: `${k * T} h : combien de demi-vies ?`, explique: `${k} demi-vies : $\\frac{${n(A)}}{2^${k}} = ${n(A / 2 ** k)}$ MBq.` }; },
+    h => { const k = h.un([1, 2, 3]); return { type: 'saisie', q: `Un bois ancien a une activité de ${n(100 / 2 ** k)} % de celle d’un bois récent. Quel est son âge (carbone 14 : 5 730 ans) ?`, unite: 'ans', bon: 5730 * k, aide: 'Combien de divisions par 2 ?', explique: `$${k} \\times 5730 = ${n(5730 * k)}$ ans.` }; },
+    { type: 'choix', q: '$\\lambda = 0,10 \\text{ h}^{-1}$. La demi-vie vaut ($\\ln(2) \\approx 0,69$) :', choix: ['6,9 h', '10 h', '0,069 h', '0,14 h'], bon: 0, aide: '$\\frac{\\ln(2)}{\\lambda}$.', explique: '$\\frac{0,69}{0,10} = 6,9$ h.' },
+    { type: 'saisie', q: 'Un os garde 80 % de l’activité d’un os récent. Calcule son âge, **arrondi à la centaine d’années** ($t_{1/2} = 5730$ ans).', unite: 'ans', bon: 1800, aide: '$\\frac{5730}{\\ln(2)} \\times \\ln(\\frac{1}{0,80})$.', explique: '$\\frac{5730}{0,693} \\times 0,223 \\approx 1845$ : environ 1 800 ans.' },
+    { type: 'choix', q: 'Pourquoi ne peut-on pas dater un dinosaure (66 millions d’années) au carbone 14 ?', choix: ['Il ne reste plus de carbone 14 mesurable', 'Les dinosaures n’avaient pas de carbone', 'Le carbone 14 n’existait pas', 'Les os sont trop durs'], bon: 0, aide: 'Plus de 10 000 demi-vies.', explique: 'Au-delà d’environ 50 000 ans, l’activité est trop faible.' },
+  ],
+};
