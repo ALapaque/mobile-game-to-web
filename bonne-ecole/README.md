@@ -1,6 +1,6 @@
 # Bonne École
 
-Cours et exercices de la 6ème à la terminale : maths, français, anglais, espagnol, histoire-géo, physique-chimie. Plusieurs enfants par téléphone, et un parent peut suivre depuis le sien.
+Cours et exercices de la 6ème à la terminale : maths, géométrie, français, anglais, espagnol, histoire-géo, physique-chimie. Plusieurs enfants par téléphone, et un parent peut suivre depuis le sien.
 
 - `programme/<matière>.js` : le plan de l'année, classe par classe, d'après les textes officiels (chaque classe donne sa source ; `revoir` dit à quelle rentrée le programme change), et `LECONS`, la liste des leçons écrites.
 - `lecons/<matière>/<classe>/<chapitre>/<leçon>.js` : une leçon.
@@ -43,8 +43,23 @@ export default {
 | `ordre` | `bon: ['She', 'plays']`, `pieges: [...]` |
 | `paires` | `paires: [['gauche', 'droite']]`, six au plus |
 | `place` | `droite: { de, a, pas }`, `bon` : toucher une droite graduée |
+| `construire` | une construction à la règle, au compas, à l'équerre ou au rapporteur : voir Géométrie |
+| `touche` | `figure`, `cibles: ['[AB]', '.C', 'poly(A,B,C)']`, `bon: 0` ou `[0, 2]` : toucher un élément de la figure |
 
 `ecoute: 'phrase'` ajoute un bouton pour entendre une phrase étrangère. Un exercice peut être une fonction `h => ({...})` qui tire ses nombres (`js/hasard.js`) : il change à chaque essai.
+
+## Géométrie
+
+La géométrie est un cahier à part (`plus: 1` dans `programme/index.js` : proposé, jamais imposé par « Continuer »). Ses chapitres citent des leçons de maths à leur place, par une chaîne (`'maths/5e/angles/paralleles'`) : la leçon, sa voix et sa progression restent celles des maths, elle n'existe qu'une fois.
+
+`js/geo.js` dessine et juge, sans rien afficher : c'est du calcul pur. `js/construire.js` est l'écran (instruments, loupe, annuler). Le repère est en centimètres, l'axe vertical monte, le cadre fait 10 sur 7,5 par défaut (`L`, `H`).
+
+Un trait s'écrit comme en classe : `[AB]` `(AB)` `[AB)`, `c(A,B)` cercle par B, `c(A,3)` de rayon 3, `c(O,AB)` de rayon AB, `perp(AB,C)`, `para(AB,C)`, `ang(O,A,50)` (sens direct), `.C` un point. Habillage : `fl(AB)` vecteur, `poly(A,B,C,teinte)`, `droit(A,B,C)`, `arc(A,B,C,50°,rayon)`, `egal(AB,2)`, `cote(AB,5 cm)`, `txt(M,mot)`. Devant : `rouge:` `bleu:` `vert:` `pale:` `tirets:`. Un point `Z1`, `Z2`… reste invisible.
+
+- `figure({ L, H, points, traits, grille }, alt)` : un schéma.
+- `film(figure, [['Consigne.', 'bleu:c(A,3)'], ...], alt)` : une construction étape par étape.
+- `vivante({ points, bouge: { M: p => p }, traits: P => [...], dit: P => '...' }, alt)` : un point à bouger du doigt. `bouge` rend la place permise, ou `null`.
+- Exercice `construire` : `points`, `donne` (tracés de départ), `cache` (les points de la solution), `etapes` (une solution complète), `but` (ce qui est attendu, la dernière étape sinon), `ou` (autres solutions), `avec` (instruments en plus), `grille`. Les instruments proposés se déduisent des étapes. Le vérificateur refait chaque construction avec les seuls instruments de l'élève : une construction impossible ne passe pas. Calculer les points avec `coupe`, `cercles`, `pied`, `tourne`, `homo`, jamais à la main.
 
 ## Voix
 

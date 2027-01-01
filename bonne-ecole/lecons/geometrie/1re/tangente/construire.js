@@ -1,0 +1,27 @@
+import { figure, film, milieu, cercles, dist } from '../../../../js/geo.js';
+const O = [3.2, 3.6], P = [8.6, 3.2], r = 2.2, M = milieu(O, P), [T, U] = cercles(O, r, M, dist(O, M)).sort((a, b) => b[1] - a[1]), R = [O[0] - r, O[1]];
+const gr = { O: [3, 3], A: [5, 4] };
+export default {
+  but: 'Tracer la tangente à un cercle, et trouver son équation.',
+  tuto: [
+    { t: 'Effleurer le cercle', texte: 'La **tangente** au cercle en A touche le cercle en **un seul point**, A.\n\nElle est **perpendiculaire au rayon** [OA].', schema: figure({ points: { O: [4.4, 3.6], A: [6, 5.2] }, traits: ['c(O,A)', 'bleu:[OA]', 'rouge:perp(OA,A)'] }, 'La tangente à un cercle au point A'),
+      dit: 'Une roue posée sur la route : la route est la tangente. Elle touche la roue en un seul point, et le rayon y arrive tout droit, à angle droit. C’est toute la clé du chapitre.' },
+    { t: 'Pourquoi perpendiculaire ?', texte: 'Prends un autre point M de la tangente. Dans OAM, rectangle en A, l’hypoténuse OM est **plus longue** que OA.\n\nDonc M est **en dehors** du cercle : A est bien le seul point commun.',
+      dit: 'La preuve tient en une idée. Dans un triangle rectangle, l’hypoténuse est le plus long côté. Alors tout autre point de la droite est plus loin du centre que le rayon. Il est dehors. La droite ne fait qu’effleurer.' },
+    { t: 'Depuis un point extérieur', texte: 'D’un point P hors du cercle partent **deux** tangentes. Le secret : **le cercle de diamètre [OP]**.', schema: film({ points: { O, P, M, T, U, Z1: R }, traits: ['c(O,Z1)'] }, [['On trace [OP] et son milieu M.', '[OP]', '.M'], ['Le cercle de diamètre [OP].', 'bleu:c(M,O)'], ['Il coupe le premier en T et U.', '.T', '.U'], ['Angles droits garantis !', 'rouge:(PT)', 'rouge:(PU)', 'droit(O,T,P)', 'droit(O,U,P)']], 'Les deux tangentes issues d’un point extérieur'),
+      dit: 'Ici, on cherche un point du cercle d’où l’on voit O et P à angle droit. Et tu connais ces points : ils sont sur le cercle de diamètre O P. Les deux cercles se croisent deux fois : il y a donc deux tangentes.' },
+    { t: 'Son équation', texte: 'Cercle de centre $O(0 ; 0)$, et $A(2 ; 1)$.\n\n$M(x ; y)$ est sur la tangente si $\\vec{AM} \\cdot \\vec{OA} = 0$ :\n\n$2(x - 2) + 1(y - 1) = 0$\n\n$2x + y - 5 = 0$.',
+      dit: 'Et l’équation ? Le rayon est un vecteur normal à la tangente. Le produit scalaire du vecteur de A à M avec le rayon doit être nul. Tu développes, et l’équation apparaît, avec les coordonnées du rayon devant x et y.' },
+  ],
+  retenir: ['La tangente en A est **perpendiculaire à (OA)**.', 'Depuis P : le **cercle de diamètre [OP]** donne les deux points de contact.', 'Équation : $\\vec{AM} \\cdot \\vec{OA} = 0$. Le rayon est un **vecteur normal**.'],
+  exos: [
+    { type: 'construire', q: 'Trace la **tangente** au cercle au point A.', points: { O: [4.4, 3.6], A: [6, 5.2] }, donne: ['c(O,A)'], etapes: ['[OA]', 'perp(OA,A)'], but: ['perp(OA,A)'], aide: 'Trace d’abord le rayon.', explique: 'La tangente est perpendiculaire au rayon.' },
+    { type: 'saisie', q: 'Un cercle a pour centre O et pour rayon 5 cm. P est à 13 cm de O, et (PT) est tangente au cercle en T. Combien mesure **PT** ?', unite: 'cm', bon: 12, aide: 'OTP est rectangle en T.', explique: '13² − 5² = 169 − 25 = 144 = 12².' },
+    { type: 'choix', q: 'Le cercle a pour centre (0 ; 0) et passe par A(3 ; 4). Quelle est l’équation de la tangente en A ?', choix: ['$3x + 4y - 25 = 0$', '$3x + 4y = 0$', '$4x - 3y = 0$', '$4x + 3y - 24 = 0$'], bon: 0, aide: 'OA(3 ; 4) est un vecteur normal.', explique: '3(x − 3) + 4(y − 4) = 0 donne 3x + 4y − 25 = 0.' },
+    { type: 'construire', q: 'M est le milieu de [OP]. Construis les **deux tangentes** au cercle de centre O issues de **P**.', points: { O, P, M, Z1: R }, donne: ['c(O,Z1)', '[OP]'], cache: { T, U }, etapes: ['c(M,O)', '(PT)', '(PU)'], but: ['(PT)', '(PU)'], aide: 'Le cercle de diamètre [OP] passe par les points de contact.', explique: 'T et U voient [OP] sous un angle droit : (PT) et (PU) sont perpendiculaires aux rayons.' },
+    { type: 'construire', q: 'Sur le quadrillage, trace la tangente au cercle en A.', H: 7, grille: 1, points: gr, donne: ['c(O,A)'], cache: { B: [4, 6] }, etapes: ['(AB)'], aide: 'De O à A : 2 à droite, 1 en haut. Une direction perpendiculaire : 1 à gauche, 2 en haut.', explique: '(2 ; 1) et (−1 ; 2) ont un produit scalaire nul : −2 + 2 = 0.' },
+    { type: 'trous', q: 'Depuis un point, combien peut-on tracer de tangentes à un cercle ?', texte: 'Point à l’extérieur : {2|1|0}\n\nPoint sur le cercle : {1|2|0}\n\nPoint à l’intérieur : {0|1|2}', aide: 'Fais un petit dessin.', explique: 'À l’intérieur, toute droite coupe le cercle en deux points.' },
+    { type: 'choix', q: '(PT) et (PU) sont les deux tangentes issues de P. Que peut-on dire de PT et PU ?', choix: ['PT = PU', 'PT est plus long', 'PT = OT', 'Cela dépend de P'], bon: 0, aide: 'Applique Pythagore dans OTP et dans OUP.', explique: 'PT² = OP² − r² et PU² = OP² − r² : les longueurs sont égales.' },
+    { type: 'choix', q: 'Un cercle a pour centre O(1 ; 2) et passe par A(4 ; 6). La droite $3x + 4y - 36 = 0$ est-elle la tangente en A ?', choix: ['Oui', 'Non, elle ne passe pas par A', 'Non, elle n’est pas perpendiculaire à (OA)'], bon: 0, aide: 'Deux vérifications : A est sur la droite, et OA est un vecteur normal.', explique: '3 × 4 + 4 × 6 − 36 = 0, et OA(3 ; 4) est bien un vecteur normal.' },
+  ],
+};
