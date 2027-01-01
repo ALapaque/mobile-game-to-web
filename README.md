@@ -14,6 +14,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`croute-que-croute/`](croute-que-croute/README.md) | Croûte que Croûte : un tableau à plusieurs et un faussaire, de 3 à 10 joueurs sur un téléphone |
 | [`patate-chaude/`](patate-chaude/README.md) | Patate Chaude : la bombe à se passer, de 2 à 12 joueurs sur un téléphone |
 | [`entre-chien-et-loup/`](entre-chien-et-loup/README.md) | Entre Chien et Loup : loups-garous de 5 à 16 joueurs sur un téléphone, avec un narrateur |
+| [`mauvais-quart-dheure/`](mauvais-quart-dheure/README.md) | Mauvais Quart d’Heure : plateau contre la montre et une hôtesse qui donne des ordres, de 2 à 8 joueurs sur un téléphone |
 | [`taupe-secret/`](taupe-secret/README.md) | Taupe Secret : jeu de l'espion, de 3 à 12 joueurs sur un téléphone |
 | [`portrait-crache/`](portrait-crache/README.md) | Portrait Craché : « qui de nous ferait ça ? », votes secrets de 3 à 12 joueurs sur un téléphone |
 | [`nom-dune-quille/`](nom-dune-quille/README.md) | Nom d'une Quille ! : quiz en équipes, de 2 à 6 équipes sur un téléphone |

@@ -6,12 +6,14 @@ Demande : pip install voxcpm soundfile sherpa-onnx numpy, ffmpeg, node, et deux 
   modèle  = huggingface.co/openbmb/VoxCPM2 (Apache 2.0). Dans son config.json, « dtype » à float32 et « max_length » à 1024 : cinq fois plus vite sans carte graphique
   whisper = asr-models/sherpa-onnx-whisper-small, dans les releases GitHub de k2-fsa/sherpa-onnx (réécoute chaque phrase : les mal comprises sont redites, puis listées)
 tools/timbre.flac donne le timbre, et la consigne entre parenthèses donne le jeu. Seules les phrases changées sont refaites.
+Pour un autre jeu : JEU=mauvais-quart-dheure, dont tools/voix.json donne le nom de la voix, les consignes et les prononciations.
 LOT=n limite le nombre de passages, REFAIRE="clé clé" en redit certains, SEUL=motif n'en prend que certains.
 """
 import hashlib, json, os, re, subprocess, sys, time, unicodedata
 import numpy as np, sherpa_onnx as s, soundfile as sf, torch
 if not hasattr(torch.jit, 'script'): torch.jit.script = lambda f, *a, **k: f
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if os.environ.get('JEU'): ICI = os.path.join(os.path.dirname(ICI), os.environ['JEU'])
 MODELE, WHISPER = (sys.argv[1:] + ['', ''])[:2]
 DEBIT, NOM, GRAINE = '40k', 'C', 7        # NOM change quand on change de voix, pour tout redire
 # Le jeu : premier motif reconnu dans la clé
@@ -21,7 +23,9 @@ JEU = [(r'\.intro\.0', 'voix basse, en confidence, mystérieux'), (r'\.intro\.2'
   (r'^(vote|temps)\.', 'ferme, solennel'), (r'^estLoup\.', 'frisson, révélation'), (r'^fin', 'conteur, grandiose'), (r'', 'conteur, voix chaude, complice')]
 PAQUET = 6                                # les prénoms sont dits par paquets, puis découpés
 DIRE = {}                                 # ce que la voix lit de travers : texte affiché -> texte dit
-textes = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import {{ repliques, propre }} from '{ICI}/js/recits.js'; console.log(JSON.stringify(Object.fromEntries(Object.entries(repliques()).map(([k, t]) => [k, [propre(t), /\\{{/.test(t)]]))))"]))
+TEXTES = 'recits'
+if os.path.exists(ICI + '/tools/voix.json'): reglage = json.load(open(ICI + '/tools/voix.json')); NOM, TEXTES, JEU, DIRE = (reglage[k] for k in ('nom', 'textes', 'jeu', 'dire'))
+textes = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import * as M from '{ICI}/js/{TEXTES}.js'; const {{ repliques, propre = t => t }} = M; console.log(JSON.stringify(Object.fromEntries(Object.entries(repliques()).map(([k, t]) => [k, [propre(t), /\\{{/.test(t)]]))))"]))
 PEINE = {k: 1 if v[1] else .1 for k, v in textes.items()}; textes = {k: v[0] for k, v in textes.items()}   # une phrase mal séparée ne gêne que si un son doit s'y glisser
 SR = 48000
 
@@ -62,6 +66,7 @@ def charge():
     if os.path.exists(MODELE + '/dit.onnx'):              # facultatif : le décodeur exporté avec torch.onnx.export, trois fois plus rapide et même résultat
         import onnxruntime as o; so = o.SessionOptions(); so.intra_op_num_threads = os.cpu_count(); S = o.InferenceSession(MODELE + '/dit.onnx', so); noms = {i.name for i in S.get_inputs()}
         V.tts_model.feat_decoder.estimator.forward = lambda *a: torch.from_numpy(S.run(None, {n: v.numpy() for n, v in zip(['x', 'mu', 't', 'cond', 'dt'], a) if n in noms})[0])
+        for q in V.tts_model.feat_decoder.estimator.parameters(): q.data = q.data.new_empty(0)      # ses poids ne servent plus : un giga de mémoire rendu
     R = s.OfflineRecognizer.from_whisper(encoder=w + 'encoder.int8.onnx', decoder=w + 'decoder.int8.onnx', tokens=w + 'tokens.txt', language='fr', num_threads=4) if WHISPER else None
 def entend(x):
     if not R: return ''

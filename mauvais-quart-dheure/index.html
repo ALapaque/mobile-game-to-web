@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mauvais Quart d’Heure</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Un jeu de plateau contre la montre, sur un seul téléphone : retrouvez vos affaires dans le manoir de Tante Hortense avant qu’elle ferme la porte.">
+<meta name="theme-color" content="#174a40">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salle de jeux">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="../js/rideau.js"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<link rel="preload" href="fonts/elsie-swash.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-heure="0">
+<header>
+  <a class="rond" href="../" aria-label="Tous les jeux"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/></svg></a>
+  <button id="ouvrir" class="rond" aria-label="Règles et réglages"><svg viewBox="0 0 24 24"><path d="M8.500 9.200C8.500 4.500 15.800 4.600 15.700 9.100 15.600 12 12 12 12 15"/><path d="M12 19.300v.1"/></svg></button>
+</header>
+<main id="ecran"></main>
+<section id="visite" hidden aria-live="polite">
+  <div id="visage"></div>
+  <div id="parole"><strong id="nomme"></strong><p id="texte"></p><div id="suite"></div></div>
+</section>
+<div id="pause" hidden><h1>Le temps s’est arrêté</h1><p>Le téléphone s’est interrompu. Tante Hortense attend.</p><button id="reprendre" class="gros">Reprendre</button></div>
+<dialog id="reglages">
+  <h2>Comment jouer</h2>
+  <p>Tante Hortense a rangé vos affaires dans son manoir. Retrouve toutes les tiennes et sors par l’entrée avant la fin du temps. La première personne dehors gagne. Si l’heure sonne, c’est elle qui gagne.</p>
+  <ol>
+    <li><b>Ton tour.</b> Lance le dé, puis touche une pièce éclairée. Tu la fouilles en arrivant.</li>
+    <li><b>Regarde bien.</b> Ce que tu trouves aux autres reste sur place, et tout le monde l’a vu. Une fois par partie, tu peux le cacher ailleurs.</li>
+    <li><b>Barnabé.</b> Le chien empaillé reprend une affaire à qui s’arrête dans sa pièce.</li>
+    <li><b>Quand elle parle, on obéit.</b> Elle peut surgir à tout moment, et le temps continue. Au coin, on passe un tour.</li>
+    <li><b>Les bonnes manières.</b> Elle les annonce une seule fois et elles valent jusqu’à la fin. Si quelqu’un les oublie, touche « Dénoncer ».</li>
+    <li><b>Écoute-la.</b> À la porte, elle pose une question sur ce qu’elle a raconté.</li>
+  </ol>
+  <label>Bruitages et musique <input type="checkbox" id="son"></label>
+  <small>La voix de Tante Hortense est une voix de synthèse. Monte le son du téléphone.</small>
+  <button id="arreter" class="lien">Arrêter cette partie</button>
+  <button class="lien" data-raz="long">Remettre les victoires à zéro</button>
+  <button id="fermer" class="gros">Fermer</button>
+</dialog>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="../js/maj.js"></script>
+</body>
+</html>

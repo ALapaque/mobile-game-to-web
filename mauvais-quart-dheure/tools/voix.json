@@ -1,0 +1,21 @@
+{
+  "nom": "R",
+  "textes": "textes",
+  "jeu": [
+    ["^bienvenue", "vieille tante cruelle, lente, savoure chaque mot, menace sous le sourire"],
+    ["^c\\.", "confidence savoureuse, amusée, presque chuchotée, pause avant la chute"],
+    ["^m\\.", "sévère, précise, glaciale"],
+    ["^e\\.", "capricieuse, autoritaire, moqueuse"],
+    ["^o\\.(silence|regard)", "chuchotement menaçant, très lent"],
+    ["^o\\.", "ordre sec et soudain, claquant"],
+    ["^(coin|faux)\\.", "sèche, implacable, contente de punir"],
+    ["^(passe|ravie|cadeau)\\.", "faussement tendre, moqueuse"],
+    ["^(trouve|attend|rien|chien)\\.", "à voix basse, inquiétante, amusée"],
+    ["^(dix|cinq|une)\\.", "douce, gourmande, de plus en plus inquiétante"],
+    ["^(seuil|q)\\.?", "curieuse, lente, suspense"],
+    ["^perdu", "triomphante, lente, terrifiante et tendre"],
+    ["^gagne", "pincée, vexée, puis glaciale"],
+    ["", "vieille tante cruelle, ironique et menaçante"]
+  ],
+  "dire": { "Amaury.": "Amori." }
+}
