@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Prononcer correctement la fin des verbes réguliers au prétérit.',
+  tuto: [
+    { t: 'Une seule orthographe, trois sons', texte: 'La terminaison **-ed** s’écrit toujours pareil, mais elle se dit ==/t/==, ==/d/== ou ==/ɪd/==.',
+      schema: exemples(['[[walked : /t/]]', '[[played : /d/]]', '[[wanted : /ɪd/]]']),
+      dit: 'La terminaison e, d, c’est le piège favori des Français. On a envie de dire walkède. Non ! Écoute : [[walked]], un t. [[Played]], un d. [[Wanted]], et là seulement, on ajoute une syllabe. Trois sons pour une seule écriture.' },
+    { t: 'Le son /t/', texte: 'Après un son **sans voix** : p, k, f, s, sh, ch.',
+      schema: exemples(['[[stopped]]', '[[cooked]]', '[[laughed]]', '[[watched]]', '[[finished]]']),
+      dit: 'Premier groupe : on entend un t. C’est après un son soufflé, sans vibration : p, k, f, s, sh, ch. [[Stopped. Cooked. Laughed. Watched. Finished.]] Une seule syllabe pour [[stopped]] : le e est muet.' },
+    { t: 'Le son /d/', texte: 'Après une **voyelle** ou un son **qui vibre** : n, l, r, v, m, b, g, z.',
+      schema: exemples(['[[played]]', '[[opened]]', '[[called]]', '[[loved]]', '[[cleaned]]']),
+      dit: 'Deuxième groupe : on entend un d. C’est après une voyelle, ou après un son qui vibre dans la gorge. [[Played. Opened. Called. Loved. Cleaned.]] Là non plus, pas de syllabe en plus.' },
+    { t: 'Le son /ɪd/', texte: 'Seulement après ==t== ou ==d==.',
+      schema: exemples(['[[wanted]]', '[[started]]', '[[needed]]', '[[decided]]']),
+      dit: 'Troisième groupe, le seul qui ajoute une syllabe : après un t ou un d. Essaie de dire want plus t : impossible ! Alors on dit : [[wanted. Started. Needed. Decided.]]' },
+    { t: 'Le test de la gorge', texte: 'Dis le verbe sans -ed, la main sur la gorge.',
+      schema: tableau([['Le verbe finit par…', 'On dit'], ['t ou d', '/ɪd/, une syllabe de plus'], ['un son qui ne vibre pas', '/t/'], ['un son qui vibre', '/d/']]),
+      dit: 'Pour choisir, pose la main sur ta gorge et dis le verbe sans sa terminaison. Il finit par t ou d ? Ajoute une syllabe. Sinon, ça vibre ? Dis d. Ça ne vibre pas ? Dis t. En vrai, ta bouche choisira toute seule avec un peu d’entraînement.' },
+  ],
+  retenir: ['**-ed** se dit /t/, /d/ ou /ɪd/.', 'La syllabe en plus : **seulement** après t ou d.', 'Ailleurs, le **e** est muet : [[walked]] a une seule syllabe.'],
+  exos: [
+    { type: 'choix', q: 'Écoute. Combien de syllabes entends-tu ?', ecoute: 'wanted', choix: ['Deux', 'Une', 'Trois'], bon: 0, aide: 'Le verbe finit par t.', explique: '*want* finit par t : on ajoute une syllabe, want-id.' },
+    { type: 'choix', q: 'Écoute. Combien de syllabes entends-tu ?', ecoute: 'walked', choix: ['Une', 'Deux', 'Trois'], bon: 0, aide: 'Le e est muet.', explique: 'On dit « walkt », d’un seul coup.' },
+    { type: 'paires', q: 'Relie chaque verbe au son de son -ed.', paires: [['[[cooked]]', '/t/'], ['[[played]]', '/d/'], ['[[started]]', '/ɪd/']], aide: 'Main sur la gorge, sans le -ed.', explique: '*cook* finit sans vibrer, *play* par une voyelle, *start* par un t.' },
+    { type: 'choix', q: 'Lequel gagne une syllabe avec -ed ?', choix: ['[[need]]', '[[cook]]', '[[love]]', '[[laugh]]'], bon: 0, aide: 'Regarde la dernière lettre du verbe.', explique: '*need* finit par d : [[need-ed]].' },
+    { type: 'choix', q: 'Lequel se termine par le son /t/ ?', choix: ['[[washed]]', '[[cleaned]]', '[[needed]]', '[[called]]'], bon: 0, aide: 'Un son soufflé, comme quand on dit « chut ».', explique: '*wash* finit par sh, sans vibration : /t/.' },
+    { type: 'choix', q: 'Écoute. Quand se passe l’action ?', ecoute: 'We watched a film.', choix: ['Au passé', 'Au présent', 'Au futur'], bon: 0, aide: 'Entends-tu un petit t après « watch » ?', explique: '[[watched]] : le /t/ final est tout petit, mais il change le temps.' },
+    { type: 'choix', q: 'Un verbe n’a pas le même son final que les autres. Lequel ?', choix: ['[[stopped]]', '[[opened]]', '[[loved]]', '[[played]]'], bon: 0, aide: 'Un seul finit par un souffle.', explique: '*stop* finit par p : /t/. Les trois autres : /d/.' },
+    { type: 'choix', q: 'Un verbe n’a pas le même nombre de syllabes que les autres. Lequel ?', choix: ['[[painted]]', '[[jumped]]', '[[helped]]', '[[cleaned]]'], bon: 0, aide: 'Cherche un t ou un d.', explique: '*paint* finit par t : [[paint-ed]], deux syllabes. Les autres en ont une.' },
+    { type: 'ordre', q: 'Écoute, puis remets la phrase dans l’ordre.', ecoute: 'She opened the door and shouted.', bon: ['She', 'opened', 'the door', 'and', 'shouted.'], pieges: ['open', 'shout'], aide: 'Écoute la fin des verbes.', explique: '[[opened]] : /d/. [[shouted]] : /ɪd/, car *shout* finit par t.' },
+  ],
+};

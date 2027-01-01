@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir entre le présent simple et le présent en be + -ing.',
+  tuto: [
+    { t: 'Deux présents, deux idées', texte: 'Le français n’a qu’un présent. L’anglais en a deux, et il faut **choisir**.',
+      schema: tableau([['Présent simple', 'Présent en be + -ing'], ['l’habitude, le vrai en général', 'l’action en cours'], ['[[I play the piano.]]', '[[I am playing the piano.]]']]),
+      dit: 'En français, je joue du piano peut vouloir dire deux choses. Soit je sais en jouer, j’en joue souvent : [[I play the piano.]] Soit je suis en train de jouer, là, maintenant : [[I am playing the piano.]] En anglais, il faut choisir.' },
+    { t: 'Cherche les indices', texte: 'Un petit mot donne souvent la réponse.',
+      schema: tableau([['Présent simple', 'be + -ing'], ['[[every day, always, often]]', '[[now, at the moment]]'], ['[[on Mondays, usually]]', '[[today, look!, listen!]]']]),
+      dit: 'Comment choisir ? Cherche l’indice. [[Every day, always, usually]] : c’est une habitude, présent simple. [[Now, at the moment, look, listen]] : ça se passe maintenant, be et i, n, g.' },
+    { t: 'Les verbes qui refusent -ing', texte: 'Certains verbes disent un **état**, pas une action : goûts, pensées, possession. Ils restent au présent simple.',
+      schema: tableau([['Le verbe', 'Exemple'], ['[[know]]', '[[I know the answer.]]'], ['[[want]]', '[[She wants a dog.]]'], ['[[understand]]', '[[I don’t understand.]]'], ['[[need, like, believe]]', '[[I need help now.]]']]),
+      dit: 'Attention, quelques verbes refusent le i, n, g. Ce sont ceux qui n’ont rien à filmer : savoir, vouloir, comprendre, aimer, avoir besoin. Même maintenant, on dit : [[I need help]], et [[I don’t understand.]] Si tu ne peux pas le filmer, reste au présent simple.' },
+    { t: 'Les deux dans une phrase', texte: 'On oppose souvent l’habitude et l’exception du jour.',
+      schema: exemples(['[[I usually walk, but today I am taking the bus.]]', '[[She never cries, but look, she is crying.]]']),
+      dit: 'Les deux se croisent souvent. D’habitude, je marche, mais aujourd’hui, je prends le bus. [[I usually walk, but today I am taking the bus.]] L’habitude d’un côté, l’exception de l’autre. C’est la phrase préférée des contrôles !' },
+    { t: 'Attention à la question', texte: 'Chacun garde son outil.',
+      schema: tableau([['Présent simple : do', 'be + -ing : be'], ['[[What do you do?]]', '[[What are you doing?]]'], ['Que fais-tu dans la vie ?', 'Qu’es-tu en train de faire ?']]),
+      dit: 'Deux questions à ne pas confondre. [[What do you do?]] Que faites-vous dans la vie ? On demande le métier. [[What are you doing?]] Qu’est-ce que tu fabriques, là ? Ta mère utilise plutôt la deuxième.' },
+  ],
+  retenir: ['Habitude, vérité : **présent simple**. En ce moment : **be + -ing**.', '[[know]], [[want]], [[need]], [[like]], [[understand]] : pas de -ing.', '[[What do you do?]] : le métier. [[What are you doing?]] : maintenant.'],
+  exos: [
+    { type: 'trous', q: 'Cherche l’indice.', texte: '[[Listen! Somebody]] {is singing|sings}[[. My sister]] {sings|is singing} [[every morning.]]', aide: 'listen, puis every morning.', explique: '*Listen!* : maintenant. *every morning* : une habitude.' },
+    { type: 'paires', q: 'Relie chaque indice à son présent.', paires: [['[[every day]]', 'présent simple'], ['[[right now]]', 'be + -ing'], ['[[usually]]', 'présent simple'], ['[[at the moment]]', 'be + -ing']], aide: 'Deux parlent d’habitude.', explique: 'Une habitude : présent simple. L’instant même : *be* + *-ing*.' },
+    { type: 'choix', q: 'On demande à ton père : [[What do you do?]] Que répond-il ?', choix: ['[[I’m a nurse.]]', '[[I’m cooking.]]', '[[I’m fine, thanks.]]', '[[Yes, I do.]]'], bon: 0, aide: 'Ce n’est pas : que fais-tu en ce moment ?', explique: '[[What do you do?]] demande le métier.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je ne comprends pas cette question. »', bon: ['I', 'don’t', 'understand', 'this', 'question.'], pieges: ['am not', 'understanding'], aide: 'Peut-on filmer quelqu’un qui comprend ?', explique: '*understand* est un verbe d’état : présent simple, même maintenant.' },
+    { type: 'choix', q: 'Écoute. Que se passe-t-il ?', ecoute: 'It’s raining, so we’re playing inside today.', choix: ['Ils jouent dedans aujourd’hui, à cause de la pluie.', 'Ils jouent toujours dedans.', 'Ils jouent sous la pluie.', 'Il pleut souvent ici.'], bon: 0, aide: 'Les verbes finissent par -ing.', explique: '*be* + *-ing* : c’est la situation du jour, pas une habitude.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le verbe à la bonne forme : [[Water]] … [[at 100 degrees.]] (*boil*)', bon: 'boils', aide: 'C’est toujours vrai.', explique: 'Vérité générale : présent simple, avec le -s. *boil*, bouillir.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['[[I want a drink, please.]]', '[[I’m wanting a drink, please.]]', '[[I want a drink at every moment now.]]', '[[I wanting a drink, please.]]'], bon: 0, aide: 'Un désir, ça ne se filme pas.', explique: '*want* refuse le -ing.' },
+    { type: 'trous', q: 'Une journée pas comme les autres.', texte: '[[Mr Bean usually]] {drives|is driving} [[his green car, but today he]] {is riding|rides} [[a horse. He]] {doesn’t know|isn’t knowing} [[how to stop it!]]', aide: 'usually, today, et un verbe d’état.', explique: 'L’habitude, l’exception du jour, puis *know*, qui refuse -ing.' },
+    { type: 'trous', q: 'Au téléphone.', texte: '[[What]] {are you doing|do you do}[[? I]] {am doing|do} [[my homework. I]] {hate|am hating} [[it! I]] {do|am doing} [[my homework every evening.]]', aide: 'Le dernier indice est à la fin.', explique: 'En ce moment : -ing. *hate* est un état. *every evening* : habitude.' },
+  ],
+};

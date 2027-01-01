@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de ce qu’on savait faire, de ce qu’il faut faire, et donner un conseil.',
+  tuto: [
+    { t: 'Une famille bien élevée', texte: '[[can]], [[could]], [[must]], [[should]] suivent les mêmes règles : ==pas de -s==, pas de *to*, pas de *do*.',
+      schema: exemples(['[[She can swim.]]', '[[She could swim.]]', '[[She must swim.]]', '[[She should swim.]]']),
+      dit: 'Voici la famille des modaux. [[Can, could, must, should.]] Ils ont la même éducation : ils ne prennent jamais de s, le verbe qui suit est tout simple, et ils font la négation et la question sans aide. Apprends-en un, tu les connais tous.' },
+    { t: 'Could : savoir faire, avant', texte: '==[[could]]== est le passé de *can* : on savait, on pouvait. Il sert aussi à demander **poliment**.',
+      schema: exemples(['[[I could read when I was four.]]', '[[I couldn’t swim last year.]]', '[[Could you help me, please?]]']),
+      dit: '[[Could]], c’est [[can]] au passé. [[I could read when I was four]] : je savais lire à quatre ans. Mais c’est aussi la politesse. [[Could you help me, please?]] Pourriez-vous m’aider ? C’est plus doux que [[can you]].' },
+    { t: 'Should : un conseil', texte: '==[[should]]== : tu devrais. ==[[shouldn’t]]== : tu ne devrais pas.',
+      schema: exemples(['[[You should see a doctor.]]', '[[You shouldn’t eat so fast.]]']),
+      dit: '[[Should]] donne un conseil. Ce n’est pas un ordre, c’est une main sur l’épaule. [[You should see a doctor]] : tu devrais voir un médecin. [[You shouldn’t eat so fast]] : tu ne devrais pas manger si vite. Écoute : le l de [[should]] et de [[could]] est muet.' },
+    { t: 'Du conseil à l’obligation', texte: 'Classe-les par force.',
+      schema: tableau([['La force', 'Le modal', 'Exemple'], ['conseil', '[[should]]', '[[You should rest.]]'], ['obligation', '[[must]]', '[[You must stop.]]'], ['interdiction', '[[mustn’t]]', '[[You mustn’t touch.]]']]),
+      dit: 'Classe-les par force. [[You should rest]] : ce serait bien que tu te reposes. [[You must stop]] : arrête, c’est obligatoire. [[You mustn’t touch]] : interdit ! Un bon ami dit [[should]]. Un panneau dit [[must]].' },
+    { t: 'Que faire ?', texte: '[[What should I do?]] Que devrais-je faire ? La réponse peut aussi commencer par ==[[Why don’t you…?]]==',
+      schema: exemples(['[[What should I do?]]', '[[You should talk to her.]]', '[[Why don’t you call him?]]']),
+      dit: 'Quand on est perdu, on demande : [[What should I do?]] Qu’est-ce que je devrais faire ? On peut répondre : [[You should talk to her.]] Ou proposer : [[Why don’t you call him?]] Pourquoi tu ne l’appelles pas ? À toi de conseiller.' },
+  ],
+  retenir: ['**could** : savait, pouvait. [[Could you…?]] : demande polie.', '**should** : conseil. **must** : obligation. **mustn’t** : interdiction.', 'Jamais de -s, de *to* ni de *do* avec un modal.'],
+  exos: [
+    { type: 'trous', q: 'Conseil ou interdiction ?', texte: '[[You look tired. You]] {should|mustn’t} [[go to bed. You]] {shouldn’t|must} [[play video games all night.]]', aide: 'On donne un bon conseil d’ami.', explique: '*should* conseille, *shouldn’t* déconseille.' },
+    { type: 'paires', q: 'Relie chaque phrase à son idée.', paires: [['[[You should try.]]', 'un conseil'], ['[[You must try.]]', 'une obligation'], ['[[You mustn’t try.]]', 'une interdiction'], ['[[I could try at six.]]', 'une capacité passée']], aide: 'Du plus doux au plus fort.', explique: '*should* conseille, *must* oblige, *mustn’t* interdit, *could* parle ici du passé.' },
+    { type: 'choix', q: 'Comment dit-on « Je ne savais pas nager à cinq ans » ?', choix: ['[[I couldn’t swim when I was five.]]', '[[I can’t swim when I was five.]]', '[[I didn’t could swim when I was five.]]', '[[I couldn’t to swim when I was five.]]'], bon: 0, aide: 'Le passé de can, avec la négation.', explique: '*couldn’t* + verbe tout simple, sans *did*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Tu devrais parler à ton professeur. »', bon: ['You', 'should', 'talk', 'to', 'your teacher.'], pieges: ['must'], aide: 'C’est un conseil, pas un ordre.', explique: '*should* + *talk*. Le *to* vient du verbe : [[talk to]] quelqu’un.' },
+    { type: 'choix', q: 'Écoute. Que fait cette personne ?', ecoute: 'Could you open the window, please?', choix: ['Elle demande poliment un service.', 'Elle raconte un souvenir.', 'Elle donne un ordre.', 'Elle demande une permission pour elle.'], bon: 0, aide: 'please, à la fin.', explique: '*Could you…?* : une demande polie.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète le conseil : « Tu **ne devrais pas** mentir. » [[You]] … [[lie.]]', bon: ['shouldn’t', 'should not'], aide: 'should + not.', explique: '[[You shouldn’t lie.]]' },
+    { type: 'choix', q: 'Ton amie a perdu son téléphone. Quel conseil est bien construit ?', choix: ['[[Why don’t you call your number?]]', '[[Why you don’t call your number?]]', '[[You should to call your number.]]', '[[You should calling your number.]]'], bon: 0, aide: 'Vérifie l’ordre des mots et le verbe après should.', explique: '*Why don’t you* + verbe simple. Après *should*, ni *to* ni *-ing*.' },
+    { type: 'trous', q: 'Le courrier du cœur.', texte: '[[Dear Jo, I]] {can’t|shouldn’t} [[sleep because my brother snores. What]] {should I|I should} [[do? Dear Alex, you]] {should|musts} [[buy earplugs, and you]] {mustn’t|must} [[put honey in his nose!]]', aide: 'Incapacité, question, conseil, interdiction.', explique: '*can’t* : incapacité. *should I* : le modal passe devant. [[earplugs]], des bouchons d’oreilles.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ma grand-mère savait parler trois langues. »', bon: ['My grandmother', 'could', 'speak', 'three', 'languages.'], pieges: ['can', 'spoke'], aide: 'Savait : au passé.', explique: '*could* porte le passé, *speak* reste simple.' },
+  ],
+};

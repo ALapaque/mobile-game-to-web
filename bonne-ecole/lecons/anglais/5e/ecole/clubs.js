@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Comparer son collège à ceux du Royaume-Uni et des États-Unis.',
+  tuto: [
+    { t: 'L’emploi du temps', texte: '[[timetable]] au Royaume-Uni, [[schedule]] aux États-Unis.',
+      schema: tableau([['En anglais', 'En français'], ['[[a lesson]]', 'un cours'], ['[[break]]', 'la récréation'], ['[[lunchtime]]', 'l’heure du déjeuner'], ['[[assembly]]', 'le rassemblement des élèves'], ['[[a form tutor]]', 'un professeur principal']]),
+      dit: 'Regardons un emploi du temps, [[a timetable]]. Il y a des cours, [[lessons]], une récréation, [[break]], et souvent [[assembly]] : toute l’école se réunit pour écouter des annonces. Le professeur principal, c’est [[the form tutor]].' },
+    { t: 'Après les cours', texte: 'Les activités s’appellent ==[[extracurricular activities]]==. Les clubs ont souvent lieu juste après 15 h 30.',
+      schema: exemples(['[[I belong to the drama club.]]', '[[She is in the school orchestra.]]', '[[He plays for the school team.]]']),
+      dit: 'Là-bas, l’école ne s’arrête pas avec les cours. Il y a des clubs pour tout : théâtre, échecs, robots, jardinage. [[I belong to the drama club]] : je fais partie du club de théâtre. [[He plays for the school team]] : il joue dans l’équipe de l’école.' },
+    { t: 'Faux amis de l’école', texte: 'Trois pièges en salle de classe.',
+      schema: tableau([['L’anglais', 'Ne veut pas dire…', 'Veut dire'], ['[[a college]]', 'un collège', 'établissement d’études après l’école'], ['[[to pass an exam]]', 'passer un examen', '**réussir** un examen'], ['[[a library]]', 'une librairie', 'une bibliothèque']]),
+      dit: 'Attention aux faux amis. Ton collège n’est pas [[a college]] : c’est [[a secondary school]], ou [[a middle school]] aux États-Unis. Et [[to pass an exam]], ce n’est pas le passer, c’est le réussir ! Passer un examen se dit [[to take an exam.]]' },
+    { t: 'Aux États-Unis', texte: 'Après la [[middle school]] vient la [[high school]], quatre ans, de 14 à 18 ans. À la fin, l’album de l’année s’appelle le ==[[yearbook]]==.',
+      dit: 'Aux États-Unis, après la [[middle school]], on entre à la [[high school]] vers quatorze ans. C’est le décor de mille films : les casiers, [[lockers]], le bus jaune, l’équipe de basket. À la fin de l’année, chacun a sa photo dans le [[yearbook]], et tout le monde le signe.' },
+    { t: 'Dire ce qu’on préfère', texte: '==[[I’d rather]]== + verbe simple, ou ==[[I prefer]]== + -ing.',
+      schema: exemples(['[[I’d rather play chess.]]', '[[I prefer singing to dancing.]]']),
+      dit: 'Et toi, quel club choisirais-tu ? [[I prefer singing to dancing]] : je préfère le chant à la danse. Ou plus chic : [[I’d rather play chess]], j’aimerais mieux jouer aux échecs. Après [[I’d rather]], le verbe est tout simple.' },
+  ],
+  retenir: ['[[I belong to]]…, [[I’m in]]… le club.', '[[to pass an exam]] : **réussir**. [[to take an exam]] : passer.', '[[I prefer singing to dancing]]. [[I’d rather sing]].'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[timetable]]', 'emploi du temps'], ['[[break]]', 'récréation'], ['[[form tutor]]', 'professeur principal'], ['[[lesson]]', 'cours']], aide: 'break, c’est aussi une pause.', explique: '[[break]] : on « casse » la matinée en deux.' },
+    { type: 'choix', q: '[[She passed her exam.]] Que s’est-il passé ?', choix: ['Elle a réussi son examen.', 'Elle a passé son examen, sans résultat encore.', 'Elle a raté son examen.', 'Elle a oublié son examen.'], bon: 0, aide: 'C’est un faux ami.', explique: '[[to pass]], réussir. [[to fail]], échouer. [[to take]], passer.' },
+    { type: 'trous', q: 'Choisis le bon mot.', texte: '[[I belong]] {to|at|in} [[the science club. We]] {make|makes} [[robots]] {on|in} [[Thursdays.]]', aide: 'belong demande toujours le même petit mot.', explique: '[[belong to]], appartenir à. *on* devant un jour.' },
+    { type: 'choix', q: 'Ton correspondant américain a douze ans. Où étudie-t-il ?', choix: ['[[In a middle school.]]', '[[In a college.]]', '[[In a high school.]]', '[[In a library.]]'], bon: 0, aide: 'college est un faux ami.', explique: '[[middle school]] est l’équivalent du collège. [[high school]] commence vers 14 ans.' },
+    { type: 'choix', q: 'Écoute. Que préfère cette personne ?', ecoute: 'I’d rather join the drama club.', choix: ['Faire du théâtre', 'Faire des maths', 'Quitter le club de théâtre', 'Faire du cinéma'], bon: 0, aide: 'drama : sur une scène.', explique: '[[drama]], le théâtre comme matière. [[to join]], rejoindre, s’inscrire.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je préfère nager à courir. »', bon: ['I', 'prefer', 'swimming', 'to', 'running.'], pieges: ['than'], aide: 'On préfère une chose « à » une autre.', explique: '[[prefer]] + -ing + *to* + -ing.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète le mot : l’album de photos de l’année scolaire s’appelle le [[year]]…', bon: ['book', 'yearbook'], aide: 'Un livre de l’année.', explique: '[[yearbook]] : [[year]], année, et [[book]], livre.' },
+    { type: 'choix', q: 'Lis : [[At Green Hill School, clubs are free. They start at 3:45. Students must choose at least one club.]] Qu’est-ce qui est vrai ?', choix: ['Chaque élève doit choisir un club au moins.', 'Les clubs sont payants.', 'Les clubs ont lieu le matin.', 'On ne peut choisir qu’un seul club.'], bon: 0, aide: 'Cherche must, puis at least.', explique: '[[must]] : obligation. [[at least]] : au moins. [[free]] : gratuit.' },
+    { type: 'trous', q: 'Le message d’Aisha.', texte: '[[Yesterday I]] {took|passed} [[a maths exam. It was hard and I don’t know the result. I’d rather]] {sing|singing|to sing}[[! I prefer]] {singing|sing} [[to]] {doing|do} [[maths.]]', aide: 'Elle ne connaît pas encore son résultat.', explique: '[[take an exam]], le passer. [[I’d rather]] + verbe simple. [[prefer]] + -ing.' },
+  ],
+};

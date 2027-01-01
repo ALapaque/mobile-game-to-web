@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Utiliser le superlatif pour désigner le premier ou le dernier.',
+  tuto: [
+    { t: 'Le premier du classement', texte: 'Court : ==[[the]] + -est==. Long : ==[[the most]]== + adjectif.',
+      schema: tableau([['L’adjectif', 'Plus…', 'Le plus…'], ['[[tall]]', '[[taller]]', '[[the tallest]]'], ['[[famous]]', '[[more famous]]', '[[the most famous]]']]),
+      dit: 'Pour comparer deux choses, tu utilises le comparatif. Mais pour désigner le numéro un d’un groupe, il faut le superlatif. Adjectif court : [[the tallest]]. Adjectif long : [[the most famous]]. Et n’oublie pas [[the]], car il n’y en a qu’un.' },
+    { t: 'Les irréguliers', texte: '[[the best]] et [[the worst]] : tu les connais déjà.',
+      schema: tableau([['L’adjectif', 'Plus…', 'Le plus…'], ['[[good]]', '[[better]]', '[[the best]]'], ['[[bad]]', '[[worse]]', '[[the worst]]']]),
+      dit: '[[Good, better, the best. Bad, worse, the worst.]] Le meilleur et le pire. Dis-les comme une comptine : [[good, better, best!]]' },
+    { t: 'L’orthographe, encore', texte: 'Mêmes règles que pour -er.',
+      schema: exemples(['[[big : the biggest]]', '[[happy : the happiest]]', '[[nice : the nicest]]']),
+      dit: 'L’orthographe suit les mêmes règles. [[Big, the biggest]], avec deux g. [[Happy, the happiest]], avec un i. [[Nice, the nicest.]] Rien de nouveau à apprendre, donc.' },
+    { t: 'De la classe, du monde', texte: 'Après un superlatif, « de » + lieu ou groupe se dit ==[[in]]==, pas *of*.',
+      schema: exemples(['[[the tallest girl in the class]]', '[[the longest river in the world]]']),
+      dit: 'Un piège français : la plus grande de la classe. On ne dit pas [[of the class]], mais [[in the class]]. [[The longest river in the world]] : le plus long fleuve du monde. Pense à ceci : la fille est dans la classe, le fleuve est dans le monde.' },
+    { t: 'Des records', texte: 'Entraîne-toi sur de vrais champions.',
+      schema: tableau([['Le record', 'Le champion'], ['[[the highest mountain]]', '[[Mount Everest]]'], ['[[the largest ocean]]', '[[the Pacific]]'], ['[[the fastest land animal]]', '[[the cheetah]]'], ['[[the largest country]]', '[[Russia]]']]),
+      dit: 'Quelques records pour t’entraîner. La plus haute montagne : [[the highest mountain in the world is Mount Everest.]] Le plus grand océan : [[the Pacific]]. L’animal terrestre le plus rapide : [[the cheetah]], le guépard. Et toi, quel est ton record ?' },
+  ],
+  retenir: ['Court : **the -est**. Long : **the most** + adjectif.', '[[the best]], [[the worst]].', '**de** la classe, **du** monde : [[in the class]], [[in the world]].'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque adjectif à son superlatif.', paires: [['[[good]]', '[[the best]]'], ['[[bad]]', '[[the worst]]'], ['[[big]]', '[[the biggest]]'], ['[[famous]]', '[[the most famous]]']], aide: 'Un seul est vraiment long.', explique: '*famous* a deux syllabes et ne finit pas par -y : *the most*.' },
+    { type: 'trous', q: 'Choisis le superlatif.', texte: '[[It’s]] {the oldest|the most old} [[house in the village and]] {the most beautiful|the beautifulest} [[one.]]', aide: 'Compte les syllabes.', explique: '*old* est court, *beautiful* est long.' },
+    { type: 'choix', q: 'Comment dit-on « le plus grand garçon de la classe » ?', choix: ['[[the tallest boy in the class]]', '[[the tallest boy of the class]]', '[[the taller boy in the class]]', '[[the most tall boy in the class]]'], bon: 0, aide: 'Il est dans la classe.', explique: '*the* + *-est*, puis *in* devant le lieu ou le groupe.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « C’est le pire film du monde ! »', bon: ['It’s', 'the worst', 'film', 'in', 'the world!'], pieges: ['of', 'the baddest'], aide: 'Irrégulier, et un petit mot piège.', explique: '*bad*, *worse*, [[the worst]]. Et [[in the world]].' },
+    { type: 'choix', q: 'Écoute. De quel record parle-t-on ?', ecoute: 'Everest is the highest mountain in the world.', choix: ['La plus haute montagne', 'La montagne la plus longue', 'La montagne la plus dangereuse', 'La montagne la plus vieille'], bon: 0, aide: 'high : haut. Le gh est muet.', explique: '[[high]], haut. [[the highest]], le plus haut.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le superlatif : [[She is the]] … [[person I know.]] (*funny*)', bon: 'funniest', aide: 'Que devient le y ?', explique: '*funny*, [[funnier]], [[funniest]].' },
+    { type: 'choix', q: 'Deux frères seulement : Max a 10 ans, Theo a 8 ans. Quelle phrase compare bien ?', choix: ['[[Max is older than Theo.]]', '[[Max is the oldest than Theo.]]', '[[Max is as old as Theo.]]', '[[Max is more old than Theo.]]'], bon: 0, aide: 'On compare deux personnes avec than.', explique: 'Avec *than*, il faut le comparatif : *older*.' },
+    { type: 'trous', q: 'Comparatif ou superlatif ?', texte: '[[The blue whale is]] {the biggest|bigger} [[animal in the world. It is]] {bigger|the biggest} [[than any dinosaur we know.]]', aide: 'Cherche than.', explique: '*in the world* : le champion, superlatif. *than* : une comparaison.' },
+    { type: 'trous', q: 'La remise des prix.', texte: '[[And the prize for]] {the most|the more} [[creative costume goes to Lena! Her hat is]] {taller|tallest} [[than the door. It’s]] {the best|the goodest} [[costume]] {in|of} [[the school.]]', aide: 'Long, comparaison, irrégulier, lieu.', explique: '*the most creative*, *taller than*, *the best*, *in the school*.' },
+  ],
+};

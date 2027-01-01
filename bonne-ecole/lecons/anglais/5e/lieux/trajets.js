@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de ses trajets et des transports.',
+  tuto: [
+    { t: 'En bus, à pied', texte: 'Le moyen de transport se dit avec ==[[by]]==, sans article. Une seule exception : ==[[on foot]]==, à pied.',
+      schema: exemples(['[[I go to school by bus.]]', '[[She goes to work by train.]]', '[[We go to school on foot.]]']),
+      dit: 'Comment vas-tu au collège ? [[By bus]], en bus. [[By car]], en voiture. [[By bike]], à vélo. Toujours [[by]], et pas d’article. Une exception : à pied, c’est [[on foot]]. Mais le plus naturel, c’est encore : [[I walk to school.]]' },
+    { t: 'Un verbe suffit souvent', texte: 'L’anglais préfère dire le mouvement dans le verbe.',
+      schema: tableau([['En français', 'En anglais'], ['aller à pied', '[[to walk]]'], ['aller en voiture', '[[to drive]]'], ['aller à vélo', '[[to cycle]]'], ['aller en avion', '[[to fly]]'], ['aller à cheval, à moto', '[[to ride]]']]),
+      dit: 'L’anglais est économe. Au lieu de dire : je vais à Londres en avion, il dit : je vole à Londres. [[I fly to London.]] Elle va au travail en voiture : [[She drives to work.]] Un seul verbe, et tout est dit.' },
+    { t: 'Combien de temps ?', texte: '[[How long does it take?]] On répond avec ==[[It takes]]==.',
+      schema: exemples(['[[It takes twenty minutes.]]', '[[It takes me an hour to go to school.]]']),
+      dit: 'Pour la durée d’un trajet, une question à retenir en bloc : [[How long does it take?]] Combien de temps ça prend ? [[It takes twenty minutes]] : ça prend vingt minutes. Et si tu te déplaces avec une tortue : [[it takes ages]], ça prend une éternité.' },
+    { t: 'Prendre, rater, monter', texte: 'Les verbes du voyageur.',
+      schema: tableau([['En anglais', 'En français'], ['[[to catch the bus]]', 'attraper le bus'], ['[[to miss the train]]', 'rater le train'], ['[[to get on]]', 'monter dans (bus, train)'], ['[[to get off]]', 'descendre']]),
+      dit: 'Les aventures du voyageur. [[I catch the bus]], j’attrape le bus. [[I miss the train]], je rate le train. Attention, rien à voir avec manquer à quelqu’un. [[Get on]], monter. [[Get off]], descendre.' },
+    { t: 'Là-bas, on roule à gauche', texte: 'Au Royaume-Uni, en Irlande, en Australie ou en Inde, on roule **à gauche**. Le métro de Londres s’appelle ==[[the Underground]]==, ou [[the Tube]]. Ouvert en 1863, c’est le plus ancien du monde. À New York, c’est [[the subway]].',
+      dit: 'Dernier conseil de voyage : au Royaume-Uni, on roule à gauche. Regarde donc à droite avant de traverser ! À Londres, tu prendras [[the Underground]], le métro, que tout le monde appelle [[the Tube]], le tuyau. C’est le plus ancien du monde. Et n’oublie pas : [[Mind the gap!]] Attention à l’espace entre le train et le quai.' },
+  ],
+  retenir: ['[[by bus]], [[by car]], mais [[on foot]].', '[[I walk]], [[I drive]], [[I fly]] : le verbe dit le moyen de transport.', '[[How long does it take? It takes ten minutes.]]'],
+  exos: [
+    { type: 'trous', q: 'By ou on ?', texte: '[[My mum goes to work]] {by|on|in} [[train but I go to school]] {on|by|in} [[foot.]]', aide: 'Une seule exception.', explique: '*by train*, mais [[on foot]].' },
+    { type: 'paires', q: 'Relie chaque verbe à son moyen de transport.', paires: [['[[to fly]]', 'l’avion'], ['[[to drive]]', 'la voiture'], ['[[to ride]]', 'le cheval'], ['[[to sail]]', 'le bateau à voile'], ['[[to walk]]', 'les pieds']], aide: 'sail, c’est aussi une voile.', explique: 'Un verbe anglais remplace souvent « aller en… ».' },
+    { type: 'choix', q: 'Écoute la question. Quelle réponse convient ?', ecoute: 'How long does it take to go to Oxford?', choix: ['[[About an hour.]]', '[[By coach.]]', '[[Ten pounds.]]', '[[On Monday.]]'], bon: 0, aide: 'how long : une durée.', explique: '[[How long]] demande une durée : environ une heure. [[by coach]] répondrait à [[How]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ça prend dix minutes. »', bon: ['It', 'takes', 'ten', 'minutes.'], pieges: ['makes'], aide: 'Le temps se « prend », comme en français.', explique: '[[It takes]] + durée.' },
+    { type: 'choix', q: 'Tu arrives sur le quai et le train vient de partir. Que dis-tu ?', choix: ['[[I missed my train.]]', '[[I lost my train.]]', '[[My train missed me.]]', '[[I caught my train.]]'], bon: 0, aide: 'miss : rater.', explique: '[[to miss]], rater. [[to lose]], perdre un objet. [[caught]] est le prétérit de *catch*, attraper.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis en un verbe : « Je **vais à pied** au collège. » [[I]] … [[to school.]]', bon: 'walk', aide: 'Quatre lettres.', explique: '[[I walk to school]] : plus naturel que [[I go to school on foot]].' },
+    { type: 'choix', q: 'À Londres, comment s’appelle familièrement le métro ?', choix: ['[[the Tube]]', '[[the subway]]', '[[the coach]]', '[[the metro]]'], bon: 0, aide: 'Les tunnels ont la forme d’un tuyau.', explique: '[[the Tube]] à Londres, [[the subway]] à New York.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Combien de temps ça prend ? »', bon: ['How', 'long', 'does', 'it', 'take?'], pieges: ['takes', 'time'], aide: 'C’est une question avec does.', explique: '*How long* + *does it* + verbe tout simple.' },
+    { type: 'trous', q: 'Le trajet de Sam.', texte: '[[Sam lives in the]] {countryside|country side}[[. He]] {gets on|gets off} [[the bus at 7:30 and]] {gets off|gets on} [[at 8:00. It]] {takes|take} [[him half]] {an|a} [[hour.]]', aide: 'Il monte d’abord, il descend ensuite.', explique: '[[get on]], monter. [[get off]], descendre. Le h de *hour* est muet : *an*.' },
+  ],
+};

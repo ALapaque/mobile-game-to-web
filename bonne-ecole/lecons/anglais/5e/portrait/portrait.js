@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Faire le portrait complet d’une personne, avec des nuances.',
+  tuto: [
+    { t: 'Trois questions à ne pas confondre', texte: 'Elles se ressemblent, mais ne demandent pas la même chose.',
+      schema: tableau([['La question', 'Elle porte sur…'], ['[[What does he look like?]]', 'le physique'], ['[[What is he like?]]', 'le caractère'], ['[[What does he like?]]', 'les goûts']]),
+      dit: 'Trois questions presque jumelles, et trois sens différents. [[What does he look like?]] À quoi ressemble-t-il ? C’est le physique. [[What is he like?]] Comment est-il ? C’est le caractère. [[What does he like?]] Qu’est-ce qu’il aime ? Ce sont les goûts.' },
+    { t: 'Le physique, avec précision', texte: 'Après **be** : un adjectif. Après **have got** : un nom.\n\nPour ce qu’on porte : ==be wearing==.',
+      schema: exemples(['[[She is slim and quite tall.]]', '[[She has got freckles and wavy hair.]]', '[[She is wearing a green jumper.]]']),
+      dit: 'Pour le physique, ajoute des détails. [[Freckles]], des taches de rousseur. [[Wavy hair]], des cheveux ondulés. Et pour les vêtements, on dit qu’elle est en train de les porter : [[She is wearing a green jumper.]] Elle porte un pull vert.' },
+    { t: 'Le caractère, sans vexer personne', texte: 'Nuance avec ==[[a bit]]== (un peu), ==[[quite]]== (assez), ==[[really]]== (vraiment).',
+      schema: tableau([['En anglais', 'En français'], ['[[kind]]', 'gentil'], ['[[selfish]]', 'égoïste'], ['[[tolerant]]', 'tolérant'], ['[[rude]]', 'impoli'], ['[[hard-working]]', 'travailleur']]),
+      dit: 'Dire de quelqu’un : il est égoïste, c’est un peu brutal. [[He is a bit selfish]] : il est un peu égoïste, c’est déjà mieux. [[She is quite shy]] : elle est assez timide. Et attention au faux ami : [[rude]] ne veut pas dire rude, mais impoli !' },
+    { t: 'Les contraires', texte: 'Un petit **préfixe** suffit souvent à retourner un adjectif : ==un-, im-, dis-==.',
+      schema: tableau([['L’adjectif', 'Son contraire'], ['[[happy]]', '[[unhappy]]'], ['[[friendly]]', '[[unfriendly]]'], ['[[patient]]', '[[impatient]]'], ['[[honest]]', '[[dishonest]]']]),
+      dit: 'Pour doubler ton vocabulaire, apprends les préfixes. [[Happy, unhappy. Friendly, unfriendly. Patient, impatient. Honest, dishonest.]] Trois petites syllabes, et voilà des dizaines de mots en plus.' },
+    { t: 'Parler de soi', texte: 'Un autoportrait donne son avis : ==[[I think]]==, ==[[in my opinion]]==. Et il relie : ==[[but]]==, ==[[because]]==.\n\n[[I think I’m patient, but I’m really bad at maths.]]',
+      dit: 'Et toi ? Dans un autoportrait, donne ton avis, et relie tes idées. [[I think I’m patient, but I’m really bad at maths.]] Je pense être patient, mais je suis vraiment nul en maths. [[Good at]], bon en. [[Bad at]], mauvais en. À toi, sans trop te vanter.' },
+  ],
+  retenir: ['[[look like]] : le physique. [[What is he like?]] : le caractère.', 'Vêtements : [[She is wearing]]…', '[[a bit]], [[quite]], [[really]] nuancent. **un-**, **im-**, **dis-** donnent le contraire.', '[[good at]], [[bad at]] + nom ou verbe en -ing.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque question à sa réponse.', paires: [['[[What does she look like?]]', '[[She’s tall and slim.]]'], ['[[What is she like?]]', '[[She’s kind and funny.]]'], ['[[What does she like?]]', '[[She likes comics.]]'], ['[[What is she wearing?]]', '[[A blue coat.]]']], aide: 'Physique, caractère, goûts, vêtements.', explique: '[[look like]], ressembler. [[be like]], être comme. [[like]], aimer. Trois sens pour un même mot.' },
+    { type: 'choix', q: 'Que veut dire [[My neighbour is rude]] ?', choix: ['Mon voisin est impoli.', 'Mon voisin est rude.', 'Mon voisin est fort.', 'Mon voisin est roux.'], bon: 0, aide: 'C’est un faux ami.', explique: '[[rude]] : mal élevé. Un hiver rude se dirait [[a harsh winter]].' },
+    { type: 'trous', q: 'Be, have ou wear ?', texte: '[[My teacher]] {is|has} [[quite short. He]] {has got|is got} [[wavy hair and he]] {is wearing|is wear} [[a funny tie.]]', aide: 'Un adjectif, un nom, un vêtement.', explique: '*be* + adjectif, *have got* + nom, *be wearing* + vêtement.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le contraire de [[happy]], avec un préfixe.', bon: 'unhappy', aide: 'Deux lettres à ajouter devant.', explique: '*un-* + *happy* : [[unhappy]].' },
+    { type: 'choix', q: 'Écoute. Comment est ce garçon ?', ecoute: 'He’s a bit shy, but he’s really kind.', choix: ['Un peu timide, mais très gentil', 'Très timide, mais un peu gentil', 'Un peu timide, mais malpoli', 'Pas timide, et très gentil'], bon: 0, aide: 'Deux petits mots nuancent les deux adjectifs.', explique: '[[a bit]], un peu. [[really]], vraiment. [[kind]], gentil.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « À quoi ressemble ton frère ? »', bon: ['What', 'does', 'your brother', 'look', 'like?'], pieges: ['is', 'looks'], aide: 'L’assistant a pris le -s.', explique: '*What does he look like?* : question sur le physique, avec *does* et le verbe tout simple.' },
+    { type: 'choix', q: 'Lis : [[Tara is good at drawing but she hates losing. She says sorry when she’s wrong.]] Quel adjectif lui va le mieux ?', choix: ['[[honest]]', '[[lazy]]', '[[rude]]', '[[selfish]]'], bon: 0, aide: 'Que fait-elle quand elle a tort ?', explique: 'Elle reconnaît ses torts et s’excuse : [[honest]], honnête.' },
+    { type: 'trous', q: 'Un autoportrait.', texte: '[[In my]] {opinion|advice}[[, I’m quite funny. I’m good]] {at|in} {making|make} [[jokes, but I’m]] {impatient|unpatient}.', aide: 'Bon en : quel petit mot ? Et quelle forme après lui ?', explique: '[[in my opinion]], à mon avis. [[good at]] + verbe en -ing. Le contraire de *patient* est *impatient*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Elle porte une longue robe rouge. »', bon: ['She', 'is', 'wearing', 'a long', 'red', 'dress.'], pieges: ['wears'], aide: 'Regarde-la : c’est en ce moment.', explique: '*be wearing* pour ce qu’on porte maintenant. La taille passe avant la couleur.' },
+  ],
+};

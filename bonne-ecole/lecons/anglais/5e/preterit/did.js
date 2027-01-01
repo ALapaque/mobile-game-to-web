@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Poser des questions au passé et dire ce qui n’est pas arrivé.',
+  tuto: [
+    { t: 'Did porte le passé', texte: '==[[did]]== est *do* au passé. Il prend la marque du passé, et le verbe redevient ==tout simple==.',
+      schema: tableau([['Affirmation', 'Négation', 'Question'], ['[[She went.]]', '[[She didn’t go.]]', '[[Did she go?]]'], ['[[It worked.]]', '[[It didn’t work.]]', '[[Did it work?]]']]),
+      dit: 'Un seul mot porte le passé. S’il y a [[did]], c’est lui, et le verbe se repose. [[She went]], elle est partie. [[She didn’t go]], elle n’est pas partie. [[Did she go?]] Est-elle partie ? On ne dit jamais did et went ensemble.' },
+    { t: 'Et be ? Pas besoin de did', texte: '**was** et **were** font tout eux-mêmes.',
+      schema: exemples(['[[Was it cold?]]', '[[It wasn’t cold.]]', '[[Did it snow?]]']),
+      dit: 'Exception habituelle : le verbe être. [[Was it cold? It wasn’t cold.]] Pas de [[did]]. Mais avec un vrai verbe : [[Did it snow?]] A-t-il neigé ?' },
+    { t: 'Les questions de l’enquêteur', texte: 'Mot interrogatif + **did** + sujet + verbe simple.',
+      schema: exemples(['[[Where did you go?]]', '[[What did you see?]]', '[[How did you get home?]]']),
+      dit: 'Pour mener l’enquête : [[Where did you go?]] Où es-tu allé ? [[What did you see?]] Qu’as-tu vu ? [[How did you get home?]] Comment es-tu rentré ? Le rythme est toujours le même, tu peux presque le chanter.' },
+    { t: 'Un cas à part : who', texte: 'Quand **who** ou **what** est le **sujet**, pas de *did* !',
+      schema: tableau([['La question', 'On cherche…'], ['[[Who broke the window?]]', 'celui qui l’a fait : le sujet'], ['[[Who did you see?]]', 'celui que tu as vu']]),
+      dit: 'Un cas à part, très utile pour accuser. Qui a cassé la vitre ? [[Who broke the window?]] Ici, qui, c’est le sujet, le coupable. Alors pas de [[did]], et le verbe garde son passé. Mais : qui as-tu vu ? [[Who did you see?]] Là, le sujet, c’est toi.' },
+    { t: 'Répondre', texte: '[[Yes, I did.]] [[No, I didn’t.]] Et pour le coupable : [[Tom did]].',
+      schema: exemples(['[[Did you eat my cake? No, I didn’t!]]', '[[Who ate it? Tom did.]]']),
+      dit: 'Pour répondre, reprends [[did]]. [[Did you eat my cake? No, I didn’t!]] Et pour dénoncer : [[Who ate it? Tom did.]] Pauvre Tom.' },
+  ],
+  retenir: ['Après **did** et **didn’t** : verbe tout simple.', '**was** et **were** n’ont pas besoin de did.', '[[Who broke it?]] : who est sujet, pas de did.'],
+  exos: [
+    { type: 'trous', q: 'Did porte déjà le passé.', texte: '[[Did you]] {see|saw} [[the match? No, I]] {didn’t|don’t} {see|saw} [[it.]]', aide: 'Le verbe se repose.', explique: 'Après *did* et *didn’t* : *see*.' },
+    { type: 'choix', q: 'Mets à la forme négative : [[He found his keys.]]', choix: ['[[He didn’t find his keys.]]', '[[He didn’t found his keys.]]', '[[He doesn’t found his keys.]]', '[[He not found his keys.]]'], bon: 0, aide: 'Un seul passé.', explique: '*didn’t* + *find*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Où es-tu allé hier ? »', bon: ['Where', 'did', 'you', 'go', 'yesterday?'], pieges: ['went'], aide: 'Mot interrogatif, did, sujet, verbe.', explique: '*did* porte le passé : *go*, pas *went*.' },
+    { type: 'trous', q: 'Did ou be ?', texte: '{Were|Did} [[you at the party?]] {Did|Were} [[you dance?]]', aide: 'Cherche s’il y a un autre verbe.', explique: 'Pas d’autre verbe : *were*. Avec *dance* : *did*.' },
+    { type: 'choix', q: 'Écoute la question. Que cherche-t-on ?', ecoute: 'Who broke the window?', choix: ['Le coupable', 'La fenêtre', 'L’heure', 'La raison'], bon: 0, aide: 'who, tout au début.', explique: '*Who* est le sujet : on cherche celui qui a cassé la vitre.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[Did she call you? No, she]] …', bon: ['didn’t', 'did not'], aide: 'On reprend did, avec la négation.', explique: 'Réponse courte : [[No, she didn’t]].' },
+    { type: 'choix', q: 'La réponse est : [[We ate pizza.]] Quelle était la question ?', choix: ['[[What did you eat?]]', '[[What did you ate?]]', '[[Who ate pizza?]]', '[[Where did you eat?]]'], bon: 0, aide: 'La réponse donne un plat.', explique: '*What* + *did you* + verbe simple.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Qui a mangé mon gâteau ? »', bon: ['Who', 'ate', 'my', 'cake?'], pieges: ['did', 'eat'], aide: 'Qui est le coupable, le sujet.', explique: '*Who* sujet : pas de *did*, et le verbe reste au prétérit.' },
+    { type: 'trous', q: 'L’interrogatoire.', texte: '[[Where]] {were|did} [[you last night? I]] {was|did} [[at home. What]] {did you do|you did}[[? I watched TV. Who]] {phoned|did phone} [[you at ten? My aunt]] {did|was}.', aide: 'Repère be, puis les verbes d’action.', explique: '*be* se passe de *did*. *Who* sujet aussi. La réponse reprend *did*.' },
+  ],
+};

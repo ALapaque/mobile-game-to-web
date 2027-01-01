@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Comparer deux personnes ou deux choses.',
+  tuto: [
+    { t: 'Adjectif court : -er', texte: '« Plus grand que » : adjectif + ==-er== + ==[[than]]==.',
+      schema: exemples(['[[Tom is taller than Leo.]]', '[[A plane is faster than a train.]]']),
+      dit: 'Pour comparer, tout dépend de la longueur de l’adjectif. S’il est court, une syllabe, on ajoute e, r. [[Tall, taller. Fast, faster.]] Et le que, c’est [[than]] : [[Tom is taller than Leo.]]' },
+    { t: 'Adjectif long : more', texte: 'Deux syllabes ou plus : ==[[more]]== + adjectif + [[than]].',
+      schema: exemples(['[[Chess is more difficult than draughts.]]', '[[This film is more interesting than the book.]]']),
+      dit: 'Si l’adjectif est long, il ne supporte pas une syllabe de plus. On met [[more]] devant. [[More difficult, more interesting, more beautiful.]] On ne met jamais les deux à la fois : plus plus grand, ça n’existe pas.' },
+    { t: 'L’orthographe', texte: 'Comme au présent et au prétérit : on double, ou le y change.',
+      schema: tableau([['L’adjectif', 'Plus…'], ['[[big]] : on double', '[[bigger]]'], ['[[happy]] : en -y', '[[happier]]'], ['[[nice]] : déjà un e', '[[nicer]]']]),
+      dit: 'Côté orthographe, tu connais la musique. [[Big]] double son g : [[bigger]]. [[Happy]] finit par y, il devient [[happier]] : les adjectifs en y comptent comme des courts. Et [[nice]] prend juste un r.' },
+    { t: 'Les irréguliers', texte: 'Deux stars, à savoir par cœur.',
+      schema: tableau([['L’adjectif', 'Le comparatif'], ['[[good]]', '[[better]]'], ['[[bad]]', '[[worse]]'], ['[[far]]', '[[further]]']]),
+      dit: 'Et voici les rebelles. [[Good]], bon, devient [[better]], meilleur. [[Bad]], mauvais, devient [[worse]], pire. [[My French is better than my maths.]] On ne dit jamais gooder !' },
+    { t: 'Aussi, moins', texte: 'Égalité : ==[[as… as]]==. Moins : ==[[not as… as]]==, ou [[less]] + adjectif long.',
+      schema: exemples(['[[Mia is as tall as Zoe.]]', '[[I’m not as tall as Zoe.]]', '[[It’s less expensive than a taxi.]]']),
+      dit: 'Et si c’est pareil ? [[Mia is as tall as Zoe]] : Mia est aussi grande que Zoé. Pour dire moins grand, on préfère : pas aussi grand que. [[I’m not as tall as Zoe.]] Avec un adjectif long, [[less]] marche bien : [[less expensive]], moins cher.' },
+  ],
+  retenir: ['Court : **-er than**. Long : **more… than**.', '[[good]], [[better]]. [[bad]], [[worse]].', '[[as tall as]] : aussi grand que. [[not as tall as]] : moins grand que.'],
+  exos: [
+    { type: 'trous', q: 'Court ou long ?', texte: '[[A cheetah is]] {faster|more fast} [[than a lion. Gold is]] {more expensive|expensiver} [[than silver.]]', aide: 'Compte les syllabes.', explique: '*fast* : une syllabe, -er. *expensive* : trois, *more*.' },
+    { type: 'paires', q: 'Relie chaque adjectif à son comparatif.', paires: [['[[good]]', '[[better]]'], ['[[bad]]', '[[worse]]'], ['[[big]]', '[[bigger]]'], ['[[happy]]', '[[happier]]']], aide: 'Deux sont irréguliers.', explique: '[[better]] et [[worse]] s’apprennent par cœur. *big* double son g, *happy* change son y.' },
+    { type: 'choix', q: 'Comment dit-on « Je suis plus grand que toi » ?', choix: ['[[I’m taller than you.]]', '[[I’m more tall than you.]]', '[[I’m taller that you.]]', '[[I’m more taller than you.]]'], bon: 0, aide: 'Une seule marque, et attention au petit mot « que ».', explique: '*-er* + *than*. [[that]] veut dire « cela » ou « que », mais pas pour comparer.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Elle est aussi drôle que son frère. »', bon: ['She', 'is', 'as', 'funny', 'as', 'her brother.'], pieges: ['than'], aide: 'Le même petit mot deux fois.', explique: '[[as]] + adjectif + [[as]].' },
+    { type: 'choix', q: 'Écoute. Quel vélo est le plus vieux ?', ecoute: 'My bike isn’t as old as yours.', choix: ['Le tien', 'Le mien', 'Ils ont le même âge.'], bon: 0, aide: 'isn’t as old as : moins vieux que.', explique: 'Mon vélo n’est pas aussi vieux que le tien : le tien est donc plus vieux.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le comparatif : [[My room is]] … [[than yours.]] (*big*)', bon: 'bigger', aide: 'On double une lettre.', explique: '*big*, [[bigger]] : deux g.' },
+    { type: 'choix', q: 'Lis : [[Sam is 12. Ben is 14. Lou is 12.]] Quelle phrase est vraie ?', choix: ['[[Lou is as old as Sam.]]', '[[Sam is older than Ben.]]', '[[Ben is as old as Lou.]]', '[[Ben is younger than Lou.]]'], bon: 0, aide: 'Vérifie les âges un par un.', explique: 'Lou et Sam ont tous les deux douze ans : [[as old as]].' },
+    { type: 'trous', q: 'Un avis sur deux téléphones.', texte: '[[The blue phone is]] {cheaper|more cheap} [[than the red one, but it’s]] {not as|as not} [[fast. Its camera is]] {worse|badder} [[but the battery is]] {better|gooder}.', aide: 'Deux irréguliers se cachent à la fin.', explique: '*cheap* est court. [[not as fast]] : moins rapide. Puis [[worse]] et [[better]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Le russe est plus difficile que l’anglais. »', bon: ['Russian', 'is', 'more', 'difficult', 'than', 'English.'], pieges: ['that', 'most'], aide: 'Un adjectif long.', explique: '*more* + adjectif long + *than*.' },
+  ],
+};
