@@ -1,0 +1,31 @@
+import { tableau } from '../../../../js/schemas.js';
+import { n, graphe } from '../../_outils.js';
+const onde = (k, a, alt) => graphe({ x: [0, 10, 1], y: [-2, 2, 1], nx: 'temps (ms)', courbes: [[t => a * Math.sin(2 * Math.PI * t * k / 10)]], alt });
+export default {
+  but: 'Relier la fréquence à la hauteur d’un son et protéger ses oreilles.',
+  tuto: [
+    { t: 'Compter les vibrations', texte: 'La **fréquence** est le nombre de vibrations **en une seconde**. Son unité est le **hertz** (Hz).\n\nUn diapason « la » vibre 440 fois par seconde : 440 Hz.',
+      dit: 'Une corde qui vibre fait des allers-retours. La fréquence, c’est le nombre de vibrations en une seconde. On la mesure en hertz. Le diapason des musiciens donne un la : quatre cent quarante vibrations par seconde, donc quatre cent quarante hertz.' },
+    { t: 'Grave ou aigu', texte: '**Petite** fréquence : son **grave**, comme un tambour. **Grande** fréquence : son **aigu**, comme un sifflet.',
+      schema: onde(2, 1.5, 'Un son grave : deux vibrations sur l’écran') + onde(7, 1.5, 'Un son aigu : sept vibrations sur l’écran'),
+      dit: 'Peu de vibrations par seconde : le son est grave, comme une contrebasse. Beaucoup de vibrations : il est aigu, comme un sifflet. Regarde ces deux écrans : en haut, le son grave, avec des vagues larges. En bas, le son aigu, avec des vagues serrées.' },
+    { t: 'Ce que nous entendons', texte: 'L’oreille humaine entend de **20 Hz** à **20 000 Hz**.\n\nEn dessous : **infrasons** (éléphants). Au-dessus : **ultrasons** (chauves-souris, échographie).',
+      schema: tableau([['Son', 'Fréquence'], ['infrasons', 'moins de 20 Hz'], ['sons audibles', 'de 20 Hz à 20 000 Hz'], ['ultrasons', 'plus de 20 000 Hz']]),
+      dit: 'Ton oreille entend de vingt hertz à vingt mille hertz. En dessous, ce sont les infrasons : les éléphants s’en servent pour s’appeler de très loin. Au-dessus, ce sont les ultrasons : les chauves-souris s’en servent pour chasser, et les médecins pour les échographies.' },
+    { t: 'Fort ou faible', texte: 'Ne confonds pas **aigu** et **fort**. Le **niveau sonore** se mesure en **décibels** (dB), avec un **sonomètre**.\n\n==À partir de 80 dB, une longue écoute abîme l’oreille==, et c’est définitif.',
+      schema: tableau([['Situation', 'Niveau'], ['chuchotement', '30 dB'], ['conversation', '60 dB'], ['cantine bruyante', '85 dB'], ['concert', '100 dB'], ['avion au décollage', '130 dB']]),
+      dit: 'Ne confonds pas aigu et fort. Une souris fait un son aigu, mais faible. Le niveau sonore se mesure en décibels. Une conversation, c’est soixante décibels. Un concert, environ cent. À partir de quatre-vingts, une longue écoute abîme l’oreille. Et les cellules détruites ne repoussent jamais ! Baisse le volume de ton casque. À toi.' },
+  ],
+  retenir: ['**Fréquence** : nombre de vibrations par seconde, en **hertz** (Hz).', 'Petite fréquence : **grave**. Grande fréquence : **aigu**.', 'L’oreille entend de **20 Hz à 20 000 Hz**.', 'Le **niveau sonore** se mesure en **décibels** (dB). Danger dès 80 dB.'],
+  exos: [
+    { type: 'paires', q: 'Relie.', paires: [['la fréquence', 'hertz'], ['le niveau sonore', 'décibel'], ['la vitesse du son', 'm/s']], aide: 'Fréquence : combien de fois par seconde.', explique: 'Fréquence en Hz, niveau sonore en dB, vitesse en m/s.' },
+    h => { const t = h.un([2, 5, 10]), f = h.un([30, 100, 440]); return { type: 'saisie', q: `Une corde fait ${n(f * t)} vibrations en ${t} s. Quelle est la fréquence du son ?`, unite: 'Hz', bon: f, aide: 'Combien de vibrations en une seule seconde ?', explique: `$\\frac{${n(f * t)}}{${t}} = ${f}$ vibrations par seconde, soit ${f} Hz.` }; },
+    { type: 'choix', q: 'Lequel de ces sons est le plus aigu ?', choix: ['2 000 Hz', '440 Hz', '100 Hz', '50 Hz'], bon: 0, aide: 'Aigu veut dire grande fréquence.', explique: 'Plus la fréquence est grande, plus le son est aigu.' },
+    h => { const f = h.un([10, 15, 500, 5000, 30000, 50000]), r = f < 20 ? 'un infrason' : f > 20000 ? 'un ultrason' : 'un son audible'; return { type: 'choix', q: `Un son de ${n(f)} Hz est :`, choix: ['un infrason', 'un son audible', 'un ultrason'], bon: ['un infrason', 'un son audible', 'un ultrason'].indexOf(r), fixe: 1, aide: 'Entre 20 Hz et 20 000 Hz, on entend.', explique: `${n(f)} Hz est ${f < 20 ? 'plus petit que 20 Hz' : f > 20000 ? 'plus grand que 20 000 Hz' : 'entre 20 Hz et 20 000 Hz'} : c’est ${r}.` }; },
+    { type: 'trous', q: 'Complète.', texte: 'Un moustique fait un son {aigu|grave} et {faible|fort}. Un gros tambour fait un son {grave|aigu}.', aide: 'Aigu ou grave, c’est la fréquence. Fort ou faible, c’est le niveau.', explique: 'Hauteur et niveau sonore sont deux choses différentes.' },
+    { type: 'choix', q: 'Voici deux sons A (en haut) et B (en bas). Lequel est le plus aigu ?', schema: onde(3, 1.8, 'Son A : trois grandes vibrations') + onde(8, .9, 'Son B : huit petites vibrations'), choix: ['B, car ses vibrations sont plus serrées', 'A, car ses vibrations sont plus hautes', 'Ils sont identiques'], bon: 0, aide: 'Compte les vibrations.', explique: 'B fait 8 vibrations pendant que A en fait 3 : sa fréquence est plus grande. A est plus haut sur l’écran : il est plus fort.' },
+    { type: 'ordre', q: 'Range ces situations, de la plus calme à la plus bruyante.', bon: ['chuchotement', 'conversation', 'cantine', 'concert'], aide: '30, 60, 85, 100 dB.', explique: 'Chuchotement 30 dB, conversation 60 dB, cantine 85 dB, concert 100 dB.' },
+    { type: 'choix', q: 'Un chien entend jusqu’à 45 000 Hz environ. Un sifflet de 30 000 Hz est :', choix: ['entendu par le chien, pas par son maître', 'entendu par les deux', 'entendu par le maître seulement', 'entendu par personne'], bon: 0, aide: 'L’homme s’arrête à 20 000 Hz.', explique: '30 000 Hz est un ultrason pour nous, mais le chien l’entend.' },
+    { type: 'choix', q: 'Quel geste protège le mieux tes oreilles en concert ?', choix: ['Porter des bouchons et s’éloigner des enceintes', 'Écouter seulement les sons graves', 'Se boucher une seule oreille', 'Boire de l’eau'], bon: 0, aide: 'Il faut baisser le niveau sonore reçu.', explique: 'Le danger dépend du niveau et de la durée. Les bouchons et la distance réduisent le niveau reçu.' },
+  ],
+};
