@@ -118,6 +118,9 @@ export async function ouvre(canvas, { lent, calme = false } = {}) {
       for (const x of voies) for (let i = 0; i < 6; i++) decor.push(P(G.boite(1.42, .4, .5), PIERRES[i % 4], [x, y + (i + .5) * MARCHE / 6 - .06, z + .85 - i * .36])); }
     socle = halo.n; socleP = flaque.n; jette(corps); jette(meuble); corps = mesh(pieces); meuble = mesh(decor); peins(xs, rangs); conte = ''; lieuDe(dernierLieu);
   }
+  // Le temps qu'il fait dans chaque conte : ce qui tombe du ciel selon l'heure, le vent, la brume. Un lieu peut aussi donner le sien.
+  const CLIMATS = { cloche: { brume: .5 }, auberge: { pluie: 1, vent: 2.2, couvert: .8, brume: .3, tombe: { soir: 'pluie', nuit: 'pluie' } }, reveillon: { neige: 1, couvert: .3, brume: .2, tombe: { soir: 'neige', nuit: 'neige', aube: 'neige', jour: 'neige' } }, moulin: { vent: .25, tombe: { soir: 'farine', nuit: 'farine', aube: 'farine', jour: 'farine' } }, bal: { tombe: { soir: 'fete' } } };
+  let climat = {}, anime = null;
   let fumeN = 0, dernierLieu = 'cloche';
   /** Le lieu du conte, en haut du village, et le temps qu'il y fait. */
   function lieuDe(id) {
@@ -125,9 +128,9 @@ export async function ouvre(canvas, { lent, calme = false } = {}) {
     for (const [l, p, nom] of d.mobiles) { const m = mesh(range(l, LIEU), { dans: lieu, ombre: false }); m.position.set(...p); mobiles[nom] = m; }
     halo.vide(socle); flaque.vide(socleP); const y = lieu.position.y, z = lieu.position.z; for (const [a, b, c, t] of d.lueurs) halo.met(a * s, y + b * s, z + c * s, t * s, '#ff9d3e', .42, LIEU); flaque.met(0, y + .12, z + 5, 5, '#ff9a3c', .4, LIEU); for (const [a, b, c] of YX) for (const e of [-.14, .14]) halo.met(a + e, b, c, .2, '#ffe35a', 1.6, YEUX);
     let f = fumeN; if (d.fume) for (let j = 0; j < 4; j++) fumee.A.setXYZW(f++, d.fume[0] * s, y + d.fume[1] * s, z + d.fume[2] * s, LIEU + j * .2499); fumee.g.instanceCount = f; fumee.A.needsUpdate = true;
-    placeFoule(); halo.fin(); flaque.fin(); U.uNeige.value = id === 'reveillon' ? 1 : 0; U.uPluie.value = id === 'auberge' ? 1 : 0; U.uVent.value = id === 'moulin' ? .25 : id === 'auberge' ? 2.2 : 1; C.couvert.value = id === 'auberge' ? .8 : id === 'reveillon' ? .3 : 0; temps(); ombres();
+    placeFoule(); halo.fin(); flaque.fin(); climat = { ...CLIMATS[id], ...d.climat }; anime = d.anime?.(lieu, s); U.uNeige.value = climat.neige || 0; U.uPluie.value = climat.pluie || 0; U.uVent.value = climat.vent ?? 1; C.couvert.value = climat.couvert || 0; temps(); ombres();
   }
-  function temps() { const t = { auberge: heure === 'aube' || heure === 'jour' ? null : 'pluie', reveillon: 'neige', moulin: 'farine', bal: heure === 'soir' ? 'fete' : null }[conte]; meteo.met(...(t ? TEMPS[t] : [null])); brume.m.material.uniforms.force.value = ({ cloche: .5, auberge: .3, reveillon: .2 }[conte] ?? .16) * { nuit: 1, aube: 1.1, soir: .55, jour: .2 }[heure]; }
+  function temps() { const t = climat.tombe?.[heure]; meteo.met(...(t ? TEMPS[t] : [null])); brume.m.material.uniforms.force.value = (climat.brume ?? .16) * { nuit: 1, aube: 1.1, soir: .55, jour: .2 }[heure]; }
 
   /* les villageois, un par joueur encore là, réunis sur la place avec leurs torches */
   let gens = [], fete = 0; const TEINTES = ['#d8402f', '#2f6f73', '#f0a35e', '#6a2f45', '#87a86b', '#e8c23f', '#24476b', '#d98cb8', '#c79b74', '#a893c9', '#4d6b3c', '#efb43c', '#5b3c8c', '#9fd3dc', '#b9512b', '#dedede'].map(c => new T.Color(c));
@@ -201,6 +204,7 @@ export async function ouvre(canvas, { lent, calme = false } = {}) {
     if (F.hurle > 0) F.hurle -= dt; kLoup += ((F.hurle > .5 || F.meute ? 1 : 0) - kLoup) * Math.min(1, dt * 3.2); if (kLoup < .01 && F.hurle <= 0) loup.visible = false; loup.position.set(CRETE.x + (1 - kLoup) * 1.2, CRETE.y - (1 - kLoup) * 5.5, CRETE.z); tete.rotation.z = -kLoup * (1.02 + (calme ? 0 : Math.sin(t * 9) * .025));
     if (F.orage > 0) { F.orage -= dt; const u = 1.3 - F.orage; C.eclair.value = calme ? .2 : Math.max(0, u < .08 ? 1 : u < .16 ? .2 : 1.1 - u * 1.1); } else C.eclair.value = 0; hemi.intensity += C.eclair.value * 3.2;
     F.glas = Math.max(0, F.glas - dt); F.douze = Math.max(0, F.douze - dt); const vole = Math.min(1, F.glas) + Math.min(1, F.douze); if (mobiles.cloche) mobiles.cloche.rotation.z = calme ? 0 : Math.sin(t * (vole ? 4.6 : 1.3)) * (.07 + vole * .5); if (mobiles.ailes) mobiles.ailes.rotation.z = -t * (calme ? 0 : heure === 'nuit' ? .75 : .3); if (mobiles.aiguille) mobiles.aiguille.rotation.z = F.douze > 0 ? 0 : .11 + (t % 1 < .12 ? .035 : 0);
+    anime?.(calme ? 0 : t, heure);
     // la foule
     if (foule.count) { for (let i = 0; i < foule.count; i++) { const g = gens[i]; O.position.set(g.x, g.y + (calme ? 0 : fete ? Math.abs(Math.sin(t * 5 + i * 1.3)) * .55 : Math.abs(Math.sin(t * 1.1 + i)) * .05), g.z); O.rotation.set(0, g.ry + (fete ? Math.sin(t * 3 + i) * .5 : Math.sin(t * .5 + i * 2) * .25), 0); O.scale.setScalar(1.1); O.updateMatrix(); foule.setMatrixAt(i, O.matrix); } foule.instanceMatrix.needsUpdate = true; }
     // caméra

@@ -3,6 +3,7 @@ import { bake, mortar, wallColor } from '../casse-carreaux/js/carreaux.js';
 import { mouton } from '../drole-de-mouton/js/dessins.js';
 import { affiche as lecteur } from '../taupe-secret/js/dessins.js';
 import { maison, dessin as conte, portrait } from '../entre-chien-et-loup/js/dessins.js';
+import { PAPIERS } from '../loup-y-es-tu/js/papiers.js';
 import { rampante } from '../mauvais-quart-dheure/js/dessins.js';
 import { dessin, village, quille, chien } from '../nom-dune-quille/js/dessins.js';
 import { tableau, tache, lamaSeul, ART as MUSEE } from '../portrait-crache/js/dessins.js';
@@ -66,6 +67,12 @@ function veillee() { let p; try { p = JSON.parse(localStorage.getItem('entre-chi
 veillee(); addEventListener('pageshow', veillee);
 // Le village d'Entre Chien et Loup à la tombée du jour, dessiné par le jeu
 $('crepuscule').innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 96L46 70 90 88 150 40 206 80 262 50 330 92 400 56V300H0Z" fill="#c65a56"/><path d="M0 172C80 130 170 140 240 160S350 158 400 138V300H0Z" fill="#74325c"/></svg><i></i><span class="lever">${[[conte('sapin'), 5, 58], [maison(0), 21, 48], [conte('cloche'), 45, 96], [maison(1), 66, 46], [maison(9), 82, 50], [conte('sapin'), 96, 64]].map(([d, x, h], i) => `<span style="left:${x}%;bottom:0;height:${h}%;--i:${i}"><i>${d}</i></span>`).join('')}</span>`;
+
+// La nuit de Loup y es-tu, et la partie en cours s'il y en a une
+const papier = k => `<svg viewBox="${PAPIERS[k][0]}">${PAPIERS[k][1]}</svg>`;
+$('minuit').innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 120L60 84 110 110 180 60 250 104 320 70 400 110V300H0Z" fill="#123f49"/><path d="M0 190C90 150 190 176 270 168S360 160 400 150V300H0Z" fill="#07222b"/></svg><i></i><span class="lever">${[[papier('citrouille'), 11, 34], [maison(8), 31, 44], [maison(3), 48, 50], [papier('phare'), 71, 98], [maison(6), 90, 46]].map(([d, x, h], i) => `<span style="left:${x}%;bottom:0;height:${h}%;--i:${i}"><i>${d}</i></span>`).join('')}</span>`;
+function bercail() { let d; try { d = JSON.parse(localStorage.getItem('loup-y-es-tu.v1')); } catch { } $('meute').querySelector('[data-go]').textContent = /^[A-Z]{4}$/.test(d?.code) ? `Revenir au village ${d.code}` : 'Jouer'; }
+bercail(); addEventListener('pageshow', bercail);
 
 // Monsieur Malemort, et la Rampante à ses pieds
 $('salon').innerHTML = `<img src="mauvais-quart-dheure/modele/calme.webp" alt="" loading="lazy"><i>${rampante}</i>`;
@@ -135,7 +142,7 @@ document.querySelectorAll('main a').forEach(a => { seen.observe(a); if (LEVER[a.
 
 /* ---------- l'affiche s'ouvre et le jeu se charge derrière ---------- */
 // Le dessin qui sautille pendant le chargement : le premier du décor ou celui choisi dans HEROS, ou un dessin du jeu quand l'affiche n'a pas d'image
-const SVG = { chats: () => cat(0), hameau: () => portrait('loup'), diner: () => rampante, quilles: () => quille(0), portraits: () => lamaSeul(), croute: () => tube(0), patates: () => patate(0), comptes: () => fairy(), croque: () => croco() }, HEROS = { filou: 2, panier: 2, pic: 5 };
+const SVG = { chats: () => cat(0), hameau: () => portrait('loup'), meute: () => papier('phare'), diner: () => rampante, quilles: () => quille(0), portraits: () => lamaSeul(), croute: () => tube(0), patates: () => patate(0), comptes: () => fairy(), croque: () => croco() }, HEROS = { filou: 2, panier: 2, pic: 5 };
 async function sauteur(id) {
   if (SVG[id]) return SVG[id]();
   const [w, h, at] = DECOR[id], k = HEROS[id] ?? LEVER[id][0][0], [px, pw, ph] = at[k], img = new Image(); img.src = `images/decor/${id}.webp`; await img.decode();

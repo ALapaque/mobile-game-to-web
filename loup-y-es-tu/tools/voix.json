@@ -1,0 +1,79 @@
+{
+ "nom": "C",
+ "textes": "recits",
+ "jeu": [
+  [
+   "^t_(appel|encore|cachez)",
+   "murmure doux et mystérieux"
+  ],
+  [
+   "^t_secret",
+   "voix basse, en confidence, mystérieux"
+  ],
+  [
+   "^t_(isoloir|depouille)",
+   "ferme, solennel"
+  ],
+  [
+   "^t_fenetres",
+   "à voix basse, inquiétant, suspense"
+  ],
+  [
+   "\\.intro\\.0",
+   "voix basse, en confidence, mystérieux"
+  ],
+  [
+   "\\.intro\\.2",
+   "presque murmuré, grave, menaçant"
+  ],
+  [
+   "\\.intro\\.",
+   "conteur captivant, posé, inquiétant"
+  ],
+  [
+   "\\.nuits\\.",
+   "à voix basse, inquiétant, suspense"
+  ],
+  [
+   "\\.aubes\\.",
+   "conteur, calme, un peu ironique"
+  ],
+  [
+   "\\.village\\.",
+   "conteur, soulagé, chaleureux"
+  ],
+  [
+   "\\.loups\\.",
+   "conteur, sombre, sourire inquiétant"
+  ],
+  [
+   "^(mort|mortAussi|chagrin|tir|chasse)\\.",
+   "triste, grave, retenu"
+  ],
+  [
+   "^(loups?|yeux)\\.",
+   "murmure tendu, plein de suspense"
+  ],
+  [
+   "^(berger|voyante|herboriste|loups?)(Fin)?\\.",
+   "murmure doux et mystérieux"
+  ],
+  [
+   "^(vote|temps)\\.",
+   "ferme, solennel"
+  ],
+  [
+   "^estLoup\\.",
+   "frisson, révélation"
+  ],
+  [
+   "^fin",
+   "conteur, grandiose"
+  ],
+  [
+   "",
+   "conteur, voix chaude, complice"
+  ]
+ ],
+ "dire": {}
+}
