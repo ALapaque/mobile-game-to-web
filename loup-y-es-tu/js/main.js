@@ -161,15 +161,16 @@ function bilan() {
 
 /* ---------- entrer dans un village ---------- */
 function menu(mot = '') {
-  accueilli = true; v = null; pas = null; oublie(); maj = null; V.tais(); V.ambiance(); V.musique(); $('pause').hidden = true; const c = invite || save.code, h = navigator.onLine === false;
-  montre(`<h1 id="titre">Loup <span>y es-tu ?</span></h1><p id="pitch">${h ? 'Ce jeu a besoin du réseau : chaque joueur prend son téléphone.' : 'Chacun son téléphone. La nuit, tout le monde répond en secret.'}</p>
+  accueilli = true; v = null; pas = null; oublie(); maj = null; V.tais(); V.ambiance(); V.musique(); $('pause').hidden = true; const c = invite || save.code, h = navigator.onLine === false, neuf = invite && !save.nom;
+  montre(`<h1 id="titre">Loup <span>y es-tu ?</span></h1><p id="pitch">${h ? 'Ce jeu a besoin du réseau : chaque joueur prend son téléphone.' : neuf ? 'On t’attend au village. Écris ton prénom, puis entre.' : 'Chacun son téléphone. La nuit, tout le monde répond en secret.'}</p>
 <div class="bas"><p id="alerte" role="alert" ${mot ? '' : 'hidden'}>${html(mot)}</p><div class="moi"><button class="toit" data-a="toit" aria-label="Changer ma maison">${logis(save.k)}</button><input id="nom" maxlength="12" value="${html(save.nom)}" placeholder="Ton prénom" aria-label="Ton prénom" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="done"></div>
-${c ? `<button class="gros" data-a="entrer" data-v="${c}">${invite ? 'Entrer dans le village' : 'Revenir au village'} ${c}</button><div class="liens"><button class="lien" data-a="creer">Créer un village</button><button class="lien" data-a="code">Un autre code</button></div>` : '<button class="gros" data-a="creer">Créer un village</button><button class="gros clair" data-a="code">Rejoindre avec un code</button>'}</div>`, 'soir', 'devant');
+${c ? `<button class="gros" data-a="entrer" data-v="${c}">${invite ? 'Entrer dans le village' : 'Revenir au village'} ${c}</button><div class="liens" ${neuf ? 'hidden' : ''}><button class="lien" data-a="creer">Créer un village</button><button class="lien" data-a="code">Un autre code</button></div>` : '<button class="gros" data-a="creer">Créer un village</button><button class="gros clair" data-a="code">Rejoindre avec un code</button>'}</div>`, 'soir', 'devant');
   const k = [...Array(7).keys()].map(i => (save.k + i * 3) % 16); monde('peuple', k); monde('lieu', 'phare'); monde('foule', null); monde('meute', false); k.forEach((_, i) => monde('fenetre', i, 'eveil')); camera('accueil'); decor([['phare', 73, 33, 0], ['sapin', 95, 20, 0], ['sapin', 6, 18, 0], [k[1], 22, 17, 0], [k[2], 45, 15, 0], [k[3], 12, 17, 1], [k[0], 38, 19, 1], [k[4], 66, 17, 1], ['lanterne', 88, 19, 1]]);
 }
-let invite = new URLSearchParams(location.search).get('code')?.toUpperCase(); if (!/^[A-Z]{4}$/.test(invite || '')) invite = ''; if (location.search) history.replaceState(null, '', location.pathname);
+let invite = new URLSearchParams(location.search).get('code')?.toUpperCase(); if (!/^[A-Z]{4}$/.test(invite || '')) invite = '';
 function joindre(code) {
   const n = $('nom').value.trim(), a = $('alerte'), non = t => { a.hidden = false; a.textContent = t; }; if (!n) { non('Écris d’abord ton prénom.'); $('nom').focus(); return; } save.nom = n; if (!code) save.parle = true; else if (code !== save.code) save.parle = false; persist(); V.parle(save.parle); if (save.parle) { V.reveille(); V.charge().then(ok => { if (ok && v?.g) demarre(); }); } V.durees(); veille(); accueilli = false; non(code ? 'On frappe à la porte…' : 'On allume les lanternes…'); ecran.querySelectorAll('.bas button').forEach(b => { b.disabled = true; });
+  if (location.search) history.replaceState(null, '', location.pathname);
   ligne?.partir(); ligne = new Ligne({ code, id: save.id, nom: save.nom, av: save.k, vue: recoit, etat: (ok, n) => toast(ok || n < 2 ? '' : 'Connexion perdue. On réessaie…'), erreur: k => { if (!k) return; ligne = null; if (k === 'inconnue') { save.code = ''; invite = ''; persist(); } menu(k === 'pleine' ? 'Ce village est complet.' : 'Aucun village avec ce code.'); } }); invite = '';
 }
 function quitter(mot) { ligne?.partir(); ligne = null; save.code = ''; persist(); verrou?.release?.().catch(() => { }); verrou = null; menu(mot); }
@@ -208,7 +209,7 @@ ecran.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; V.reveille(); if (!v || !['agir', 'vote', 'tir'].includes(v.phase)) V.joue('touche'); ACTES[b.dataset.a](b.dataset.v, b);
 });
 ecran.addEventListener('change', e => { const d = e.target.dataset; if ('son' in d) return sonner(e.target.checked); if (!d.q) return; agir(d.q === 'role' ? { a: 'regle', q: 'role', x: d.x } : { a: 'regle', q: d.q, x: e.target.checked }); });
-ecran.addEventListener('keydown', e => { if (e.target.id === 'nom' && e.key === 'Enter') e.target.blur(); });
+ecran.addEventListener('keydown', e => { if (e.target.id !== 'nom' || e.key !== 'Enter') return; e.target.blur(); if (invite && e.target.value.trim()) joindre(invite); });
 const entre = () => { const c = $('lettres').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c.length !== 4) { $('err').textContent = 'Il faut 4 lettres.'; return; } $('d-code').close(); joindre(c); }; $('code-ok').onclick = entre; $('lettres').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); entre(); } }; $('lettres').oninput = () => { $('err').textContent = ''; }; $('code-non').onclick = () => $('d-code').close();
 const dlg = $('reglages'); $('roles').innerHTML = Object.entries(ROLES).map(([r, [t, d]]) => `<li>${vignette(r)}<div><b>${t}</b><small>${d}</small></div></li>`).join('') + `<li>${COEUR}<div><b>Les amoureux</b><small>Si l’un part, l’autre aussi. Un loup et une autre âme amoureux gagnent à deux, s’ils restent les derniers.</small></div></li>`;
 function reglages() { if (!dlg.open) return; const jeu = v && !['salon', 'fin'].includes(v.phase); $('partie').hidden = !v; $('b-pause').hidden = !jeu || v.gel; $('absents').innerHTML = jeu && chef() ? v.p.map((p, i) => !p.on && !p.parti && vivant(i) ? `<li><span>${N(i)} est absent</span><button class="lien" data-i="${i}">Retirer du village</button></li>` : '').join('') : ''; }
@@ -220,4 +221,7 @@ $('trois').onchange = async e => { save.trois = e.target.checked; persist(); if 
 document.addEventListener('visibilitychange', () => { dormir(); if (document.hidden) { V.endors(); return; } veille(); V.reveille(); if (v) demarre(); setTimeout(() => { if (v && save.parle && !V.enMarche()) toast('Touche l’écran pour remettre la voix.', 4000); }, 900); });
 addEventListener('pointerdown', () => { if (save.parle && ligne && !V.enMarche()) V.reveille(); }, true); addEventListener('resize', () => cadrer()); for (const e of ['online', 'offline']) addEventListener(e, () => { if (!v && !ligne) menu(); });
 document.addEventListener('gesturestart', e => e.preventDefault()); document.addEventListener('dblclick', e => e.preventDefault());
-menu(); V.durees(); if (save.trois) await Promise.race([prepare3(), new Promise(ok => setTimeout(ok, 6000))]); $('load')?.remove();
+menu(); V.durees();
+// Un lien d'invitation fait entrer tout de suite. Seul un nouveau venu écrit d'abord son prénom.
+if (invite && save.nom && navigator.onLine !== false) joindre(invite);
+if (save.trois) await Promise.race([prepare3(), new Promise(ok => setTimeout(ok, 6000))]); $('load')?.remove();
