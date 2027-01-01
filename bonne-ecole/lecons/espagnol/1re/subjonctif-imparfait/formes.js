@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Former le subjonctif imparfait et l’employer au passé.',
+  tuto: [
+    { t: 'Une seule recette', texte: 'Partir du **passé simple**, « ils » : [[hablaron]]. Enlever **-ron**. Ajouter **-ra, -ras, -ra, -ramos, -rais, -ran**.',
+      schema: tableau([['Passé simple', 'Subjonctif imparfait'], ['[[hablaron]]', '[[hablara]]'], ['[[comieron]]', '[[comiera]]'], ['[[vivieron]]', '[[viviera]]']], 'es'),
+      dit: 'Ce temps fait peur, à tort. Une seule recette, sans exception. Prends la forme de la troisième personne du pluriel au passé simple : [[hablaron.]] Enlève ron : il reste [[habla.]] Ajoute ra : [[hablara.]] Voilà !' },
+    { t: 'La conjugaison', texte: 'Accent seulement à « nous » : [[habláramos]].',
+      schema: tableau([['', 'hablar', 'tener'], ['je', '[[hablara]]', '[[tuviera]]'], ['tu', '[[hablaras]]', '[[tuvieras]]'], ['il', '[[hablara]]', '[[tuviera]]'], ['nous', '[[habláramos]]', '[[tuviéramos]]'], ['vous', '[[hablarais]]', '[[tuvierais]]'], ['ils', '[[hablaran]]', '[[tuvieran]]']], 'es'),
+      dit: 'Écoute. [[Hablara, hablaras, hablara, habláramos, hablarais, hablaran.]] L’accent écrit n’apparaît qu’à nous : [[habláramos, comiéramos.]]' },
+    { t: 'Les irréguliers suivent', texte: '[[fueron]] → [[fuera]]. [[hicieron]] → [[hiciera]]. [[pudieron]] → [[pudiera]]. [[dijeron]] → [[dijera]]. [[durmieron]] → [[durmiera]].',
+      schema: tableau([['Infinitif', 'Ils', 'Subjonctif'], ['[[ser, ir]]', '[[fueron]]', '[[fuera]]'], ['[[hacer]]', '[[hicieron]]', '[[hiciera]]'], ['[[decir]]', '[[dijeron]]', '[[dijera]]'], ['[[poder]]', '[[pudieron]]', '[[pudiera]]']], 'es'),
+      dit: 'Si tu sais le passé simple, tu sais tout. [[Tuvieron, tuviera. Hicieron, hiciera. Dijeron, dijera.]] Et [[ser]] et [[ir]] sont encore jumeaux : [[fuera.]]' },
+    { t: 'Une deuxième série', texte: 'On trouve aussi **-se** : [[hablase, comiese, tuviese]]. Même sens, surtout à l’écrit.',
+      schema: exemples(['[[Quería que viniera. Quería que viniese.]] Je voulais qu’il vienne.'], 'es'),
+      dit: 'Dans les livres, tu verras une autre forme, en s, e : [[hablase, tuviese.]] C’est le même temps, le même sens. Tu peux toujours employer la forme en r, a.' },
+    { t: 'Quand l’employer', texte: 'Verbe principal au **passé** (ou au conditionnel) : le subjonctif passe à l’**imparfait**.\n\n[[Quiero que vengas.]] → [[Quería que vinieras.]]',
+      schema: tableau([['Présent', 'Passé'], ['[[Quiero que vengas.]]', '[[Quería que vinieras.]]'], ['[[Pide que salga.]]', '[[Pidió que saliera.]]']], 'es'),
+      dit: 'Le français l’a abandonné à l’oral, l’espagnol l’exige. [[Quiero que vengas.]] Je veux que tu viennes. Au passé : [[Quería que vinieras.]] Je voulais que tu viennes. Le premier verbe est au passé, le second suit.' },
+  ],
+  retenir: ['« Ils » du passé simple, sans **-ron**, plus **-ra, -ras, -ra, -ramos, -rais, -ran**', '[[fuera, tuviera, hiciera, dijera, pudiera]]', 'Premier verbe au passé : [[Quería que vinieras.]]'],
+  exos: [
+    { type: 'saisie', clavier: 'texte', q: 'Écris le subjonctif imparfait de [[hablar]] : [[Quería que tú]] … [[con él.]]', bon: ['hablaras', 'hablases'], aide: 'hablaron, sans ron.', explique: '[[habla-]] + -ras : [[hablaras]] (ou [[hablases]]).' },
+    { type: 'paires', q: 'Relie chaque infinitif au subjonctif imparfait.', paires: [['[[ser]]', '[[fuera]]'], ['[[hacer]]', '[[hiciera]]'], ['[[decir]]', '[[dijera]]'], ['[[tener]]', '[[tuviera]]'], ['[[dormir]]', '[[durmiera]]']], aide: 'Pense au passé simple : fueron, hicieron…', explique: 'Chaque forme vient de la 3e personne du pluriel du passé simple.' },
+    { type: 'trous', q: 'Présent ou passé ?', texte: '[[Quiero que]] {vengas|vinieras}[[. Ayer quería que]] {vinieras|vengas}.', aide: 'Regarde le temps du premier verbe.', explique: 'Présent : [[vengas]]. Passé : [[vinieras]].' },
+    { type: 'choix', q: 'Écoute. Que lui a demandé sa mère ?', choix: ['De rentrer tôt', 'De rentrer tard', 'De ne pas rentrer'], bon: 0, ecoute: 'Su madre le pidió que volviera temprano.', aide: 'volviera temprano.', explique: '[[volviera temprano]] : qu’il rentre tôt.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le subjonctif imparfait de [[poder]] : [[Era una pena que no]] … [[venir ellos.]]', bon: ['pudieran', 'pudiesen'], aide: 'pudieron, sans ron.', explique: '[[pudie-]] + -ran.' },
+    { type: 'trous', q: 'Dans un récit.', texte: '[[El profesor nos pidió que]] {leyéramos|leamos} [[el texto y que lo]] {resumiéramos|resumamos}.', aide: 'pidió est au passé.', explique: 'Verbe principal au passé simple : subjonctif imparfait.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le subjonctif imparfait de [[ir]] : [[Me gustaría que tú]] … [[conmigo.]]', bon: ['fueras', 'fueses'], aide: 'Même forme que ser.', explique: 'Après le conditionnel aussi : [[fueras]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il m’a conseillé de ne rien dire. »', bon: ['Me', 'aconsejó', 'que', 'no dijera', 'nada.'], pieges: ['no diga'], aide: 'aconsejó : passé.', explique: '[[Me aconsejó que no dijera nada.]]' },
+  ],
+};

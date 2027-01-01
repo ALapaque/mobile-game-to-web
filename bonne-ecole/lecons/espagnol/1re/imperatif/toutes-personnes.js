@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Maîtriser l’impératif et la place des pronoms.',
+  tuto: [
+    { t: 'Qui reçoit l’ordre ?', texte: '[[tú]] : présent sans -s. [[vosotros]] : **-d**.\n\n[[usted, ustedes, nosotros]] : **subjonctif présent**.',
+      schema: tableau([['Personne', 'hablar', 'venir'], ['[[tú]]', '[[habla]]', '[[ven]]'], ['[[usted]]', '[[hable]]', '[[venga]]'], ['[[nosotros]]', '[[hablemos]]', '[[vengamos]]'], ['[[vosotros]]', '[[hablad]]', '[[venid]]'], ['[[ustedes]]', '[[hablen]]', '[[vengan]]']], 'es'),
+      dit: 'Cinq personnes, trois recettes. Pour toi, le présent sans s : [[habla.]] Pour vous tous, un d : [[hablad.]] Pour usted, ustedes et nous, le subjonctif : [[hable, hablen, hablemos.]]' },
+    { t: 'La défense', texte: '[[no]] + **subjonctif** à toutes les personnes : [[no hables, no hable, no hablemos, no habléis, no hablen]].',
+      schema: tableau([['Ordre', 'Défense'], ['[[habla]]', '[[no hables]]'], ['[[hablad]]', '[[no habléis]]'], ['[[ven]]', '[[no vengas]]']], 'es'),
+      dit: 'Pour interdire, une seule recette : [[no]] et le subjonctif. [[No hables. No habléis.]] Même pour toi et vous, qui avaient leurs propres formes à l’ordre.' },
+    { t: 'Les pronoms', texte: 'À l’ordre, **collés** : [[dímelo, siéntese, escúchame]].\n\nÀ la défense, **devant** : [[no me lo digas, no se siente]].',
+      schema: exemples(['[[¡Dímelo!]] Dis-le-moi !', '[[¡No me lo digas!]] Ne me le dis pas !'], 'es'),
+      dit: 'À l’ordre, les pronoms se collent. [[¡Dímelo!]] Dis-le-moi ! À la défense, ils repassent devant. [[¡No me lo digas!]] Ne me le dis pas ! L’ordre est toujours : la personne, puis la chose.' },
+    { t: 'Deux lettres qui tombent', texte: 'Verbes pronominaux : [[sentemos]] + [[nos]] = [[sentémonos]] (le **s** tombe). [[sentad]] + [[os]] = [[sentaos]] (le **d** tombe). Exception : [[idos]].',
+      schema: tableau([['Français', 'Espagnol'], ['asseyons-nous', '[[sentémonos]]'], ['asseyez-vous (amis)', '[[sentaos]]'], ['asseyez-vous (politesse)', '[[siéntese]]']], 'es'),
+      dit: 'Deux détails d’écriture. Asseyons-nous : [[sentémonos]], sans le s de [[sentemos.]] Asseyez-vous : [[sentaos]], sans le d. Une seule exception : [[idos]], allez-vous-en.' },
+    { t: 'Autour de nous', texte: 'Recettes, notices, affiches : [[Mezcle bien. No tocar. Empuje. Tire.]]\n\nSur un panneau, l’**infinitif** est courant : [[No fumar.]]',
+      schema: exemples(['[[Empuje.]] Poussez.', '[[Tire.]] Tirez.'], 'es'),
+      dit: 'Tu en verras partout. Sur une porte : [[Empuje]], poussez. [[Tire]], tirez ! Attention au piège. Dans une recette : [[Añada el arroz.]] Ajoutez le riz. Et sur les panneaux, souvent l’infinitif : [[No fumar.]]' },
+  ],
+  retenir: ['[[tú]] sans -s, [[vosotros]] en -d, les autres au subjonctif.', 'Défense : [[no]] + subjonctif, toujours.', 'Ordre : pronoms collés, [[dímelo]]. Défense : devant, [[no me lo digas]].', '[[sentémonos]], [[sentaos]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque ordre à la personne.', paires: [['[[¡Habla!]]', '[[tú]]'], ['[[¡Hablad!]]', '[[vosotros]]'], ['[[¡Hable!]]', '[[usted]]'], ['[[¡Hablemos!]]', '[[nosotros]]'], ['[[¡Hablen!]]', '[[ustedes]]']], aide: '-d : vosotros. -mos : nosotros.', explique: 'Seuls [[tú]] et [[vosotros]] ont des formes propres.' },
+    { type: 'saisie', clavier: 'texte', q: 'Donne l’ordre à un adulte vouvoyé : … [[, por favor.]] ([[pasar]])', bon: 'pase', aide: 'Subjonctif : -ar prend e.', explique: '[[usted]] : [[pase]].' },
+    { type: 'trous', q: 'À des amis.', texte: '{Venid|Vengáis} [[pronto y no]] {olvidéis|olvidad} [[los libros.]]', aide: 'Un ordre, puis une défense.', explique: 'Ordre : [[venid]]. Défense : [[no olvidéis]].' },
+    { type: 'choix', q: 'Quel est le contraire de [[¡Dámelo!]] ?', choix: ['[[¡No me lo des!]]', '[[¡No dámelo!]]', '[[¡No me lo das!]]'], bon: 0, aide: 'Pronoms devant, verbe au subjonctif.', explique: '[[no]] + pronoms + subjonctif : [[no me lo des]].' },
+    { type: 'choix', q: 'Tu lis [[Tire]] sur une porte. Que fais-tu ?', choix: ['Je la tire vers moi.', 'Je la pousse.', 'Je sonne.'], bon: 0, aide: 'tirar de : tirer. empujar : pousser.', explique: '[[Tire]] : tirez. [[Empuje]] : poussez.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « Asseyez-vous » à des amis ([[sentarse]]).', bon: 'sentaos', aide: 'Le d tombe.', explique: '[[sentad]] + [[os]] : [[sentaos]].' },
+    { type: 'choix', q: 'Écoute. À qui parle cette personne ?', choix: ['À plusieurs amis', 'À un seul ami', 'À un adulte vouvoyé'], bon: 0, ecoute: 'No corráis, que el suelo está mojado.', aide: 'no corráis.', explique: '[[no corráis]] : forme de [[vosotros]].' },
+    { type: 'trous', q: 'Une recette, avec vouvoiement.', texte: '{Corte|Corta} [[las patatas,]] {añada|añade} [[los huevos y no]] {ponga|pon} [[demasiada sal.]]', aide: 'Tout est à la forme usted.', explique: '[[corte, añada, no ponga]] : subjonctif pour [[usted]].' },
+  ],
+};

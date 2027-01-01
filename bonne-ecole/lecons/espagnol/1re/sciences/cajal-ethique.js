@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de découvertes, de travail et d’éthique.',
+  tuto: [
+    { t: 'Les mots de la science', texte: '[[el descubrimiento]] : la découverte. [[el avance]] : le progrès. [[investigar]] : faire de la recherche. [[el investigador, la investigadora]] : le chercheur, la chercheuse. [[el desafío]] : le défi.',
+      schema: tableau([['Espagnol', 'Français'], ['[[investigar]]', 'faire de la recherche'], ['[[el avance]]', 'le progrès'], ['[[el reto]]', 'le défi'], ['[[la salud]]', 'la santé']], 'es'),
+      dit: 'Faire de la recherche se dit [[investigar.]] Une chercheuse, [[una investigadora.]] Un progrès, [[un avance.]] Et un défi, [[un desafío]], ou [[un reto.]]' },
+    { t: 'Santiago Ramón y Cajal', texte: 'Médecin espagnol (1852-1934). Il montre que le cerveau est fait de **cellules séparées**, les **neurones**. Prix **Nobel** en **1906**, partagé avec l’Italien Golgi.',
+      schema: exemples(['[[Dibujaba las neuronas que veía.]] Il dessinait les neurones qu’il voyait.'], 'es'),
+      dit: 'Enfant, il voulait être peintre. Ses dessins de neurones sont si beaux qu’on les expose dans des musées ! Cajal comprend que le cerveau n’est pas un filet continu, mais un peuple de cellules qui se parlent. Il ouvre la voie aux neurosciences.' },
+    { t: 'Margarita Salas', texte: 'Biochimiste (1938-2019). Elle étudie un petit virus et trouve une protéine qui permet de **copier l’ADN** à partir de traces infimes. Son brevet est l’un des plus rentables de la recherche publique espagnole.',
+      schema: exemples(['[[Abrió camino a otras mujeres.]]'], 'es'),
+      dit: 'Margarita Salas racontait qu’au début, on parlait à son mari, pas à elle. Elle a pourtant mené une des plus belles carrières scientifiques du pays. Grâce à elle, on peut analyser l’ADN d’une minuscule goutte. [[Abrió camino a otras mujeres.]] Elle a ouvert la voie à d’autres femmes.' },
+    { t: 'Le travail bouleversé', texte: '[[la inteligencia artificial]] : l’intelligence artificielle. [[sustituir]] : remplacer. [[el teletrabajo]]. [[la herramienta]] : l’outil. [[el empleo]] : l’emploi.',
+      dit: 'L’intelligence artificielle va-t-elle remplacer, [[sustituir]], certains métiers ? [[Es una herramienta]], c’est un outil. Elle fait gagner du temps, mais elle pose des questions : qui contrôle, qui est responsable, qui perd son emploi ?' },
+    { t: 'L’éthique', texte: '[[¿Hasta dónde se puede llegar?]] Jusqu’où peut-on aller ?\n\n[[la cirugía estética]] : la chirurgie esthétique. [[la presión social]] : la pression sociale.',
+      schema: exemples(['[[¿Hasta dónde se puede llegar?]] Jusqu’où peut-on aller ?'], 'es'),
+      dit: 'Tout ce qui est possible est-il souhaitable ? Prenons la chirurgie esthétique, [[la cirugía estética.]] Elle répare des corps blessés. Mais elle répond aussi à la pression sociale, [[la presión social.]] Pèse les deux côtés, puis tranche, avec un argument et un exemple.' },
+  ],
+  retenir: ['**Cajal** : les neurones, Nobel 1906. **Salas** : copier l’ADN.', '[[investigar, el avance, el reto, la herramienta]]', '[[¿Hasta dónde se puede llegar?]] : la question éthique.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[la herramienta]]', 'l’outil'], ['[[el reto]]', 'le défi'], ['[[el avance]]', 'le progrès'], ['[[sustituir]]', 'remplacer']], aide: 'sustituir ressemble à substituer.', explique: '[[herramienta]] outil, [[reto]] défi, [[avance]] progrès, [[sustituir]] remplacer.' },
+    { type: 'choix', q: 'Qu’a montré Ramón y Cajal ?', choix: ['Que le cerveau est fait de cellules séparées', 'Que l’ADN se copie', 'Que la Terre tourne'], bon: 0, aide: 'Les neurones.', explique: 'Chaque neurone est une cellule distincte.' },
+    { type: 'trous', q: 'Une chercheuse.', texte: '[[Margarita Salas]] {investigó|inventó} [[durante décadas y]] {abrió|abría} [[camino a muchas mujeres.]]', aide: 'Elle a fait de la recherche. Et le bilan de sa vie est terminé.', explique: '[[investigar]] : faire de la recherche. Bilan achevé : passé simple.' },
+    { type: 'choix', q: 'Écoute. Que pense cette personne ?', choix: ['L’IA est un outil utile, mais risqué.', 'L’IA est inutile.', 'L’IA n’a aucun risque.'], bon: 0, ecoute: 'La inteligencia artificial es una herramienta útil, pero tiene riesgos.', aide: 'útil, riesgos.', explique: '[[una herramienta útil]], mais [[tiene riesgos]].' },
+    { type: 'trous', q: 'Peser.', texte: '[[Por una]] {parte|lado}[[, cura enfermedades; por]] {otra|otro}[[, plantea problemas éticos.]]', aide: 'parte est féminin.', explique: '[[por una parte…, por otra…]] : d’une part, d’autre part.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « la santé » : [[la]] …', bon: 'salud', aide: 'On le dit aussi quand on trinque.', explique: '[[la salud]]. Et [[¡Salud!]] : santé !' },
+    { type: 'choix', q: 'Lis : [[Se operó la nariz a los dieciocho años. Hoy dice que no lo hizo por ella, sino por los comentarios en las redes.]] Quelle est la vraie cause, selon elle ?', choix: ['La pression sociale', 'Un accident', 'Une maladie'], bon: 0, aide: 'no… sino : non pas… mais.', explique: '[[no por ella, sino por los comentarios]] : non pas pour elle, mais à cause des commentaires.' },
+    { type: 'trous', q: 'Non pas… mais.', texte: '[[No es un problema técnico,]] {sino|pero} [[ético.]]', aide: 'On corrige ce qui vient d’être nié.', explique: 'Après une négation que l’on corrige : [[sino]]. [[pero]] ajouterait seulement une nuance.' },
+  ],
+};

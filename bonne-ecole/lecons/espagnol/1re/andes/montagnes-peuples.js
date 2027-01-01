@@ -1,0 +1,31 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Connaître les Andes, leurs peuples et leurs défis.',
+  tuto: [
+    { t: 'L’épine dorsale du continent', texte: 'Environ **7 000 km**, du Venezuela à la Terre de Feu, à travers **sept pays** hispanophones. Plus haut sommet : l’**Aconcagua**, 6 961 m, en Argentine.',
+      schema: tableau([['Lieu', 'Pays'], ['Aconcagua', 'Argentine'], ['lac Titicaca', 'Pérou et Bolivie'], ['salar d’Uyuni', 'Bolivie'], ['Machu Picchu', 'Pérou']], 'es'),
+      dit: 'La cordillère des Andes est la plus longue chaîne de montagnes du monde sur un continent. Elle traverse sept pays : Venezuela, Colombie, Équateur, Pérou, Bolivie, Chili, Argentine. Volcans, glaciers, désert de sel, forêt : tous les paysages s’y touchent.' },
+    { t: 'L’empire inca', texte: 'Le [[Tahuantinsuyo]], capitale **Cuzco**. Des milliers de kilomètres de routes, pas d’écriture mais des cordes à nœuds : les **quipus**.\n\nPizarro capture l’empereur **Atahualpa** en **1532**.',
+      schema: frise([['15e siècle', 'Grande expansion inca.'], ['1532', 'Capture d’Atahualpa.'], ['1821-1825', 'Indépendances du Pérou et de la Bolivie.']]),
+      dit: 'L’empire inca s’étendait de la Colombie au Chili. Des coureurs, [[los chasquis]], portaient les messages. On comptait avec des cordes à nœuds, [[los quipus.]] En mille cinq cent trente-deux, Pizarro capture l’empereur Atahualpa. L’empire s’effondre en quelques années.' },
+    { t: 'Un héritage vivant', texte: 'Le **quechua** compte plusieurs millions de locuteurs, l’**aymara** plus d’un million. À Cuzco, l’**Inti Raymi** célèbre le soleil chaque **24 juin**.',
+      schema: exemples(['[[Celebran la fiesta del sol.]] Ils célèbrent la fête du soleil.'], 'es'),
+      dit: 'Les Incas ont disparu, pas leurs descendants. Des millions de personnes parlent quechua ou aymara. En juin, à Cuzco, on fête le soleil : c’est l’Inti Raymi. Juin, là-bas, c’est le solstice d’hiver !' },
+    { t: 'Vivre en altitude', texte: 'À **3 600 m**, La Paz se parcourt en téléphérique. On cultive [[la papa]] (pomme de terre, née ici) et [[la quinua]]. On élève [[la llama]] et [[la alpaca]].',
+      dit: 'Là-haut, l’air manque, mais la vie s’organise. À La Paz, le téléphérique remplace le métro. La pomme de terre vient d’ici : il en existe des milliers de variétés. En Espagne, on dit [[patata]], mais en Amérique, [[papa.]]' },
+    { t: 'Les défis', texte: 'Le **lithium** des batteries vient en partie du « triangle » **Bolivie, Argentine, Chili**. L’extraire demande beaucoup d’**eau**, dans des déserts.\n\n[[los glaciares se derriten]] : les glaciers fondent.',
+      schema: tableau([['Ventajas', 'Riesgos'], ['[[el empleo]]', '[[la falta de agua]]'], ['[[los ingresos]]', '[[la contaminación]]']], 'es'),
+      dit: 'Ton téléphone contient peut-être un peu des Andes : le lithium. Bolivie, Argentine et Chili en ont d’énormes réserves. Une chance pour l’emploi, un danger pour l’eau. Et les glaciers, qui alimentent les villes, fondent vite. [[¿Riqueza o maldición?]] Richesse ou malédiction ?' },
+  ],
+  retenir: ['**7 pays**, environ **7 000 km**, sommet : l’Aconcagua.', 'Empire **inca**, capitale Cuzco, chute à partir de **1532**.', '[[la papa, la quinua, la llama]] ; quechua et aymara', 'Défis : lithium, eau, glaciers.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque lieu à son pays.', paires: [['Aconcagua', 'Argentine'], ['Cuzco', 'Pérou'], ['salar d’Uyuni', 'Bolivie'], ['Quito', 'Équateur']], aide: 'Quito est une capitale.', explique: 'L’Aconcagua est en Argentine, Cuzco au Pérou, Uyuni en Bolivie, Quito est la capitale de l’Équateur.' },
+    { type: 'choix', q: 'À quoi servaient les quipus ?', choix: ['À compter et garder des informations', 'À transporter de l’eau', 'À faire la guerre'], bon: 0, aide: 'Des cordes à nœuds.', explique: 'Les Incas notaient des nombres avec des nœuds.' },
+    { type: 'choix', q: 'Écoute. Que dit-on de la pomme de terre ?', choix: ['Elle est originaire des Andes.', 'Elle est originaire d’Espagne.', 'Elle ne pousse pas en altitude.'], bon: 0, ecoute: 'La papa es originaria de los Andes.', aide: 'es originaria de.', explique: '[[La papa es originaria de los Andes.]]' },
+    { type: 'trous', q: 'L’eau et le lithium.', texte: '{Para|Por} [[extraer litio se]] {necesita|necesitan} [[mucha agua.]]', aide: 'Un but. Et l’eau est au singulier.', explique: '[[para]] + infinitif : le but. [[se necesita]] s’accorde avec [[agua]].' },
+    { type: 'choix', q: 'L’Inti Raymi a lieu le 24 juin. Quelle saison est-ce à Cuzco ?', choix: ['L’hiver', 'L’été', 'Le printemps'], bon: 0, aide: 'Cuzco est dans l’hémisphère sud.', explique: 'Les saisons sont inversées : juin est en hiver.' },
+    { type: 'trous', q: 'Le défi des glaciers.', texte: '[[Los glaciares se]] {derriten|derritan} [[y dentro de unos años]] {faltará|falta} [[agua.]]', aide: 'Un fait, puis l’avenir.', explique: 'Un fait : indicatif présent. [[dentro de unos años]] : futur.' },
+    { type: 'choix', q: 'Lis : [[Nos dijeron que el litio nos haría ricos. Hoy tenemos trabajo, pero el pozo de mi abuela está seco.]] Quelle est l’opinion de cette personne ?', choix: ['Mitigée', 'Enthousiaste', 'Indifférente'], bon: 0, aide: 'pero, et el pozo seco : le puits à sec.', explique: 'Il reconnaît un avantage, le travail, et un dommage, le puits à sec.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Les glaciers fondent de plus en plus vite. »', bon: ['Los glaciares', 'se derriten', 'cada vez', 'más rápido.'], pieges: ['todo'], aide: 'de plus en plus : cada vez más.', explique: '[[cada vez más]] : de plus en plus.' },
+  ],
+};
