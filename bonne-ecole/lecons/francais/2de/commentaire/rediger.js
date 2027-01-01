@@ -1,0 +1,32 @@
+import { tableau, frise, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Construire un plan et rédiger un paragraphe de commentaire.',
+  tuto: [
+    { t: 'Un plan qui progresse', texte: 'Deux ou trois **axes**, du plus visible au plus profond.\nChaque axe contient deux ou trois **sous-parties**.',
+      schema: tableau([['Axe', 'Exemple'], ['I', 'Une fête brillante…'], ['II', '…minée par l’angoisse']]),
+      dit: 'Ton plan répond à ta question, étape par étape. On part de ce qui se voit tout de suite, et on va vers ce qui se cache. D’abord, une fête brillante. Ensuite, une fête minée par l’angoisse. Jamais le fond d’un côté et la forme de l’autre.' },
+    { t: 'L’introduction', texte: 'Un seul paragraphe, sans numéros.',
+      schema: frise([['1', '**Accroche** et présentation : auteur, œuvre, époque'], ['2', '**Situation** et résumé très bref du passage'], ['3', '**Projet de lecture**', 1], ['4', '**Annonce du plan**']]),
+      dit: 'L’introduction est un entonnoir. On présente l’auteur et l’œuvre. On situe le passage. On pose la question. On annonce les étapes. Tout cela en un seul paragraphe, et sans écrire grand un, grand deux.' },
+    { t: 'Le paragraphe', texte: 'Une seule idée, en quatre temps.',
+      schema: exemples(['**Idée** : La fête sonne faux.', '**Preuve** : Les rires sont « grinçants »…', '**Analyse** : …cet adjectif, d’ordinaire réservé aux portes, les déshumanise.', '**Bilan** : La joie n’est qu’un décor.']),
+      dit: 'Un paragraphe défend une seule idée. Tu l’annonces. Tu cites. Tu analyses. Tu conclus. Écoute : les rires sont grinçants. Ce mot convient à une porte. Les invités deviennent des machines. La joie n’est qu’un décor.' },
+    { t: 'Glisser une citation', texte: 'La citation entre dans **ta phrase**, entre guillemets, et reste **courte**.',
+      schema: tableau([['Oui', 'Non'], ['Le héros avance « à tâtons ».', 'Il y a « à tâtons ».'], ['La mer, « ce fauve », attaque.', '« ce fauve » (ligne 4).']]),
+      dit: 'Une citation ne se pose pas comme un caillou. Elle se glisse dans ta phrase. Le héros avance, à tâtons. Garde-la courte, exacte, entre guillemets. Si tu coupes, mets des crochets avec trois points.' },
+    { t: 'La conclusion', texte: '**Réponds** à la question, puis **ouvre** : une autre œuvre, un autre art, une suite du roman.\n\nPas d’idée **nouvelle** dans le bilan. Au présent, toujours : « Zola **montre** ».',
+      dit: 'La conclusion répond franchement à la question du début. Ensuite, elle ouvre une fenêtre, vers une autre œuvre par exemple. Et n’oublie pas : on commente au présent. Zola montre, le narrateur décrit. À toi !' },
+  ],
+  retenir: ['Plan : du **plus visible** au **plus profond**.', 'Paragraphe : **idée, preuve, analyse, bilan**.', 'Citation **courte**, fondue dans la phrase.', 'On commente au **présent**.'],
+  exos: [
+    { type: 'ordre', q: 'Remets l’introduction en ordre.', bon: ['Présenter l’auteur et l’œuvre', 'Situer le passage', 'Poser le projet de lecture', 'Annoncer le plan'], aide: 'Du plus large au plus précis.', explique: 'C’est un **entonnoir**.' },
+    { type: 'choix', q: 'Quel plan est à éviter ?', choix: ['I. Le fond II. La forme', 'I. Un décor paisible II. Une menace cachée', 'I. Une fête II. Un piège'], bon: 0, aide: 'Peut-on séparer ce qui est dit de la manière ?', explique: 'Chaque analyse relie **forme et sens**.' },
+    { type: 'paires', q: 'Relie chaque phrase à son rôle.', paires: [['La nature devient hostile.', 'idée'], ['Le vent « gifle » le héros.', 'preuve'], ['Ce verbe en fait un agresseur.', 'analyse']], aide: 'Où sont les guillemets ?', explique: 'Idée, preuve, analyse : il ne manque que le bilan.' },
+    { type: 'choix', q: 'Quelle citation est bien intégrée ?', choix: ['La ville « avale » ses habitants', 'Il y a le mot « avale »', '« avale » : métaphore', 'Je cite : « avale »'], bon: 0, aide: 'Laquelle se lit comme une phrase normale ?', explique: 'La citation fait partie de **ta** phrase.' },
+    { type: 'trous', q: 'Choisis.', texte: 'Dans ce passage, le narrateur {décrit|décrivait} une mine. Zola {montre|montra} la faim.', aide: 'À quel temps commente-t-on ?', explique: 'Le texte est toujours là : on commente au **présent**.' },
+    { type: 'choix', q: 'Que contient la conclusion ?', choix: ['Une réponse, puis une ouverture', 'Une nouvelle partie', 'Ton avis sur l’auteur', 'La biographie'], bon: 0, aide: 'Il faut boucler la question.', explique: 'Réponse nette, puis **fenêtre** vers autre chose.' },
+    { type: 'choix', q: 'Classe ces axes : « une scène comique » et « une critique du pouvoir ».', choix: ['D’abord le comique, puis la critique', 'D’abord la critique, puis le comique', 'L’ordre n’a aucune importance'], bon: 0, aide: 'Qu’est-ce qui se voit en premier ?', explique: 'On rit d’abord, puis on comprend **de quoi** l’on rit.' },
+    { type: 'choix', q: '« Le héros a peur. Il a peur car il tremble. » Que manque-t-il ?', choix: ['Une citation et une analyse', 'Une date', 'Un titre', 'Rien'], bon: 0, aide: 'Où est le texte ?', explique: 'Sans preuve, l’idée reste une **affirmation**.' },
+    { type: 'choix', q: 'Vrai ou faux : On peut modifier une citation sans le signaler si cela arrange la phrase.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Comment signale-t-on un changement ?', explique: 'Toute coupure ou modification se met entre **crochets**.' },
+  ],
+};

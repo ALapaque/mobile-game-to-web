@@ -1,0 +1,30 @@
+import { tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre ce que le théâtre fait que le roman ne fait pas.',
+  tuto: [
+    { t: 'Un texte incomplet', texte: 'Une pièce contient des **répliques** et des **didascalies**. Mais elle ne vit vraiment que **jouée** : voix, corps, décor, lumière.\n\nLe **metteur en scène** fait des choix : il **interprète**.',
+      dit: 'Une pièce lue n’est qu’une partition. Il y a les répliques, ce que disent les personnages. Il y a les didascalies, les indications de l’auteur. Et il y a tout le reste : les voix, les corps, la lumière. Le metteur en scène choisit, donc il interprète.' },
+    { t: 'La double énonciation', texte: 'Chaque réplique a **deux destinataires** :\nC’est la **double énonciation**.',
+      schema: tableau([['Destinataire', 'Exemple'], ['un personnage', 'l’ami à qui il parle'], ['le **public**', 'qui écoute tout']]),
+      dit: 'Au théâtre, toute parole part dans deux directions. Le personnage parle à un autre personnage. Et l’auteur, à travers lui, parle au public. C’est la double énonciation. Grâce à elle, le public sait souvent plus de choses que les personnages.' },
+    { t: 'Les formes de la parole', texte: 'La stichomythie ressemble à un **duel**.',
+      schema: tableau([['Forme', 'Définition'], ['**monologue**', 'seul en scène'], ['**aparté**', 'dit pour le public seul'], ['**tirade**', 'longue réplique'], ['**stichomythie**', 'répliques très brèves']]),
+      dit: 'La parole prend plusieurs formes. Seul en scène, c’est le monologue. Dite de côté, pour le public seulement, c’est l’aparté. Une longue réplique, c’est une tirade. Et quand les répliques claquent vers contre vers, c’est une stichomythie, un vrai duel de mots.' },
+    { t: 'Le public en sait plus', texte: 'Cette avance crée le **quiproquo** dans la comédie, et l’**ironie tragique** dans la tragédie : Œdipe cherche un coupable, et c’est **lui**.\n\nMême procédé, effets opposés.',
+      dit: 'Quand le public en sait plus, tout devient plus intense. Dans la comédie, on rit du quiproquo. Dans la tragédie, on tremble. Œdipe jure de punir le meurtrier du roi. Le public, lui, sait déjà que c’est Œdipe. Cela s’appelle l’ironie tragique.' },
+    { t: 'Exposition et dénouement', texte: 'L’**exposition** informe le public sans en avoir l’air : qui, où, quel problème ? Le **nœud** complique, la **péripétie** retourne, le **dénouement** résout.\n\nUn bon test : qui apprend quoi, et **quand** ?',
+      dit: 'La première scène a un travail délicat. Elle doit tout expliquer au public, comme si de rien n’était. C’est l’exposition. Ensuite, l’action se noue, se retourne, et se dénoue. À chaque scène, demande-toi qui apprend quoi, et quand. À toi !' },
+  ],
+  retenir: ['**Double énonciation** : un personnage **et** le public.', '**Aparté** : pour le public. **Monologue** : seul en scène.', '**Ironie tragique** : le public sait, le héros ignore.', '**Mettre en scène**, c’est interpréter.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa définition.', paires: [['monologue', 'seul sur scène'], ['aparté', 'pour le public seul'], ['tirade', 'longue réplique'], ['stichomythie', 'échange très rapide']], aide: 'La tirade est longue.', explique: 'Ces formes règlent la **vitesse** de la parole.' },
+    { type: 'choix', q: 'Dans la double énonciation, à qui parle le personnage ?', choix: ['À un personnage et au public', 'À lui-même seulement', 'Au metteur en scène', 'À l’auteur'], bon: 0, aide: '« Double » : deux destinataires.', explique: 'C’est la particularité du théâtre.' },
+    { type: 'choix', q: '« SCAPIN, à part. Il a mordu à l’hameçon. » Que signifie « à part » ?', choix: ['C’est un aparté', 'C’est une tirade', 'Il quitte la scène', 'Il chuchote à son maître'], bon: 0, aide: 'Qui entend cette phrase ?', explique: 'Le public devient **complice** de la ruse.' },
+    { type: 'ordre', q: 'Remets l’action dans l’ordre.', bon: ['exposition', 'nœud', 'péripétie', 'dénouement'], aide: 'On présente, on complique, on retourne, on résout.', explique: 'Ce schéma vaut pour la comédie comme pour la tragédie.' },
+    { type: 'trous', q: 'Choisis.', texte: 'Le public sait, le héros court à sa perte : {ironie tragique|quiproquo}. Deux personnages se méprennent et on rit : {quiproquo|ironie tragique}.', aide: 'Rire ou trembler ?', explique: 'Le décalage de savoir sert les deux registres.' },
+    { type: 'choix', q: '« Partez ! / Jamais ! / Je l’ordonne ! / J’en ris ! » Quel procédé ?', choix: ['Une stichomythie', 'Un monologue', 'Un aparté', 'Une tirade'], bon: 0, aide: 'Les répliques sont très courtes.', explique: 'Le rythme montre la **violence** de l’affrontement.' },
+    { type: 'choix', q: 'Un metteur en scène habille Dom Juan en homme d’affaires d’aujourd’hui. Que fait-il ?', choix: ['Il propose une interprétation', 'Il change le texte', 'Il se trompe d’époque', 'Il ajoute une didascalie'], bon: 0, aide: 'Le texte a-t-il bougé ?', explique: 'Il suggère que ce personnage existe **encore**.' },
+    { type: 'choix', q: 'Pourquoi deux amis se rappellent-ils, scène 1, ce qu’ils savent déjà ?', choix: ['Pour informer le public', 'Parce qu’ils ont oublié', 'Pour faire rire', 'Pour remplir la scène'], bon: 0, aide: 'Qui a besoin de ces informations ?', explique: 'C’est l’artifice de l’**exposition**.' },
+    { type: 'choix', q: 'Vrai ou faux : Deux mises en scène d’une même pièce peuvent lui donner des sens différents.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 0, aide: 'Pense au ton, au décor, aux gestes.', explique: 'Jouer, c’est déjà **lire** la pièce.' },
+  ],
+};
