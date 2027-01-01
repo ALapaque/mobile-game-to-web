@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Conjuguer au présent les verbes en -ar.',
+  tuto: [
+    { t: 'Trois familles', texte: 'L’infinitif d’un verbe espagnol finit toujours par **-ar**, **-er** ou **-ir**. La plus grande famille, c’est -ar.',
+      schema: exemples(['[[hablar]] parler', '[[comer]] manger', '[[vivir]] vivre'], 'es'),
+      dit: 'Tous les verbes espagnols finissent par r. Il y a trois familles. En a, r, comme [[hablar]], parler. En e, r, comme [[comer]], manger. En i, r, comme [[vivir]], vivre. Aujourd’hui, on apprend la première.' },
+    { t: 'On enlève, on ajoute', texte: 'On enlève **-ar**, puis on ajoute la terminaison : **-o, -as, -a, -amos, -áis, -an**.',
+      schema: tableau([['', 'hablar'], ['je', '[[hablo]]'], ['tu', '[[hablas]]'], ['il, elle', '[[habla]]'], ['nous', '[[hablamos]]'], ['vous', '[[habláis]]'], ['ils, elles', '[[hablan]]']], 'es'),
+      dit: 'Prenons [[hablar.]] J’enlève a, r : il reste [[habl.]] Puis j’ajoute les terminaisons. [[Hablo, hablas, habla, hablamos, habláis, hablan.]] Répète à voix haute.' },
+    { t: 'Pas besoin de « je »', texte: 'La terminaison dit déjà qui fait l’action. On ne met le pronom que pour insister.',
+      schema: exemples(['[[Canto.]] Je chante.', '[[Cantas.]] Tu chantes.', '[[Cantan.]] Ils chantent.'], 'es'),
+      dit: 'Écoute : [[Hablo español.]] Le o à la fin dit déjà que c’est moi. Inutile d’ajouter je. Et [[hablas]], avec son s, c’est forcément toi.' },
+    { t: 'Des verbes utiles', texte: '[[estudiar]] : étudier. [[cantar]] : chanter. [[bailar]] : danser. [[escuchar]] : écouter. [[comprar]] : acheter. [[nadar]] : nager.',
+      dit: 'Voici des verbes de tous les jours. [[Estudiar]], étudier. [[Cantar]], chanter. [[Bailar]], danser. [[Escuchar]], écouter. [[Comprar]], acheter. [[Nadar]], nager. Ils se conjuguent tous comme [[hablar.]]' },
+    { t: 'Un exemple complet', texte: 'Ana danse, Ana et Luis dansent : seul un **-n** change.',
+      schema: exemples(['[[Ana baila.]] Ana danse.', '[[Ana y Luis bailan.]] Ana et Luis dansent.'], 'es'),
+      dit: 'Entends-tu la différence ? [[Ana baila.]] Ana danse. [[Ana y Luis bailan.]] Ana et Luis dansent. Ce petit n à la fin change tout. À toi !' },
+  ],
+  retenir: ['Trois familles : **-ar**, **-er**, **-ir**.', 'Verbes en -ar : **-o, -as, -a, -amos, -áis, -an**.', 'Le pronom est inutile : la fin du verbe dit qui parle.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque forme à la personne.', paires: [['[[hablo]]', 'je'], ['[[hablas]]', 'tu'], ['[[habla]]', 'elle'], ['[[hablamos]]', 'nous'], ['[[hablan]]', 'ils']], aide: '-o c’est moi, -as c’est toi.', explique: 'Les terminaisons : -o, -as, -a, -amos, -áis, -an.' },
+    { type: 'trous', q: 'Je chante et tu danses.', texte: '{Canto|Cantas} [[y tú]] {bailas|baila}.', aide: '-o pour moi, -as pour toi.', explique: '[[canto]] : je chante. [[bailas]] : tu danses.' },
+    { type: 'choix', q: 'Écoute. Qui parle espagnol ?', choix: ['Nous', 'Ils', 'Je'], bon: 0, ecoute: 'Hablamos español en clase.', aide: 'Écoute la fin : -amos.', explique: '[[hablamos]] : nous parlons.' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue [[estudiar]] : [[Yo]] … [[mucho.]]', bon: 'estudio', aide: 'On enlève -ar, on ajoute -o.', explique: '[[estudi-]] + -o : [[estudio]].' },
+    { type: 'trous', q: 'Ana et Luis.', texte: '[[Ana]] {escucha|escuchan} [[música. Ana y Luis]] {nadan|nada}.', aide: 'Une personne, puis deux.', explique: 'Une personne : -a. Plusieurs : -an.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Nous achetons du pain. »', bon: ['Compramos', 'pan.'], pieges: ['Compran', 'Compro'], aide: 'Nous : -amos.', explique: '[[Compramos pan.]] Ni pronom, ni « du ».' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue [[bailar]] : [[Mis amigas]] … [[muy bien.]]', bon: 'bailan', aide: 'Elles sont plusieurs.', explique: '[[mis amigas]], c’est elles : -an, [[bailan]].' },
+    { type: 'choix', q: 'Quel verbe n’est pas de la famille en -ar ?', choix: ['[[comer]]', '[[cantar]]', '[[nadar]]', '[[comprar]]'], bon: 0, aide: 'Regarde les deux dernières lettres.', explique: '[[comer]] finit par -er : il a d’autres terminaisons.' },
+  ],
+};

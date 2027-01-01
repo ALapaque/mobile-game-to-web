@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Présenter sa famille en espagnol.',
+  tuto: [
+    { t: 'Papa, maman', texte: '[[el padre]] : le père. [[la madre]] : la mère.\n\nEnsemble, on dit [[los padres]] : les parents.',
+      schema: exemples(['[[mi padre]] mon père', '[[mi madre]] ma mère', '[[mis padres]] mes parents'], 'es'),
+      dit: 'Commençons par les parents. Le père : [[el padre.]] La mère : [[la madre.]] Et les deux ensemble ? [[Los padres]], les parents.' },
+    { t: '-o ou -a', texte: 'Souvent, un seul son change entre le garçon et la fille : **-o** pour lui, **-a** pour elle.',
+      schema: tableau([['Lui', 'Elle'], ['[[hermano]]', '[[hermana]]'], ['[[hijo]]', '[[hija]]'], ['[[abuelo]]', '[[abuela]]'], ['[[tío]]', '[[tía]]'], ['[[primo]]', '[[prima]]']], 'es'),
+      dit: 'L’espagnol est pratique : souvent, seule la fin du mot change. [[Hermano]], frère. [[Hermana]], sœur. [[Abuelo]], grand-père. [[Abuela]], grand-mère. [[Tío]], oncle. [[Tía]], tante.' },
+    { t: 'Le pluriel qui mélange', texte: 'Un frère et une sœur, ce sont [[dos hermanos]]. Le pluriel en **-os** peut réunir garçons et filles.',
+      schema: exemples(['[[mis hermanos]] mes frères et sœurs', '[[mis abuelos]] mes grands-parents'], 'es'),
+      dit: 'Attention au pluriel. [[Mis hermanos]], ce sont mes frères, ou bien mes frères et sœurs. [[Mis abuelos]], ce sont mes grands-parents. Le contexte aide à comprendre.' },
+    { t: 'Mi, tu, su', texte: '[[mi]] : mon, ma. [[tu]] : ton, ta. [[su]] : son, sa.\n\nAu pluriel, on ajoute **-s** : [[mis]], [[tus]], [[sus]].',
+      schema: tableau([['Un seul', 'Plusieurs'], ['[[mi primo]]', '[[mis primos]]'], ['[[tu tía]]', '[[tus tías]]'], ['[[su abuela]]', '[[sus abuelas]]']], 'es'),
+      dit: 'Pour dire à qui est cette famille : [[mi]], [[tu]], [[su]]. Ils sont les mêmes pour le masculin et le féminin. [[Mi hermano, mi hermana.]] Et au pluriel, on ajoute un s : [[mis hermanos.]]' },
+    { t: 'Parler d’elle', texte: 'Pour dire combien, utilise [[tengo]] : j’ai.',
+      schema: exemples(['[[Tengo una hermana.]] J’ai une sœur.', '[[Mi madre se llama Ana.]] Ma mère s’appelle Ana.'], 'es'),
+      dit: 'Maintenant, présente ta famille. [[Tengo dos hermanos.]] J’ai deux frères. [[Mi madre se llama Ana.]] Ma mère s’appelle Ana. À toi !' },
+  ],
+  retenir: ['**-o** pour lui, **-a** pour elle : [[hermano]], [[hermana]].', '[[los padres]] : les parents. [[los abuelos]] : les grands-parents.', '[[mi]], [[tu]], [[su]], et au pluriel [[mis]], [[tus]], [[sus]].'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque personne à sa traduction.', paires: [['[[la abuela]]', 'la grand-mère'], ['[[el tío]]', 'l’oncle'], ['[[la hermana]]', 'la sœur'], ['[[el hijo]]', 'le fils'], ['[[el primo]]', 'le cousin']], aide: 'Regarde la dernière lettre : -o pour lui, -a pour elle.', explique: '[[abuela]] grand-mère, [[tío]] oncle, [[hermana]] sœur, [[hijo]] fils, [[primo]] cousin.' },
+    { type: 'trous', q: 'Mes frères s’appellent Leo et Hugo.', texte: '{Mis|Mi} [[hermanos se llaman Leo y Hugo.]]', aide: 'Ils sont deux.', explique: 'Devant un nom au pluriel, [[mi]] devient [[mis]].' },
+    { type: 'choix', q: 'Écoute. De qui parle-t-on ?', choix: ['De sa tante.', 'De sa grand-mère.', 'De son oncle.'], bon: 0, ecoute: 'Mi tía se llama Carmen.', aide: 'Écoute la fin du mot : -a.', explique: '[[Mi tía]] : ma tante. L’oncle serait [[mi tío]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris en espagnol : la sœur.  [[la]] …', bon: 'hermana', aide: 'Le frère se dit hermano.', explique: '[[hermano]] pour le frère, [[hermana]] pour la sœur. Le h ne se prononce pas.' },
+    { type: 'choix', q: 'La mère de ma mère, c’est…', choix: ['[[mi abuela]]', '[[mi tía]]', '[[mi prima]]', '[[mi hija]]'], bon: 0, aide: 'Elle est la maman de ta maman.', explique: 'La mère de ma mère est ma grand-mère : [[mi abuela]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « J’ai deux sœurs et un frère. »', bon: ['Tengo', 'dos hermanas', 'y', 'un hermano.'], pieges: ['una'], aide: 'Commence par j’ai. Un frère est masculin.', explique: '[[Tengo dos hermanas y un hermano.]] [[Una]] va avec un nom féminin.' },
+    { type: 'trous', q: 'La famille de Pablo.', texte: '[[Pablo vive con]] {sus|su} [[padres y]] {su|sus} [[abuela.]]', aide: 'Ses parents, au pluriel. Sa grand-mère, au singulier.', explique: '[[sus padres]], au pluriel, et [[su abuela]], au singulier.' },
+    { type: 'choix', q: 'Lis : [[Tengo un hijo y dos hijas.]] Combien cette personne a-t-elle d’enfants ?', choix: ['Trois', 'Deux', 'Un'], bon: 0, aide: 'Un fils, et deux filles.', explique: 'Un fils et deux filles : un plus deux, trois enfants.' },
+  ],
+};

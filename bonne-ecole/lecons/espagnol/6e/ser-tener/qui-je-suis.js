@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Utiliser « ser », « tener » et « llamarse » pour se présenter.',
+  tuto: [
+    { t: 'Trois verbes pour se présenter', texte: '[[llamarse]] : s’appeler. [[ser]] : être. [[tener]] : avoir.',
+      schema: exemples(['[[Me llamo Nora.]] Je m’appelle Nora.', '[[Soy francesa.]] Je suis française.', '[[Tengo once años.]] J’ai onze ans.'], 'es'),
+      dit: 'Pour te présenter, tu as besoin de trois verbes. S’appeler, être, avoir. Écoute Nora. [[Me llamo Nora. Soy francesa. Tengo once años.]]' },
+    { t: 'Je, tu, il, elle', texte: 'En espagnol, la **fin du verbe** dit qui parle. On n’a pas besoin du pronom.',
+      schema: tableau([['', 'ser', 'tener', 'llamarse'], ['je', '[[soy]]', '[[tengo]]', '[[me llamo]]'], ['tu', '[[eres]]', '[[tienes]]', '[[te llamas]]'], ['il, elle', '[[es]]', '[[tiene]]', '[[se llama]]']], 'es'),
+      dit: 'Regarde le tableau. [[Soy, eres, es]] : je suis, tu es, il est. [[Tengo, tienes, tiene]] : j’ai, tu as, il a. Souvent, on ne dit pas je ni tu : la fin du verbe suffit.' },
+    { t: 'L’âge avec avoir', texte: 'Comme en français, on **a** un âge : [[tengo once años]]. Il faut toujours dire [[años]].',
+      schema: exemples(['[[¿Cuántos años tienes?]] Quel âge as-tu ?', '[[Tengo doce años.]] J’ai douze ans.'], 'es'),
+      dit: 'L’âge, c’est avec avoir, comme en français. [[¿Cuántos años tienes? Tengo once años.]] N’oublie pas le mot [[años]], avec son tilde sur le n.' },
+    { t: 'Au pluriel', texte: 'Apprends aussi le pluriel, pour parler de tes amis.',
+      schema: tableau([['', 'ser', 'tener'], ['nous', '[[somos]]', '[[tenemos]]'], ['vous', '[[sois]]', '[[tenéis]]'], ['ils, elles', '[[son]]', '[[tienen]]']], 'es'),
+      dit: 'Et à plusieurs ? [[Somos, sois, son. Tenemos, tenéis, tienen.]] [[Somos amigos]] : nous sommes amis. [[Tienen once años]] : ils ont onze ans.' },
+    { t: 'Dire non', texte: 'Pour dire non, un seul mot, juste **devant le verbe** : [[no]].',
+      schema: exemples(['[[No soy español.]] Je ne suis pas espagnol.', '[[No tengo hermanos.]] Je n’ai pas de frères.'], 'es'),
+      dit: 'Pour dire le contraire, c’est très simple : tu mets [[no]] devant le verbe. [[No soy español. No tengo hermanos.]] Pas besoin d’un deuxième mot.' },
+  ],
+  retenir: ['[[soy, eres, es, somos, sois, son]]', '[[tengo, tienes, tiene, tenemos, tenéis, tienen]]', 'L’âge : [[tengo once años]].', 'La négation : [[no]] devant le verbe.'],
+  exos: [
+    { type: 'trous', q: 'J’ai onze ans.', texte: '{Tengo|Soy} [[once años.]]', aide: 'Comme en français : on a un âge.', explique: 'L’âge se dit avec [[tener]] : [[Tengo once años.]]' },
+    { type: 'paires', q: 'Relie chaque forme à sa traduction.', paires: [['[[soy]]', 'je suis'], ['[[tienes]]', 'tu as'], ['[[es]]', 'il est'], ['[[tengo]]', 'j’ai'], ['[[eres]]', 'tu es']], aide: 'tengo et tienes viennent de tener, avoir.', explique: '[[soy, eres, es]] : être. [[tengo, tienes]] : avoir.' },
+    { type: 'choix', q: 'Écoute. Quel âge a Marcos ?', choix: ['12 ans', '11 ans', '10 ans'], bon: 0, ecoute: 'Marcos tiene doce años.', aide: 'doce ressemble à douze.', explique: '[[doce]] : douze.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je ne suis pas espagnole. »', bon: ['No', 'soy', 'española.'], pieges: ['tengo'], aide: 'Le mot no vient en premier.', explique: '[[No soy española.]] La négation tient en un mot, devant le verbe.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec [[ser]] : [[Nosotros]] … [[amigos.]] (nous sommes)', bon: 'somos', aide: 'Soy, eres, es, …', explique: 'Avec [[nosotros]] : [[somos]].' },
+    { type: 'trous', q: 'Présente Elena.', texte: '[[Ella]] {se|me} [[llama Elena y]] {es|tiene} [[de Sevilla.]]', aide: 'On parle d’elle. Et on dit son origine.', explique: '[[se llama]] : elle s’appelle. L’origine se dit avec [[ser]] : [[es de Sevilla]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec [[tener]] : [[¿Cuántos años]] … [[tú?]]', bon: 'tienes', aide: 'Tu as.', explique: '[[¿Cuántos años tienes?]] : quel âge as-tu ?' },
+    { type: 'choix', q: 'Lis : [[Soy Hugo. Tengo un hermano. Él tiene ocho años y yo tengo once.]] Qui a huit ans ?', choix: ['Le frère de Hugo', 'Hugo', 'Les deux'], bon: 0, aide: 'Él veut dire lui.', explique: '[[Él tiene ocho años]] : lui a huit ans. Hugo en a onze.' },
+  ],
+};

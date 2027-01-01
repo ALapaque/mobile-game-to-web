@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler du temps, des saisons et des paysages.',
+  tuto: [
+    { t: 'La question', texte: 'Pour demander le temps : [[¿Qué tiempo hace?]]',
+      schema: exemples(['[[¿Qué tiempo hace?]] Quel temps fait-il ?', '[[Hace sol.]] Il fait soleil.'], 'es'),
+      dit: 'Tu pars en voyage ? Demande d’abord la météo : [[¿Qué tiempo hace?]] Quel temps fait-il ?' },
+    { t: 'Hace : il fait', texte: 'Avec le soleil, le froid, la chaleur, le vent, on utilise [[hace]].',
+      schema: tableau([['Espagnol', 'Français'], ['[[Hace sol.]]', 'Il y a du soleil.'], ['[[Hace calor.]]', 'Il fait chaud.'], ['[[Hace frío.]]', 'Il fait froid.'], ['[[Hace viento.]]', 'Il y a du vent.']], 'es'),
+      dit: 'Pour beaucoup de réponses, on commence par [[hace]], il fait. [[Hace sol]], il y a du soleil. [[Hace calor]], il fait chaud. [[Hace frío]], il fait froid. [[Hace viento]], il y a du vent.' },
+    { t: 'Pluie et neige', texte: 'La pluie et la neige ont leur verbe : [[llueve]], [[nieva]].\n\nPour les nuages : [[está nublado]].',
+      schema: exemples(['[[Llueve mucho.]] Il pleut beaucoup.', '[[Nieva en la montaña.]] Il neige à la montagne.'], 'es'),
+      dit: 'La pluie et la neige ont leur propre verbe. [[Llueve]] : il pleut. [[Nieva]] : il neige. Et pour un ciel gris : [[está nublado]], c’est nuageux.' },
+    { t: 'Les quatre saisons', texte: '[[la primavera]], [[el verano]], [[el otoño]], [[el invierno]].\n\nEn Argentine ou au Chili, les saisons sont **inversées** : il fait chaud à Noël !',
+      schema: tableau([['Saison', 'En français'], ['[[la primavera]]', 'le printemps'], ['[[el verano]]', 'l’été'], ['[[el otoño]]', 'l’automne'], ['[[el invierno]]', 'l’hiver']], 'es'),
+      dit: 'Les saisons : [[la primavera]], le printemps. [[El verano]], l’été. [[El otoño]], l’automne. [[El invierno]], l’hiver. Et sais-tu qu’en Argentine, Noël tombe en été ? C’est parce que le pays est dans l’hémisphère sud.' },
+    { t: 'Dans le paysage', texte: '[[la playa]] : la plage. [[la montaña]] : la montagne. [[el mar]] : la mer. [[el río]] : le fleuve.',
+      dit: 'Et où est-on ? [[En la playa]], à la plage. [[En la montaña]], à la montagne. [[El mar]], la mer, et [[el río]], le fleuve. À toi maintenant !' },
+  ],
+  retenir: ['[[Hace sol, hace calor, hace frío, hace viento.]]', '[[Llueve]] : il pleut. [[Nieva]] : il neige.', '[[la primavera, el verano, el otoño, el invierno]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque phrase au bon temps.', paires: [['[[Llueve.]]', 'il pleut'], ['[[Nieva.]]', 'il neige'], ['[[Hace sol.]]', 'il y a du soleil'], ['[[Hace viento.]]', 'il y a du vent']], aide: 'nieva ressemble à neige.', explique: '[[Llueve]] il pleut, [[nieva]] il neige, [[hace sol]] il y a du soleil, [[hace viento]] il y a du vent.' },
+    { type: 'trous', q: 'Il fait froid en hiver.', texte: '{Hace|Está} [[frío en]] {invierno|verano}.', aide: 'Il fait : du verbe hacer.', explique: '[[Hace frío]] : il fait froid. [[El invierno]] est l’hiver, [[el verano]] l’été.' },
+    { type: 'choix', q: 'Écoute la météo. Quel temps fait-il à Bilbao ?', choix: ['Il pleut.', 'Il fait chaud.', 'Il neige.'], bon: 0, ecoute: 'Hoy llueve en Bilbao.', aide: 'Écoute le premier mot.', explique: '[[Llueve en Bilbao]] : il pleut à Bilbao.' },
+    { type: 'choix', q: 'Quelle saison vient juste après [[el verano]] ?', choix: ['[[el otoño]]', '[[el invierno]]', '[[la primavera]]'], bon: 0, aide: 'Après l’été, les feuilles tombent.', explique: 'Après l’été vient l’automne : [[el otoño]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[¿Qué tiempo]] … [[hoy?]] (quel temps fait-il ?)', bon: 'hace', aide: 'Le même mot que dans la réponse « il fait froid ».', explique: 'On demande [[¿Qué tiempo hace?]] et on répond [[Hace sol.]]' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « En été, il fait chaud à la plage. »', bon: ['En', 'verano', 'hace', 'calor', 'en la playa.'], pieges: ['frío'], aide: 'Verano, c’est l’été.', explique: '[[En verano hace calor en la playa.]] [[Frío]] veut dire froid.' },
+    { type: 'choix', q: 'On fête Noël à Buenos Aires, en Argentine. Quelle saison est-ce ?', choix: ['L’été', 'L’hiver', 'Le printemps'], bon: 0, aide: 'L’Argentine est dans l’hémisphère sud.', explique: 'Dans l’hémisphère sud, les saisons sont inversées : décembre est en été.' },
+    { type: 'trous', q: 'Un bulletin météo.', texte: '[[En la montaña]] {nieva|hace} [[y en la playa]] {hace|llueve} [[sol.]]', aide: 'Un des verbes ne peut aller qu’avec sol.', explique: '[[Nieva]] se suffit à lui-même. Avec [[sol]], il faut [[hace]].' },
+  ],
+};

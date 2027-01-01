@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Savoir quelle syllabe dire plus fort.',
+  tuto: [
+    { t: 'Une syllabe plus forte', texte: 'Dans chaque mot espagnol, une syllabe se dit **plus fort** que les autres. C’est l’accent tonique.',
+      schema: exemples(['[[casa]] on appuie sur « ca »', '[[Madrid]] on appuie sur « drid »'], 'es'),
+      dit: 'En français, toutes les syllabes se valent. En espagnol, il y en a toujours une plus forte. Écoute : [[casa. Madrid. música.]] Tu entends ?' },
+    { t: 'Première règle', texte: 'Mot qui finit par une **voyelle**, par **-n** ou par **-s** : on appuie sur l’**avant-dernière** syllabe.',
+      schema: exemples(['[[amigo]] a-**mi**-go', '[[hablan]] **ha**-blan'], 'es'),
+      dit: 'Première règle. Si le mot finit par une voyelle, un n ou un s, on appuie sur l’avant-dernière syllabe. [[Ca-sa. A-mi-go. Ha-blan. Li-bros.]]' },
+    { t: 'Deuxième règle', texte: 'Mot qui finit par une **autre consonne** : on appuie sur la **dernière** syllabe.',
+      schema: exemples(['[[profesor]] pro-fe-**sor**', '[[español]] es-pa-**ñol**'], 'es'),
+      dit: 'Deuxième règle. Si le mot finit par une autre consonne, on appuie sur la dernière syllabe. [[Profesor. Español. Madrid. Hablar.]]' },
+    { t: 'L’accent écrit prévient', texte: 'Quand un mot n’obéit pas à ces règles, un **accent écrit** montre où appuyer.\n\nIl est toujours dans le même sens : á, é, í, ó, ú.',
+      schema: exemples(['[[música]] **mú**-si-ca', '[[jamón]] ja-**món**', '[[lápiz]] **lá**-piz'], 'es'),
+      dit: 'Et si un mot désobéit ? On écrit un accent, et il te montre la syllabe forte. [[Música. Jamón. Lápiz. México.]] C’est une aide, pas un piège !' },
+    { t: 'Un accent qui change le sens', texte: 'Il distingue aussi deux petits mots.',
+      schema: tableau([['Sans accent', 'Avec accent'], ['[[el]] : le', '[[él : lui]]'], ['[[tu]] : ton', '[[tú]] : toi'], ['[[si]] : si', '[[sí]] : oui']], 'es'),
+      dit: 'L’accent sert aussi à distinguer des mots jumeaux. [[El]], sans accent, veut dire le. [[Él]], avec accent, veut dire lui. [[Tu]], ton. [[Tú]], toi. [[Si]], si. [[Sí]], oui.' },
+  ],
+  retenir: ['Voyelle, -n, -s : on appuie sur l’**avant-dernière** syllabe.', 'Autre consonne : on appuie sur la **dernière**.', 'L’accent écrit montre la syllabe forte d’un mot qui désobéit.'],
+  exos: [
+    { type: 'choix', q: 'Sur quelle syllabe appuie-t-on dans [[amigo]] ?', choix: ['mi', 'a', 'go'], bon: 0, aide: 'Le mot finit par une voyelle.', explique: 'Mot en voyelle : avant-dernière syllabe, a-**mi**-go.' },
+    { type: 'choix', q: 'Sur quelle syllabe appuie-t-on dans [[profesor]] ?', choix: ['sor', 'fe', 'pro'], bon: 0, aide: 'Il finit par un r.', explique: 'Mot en consonne autre que n ou s : dernière syllabe, **sor**.' },
+    { type: 'paires', q: 'Relie chaque mot à sa syllabe forte.', paires: [['[[música]]', 'mú'], ['[[jamón]]', 'món'], ['[[lápiz]]', 'lá'], ['[[café]]', 'fé']], aide: 'L’accent écrit te montre où appuyer.', explique: 'La syllabe qui porte l’accent écrit est toujours la plus forte.' },
+    { type: 'choix', q: 'Écoute. Quel mot a-t-on dit ?', choix: ['[[papá]]', '[[papa]]'], bon: 0, ecoute: 'papá', aide: 'La fin est-elle plus forte ?', explique: 'On appuie sur la fin : [[papá]], papa. [[papa]] veut dire pomme de terre en Amérique.' },
+    { type: 'trous', q: 'Choisis le bon mot.', texte: '{Él|El} [[es]] {mi|mí} [[amigo.]] {El|Él} [[perro es negro.]]', aide: 'él : lui. el : le. mi : mon.', explique: '[[Él es mi amigo]] : lui, c’est mon ami. [[El perro]] : le chien.' },
+    { type: 'choix', q: '[[¿Te gusta?]] Comment répondre oui ?', choix: ['[[Sí.]]', '[[Si.]]'], bon: 0, aide: 'Oui porte un accent.', explique: '[[sí]] avec accent veut dire oui. [[si]] sans accent veut dire si.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écoute et écris le mot, avec son accent.', bon: 'música', ecoute: 'música', aide: 'On appuie sur la première syllabe.', explique: 'On appuie sur **mú** : sans accent écrit, on appuierait sur « si ».' },
+    { type: 'choix', q: 'Pourquoi [[jamón]] porte-t-il un accent écrit ?', choix: ['Il finit par -n mais on appuie sur la fin.', 'Parce qu’il est masculin.', 'Parce qu’il finit par une consonne quelconque.'], bon: 0, aide: 'Relis la règle des mots en -n.', explique: 'Un mot en -n s’appuie normalement sur l’avant-dernière syllabe. Ici c’est la dernière : il faut l’écrire.' },
+  ],
+};
