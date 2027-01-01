@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Placer always, often, never au bon endroit dans la phrase.',
+  tuto: [
+    { t: 'De toujours à jamais', texte: 'Cinq petits mots disent **combien de fois**.',
+      schema: tableau([['En anglais', 'En français'], ['[[always]]', 'toujours'], ['[[usually]]', 'd’habitude'], ['[[often]]', 'souvent'], ['[[sometimes]]', 'parfois'], ['[[never]]', 'jamais']]),
+      dit: 'Le présent simple parle des habitudes. Mais à quelle fréquence ? [[Always]], toujours. [[Usually]], d’habitude. [[Often]], souvent. [[Sometimes]], parfois. Et [[never]], jamais.' },
+    { t: 'Juste avant le verbe', texte: 'Le mot de fréquence se place ==entre le sujet et le verbe==. En français, il est après : attention !',
+      schema: exemples(['[[I always eat breakfast.]]', '[[She often plays outside.]]']),
+      dit: 'Où les placer ? En français, on dit : je mange toujours. En anglais, c’est l’inverse : je toujours mange. [[I always eat breakfast. She often plays outside.]] Le mot se glisse entre le sujet et le verbe.' },
+    { t: 'Sauf avec be', texte: 'Avec **be**, le mot se place ==après==.',
+      schema: tableau([['Verbe ordinaire', 'Verbe be'], ['[[He never smiles.]]', '[[He is never late.]]'], ['[[I always win.]]', '[[I am always happy.]]']]),
+      dit: 'Une exception : le verbe être. Là, le petit mot passe après. [[He is never late]] : il n’est jamais en retard. [[I am always happy]] : je suis toujours content.' },
+    { t: 'Never est déjà négatif', texte: 'Avec [[never]], pas de *don’t* : une seule négation suffit.',
+      schema: exemples(['[[I never eat meat.]]', '[[She never watches TV.]]']),
+      dit: '[[Never]] veut déjà dire ne jamais. Donc pas de [[don’t]] avec lui. [[I never eat meat]] : je ne mange jamais de viande. Et le verbe garde son s avec she : [[She never watches TV.]]' },
+    { t: 'Combien de fois ?', texte: 'Pour préciser : [[once]], une fois, [[twice]], deux fois, puis [[three times]]. Ces mots vont **à la fin**.',
+      schema: exemples(['[[I swim once a week.]]', '[[She calls me twice a day.]]', '[[How often do you swim?]]']),
+      dit: 'Et pour être plus précis : [[once a week]], une fois par semaine. [[Twice a day]], deux fois par jour. Ces mots vont à la fin de la phrase. La question, c’est [[how often]], à quelle fréquence. [[How often do you swim?]]' },
+  ],
+  retenir: ['Mot de fréquence **avant** le verbe : [[I often read]].', 'Mais **après** be : [[I am often late]].', '**never** est déjà négatif : pas de *don’t*.', '[[once]], [[twice]], [[three times a week]] : à la fin.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à son sens.', paires: [['[[always]]', 'toujours'], ['[[often]]', 'souvent'], ['[[sometimes]]', 'parfois'], ['[[never]]', 'jamais'], ['[[usually]]', 'd’habitude']], aide: 'some, c’est « quelques » ; times, des « fois ».', explique: '[[sometimes]], « quelques fois », donc parfois.' },
+    { type: 'choix', q: 'Où va [[always]] ? « Je me brosse toujours les dents. »', choix: ['[[I always brush my teeth.]]', '[[I brush always my teeth.]]', '[[Always I brush my teeth.]]'], bon: 0, aide: 'Entre le sujet et le verbe.', explique: '[[I always brush my teeth]] : l’inverse de l’ordre français.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il joue souvent au tennis. »', bon: ['He', 'often', 'plays', 'tennis.'], pieges: ['play'], aide: 'Le petit mot se glisse devant le verbe.', explique: 'Sujet, *often*, verbe. Et le verbe garde son -s.' },
+    { type: 'choix', q: 'Comment dit-on « Je ne mange jamais de viande » ?', choix: ['[[I never eat meat.]]', '[[I don’t never eat meat.]]', '[[I eat never meat.]]', '[[I never don’t eat meat.]]'], bon: 0, aide: 'Une seule négation dans la phrase.', explique: '*never* suffit, et il se place avant le verbe.' },
+    { type: 'choix', q: 'Écoute. Que dit-on du frère ?', ecoute: 'My brother is always late.', choix: ['Il est toujours en retard.', 'Il n’est jamais en retard.', 'Il est souvent en retard.', 'Il est toujours en avance.'], bon: 0, aide: 'Le mot juste après is.', explique: '[[always]], toujours. [[late]], en retard.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Elle est parfois triste. »', bon: ['She', 'is', 'sometimes', 'sad.'], pieges: ['does'], aide: 'Avec be, le mot change de place.', explique: 'Après *be* : [[She is sometimes sad.]]' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris en un seul mot : « deux fois » par semaine. [[I play football]] … [[a week.]]', bon: 'twice', aide: 'Il ressemble un peu à two.', explique: '[[once]], [[twice]], puis [[three times]].' },
+    { type: 'trous', q: 'La vie de Pirate le chat.', texte: '[[Pirate]] {never|don’t} [[gets up before ten. He]] {is always|always is} [[hungry. He]] {sometimes eats|eats sometimes} [[my homework.]]', aide: 'Avant un verbe ordinaire, après be.', explique: '*never gets*, *is always*, *sometimes eats*.' },
+    { type: 'choix', q: 'Tu veux savoir combien de fois ton ami s’entraîne. Que demandes-tu ?', choix: ['[[How often do you train?]]', '[[How old do you train?]]', '[[How much do you train?]]', '[[How do you often train?]]'], bon: 0, aide: 'Le mot « souvent » est dans la question.', explique: '[[How often]] : à quelle fréquence. Puis *do you* + verbe.' },
+  ],
+};

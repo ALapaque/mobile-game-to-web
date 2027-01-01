@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Dire le temps qu’il fait et décrire un paysage.',
+  tuto: [
+    { t: 'Le temps qu’il fait', texte: 'On commence toujours par ==[[It’s]]==. Beaucoup d’adjectifs finissent par **-y**.',
+      schema: tableau([['Le nom', 'L’adjectif'], ['[[sun]]', '[[sunny]]'], ['[[rain]]', '[[rainy]]'], ['[[cloud]]', '[[cloudy]]'], ['[[wind]]', '[[windy]]'], ['[[fog]]', '[[foggy]]']]),
+      dit: 'Pour parler du temps, commence par [[it’s]]. [[It’s sunny]] : il fait beau, il y a du soleil. [[It’s rainy]], [[it’s cloudy]], [[it’s windy]]. Le mot finit presque toujours par le son i. [[It’s foggy]] : il y a du brouillard, comme dans les histoires de détectives à Londres !' },
+    { t: 'En ce moment même', texte: 'S’il pleut ou s’il neige **maintenant**, on utilise -ing.',
+      schema: exemples(['[[It’s raining.]]', '[[It’s snowing.]]', '[[What’s the weather like?]]']),
+      dit: 'Si la pluie tombe en ce moment, on dit : [[It’s raining.]] Et la neige : [[It’s snowing.]] Pour demander quel temps il fait : [[What’s the weather like?]] C’est la question préférée des Britanniques.' },
+    { t: 'Chaud, froid', texte: '[[hot]] très chaud, [[warm]] doux, [[cool]] frais, [[cold]] froid.\n\nAux États-Unis, la température se lit en **Fahrenheit** : 32 °F, c’est 0 °C.',
+      dit: 'Du plus chaud au plus froid : [[hot, warm, cool, cold]]. Et un piège pour les voyageurs : aux États-Unis, on compte en degrés Fahrenheit. Trente-deux degrés là-bas, c’est le point où l’eau gèle. Prends un manteau !' },
+    { t: 'Les paysages', texte: 'Des paysages du monde anglophone.',
+      schema: tableau([['En anglais', 'Un exemple'], ['[[a lake]]', '[[Loch Ness, Scotland]]'], ['[[a river]]', '[[the Mississippi, USA]]'], ['[[a mountain]]', '[[Ben Nevis, Scotland]]'], ['[[an island]]', '[[Great Britain]]'], ['[[a desert]]', '[[the Outback, Australia]]']]),
+      dit: 'Et les paysages ? [[A lake]], un lac. En Écosse, on dit [[loch]], comme le Loch Ness et son monstre. [[A river]], un fleuve, comme le Mississippi. [[A mountain]], une montagne. [[An island]], une île : écoute bien, le s ne se prononce pas. [[Island.]]' },
+    { t: 'Décrire une photo', texte: '[[In the picture, I can see]]… puis le lieu : [[on the left]], [[on the right]], [[in the middle]].',
+      schema: exemples(['[[I can see a green hill.]]', '[[On the left, there is a lake.]]', '[[There are zebras in the middle.]]']),
+      dit: 'Devant une photo, commence par : [[I can see]], je vois. Puis dis où : [[on the left]], à gauche, [[on the right]], à droite, [[in the middle]], au milieu. Imagine un parc du Kenya. [[In the middle, there are zebras.]] À toi !' },
+  ],
+  retenir: ['Le temps : [[It’s]] + adjectif en **-y** : [[It’s sunny]].', 'En ce moment : [[It’s raining]], [[It’s snowing]].', 'Le **s** de [[island]] est muet.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à son sens.', paires: [['[[sunny]]', 'ensoleillé'], ['[[foggy]]', 'brumeux'], ['[[windy]]', 'venteux'], ['[[cloudy]]', 'nuageux']], aide: 'Cherche le nom caché : sun, fog, wind, cloud.', explique: '[[sun]] le soleil, [[fog]] le brouillard, [[wind]] le vent, [[cloud]] le nuage.' },
+    { type: 'choix', q: 'Comment dit-on « Il fait froid » ?', choix: ['[[It’s cold.]]', '[[It makes cold.]]', '[[It has cold.]]', '[[He is cold.]]'], bon: 0, aide: 'Le temps commence toujours par le même mot.', explique: '[[It’s]] + adjectif. Le verbe « faire » ne se traduit pas ici.' },
+    { type: 'choix', q: 'Écoute. Quel temps fait-il ?', ecoute: 'It’s windy and cold today.', choix: ['Du vent, et froid', 'De la pluie, et froid', 'Du vent, et chaud', 'De la neige, et froid'], bon: 0, aide: 'Le premier mot vient de wind.', explique: '[[windy]] : il y a du vent. [[cold]] : froid.' },
+    { type: 'trous', q: 'Regarde par la fenêtre.', texte: '[[Take your umbrella! It’s]] {raining|rain|rains}.', aide: 'L’action se passe maintenant.', explique: '*it’s* + verbe en -ing : [[It’s raining]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Quel temps fait-il ? »', bon: ['What’s', 'the', 'weather', 'like?'], pieges: ['time'], aide: 'Time est l’heure, pas le temps qu’il fait.', explique: '[[weather]] : la météo. [[time]] : l’heure. Le français a un seul mot pour les deux.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le mot : [[Ireland and Great Britain are]] … (*des îles*)', bon: 'islands', aide: 'Le mot contient un s muet, et il est au pluriel.', explique: '[[an island]], [[islands]] au pluriel. Le premier s ne s’entend pas.' },
+    { type: 'choix', q: 'Dans quel pays voit-on des lions et des zèbres sauvages dans les parcs nationaux ?', choix: ['[[Kenya]]', '[[Scotland]]', '[[Ireland]]', '[[Canada]]'], bon: 0, aide: 'C’est un pays d’Afrique où l’anglais est une langue officielle.', explique: 'Le [[Kenya]] est célèbre pour ses parcs, comme le Maasai Mara. L’anglais y est langue officielle avec le swahili.' },
+    { type: 'trous', q: 'Décris la photo.', texte: '{In|On} [[the middle, there]] {is|are} [[a lake.]] {On|In} [[the left, I can see two]] {mountains|mountain}.', aide: 'Au milieu, à gauche : ce n’est pas le même petit mot.', explique: '[[in the middle]], mais [[on the left]]. Un lac : *is*. Deux montagnes : -s.' },
+    { type: 'choix', q: 'À New York, le thermomètre indique 32 °F. Comment s’habiller ?', choix: ['Chaudement : il gèle.', 'Légèrement : il fait très chaud.', 'Normalement : il fait doux.'], bon: 0, aide: 'Les États-Unis n’utilisent pas les degrés Celsius.', explique: '32 °F correspond à 0 °C, la température où l’eau gèle.' },
+  ],
+};

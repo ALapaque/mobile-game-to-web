@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Dire ce que l’on possède, ou pas, avec have got.',
+  tuto: [
+    { t: 'Avoir quelque chose', texte: '==[[have got]]== sert à dire ce qu’on **possède**. Avec *he, she, it*, on dit ==[[has got]]==.',
+      schema: exemples(['[[I have got a bike.]]', '[[She has got a brother.]]', '[[They have got two cats.]]']),
+      dit: 'Pour dire ce que tu possèdes, utilise [[have got]]. [[I have got a bike]] : j’ai un vélo. Avec he, she, it, le verbe devient [[has got]]. [[She has got a brother]] : elle a un frère.' },
+    { t: 'La forme courte', texte: 'À l’oral, on entend surtout la forme courte.',
+      schema: tableau([['Forme longue', 'Forme courte'], ['[[I have got]]', '[[I’ve got]]'], ['[[you have got]]', '[[you’ve got]]'], ['[[she has got]]', '[[she’s got]]'], ['[[they have got]]', '[[they’ve got]]']]),
+      dit: 'À l’oral, on raccourcit presque toujours. [[I’ve got a bike. You’ve got a bike. She’s got a bike.]] Le mot [[got]], lui, reste bien là : c’est lui qui te met sur la piste.' },
+    { t: 'Deux ’s à ne pas confondre', texte: '[[She’s]] peut vouloir dire *she is* **ou** *she has*. Regarde la suite : s’il y a **got**, c’est *has*.',
+      schema: tableau([['La phrase', 'Le ’s'], ['[[She’s tall.]]', '[[she is]]'], ['[[She’s got a dog.]]', '[[she has]]']]),
+      dit: 'Attention, un piège ! [[She’s tall]] : ici, c’est [[she is]]. [[She’s got a dog]] : là, c’est [[she has]]. Comment savoir ? Regarde le mot d’après. Si tu vois [[got]], c’est le verbe avoir.' },
+    { t: 'Dire non, poser une question', texte: '*not* se colle à **have** ou **has**. Pour la question, have ou has passe **devant**.',
+      schema: exemples(['[[I haven’t got a dog.]]', '[[He hasn’t got a phone.]]', '[[Have you got a pen?]]']),
+      dit: 'Pour dire non : [[I haven’t got a dog]], je n’ai pas de chien. [[He hasn’t got a phone]], il n’a pas de téléphone. Et pour demander un stylo à ton voisin : [[Have you got a pen?]] Réponse : [[Yes, I have]], ou [[No, I haven’t.]]' },
+    { t: 'Et aux États-Unis ?', texte: 'Les Américains disent plutôt [[I have a dog]], [[I don’t have a dog]], [[Do you have a dog?]]\n\nLes deux façons sont justes : n’en mélange pas deux dans la même phrase.',
+      dit: 'Tu entendras aussi une autre façon de dire la même chose, surtout dans les séries américaines. [[I have a dog. Do you have a dog?]] C’est tout aussi correct. Choisis l’une ou l’autre, mais ne les mélange pas.' },
+  ],
+  retenir: ['[[I / you / we / they have got]], mais [[he / she / it has got]].', '[[She’s got]] = *she has got*. [[She’s tall]] = *she is tall*.', '[[I haven’t got]]…, [[Have you got…?]]'],
+  exos: [
+    { type: 'trous', q: 'Have ou has ?', texte: '[[My cousins]] {have|has} [[got a swimming pool. My aunt]] {has|have} [[got a parrot.]]', aide: 'Plusieurs cousins, une seule tante.', explique: '*they have*, *she has*.' },
+    { type: 'choix', q: 'Que signifie le [[’s]] dans [[He’s got a new bike]] ?', choix: ['[[has]]', '[[is]]', '[[was]]'], bon: 0, aide: 'Regarde le mot juste après.', explique: 'Devant *got*, c’est toujours *has*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « As-tu un stylo ? »', bon: ['Have', 'you', 'got', 'a pen?'], pieges: ['are'], aide: 'Have passe devant le sujet.', explique: '[[Have you got a pen?]] La question la plus utile de la classe.' },
+    { type: 'paires', q: 'Relie la forme longue et la forme courte.', paires: [['[[I have got]]', '[[I’ve got]]'], ['[[he has got]]', '[[he’s got]]'], ['[[I have not got]]', '[[I haven’t got]]'], ['[[he has not got]]', '[[he hasn’t got]]']], aide: 'Dans la négation, c’est not qui se raccourcit.', explique: '*not* devient *n’t*, collé à *have* ou *has*.' },
+    { type: 'choix', q: 'Écoute. Qu’apprend-on ?', ecoute: 'She hasn’t got a phone.', choix: ['Elle n’a pas de téléphone.', 'Elle a un téléphone.', 'Il n’a pas de téléphone.', 'Elle n’est pas au téléphone.'], bon: 0, aide: 'Écoute bien la fin du deuxième mot.', explique: '[[hasn’t]], c’est [[has not]] : elle n’en a pas.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète la réponse : [[Have you got a sister? No, I]] …', bon: ['haven’t', 'have not'], aide: 'On reprend le verbe de la question, à la forme négative.', explique: 'Réponse courte : [[No, I haven’t.]] Sans *got*.' },
+    { type: 'trous', q: 'Is ou has ?', texte: '[[My rabbit]] {is|has} [[white. It]] {has|is} [[got very long ears. It]] {is|has} [[funny!]]', aide: 'Cherche le mot got.', explique: 'Avec les adjectifs *white* et *funny* : *is*. Devant *got* : *has*.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['[[Has your dad got a car?]]', '[[Have your dad got a car?]]', '[[Does your dad got a car?]]', '[[Is your dad got a car?]]'], bon: 0, aide: 'Un papa : he.', explique: '*he has got* : pour la question, *has* passe devant.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Nous n’avons pas de chat. »', bon: ['We', 'haven’t', 'got', 'a cat.'], pieges: ['aren’t', 'don’t'], aide: 'La négation se colle à have.', explique: '[[We haven’t got a cat.]] *don’t* irait avec *have* tout seul, sans *got*.' },
+  ],
+};

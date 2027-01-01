@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Conjuguer être au présent, à la forme affirmative, négative et interrogative.',
+  tuto: [
+    { t: 'Trois formes seulement', texte: '**be** veut dire « être ». Au présent, il a trois formes : ==am, is, are==.',
+      schema: tableau([['Le sujet', 'be'], ['[[I]]', '[[am]]'], ['[[he, she, it]]', '[[is]]'], ['[[you, we, they]]', '[[are]]']]),
+      dit: 'Le verbe être, c’est le plus utilisé de tous. Il a trois formes au présent. [[I am. He is, she is, it is. You are, we are, they are.]] Trois formes, pas six comme en français. Plutôt une bonne nouvelle, non ?' },
+    { t: 'La forme courte', texte: 'À l’oral, on raccourcit. L’**apostrophe** remplace la lettre disparue.',
+      schema: tableau([['Forme longue', 'Forme courte'], ['[[I am]]', '[[I’m]]'], ['[[he is]]', '[[he’s]]'], ['[[you are]]', '[[you’re]]'], ['[[they are]]', '[[they’re]]']]),
+      dit: 'Quand on parle, on va vite. [[I am]] devient [[I’m]]. [[He is]] devient [[he’s]]. [[They are]] devient [[they’re]]. À l’écrit, l’apostrophe se met à la place de la lettre qui a disparu.' },
+    { t: 'Dire non', texte: 'On ajoute ==[[not]]== **après** be.',
+      schema: exemples(['[[I’m not tired.]]', '[[She isn’t French.]]', '[[We aren’t ready.]]']),
+      dit: 'Pour dire non, ajoute [[not]] juste après le verbe. [[I’m not tired]] : je ne suis pas fatigué. Et on colle souvent les deux mots : [[is not]] devient [[isn’t]], [[are not]] devient [[aren’t]]. [[She isn’t French. We aren’t ready.]]' },
+    { t: 'Poser une question', texte: 'On **échange** le sujet et le verbe.',
+      schema: tableau([['Affirmation', 'Question'], ['[[You are ready.]]', '[[Are you ready?]]'], ['[[She is here.]]', '[[Is she here?]]']]),
+      dit: 'Pour poser une question, le verbe passe devant. [[You are ready]] devient : [[Are you ready?]] [[She is here]] devient : [[Is she here?]] Les deux mots échangent leur place, comme aux chaises musicales.' },
+    { t: 'Répondre en deux mots', texte: 'Yes ou no tout seul, c’est un peu sec. On reprend **be**.',
+      schema: exemples(['[[Are you ready? Yes, I am.]]', '[[Is he tall? No, he isn’t.]]']),
+      dit: 'Et pour répondre ? Un simple [[yes]], c’est un peu sec. On dit plutôt : [[Yes, I am.]] Ou bien : [[No, he isn’t.]] Attention, après [[yes]], jamais de forme courte : on dit [[yes, I am]], en entier.' },
+  ],
+  retenir: ['[[I am]], [[he / she / it is]], [[you / we / they are]].', 'Négation : **not** après be. [[isn’t]], [[aren’t]], [[I’m not]].', 'Question : be passe **devant** le sujet. [[Are you ready?]]'],
+  exos: [
+    { type: 'trous', q: 'Choisis la bonne forme.', texte: '[[I]] {am|is|are} [[tired and my dog]] {is|am|are} [[tired too.]]', aide: 'I, puis une seule chose ou un seul animal.', explique: '*I am*. Le chien, c’est *it* ou *he* : *is*.' },
+    { type: 'paires', q: 'Relie la forme longue et la forme courte.', paires: [['[[I am]]', '[[I’m]]'], ['[[she is]]', '[[she’s]]'], ['[[we are]]', '[[we’re]]'], ['[[is not]]', '[[isn’t]]']], aide: 'L’apostrophe remplace une lettre.', explique: 'Dans [[isn’t]], l’apostrophe remplace le *o* de *not*.' },
+    { type: 'choix', q: 'Comment dit-on « Ils ne sont pas prêts » ?', choix: ['[[They aren’t ready.]]', '[[They don’t ready.]]', '[[They isn’t ready.]]', '[[They not are ready.]]'], bon: 0, aide: 'They va avec are.', explique: '*not* vient après *are* : [[They are not ready]], ou [[They aren’t ready]].' },
+    { type: 'ordre', q: 'Transforme en question : [[You are hungry.]]', bon: ['Are', 'you', 'hungry?'], pieges: ['do'], aide: 'Les deux premiers mots échangent leur place.', explique: 'Avec *be*, pas besoin de *do* : [[Are you hungry?]]' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris la forme courte de [[they are]], avec son apostrophe.', bon: 'they’re', aide: 'Une lettre disparaît, l’apostrophe la remplace.', explique: 'Le *a* de *are* disparaît : [[they’re]].' },
+    { type: 'choix', q: 'Écoute la question. Quelle réponse convient ?', ecoute: 'Is your brother at home?', choix: ['[[No, he isn’t.]]', '[[No, she isn’t.]]', '[[Yes, I am.]]', '[[Yes, he does.]]'], bon: 0, aide: 'De qui parle la question ?', explique: '[[your brother]], c’est *he*. La question commence par *is*, la réponse aussi reprend *is*.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['[[My parents are at work.]]', '[[My parents is at work.]]', '[[My parents am at work.]]', '[[My parents be at work.]]'], bon: 0, aide: 'Par quel pronom remplacer my parents ?', explique: '[[My parents]], c’est *they* : *are*.' },
+    { type: 'trous', q: 'Un dialogue au téléphone.', texte: '{Are|Is} [[you at school? No, I’m]] {not|isn’t}[[. I]] {am|are} [[at home. Tom and Lily]] {are|is} [[at school.]]', aide: 'Cherche le sujet de chaque phrase, même quand il passe après le verbe.', explique: '*you are* donne *are you*. *I’m not* : il n’y a pas d’autre forme courte. *Tom and Lily*, c’est *they*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Est-ce que ta sœur est en colère ? »', bon: ['Is', 'your sister', 'angry?'], pieges: ['are', 'does'], aide: 'Une seule personne.', explique: '*Your sister is angry* devient [[Is your sister angry?]] : le verbe passe devant.' },
+  ],
+};

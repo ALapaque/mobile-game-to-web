@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Dire comment c’était hier, avec was et were.',
+  tuto: [
+    { t: 'Être, mais hier', texte: 'Au passé, *am* et *is* deviennent ==[[was]]==, *are* devient ==[[were]]==.',
+      schema: tableau([['Aujourd’hui', 'Hier'], ['[[I am, he is, she is]]', '[[I was, he was, she was]]'], ['[[you are, we are, they are]]', '[[you were, we were, they were]]']]),
+      dit: 'Pour parler d’hier, le verbe être change. [[I am]] devient [[I was]]. [[She is]] devient [[she was]]. [[They are]] devient [[they were]]. Deux formes seulement : [[was]] pour un, [[were]] pour plusieurs, et pour [[you]].' },
+    { t: 'Quand ?', texte: 'Ces mots annoncent le passé.',
+      schema: tableau([['En anglais', 'En français'], ['[[yesterday]]', 'hier'], ['[[last night]]', 'hier soir, cette nuit'], ['[[last week]]', 'la semaine dernière'], ['[[two days ago]]', 'il y a deux jours']]),
+      dit: 'Certains mots annoncent le passé. [[Yesterday]], hier. [[Last week]], la semaine dernière. [[Two days ago]], il y a deux jours : remarque que [[ago]] se met à la fin. [[I was ill yesterday]] : j’étais malade hier.' },
+    { t: 'Dire non', texte: '==[[wasn’t]]== et ==[[weren’t]]==.',
+      schema: exemples(['[[I wasn’t at school.]]', '[[They weren’t happy.]]']),
+      dit: 'Pour dire non, on colle [[not]], comme toujours avec être. [[I wasn’t at school yesterday]] : je n’étais pas à l’école hier. [[They weren’t happy]] : ils n’étaient pas contents.' },
+    { t: 'Poser la question', texte: '**Was** ou **were** passe devant le sujet.',
+      schema: exemples(['[[Were you at home last night? Yes, I was.]]', '[[Was the film good? No, it wasn’t.]]', '[[Where were you?]]']),
+      dit: 'Pour la question, le verbe passe devant, comme au présent. [[Was the film good? No, it wasn’t.]] Et la question que posent tous les détectives : [[Where were you last night?]] Où étiez-vous hier soir ?' },
+    { t: 'Il y avait', texte: '[[There was]] + une chose, [[there were]] + plusieurs.',
+      schema: exemples(['[[There was a storm.]]', '[[There were forty people.]]']),
+      dit: 'Enfin, il y avait. Une seule chose : [[There was a storm]], il y avait un orage. Plusieurs : [[There were forty people]], il y avait quarante personnes. Tu reconnais le début des contes, non ?' },
+  ],
+  retenir: ['[[I / he / she / it was]], [[you / we / they were]].', 'Négation : [[wasn’t]], [[weren’t]].', '[[yesterday]], [[last week]], [[two days ago]] annoncent le passé.'],
+  exos: [
+    { type: 'trous', q: 'Was ou were ?', texte: '[[I]] {was|were} [[tired yesterday. My friends]] {were|was} [[tired too.]]', aide: 'I, puis plusieurs amis.', explique: '*I was*, *they were*.' },
+    { type: 'paires', q: 'Relie chaque expression à son sens.', paires: [['[[yesterday]]', 'hier'], ['[[last week]]', 'la semaine dernière'], ['[[two weeks ago]]', 'il y a deux semaines'], ['[[last night]]', 'hier soir']], aide: 'last : dernier. ago : il y a.', explique: '[[ago]] se place après la durée : [[two weeks ago]].' },
+    { type: 'choix', q: 'Comment dit-on « Je n’étais pas à l’école » ?', choix: ['[[I wasn’t at school.]]', '[[I didn’t was at school.]]', '[[I weren’t at school.]]', '[[I not was at school.]]'], bon: 0, aide: 'Le verbe être n’a besoin de personne pour dire non.', explique: '*was* + *not* : [[wasn’t]].' },
+    { type: 'ordre', q: 'Transforme en question : [[The film was good.]]', bon: ['Was', 'the film', 'good?'], pieges: ['did'], aide: 'Le verbe passe devant.', explique: 'Avec *be*, on inverse, sans assistant.' },
+    { type: 'choix', q: 'Écoute la question. Quelle réponse convient ?', ecoute: 'Where were you last Saturday?', choix: ['[[I was at the cinema.]]', '[[I am at the cinema.]]', '[[Yes, I was.]]', '[[It was Saturday.]]'], bon: 0, aide: 'where demande un lieu, et le verbe est au passé.', explique: 'On répond avec un lieu et au passé : [[I was at the cinema]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passé : [[They are late.]] [[They]] … [[late.]]', bon: 'were', aide: 'They est un pluriel.', explique: '*are* devient *were*.' },
+    { type: 'trous', q: 'Le témoignage.', texte: '[[Last night, there]] {was|were} [[a strange noise. I]] {was|were} [[alone. My parents]] {weren’t|wasn’t} [[at home.]] {Were|Was} [[you scared? Yes, I]] {was|were}!', aide: 'Compte les sujets : un bruit, moi, deux parents.', explique: '*was* au singulier, *were* au pluriel et avec *you*. La réponse courte reprend *was*.' },
+    { type: 'choix', q: 'Une seule phrase est juste. Laquelle ?', choix: ['[[There were two dogs in the garden.]]', '[[There was two dogs in the garden.]]', '[[There is two dogs yesterday.]]', '[[There were a dog in the garden.]]'], bon: 0, aide: 'Combien de chiens ?', explique: 'Deux chiens : pluriel, donc *were*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il y a deux ans, j’étais petit. »', bon: ['Two', 'years', 'ago,', 'I', 'was', 'small.'], pieges: ['were', 'last'], aide: 'ago vient après la durée.', explique: '[[two years ago]], puis *I was*.' },
+  ],
+};

@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Décrire le physique et le caractère d’une personne.',
+  tuto: [
+    { t: 'Be ou have got ?', texte: 'Avec un **adjectif** (grand, timide), on utilise ==be==.\n\nAvec un **nom** (des yeux, une barbe), on utilise ==have got==.',
+      schema: tableau([['be + adjectif', 'have got + nom'], ['[[She is tall.]]', '[[She has got blue eyes.]]'], ['[[He is funny.]]', '[[He has got a beard.]]']]),
+      dit: 'Pour décrire quelqu’un, tu as besoin de deux verbes. Être, avec un adjectif : [[She is tall. He is funny.]] Et avoir, avec un nom : [[She has got blue eyes. He has got a beard.]] Comme en français, finalement : elle est grande, elle a les yeux bleus.' },
+    { t: 'L’adjectif passe devant', texte: 'En anglais, l’adjectif se place **avant** le nom. Et il ne prend ==jamais de -s==, même au pluriel.',
+      schema: exemples(['[[a red hat]]', '[[two red hats]]', '[[long brown hair]]']),
+      dit: 'Deux règles très simples. Un : l’adjectif se met avant le nom. Un chapeau rouge, c’est [[a red hat]]. Deux : l’adjectif ne change jamais. [[Two red hats]] : on entend le s sur le chapeau, mais pas sur la couleur. Jamais de s sur un adjectif !' },
+    { t: 'Les cheveux et les yeux', texte: '[[hair]] est **singulier** : pas de *a*, pas de -s. D’abord la taille ou la forme, puis la couleur.',
+      schema: tableau([['Cheveux', 'Yeux'], ['[[long, short]]', '[[big, small]]'], ['[[curly, straight]]', '[[blue, green]]'], ['[[dark, fair, red]]', '[[brown]]']]),
+      dit: 'Les cheveux, [[hair]], c’est un mot singulier en anglais. [[She’s got curly hair.]] Elle a les cheveux bouclés. [[Straight hair]], ce sont des cheveux raides. [[Fair hair]], des cheveux blonds. Et on dit la longueur avant la couleur : [[long dark hair.]]' },
+    { t: 'Le caractère', texte: 'Pour le caractère : ==be== + adjectif. [[Very]] veut dire « très ».',
+      schema: tableau([['En anglais', 'En français'], ['[[shy]]', 'timide'], ['[[friendly]]', 'amical, sympathique'], ['[[clever]]', 'intelligent, malin'], ['[[lazy]]', 'paresseux'], ['[[brave]]', 'courageux']]),
+      dit: 'Et le caractère ? Toujours avec être. [[He is shy]] : il est timide. [[She is friendly]] : elle est sympathique. [[Clever]], c’est malin. [[Lazy]], paresseux. [[Brave]], courageux. Et pour dire très, ajoute [[very]]. [[My cat is very lazy.]]' },
+    { t: 'Une description complète', texte: 'Commence par **qui c’est**, puis le physique, puis le caractère.\n\n[[This is my friend Zoe. She is tall. She has got short red hair. She is very funny.]]',
+      dit: 'Tu as tout pour faire un vrai portrait. Écoute celui de Zoé. [[This is my friend Zoe. She is tall. She has got short red hair. She is very funny.]] Qui c’est, à quoi elle ressemble, comment elle est. À toi !' },
+  ],
+  retenir: ['**be** + adjectif : [[She is tall]]. **have got** + nom : [[She has got green eyes]].', 'L’adjectif va **avant** le nom et ne prend **jamais de -s**.', '[[hair]] est singulier : [[She has got long hair]].'],
+  exos: [
+    { type: 'trous', q: 'Be ou have got ?', texte: '[[My uncle]] {is|has got} [[very tall. He]] {has got|is} [[a beard.]]', aide: 'Grand est un adjectif, une barbe est un nom.', explique: '*is* avec l’adjectif *tall*, *has got* avec le nom [[a beard]].' },
+    { type: 'choix', q: 'Comment dit-on « deux chats noirs » ?', choix: ['[[two black cats]]', '[[two blacks cats]]', '[[two cats black]]'], bon: 0, aide: 'L’adjectif va devant, et il ne change pas.', explique: 'L’adjectif se place avant le nom et ne prend jamais de -s.' },
+    { type: 'paires', q: 'Relie chaque adjectif à son sens.', paires: [['[[shy]]', 'timide'], ['[[brave]]', 'courageux'], ['[[lazy]]', 'paresseux'], ['[[clever]]', 'malin'], ['[[friendly]]', 'sympathique']], aide: 'Friendly contient le mot friend, ami.', explique: '[[friendly]] vient de [[friend]] : on est comme un ami.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Elle a les cheveux longs et bruns. »', bon: ['She', 'has got', 'long', 'dark', 'hair.'], pieges: ['is'], aide: 'La longueur passe avant la couleur.', explique: '*has got* avec le nom *hair*, et les deux adjectifs devant le nom.' },
+    { type: 'choix', q: 'Écoute. Comment sont ses cheveux ?', ecoute: 'He’s got short curly hair.', choix: ['Courts et bouclés', 'Courts et raides', 'Longs et bouclés', 'Longs et raides'], bon: 0, aide: 'Deux adjectifs, juste avant hair.', explique: '[[short]], courts. [[curly]], bouclés.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le mot qui manque : « elle est très drôle ». [[She is]] … [[funny.]]', bon: 'very', aide: 'Un petit mot de quatre lettres, qui commence par v.', explique: '[[very]] renforce l’adjectif : [[very funny]], très drôle.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['[[She has got fair hair.]]', '[[She has got a fair hair.]]', '[[She has got fairs hairs.]]', '[[She is got fair hair.]]'], bon: 0, aide: 'hair se comporte comme un mot singulier, sans article.', explique: 'Pas de *a*, pas de -s : [[She has got fair hair]].' },
+    { type: 'trous', q: 'Le portrait d’un pirate.', texte: '[[Captain Bones is]] {old|an old} [[but he]] {is|has got} [[very brave. He]] {has got|is} [[a big nose and]] {green eyes|eyes green|greens eyes}.', aide: 'Courageux est un adjectif. L’adjectif va devant le nom.', explique: '*be* avec les adjectifs *old* et *brave*, *have got* avec le nez et les yeux, et l’adjectif avant le nom.' },
+    { type: 'choix', q: 'Écoute. Quel détail est vrai ?', ecoute: 'This is my teacher. She’s tall, she’s got straight red hair and she’s very friendly.', choix: ['Ses cheveux sont raides.', 'Ses cheveux sont bouclés.', 'Elle est petite.', 'Elle est timide.'], bon: 0, aide: 'Écoute ce qui vient juste avant red hair.', explique: '[[straight hair]] : des cheveux raides. Elle est aussi grande (*tall*) et sympathique (*friendly*).' },
+  ],
+};

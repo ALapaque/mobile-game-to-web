@@ -1,0 +1,30 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Dire son nom, son âge et d’où l’on vient, et poser les mêmes questions.',
+  tuto: [
+    { t: 'Dire bonjour et son nom', texte: 'Pour saluer : [[Hello!]] ou [[Hi!]], plus familier.\n\nPour donner son nom, deux façons : [[My name is]]… ou simplement [[I’m]]…',
+      schema: exemples(['[[Hello! My name is Emma.]]', '[[Hi! I’m Jack.]]', '[[Nice to meet you!]]']),
+      dit: 'Pour dire bonjour, il y a [[hello]], et puis [[hi]], plus familier, entre copains. Ensuite, tu donnes ton nom. [[My name is Emma.]] Ou plus court : [[I’m Jack.]] Et quand on rencontre quelqu’un, on ajoute : [[Nice to meet you!]] Ça veut dire : enchanté.' },
+    { t: 'Dire son âge : avec être !', texte: 'En français, on **a** onze ans. En anglais, on **est** onze ans : on utilise ==be==, jamais *have*.',
+      schema: exemples(['[[I’m eleven.]]', '[[I’m eleven years old.]]', '[[My brother is six.]]']),
+      dit: 'Attention, voici le piège numéro un. En français, on dit : j’ai onze ans. En anglais, on dit : je suis onze ans ! [[I’m eleven.]] Ou en entier : [[I’m eleven years old.]] On ne dit jamais : j’ai onze ans, avec le verbe avoir.' },
+    { t: 'Dire d’où l’on vient', texte: '[[I’m from]] + une ville ou un pays.\n\nLa nationalité prend toujours une ==majuscule== : [[I’m French]].',
+      schema: tableau([['Le pays', 'La nationalité'], ['[[France]]', '[[French]]'], ['[[England]]', '[[English]]'], ['[[Scotland]]', '[[Scottish]]'], ['[[Ireland]]', '[[Irish]]'], ['[[Kenya]]', '[[Kenyan]]']]),
+      dit: 'Pour dire d’où tu viens : [[I’m from France. I’m from Lyon.]] Pour la nationalité : [[I’m French.]] À l’écrit, la nationalité prend toujours une majuscule en anglais. Écoute encore : [[She’s from Ireland. She’s Irish.]]' },
+    { t: 'Poser les questions', texte: 'Trois questions à connaître par cœur. L’âge se demande avec [[How old]], « combien vieux ».',
+      schema: tableau([['La question', 'La réponse'], ['[[What’s your name?]]', '[[I’m Lily.]]'], ['[[How old are you?]]', '[[I’m twelve.]]'], ['[[Where are you from?]]', '[[I’m from Wales.]]']]),
+      dit: 'Et maintenant, les questions. [[What’s your name?]] Comment tu t’appelles ? [[How old are you?]] Quel âge as-tu ? [[Where are you from?]] D’où viens-tu ? Répète chaque question à voix haute : ce sont les trois que tu utiliseras le plus.' },
+  ],
+  retenir: ['L’âge se dit avec **be** : [[I’m eleven]], jamais *have*.', '[[I’m from]] + ville ou pays. Nationalité avec une **majuscule** : [[French]].', '[[What’s your name? How old are you? Where are you from?]]'],
+  exos: [
+    { type: 'choix', q: 'Comment dit-on « J’ai onze ans » ?', choix: ['[[I’m eleven.]]', '[[I have eleven.]]', '[[I have eleven years.]]'], bon: 0, aide: 'En anglais, on « est » son âge.', explique: 'L’âge se dit avec *be* : [[I’m eleven]] ou [[I’m eleven years old]].' },
+    { type: 'paires', q: 'Relie chaque question à sa réponse.', paires: [['[[What’s your name?]]', '[[I’m Oliver.]]'], ['[[How old are you?]]', '[[I’m twelve.]]'], ['[[Where are you from?]]', '[[I’m from London.]]'], ['[[How are you?]]', '[[Fine, thanks!]]']], aide: 'What, c’est « quoi ». How old, c’est l’âge. Where, c’est « où ».', explique: '[[How are you?]] demande si ça va, [[How old are you?]] demande l’âge. Un seul petit mot change tout.' },
+    { type: 'trous', q: 'Complète la présentation.', texte: '[[Hi! My name]] {is|are} [[Ben and]] {I’m|I have} [[twelve.]]', aide: 'Un seul nom, puis un âge.', explique: '[[My name is]], et l’âge avec *be* : [[I’m twelve]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « D’où viens-tu ? »', bon: ['Where', 'are', 'you', 'from?'], pieges: ['is'], aide: 'Avec you, le verbe be prend une forme précise.', explique: 'Le mot interrogatif, puis *are*, puis *you* : [[Where are you from?]]' },
+    { type: 'choix', q: 'Écoute. D’où vient cette personne ?', ecoute: 'I’m Irish.', choix: ['D’Irlande', 'D’Islande', 'D’Inde', 'D’Italie'], bon: 0, aide: 'Le pays s’appelle Ireland.', explique: '[[Irish]] veut dire « irlandais ». L’Irlande se dit [[Ireland]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris en anglais : « enchanté », en quatre mots. [[Nice]] …', bon: ['to meet you', 'to meet you!', 'Nice to meet you', 'Nice to meet you!'], aide: '« Gentil de te rencontrer ».', explique: '[[Nice to meet you!]] se dit la première fois qu’on rencontre quelqu’un.' },
+    { type: 'choix', q: 'Quelle phrase est bien écrite ?', choix: ['[[I’m French and I’m from Nantes.]]', '[[I’m french and I’m from Nantes.]]', '[[I’m French and I from Nantes.]]'], bon: 0, aide: 'Vérifie les majuscules, puis les verbes.', explique: 'Nationalité avec une majuscule, et il faut *be* dans [[I’m from]].' },
+    { type: 'trous', q: 'Lis bien qui parle, et de qui.', texte: '[[This is my sister.]] {She’s|He’s} [[fourteen. We]] {are|is} [[from Scotland, so we are]] {Scottish|Scotland}.', aide: 'Le dernier mot est une nationalité.', explique: 'Une sœur, c’est *she*. *We* demande *are*. Le pays est [[Scotland]], la nationalité [[Scottish]].' },
+    { type: 'ordre', q: 'Écoute, puis remets la phrase dans l’ordre.', ecoute: 'My best friend is eleven years old.', bon: ['My best friend', 'is', 'eleven', 'years', 'old.'], pieges: ['has'], aide: 'Un mot est en trop : lequel n’as-tu pas entendu ?', explique: 'L’âge se dit avec *is*, pas avec *has*.' },
+  ],
+};

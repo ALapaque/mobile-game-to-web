@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître et prononcer le th et le h anglais.',
+  tuto: [
+    { t: 'Deux sons qui n’existent pas en français', texte: 'Le ==th== et le ==h== soufflé demandent un peu de gymnastique. Installe-toi devant un miroir !',
+      schema: exemples(['[[three, think, thanks]]', '[[this, that, mother]]', '[[house, happy, hello]]']),
+      dit: 'Aujourd’hui, on fait de la gymnastique avec la langue. Deux sons anglais n’existent pas en français : le t, h, et le h soufflé. Mets-toi devant un miroir, personne ne regarde. Et surtout, exagère !' },
+    { t: 'Le th doux : three', texte: 'Mets le **bout de la langue entre les dents** et souffle. Comme un serpent qui zozote.',
+      schema: exemples(['[[three]]', '[[think]]', '[[bath]]', '[[Thursday]]']),
+      dit: 'Premier t, h. Le bout de la langue entre les dents, et souffle sans la voix. [[Three. Think. Bath. Thursday.]] Ce n’est ni un s, ni un f, ni un t. Si ta langue ne dépasse pas un tout petit peu, recommence.' },
+    { t: 'Le th qui vibre : this', texte: 'Même position, mais avec la **voix** : pose la main sur ta gorge, ça vibre.',
+      schema: exemples(['[[this, that, these, those]]', '[[mother, father, brother]]', '[[the]]']),
+      dit: 'Deuxième t, h. La langue est au même endroit, mais cette fois la voix vibre. Mets la main sur ta gorge. [[This. That. Mother. Brother.]] C’est celui des petits mots, comme [[the]], et celui de la famille.' },
+    { t: 'Une lettre qui change le mot', texte: 'Si on remplace le *th*, on dit parfois autre chose !',
+      schema: tableau([['Avec th', 'Sans th'], ['[[I think]]', '[[I sink]] : je coule'], ['[[three]]', '[[tree]] : un arbre'], ['[[mouth]]', '[[mouse]] : une souris']]),
+      dit: 'Est-ce vraiment important ? Écoute. [[I think]], je pense. [[I sink]], je coule. [[Three]], trois. [[Tree]], un arbre. [[Mouth]], une bouche. [[Mouse]], une souris. Mieux vaut éviter d’ouvrir grand sa souris chez le dentiste.' },
+    { t: 'Le h : un souffle', texte: 'Souffle comme pour faire de la **buée** sur une vitre. Quelques mots gardent un h **muet** : [[hour]], [[honest]].',
+      schema: tableau([['Avec h', 'Sans h'], ['[[hair]] : les cheveux', '[[air]] : l’air'], ['[[hungry]] : affamé', '[[angry]] : en colère']]),
+      dit: 'Le h, maintenant. Imagine que tu fais de la buée sur une vitre. [[House. Happy. Hello.]] Si tu l’oublies, [[hair]], les cheveux, devient [[air]], l’air. Seuls quelques mots ont un h muet, comme [[hour]]. À toi !' },
+  ],
+  retenir: ['**th** : la langue entre les dents. Sans voix dans [[three]], avec la voix dans [[this]].', '**h** : un souffle, comme pour faire de la buée.', 'h muet dans [[hour]] et [[honest]].'],
+  exos: [
+    { type: 'choix', q: 'Écoute. Quel mot entends-tu ?', ecoute: 'three', choix: ['[[three]]', '[[tree]]', '[[free]]'], bon: 0, aide: 'La langue passe entre les dents.', explique: '[[three]], trois. [[tree]], un arbre. [[free]], libre ou gratuit.' },
+    { type: 'choix', q: 'Écoute. Que dit cette personne ?', ecoute: 'I think.', choix: ['Je pense.', 'Je coule.', 'Je remercie.', 'Je chante.'], bon: 0, aide: 'Un souffle entre les dents, pas un s.', explique: '[[I think]], je pense. [[I sink]], je coule.' },
+    { type: 'choix', q: 'Écoute. Quel mot entends-tu ?', ecoute: 'hair', choix: ['[[hair]]', '[[air]]'], bon: 0, aide: 'Y a-t-il un souffle au début ?', explique: 'On entend le souffle : [[hair]], les cheveux.' },
+    { type: 'choix', q: 'Dans quel mot le **h** est-il muet ?', choix: ['[[hour]]', '[[house]]', '[[happy]]', '[[holiday]]'], bon: 0, aide: 'On dit *an* devant ce mot.', explique: '[[an hour]] : le h ne s’entend pas, c’est pour cela qu’on dit *an*.' },
+    { type: 'paires', q: 'Relie chaque mot au mot qui contient le **même th**.', paires: [['[[three]]', '[[Thursday]]'], ['[[this]]', '[[mother]]']], aide: 'Main sur la gorge : est-ce que ça vibre ?', explique: '[[three]] et [[Thursday]] : sans la voix. [[this]] et [[mother]] : la gorge vibre.' },
+    { type: 'choix', q: 'Un mot n’a pas le même **th** que les autres. Lequel ?', choix: ['[[brother]]', '[[think]]', '[[bath]]', '[[Thursday]]'], bon: 0, aide: 'Dis-les avec la main sur la gorge.', explique: 'Dans [[brother]], la voix vibre. Dans les trois autres, on souffle seulement.' },
+    { type: 'ordre', q: 'Écoute, puis remets la phrase dans l’ordre.', ecoute: 'My brother has three hats.', bon: ['My', 'brother', 'has', 'three', 'hats.'], pieges: ['tree', 'as'], aide: 'Deux intrus se prononcent presque pareil.', explique: '[[three]] avec la langue entre les dents, [[has]] avec un souffle.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écoute et écris le premier mot.', ecoute: 'Thank you very much.', bon: ['thank', 'thanks'], aide: 'Il commence par deux lettres qui font un seul son.', explique: '[[thank]] : le son du *th* sans la voix.' },
+    { type: 'choix', q: 'Écoute bien. Que dit-on de lui ?', ecoute: 'He’s angry.', choix: ['Il est en colère.', 'Il a faim.', 'Il est content.'], bon: 0, aide: 'Y a-t-il un souffle devant le deuxième mot ?', explique: 'Pas de souffle : [[angry]], en colère. Avec un h, ce serait [[hungry]], affamé.' },
+  ],
+};
