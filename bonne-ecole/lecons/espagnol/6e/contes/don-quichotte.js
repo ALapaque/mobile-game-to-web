@@ -1,0 +1,31 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Décrire un personnage et comprendre un court récit.',
+  tuto: [
+    { t: 'Un livre très célèbre', texte: '**Miguel de Cervantes** a publié *Don Quichotte* en deux parties, en 1605 et en 1615. C’est l’un des livres les plus lus du monde.',
+      dit: 'Il y a plus de quatre cents ans, Miguel de Cervantes invente un héros pas comme les autres : [[Don Quijote de la Mancha.]] Il a lu tant de romans de chevalerie qu’il se croit chevalier !' },
+    { t: 'Les personnages', texte: 'Don Quichotte est grand et maigre. Son compagnon **Sancho Panza** est petit et gros. Son cheval s’appelle **Rocinante**.',
+      schema: tableau([['Mot', 'Contraire'], ['[[alto]]', '[[bajo]]'], ['[[delgado]]', '[[gordo]]'], ['[[viejo]]', '[[joven]]'], ['[[valiente]]', '[[miedoso]]']], 'es'),
+      dit: 'Voici nos héros. [[Don Quijote es alto y delgado.]] Il est grand et mince. [[Sancho Panza es bajo y gordo.]] Il est petit et gros. Et le cheval s’appelle [[Rocinante.]]' },
+    { t: 'Accorder la description', texte: 'Comme en français, l’adjectif s’accorde. **-o** devient **-a** au féminin. Ceux en **-e** ne changent pas.',
+      schema: exemples(['[[La princesa es alta.]] La princesse est grande.', '[[La princesa es valiente.]] La princesse est courageuse.'], 'es'),
+      dit: 'Pour décrire une dame, on accorde. [[El caballero es alto. La dama es alta.]] Mais [[valiente]] finit par e : il reste pareil. [[El caballero es valiente. La dama es valiente.]]' },
+    { t: 'Les moulins', texte: 'Don Quichotte voit des **moulins à vent**. Il croit que ce sont des géants et il attaque !',
+      schema: exemples(['[[¡Son gigantes!]] Ce sont des géants !', '[[No, son molinos.]] Non, ce sont des moulins.'], 'es'),
+      dit: 'Un jour, il voit des moulins. [[Don Quijote ve unos molinos. ¡Son gigantes!, dice.]] Il dit : ce sont des géants ! Sancho répond : [[No son gigantes, son molinos.]] Mais trop tard, il attaque, et il tombe.' },
+    { t: 'Raconter dans l’ordre', texte: 'Trois petits mots suffisent : [[primero]], [[después]], [[al final]].',
+      schema: frise([['1', '[[Primero, don Quijote ve los molinos.]]'], ['2', '[[Después, ataca.]]'], ['3', '[[Al final, cae al suelo.]] (il tombe par terre)']]),
+      dit: 'Pour raconter une histoire, range-la. [[Primero]], d’abord. [[Después]], ensuite. [[Al final]], à la fin. À ton tour de suivre le chevalier !' },
+  ],
+  retenir: ['**Cervantes** a écrit *Don Quichotte* (1605 et 1615).', '[[alto]] et [[bajo]], [[delgado]] et [[gordo]], [[viejo]] et [[joven]].', '[[primero]], [[después]], [[al final]] : d’abord, ensuite, à la fin.'],
+  exos: [
+    { type: 'choix', q: 'Qui a écrit *Don Quichotte* ?', choix: ['Miguel de Cervantes', 'Sancho Panza', 'Pablo Picasso'], bon: 0, aide: 'Sancho est un personnage du livre.', explique: 'Miguel de Cervantes est l’auteur. Sancho Panza est le compagnon du héros.' },
+    { type: 'paires', q: 'Relie chaque mot à son contraire.', paires: [['[[alto]]', '[[bajo]]'], ['[[viejo]]', '[[joven]]'], ['[[gordo]]', '[[delgado]]']], aide: 'joven ressemble à jeune.', explique: 'Grand et petit, vieux et jeune, gros et mince.' },
+    { type: 'trous', q: 'Décris Sancho.', texte: '[[Sancho es]] {bajo|alto} [[y]] {gordo|gorda}.', aide: 'Il est petit. Et c’est un homme.', explique: '[[bajo]] : petit. Sancho est un homme, donc [[gordo]].' },
+    { type: 'choix', q: 'Écoute. Que dit don Quichotte ?', choix: ['Ce sont des géants.', 'Ce sont des moulins.', 'Ce sont des chevaux.'], bon: 0, ecoute: '¡Son gigantes!', aide: 'Le mot ressemble au français.', explique: '[[gigantes]] : des géants. Les moulins se disent [[molinos]].' },
+    { type: 'choix', q: 'En vérité, que voit don Quichotte ?', choix: ['[[unos molinos]]', '[[unos gigantes]]', '[[unos castillos]]'], bon: 0, aide: 'Sancho, lui, a raison.', explique: 'Ce sont des moulins à vent : [[unos molinos de viento]].' },
+    { type: 'ordre', q: 'Remets l’histoire dans l’ordre.', bon: ['Don Quijote ve los molinos.', 'Dice: ¡Son gigantes!', 'Ataca los molinos.', 'Al final, cae al suelo.'], aide: 'Il voit, il parle, il attaque, et puis…', explique: 'Il voit les moulins, les prend pour des géants, attaque et finit par terre.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au féminin : [[El rey es alto. La reina es]] …', bon: 'alta', aide: 'La dernière lettre change.', explique: '[[alto]] devient [[alta]] au féminin.' },
+    { type: 'trous', q: 'Une autre héroïne.', texte: '[[La princesa es]] {valiente|valienta} [[y]] {delgada|delgado}.', aide: 'Un des deux adjectifs finit par -e.', explique: '[[valiente]] ne change pas au féminin. [[delgado]] devient [[delgada]].' },
+  ],
+};

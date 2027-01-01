@@ -1,0 +1,31 @@
+import { exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Bien prononcer j, ll, ñ, r et les voyelles.',
+  tuto: [
+    { t: 'Cinq voyelles, cinq sons', texte: 'a, e, i, o, u se disent toujours pareil. Le **u** se dit *ou*, le **e** se dit *é*.',
+      schema: exemples(['[[luna]] lune, on dit « louna »', '[[noche]] nuit, on dit « notché »'], 'es'),
+      dit: 'L’espagnol a cinq voyelles, et elles ne changent jamais. [[A, e, i, o, u.]] Le u se dit ou. [[Luna]], la lune. Et le e se dit é, même à la fin : [[noche.]]' },
+    { t: 'La jota et le g', texte: 'Le **j** se dit au fond de la gorge, comme si on se raclait la gorge. Le **g** devant e et i se dit pareil.',
+      schema: exemples(['[[el jamón]] le jambon', '[[rojo]] rouge', '[[la gente]] les gens'], 'es'),
+      dit: 'Voici la jota. C’est un son qui gratte, au fond de la gorge. [[Jamón. Jirafa. Rojo.]] Le g fait la même chose devant e et i : [[gente, gigante.]]' },
+    { t: 'll, ñ, ch', texte: '**ll** se dit comme le *y* de *yaourt*.\n\n**ñ** se dit *gn*, comme dans *montagne*.\n\n**ch** se dit *tch*.',
+      schema: exemples(['[[la calle]] la rue', '[[la montaña]] la montagne', '[[el chocolate]] le chocolat'], 'es'),
+      dit: 'Deux l, c’est comme yaourt : [[me llamo, calle.]] Le n avec une vague, c’est gn : [[España, mañana.]] Et c, h, c’est tch : [[chocolate, noche.]]' },
+    { t: 'Le r qui roule', texte: 'Entre deux voyelles, **r** est un petit coup de langue : [[pero]] (mais).\n\n**rr**, ou un **r** au début du mot, roule longtemps : [[perro]] (chien).',
+      schema: exemples(['[[pero]] mais', '[[perro]] chien'], 'es'),
+      dit: 'Le r se fait avec la pointe de la langue. Un petit coup : [[pero]], mais. Et quand il y en a deux, ça roule : [[perro]], chien. Compare : [[pero, perro.]] Au début d’un mot, il roule aussi : [[rojo.]]' },
+    { t: 'h, v, z', texte: '**h** ne se prononce jamais.\n\n**v** se dit presque comme **b**.\n\n**z** se dit en Espagne avec la langue entre les dents, et *s* en Amérique.',
+      dit: 'Le h est muet : [[hola, hermano.]] Le v se dit comme un b : [[vaca.]] Et le z ? En Espagne, on met le bout de la langue entre les dents : [[zapato.]] En Amérique, on dit simplement s. Les deux sont corrects.' },
+  ],
+  retenir: ['**j**, et **g** devant e et i : un son qui gratte.', '**ll** comme *y*, **ñ** comme *gn*, **ch** comme *tch*.', '[[pero]] : mais. [[perro]] : chien.', 'Le **h** est muet.'],
+  exos: [
+    { type: 'choix', q: 'Écoute. Quel mot as-tu entendu ?', choix: ['[[perro]]', '[[pero]]'], bon: 0, ecoute: 'perro', aide: 'Le r roule-t-il longtemps ?', explique: 'Un long roulement : c’est [[perro]], le chien.' },
+    { type: 'paires', q: 'Relie chaque lettre à son son français.', paires: [['[[ñ]]', 'gn de montagne'], ['[[ll]]', 'y de yaourt'], ['[[ch]]', 'tch'], ['[[u]]', 'ou']], aide: 'Pense à España et à me llamo.', explique: '[[ñ]] comme gn, [[ll]] comme y, [[ch]] comme tch, [[u]] comme ou.' },
+    { type: 'choix', q: 'Dans quel mot y a-t-il une lettre qu’on ne prononce pas ?', choix: ['[[hermano]]', '[[gato]]', '[[casa]]'], bon: 0, aide: 'Une lettre est toujours muette en espagnol.', explique: 'Le h est muet : on dit « ermano ».' },
+    { type: 'choix', q: 'Écoute. Quel mot as-tu entendu ?', choix: ['[[caja]]', '[[casa]]', '[[capa]]'], bon: 0, ecoute: 'caja', aide: 'Entends-tu un son qui gratte ?', explique: 'Le j gratte au fond de la gorge : [[caja]], la boîte.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écoute et écris le mot.', bon: 'mañana', ecoute: 'mañana', aide: 'Le son gn s’écrit avec une vague sur le n.', explique: 'Le son gn s’écrit ñ : [[mañana]].' },
+    { type: 'trous', q: 'Quel mot convient ?', texte: '[[Tengo un]] {perro|pero} [[negro,]] {pero|perro} [[no tengo gato.]]', aide: 'L’un veut dire chien, l’autre mais.', explique: '[[perro]] : chien, avec deux r. [[pero]] : mais, avec un seul.' },
+    { type: 'choix', q: 'Dans quel mot le g se prononce-t-il comme la jota ?', choix: ['[[gente]]', '[[gato]]', '[[amigo]]'], bon: 0, aide: 'Regarde la voyelle qui suit le g.', explique: 'Devant e et i, le g gratte comme la jota : [[gente]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écoute et écris le mot.', bon: ['calle', 'la calle'], ecoute: 'la calle', aide: 'Le son y peut s’écrire avec deux l.', explique: 'On écrit [[calle]], la rue, avec deux l.' },
+  ],
+};

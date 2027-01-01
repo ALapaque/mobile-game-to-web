@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Dire ce qu’on aime et ce qu’on n’aime pas.',
+  tuto: [
+    { t: 'Ça me plaît', texte: 'En espagnol, on ne dit pas « j’aime le chocolat », mais « le chocolat **me plaît** » : [[Me gusta el chocolate.]]',
+      schema: exemples(['[[Me gusta el chocolate.]] J’aime le chocolat.'], 'es'),
+      dit: 'Pour dire qu’on aime quelque chose, l’espagnol retourne la phrase. Au lieu de j’aime le chocolat, on dit : le chocolat me plaît. [[Me gusta el chocolate.]]' },
+    { t: 'Une chose, plusieurs choses', texte: 'Une chose plaît : [[gusta]].\n\nPlusieurs choses plaisent : [[gustan]].',
+      schema: exemples(['[[Me gusta el fútbol.]] J’aime le foot.', '[[Me gustan los gatos.]] J’aime les chats.'], 'es'),
+      dit: 'Si une seule chose te plaît, dis [[gusta.]] [[Me gusta el fútbol.]] Si plusieurs choses te plaisent, ajoute un n : [[me gustan los gatos.]]' },
+    { t: 'Devant un verbe', texte: 'Devant un verbe à l’infinitif, toujours [[gusta]], même s’il y en a deux.',
+      schema: exemples(['[[Me gusta leer.]] J’aime lire.', '[[Me gusta cantar y bailar.]] J’aime chanter et danser.'], 'es'),
+      dit: 'Tu aimes faire quelque chose ? Mets un verbe à l’infinitif après [[me gusta.]] [[Me gusta leer.]] J’aime lire. [[Me gusta cantar y bailar.]] J’aime chanter et danser. Toujours sans n !' },
+    { t: 'À qui ça plaît ?', texte: '[[me gusta]] : à moi. [[te gusta]] : à toi. [[le gusta]] : à lui ou à elle.',
+      schema: tableau([['À qui ?', 'Exemple'], ['à moi', '[[Me gusta el arte.]]'], ['à toi', '[[Te gusta el arte.]]'], ['à lui, à elle', '[[Le gusta el arte.]]']], 'es'),
+      dit: 'Le petit mot du début dit à qui ça plaît. [[Me gusta]], à moi. [[Te gusta]], à toi. [[Le gusta]], à lui ou à elle. Alors, pour poser la question : [[¿Te gusta la música?]]' },
+    { t: 'Beaucoup, pas du tout', texte: '[[Me gusta mucho]] : j’aime beaucoup.\n\n[[No me gusta]] : je n’aime pas.\n\n[[No me gusta nada]] : je n’aime pas du tout.',
+      dit: 'Tu peux nuancer. [[Me gusta mucho]], j’aime beaucoup. [[No me gusta]], je n’aime pas. [[No me gusta nada]], je n’aime pas du tout. Et toi, qu’est-ce qui te plaît ?' },
+  ],
+  retenir: ['[[Me gusta]] + une chose ou un verbe. [[Me gustan]] + plusieurs choses.', '[[me]] à moi, [[te]] à toi, [[le]] à lui ou à elle.', '[[No me gusta nada]] : je n’aime pas du tout.'],
+  exos: [
+    { type: 'trous', q: 'Plusieurs animaux me plaisent.', texte: '[[Me]] {gustan|gusta} [[los perros.]]', aide: 'Los perros : plusieurs chiens.', explique: 'Plusieurs choses plaisent : [[gustan]].' },
+    { type: 'trous', q: 'J’aime la glace.', texte: '[[Me]] {gusta|gustan} [[el helado.]]', aide: 'El helado : une seule chose.', explique: 'Une seule chose : [[gusta]].' },
+    { type: 'choix', q: 'Écoute. Qu’est-ce que cette personne n’aime pas ?', choix: ['Le froid', 'Le chocolat', 'La plage'], bon: 0, ecoute: 'No me gusta el frío.', aide: 'La phrase commence par no.', explique: '[[No me gusta el frío]] : je n’aime pas le froid.' },
+    { type: 'paires', q: 'Relie chaque phrase à sa traduction.', paires: [['[[Me gusta.]]', 'ça me plaît'], ['[[Te gusta.]]', 'ça te plaît'], ['[[Le gusta.]]', 'ça lui plaît'], ['[[No me gusta.]]', 'ça ne me plaît pas']], aide: 'me : à moi, te : à toi.', explique: '[[me]], [[te]], [[le]] disent à qui cela plaît.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « J’aime beaucoup lire. »', bon: ['Me', 'gusta', 'mucho', 'leer.'], pieges: ['gustan'], aide: 'Devant un verbe, pas de n.', explique: 'Devant un infinitif : [[Me gusta mucho leer.]]' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[¿A ti]] … [[gusta el mar?]] (est-ce que tu aimes)', bon: 'te', aide: 'À toi.', explique: 'À toi : [[te]]. [[¿A ti te gusta el mar?]]' },
+    { type: 'trous', q: 'Les goûts de Leo.', texte: '[[A Leo]] {le|se} {gustan|gusta} [[las fresas.]]', aide: 'À lui. Et les fraises sont plusieurs.', explique: '[[le]] : à lui. [[las fresas]] est au pluriel : [[gustan]].' },
+    { type: 'choix', q: 'Comment dire « J’aime nager et danser » ?', choix: ['[[Me gusta nadar y bailar.]]', '[[Me gustan nadar y bailar.]]', '[[Yo gusto nadar y bailar.]]'], bon: 0, aide: 'Ce sont deux verbes à l’infinitif.', explique: 'Devant des infinitifs, [[gusta]] reste au singulier.' },
+  ],
+};

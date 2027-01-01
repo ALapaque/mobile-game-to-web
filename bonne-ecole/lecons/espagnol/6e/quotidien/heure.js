@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Compter jusqu’à douze et dire l’heure.',
+  tuto: [
+    { t: 'De un à douze', texte: 'Ces douze nombres suffisent pour toutes les heures.',
+      schema: tableau([['1 à 4', '5 à 8', '9 à 12'], ['[[uno]]', '[[cinco]]', '[[nueve]]'], ['[[dos]]', '[[seis]]', '[[diez]]'], ['[[tres]]', '[[siete]]', '[[once]]'], ['[[cuatro]]', '[[ocho]]', '[[doce]]']], 'es'),
+      dit: 'Compte avec moi. [[Uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce.]] Recommence deux ou trois fois à voix haute.' },
+    { t: 'Demander et répondre', texte: 'La question : [[¿Qué hora es?]]\n\nÀ une heure : [[Es la una.]]\n\nToutes les autres : [[Son las dos, son las tres…]]',
+      schema: exemples(['[[Es la una.]] Il est une heure.', '[[Son las ocho.]] Il est huit heures.'], 'es'),
+      dit: 'Pour demander l’heure : [[¿Qué hora es?]] S’il est une heure, c’est le singulier : [[es la una.]] Pour toutes les autres heures, c’est le pluriel : [[son las dos, son las tres, son las cuatro.]]' },
+    { t: 'Et quart, et demie', texte: 'Après l’heure, on ajoute [[y]] :\n\n[[y cuarto]] : et quart.\n\n[[y media]] : et demie.',
+      schema: exemples(['[[Son las tres y cuarto.]] Il est 3 h 15.', '[[Son las tres y media.]] Il est 3 h 30.'], 'es'),
+      dit: 'Pour les minutes, on ajoute le petit mot [[y]], qui veut dire et. [[Son las tres y cuarto]] : trois heures et quart. [[Son las tres y media]] : trois heures et demie.' },
+    { t: 'Moins…', texte: 'Après la demie, on part de l’heure **suivante** et on enlève avec [[menos]].',
+      schema: exemples(['[[Son las cuatro menos cuarto.]] Il est 3 h 45.', '[[Son las cuatro menos diez.]] Il est 3 h 50.'], 'es'),
+      dit: 'Quand la grande aiguille remonte, on enlève des minutes à l’heure suivante. [[Son las cuatro menos cuarto]] : quatre heures moins le quart. [[Son las cuatro menos diez]] : quatre heures moins dix.' },
+    { t: 'À quelle heure ?', texte: 'Pour dire quand on fait quelque chose : [[a las]]…\n\nEn Espagne, on mange plus tard qu’en France : souvent vers 14 h ou 15 h à midi, et vers 21 h le soir.',
+      schema: exemples(['[[Como a las dos.]] Je déjeune à 2 h.', '[[Ceno a las nueve.]] Je dîne à 9 h.'], 'es'),
+      dit: 'Pour dire à quelle heure, on utilise [[a las.]] [[Ceno a las nueve]] : je dîne à neuf heures. Eh oui, en Espagne, on mange tard ! Le déjeuner est souvent vers deux ou trois heures, et le dîner vers neuf heures.' },
+  ],
+  retenir: ['[[Es la una]], mais [[son las dos]], [[son las tres]]…', '[[y cuarto]] : et quart. [[y media]] : et demie. [[menos cuarto]] : moins le quart.', '[[a las ocho]] : à huit heures.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque nombre à son chiffre.', paires: [['[[siete]]', '7'], ['[[cuatro]]', '4'], ['[[once]]', '11'], ['[[nueve]]', '9'], ['[[doce]]', '12']], aide: 'once ressemble à onze, et doce à douze.', explique: '[[cuatro]] 4, [[siete]] 7, [[nueve]] 9, [[once]] 11, [[doce]] 12.' },
+    { type: 'trous', q: 'Il est une heure.', texte: '{Es|Son} {la|las} [[una.]]', aide: 'Une seule heure : singulier.', explique: 'Avec [[una]], tout est au singulier : [[Es la una.]]' },
+    { type: 'choix', q: 'Écoute. Quelle heure est-il ?', choix: ['10 h 30', '10 h 15', '2 h 30'], bon: 0, ecoute: 'Son las diez y media.', aide: 'media, c’est la moitié.', explique: '[[las diez y media]] : dix heures et demie.' },
+    { type: 'saisie', q: 'Écris en chiffres : [[ocho]].', bon: 8, aide: 'Il vient juste après siete.', explique: '[[siete]] 7, [[ocho]] 8, [[nueve]] 9.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il est cinq heures et quart. »', bon: ['Son', 'las', 'cinco', 'y', 'cuarto.'], pieges: ['Es'], aide: 'Cinq heures, c’est un pluriel.', explique: 'Au pluriel : [[Son las cinco y cuarto.]] On ne dit [[es]] que pour une heure.' },
+    { type: 'choix', q: '[[Son las siete menos cuarto.]] Que marque l’horloge ?', choix: ['6 h 45', '7 h 15', '7 h 45'], bon: 0, aide: 'menos : on enlève un quart d’heure à sept heures.', explique: 'Sept heures moins un quart d’heure : 6 h 45.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[Son las nueve y]] … (il est 9 h 30).', bon: 'media', aide: 'La moitié d’une heure.', explique: '[[y media]] : et demie. [[y cuarto]] : et quart.' },
+    { type: 'trous', q: 'La journée de Sara, à Madrid.', texte: '[[Sara come]] {a las|son las} [[dos y cena a las]] {nueve|una}.', aide: 'À quelle heure ? Et le dîner espagnol est tardif.', explique: '[[a las]] dit à quelle heure. On déjeune vers deux heures et on dîne vers neuf heures.' },
+  ],
+};

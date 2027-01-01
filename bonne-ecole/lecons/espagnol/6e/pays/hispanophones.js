@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Situer les pays où l’on parle espagnol et dire d’où l’on vient.',
+  tuto: [
+    { t: 'Une langue, vingt et un pays', texte: 'L’espagnol est la langue officielle de **21 pays**, en comptant l’île de Porto Rico. Un en Europe, l’Espagne. Un en Afrique, la Guinée équatoriale. Et dix-neuf en Amérique.',
+      schema: tableau([['Où ?', 'Combien ?'], ['Europe', '1'], ['Afrique', '1'], ['Amérique', '19']], 'es'),
+      dit: 'L’espagnol ne se parle pas qu’en Espagne ! C’est la langue officielle de vingt et un pays. Un en Europe : [[España.]] Un en Afrique : [[Guinea Ecuatorial.]] Et tous les autres sont en Amérique.' },
+    { t: 'Du nord au sud', texte: 'Le Mexique est en Amérique du Nord. Le Pérou, la Colombie, l’Argentine et le Chili sont en Amérique du Sud.\n\nAu **Brésil**, on parle portugais !',
+      schema: tableau([['Pays', 'Capitale'], ['[[España]]', '[[Madrid]]'], ['[[México]]', '[[Ciudad de México]]'], ['[[Perú]]', '[[Lima]]'], ['[[Argentina]]', '[[Buenos Aires]]'], ['[[Colombia]]', '[[Bogotá]]']], 'es'),
+      dit: 'Voyageons du nord au sud. Voici [[México]], puis [[Cuba]], une île. Plus bas : [[Colombia, Perú, Chile, Argentina.]] Mais attention au piège : au Brésil, on parle portugais, pas espagnol.' },
+    { t: 'Pas d’article', texte: 'En français, on dit *l’*Espagne, *le* Mexique. En espagnol, **rien** devant la plupart des pays.',
+      schema: exemples(['[[Vivo en España.]] J’habite en Espagne.', '[[Vivo en México.]] J’habite au Mexique.'], 'es'),
+      dit: 'En espagnol, on ne met pas d’article devant la plupart des pays. On dit simplement : [[España es bonita.]] L’Espagne est jolie. [[Vivo en México.]] J’habite au Mexique.' },
+    { t: 'Dire sa nationalité', texte: 'Masculin en **-o** : féminin en **-a**.\n\nMasculin en **consonne** : on ajoute **-a**, et l’accent s’en va.',
+      schema: tableau([['Lui', 'Elle'], ['[[mexicano]]', '[[mexicana]]'], ['[[español]]', '[[española]]'], ['[[francés]]', '[[francesa]]']], 'es'),
+      dit: 'Pour la nationalité, on accorde. [[Mexicano, mexicana. Argentino, argentina.]] Si le mot finit par une consonne, on ajoute un a. [[Español, española. Francés, francesa.]] Et pas de majuscule !' },
+    { t: 'D’où viens-tu ?', texte: 'Pour l’origine : [[ser de]] + pays ou ville.',
+      schema: exemples(['[[¿De dónde eres?]] D’où es-tu ?', '[[Soy de Perú.]] Je suis du Pérou.'], 'es'),
+      dit: 'D’où es-tu ? [[¿De dónde eres?]] Réponds : [[Soy de Francia. Soy francés.]] Ou si tu es une fille : [[Soy francesa.]]' },
+  ],
+  retenir: ['21 pays ont l’espagnol pour langue officielle, dont 19 en Amérique.', 'Pas d’article devant la plupart des pays : [[Vivo en España.]]', '[[español]], [[española]] ; [[francés]], [[francesa]] : sans majuscule.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque pays à sa capitale.', paires: [['[[España]]', '[[Madrid]]'], ['[[Perú]]', '[[Lima]]'], ['[[Argentina]]', '[[Buenos Aires]]'], ['[[Colombia]]', '[[Bogotá]]']], aide: 'Lima est au bord du Pacifique, au Pérou.', explique: 'Madrid, Lima, Buenos Aires, Bogotá : quatre capitales où l’on parle espagnol.' },
+    { type: 'choix', q: 'Dans lequel de ces pays l’espagnol n’est-il pas la langue officielle ?', choix: ['Le Brésil', 'Le Mexique', 'Le Chili', 'Cuba'], bon: 0, aide: 'C’est le plus grand pays d’Amérique du Sud.', explique: 'Au Brésil, la langue officielle est le portugais.' },
+    { type: 'trous', q: 'Ana est espagnole.', texte: '[[Ana es]] {española|español}.', aide: 'Ana est une fille.', explique: 'Après une consonne, le féminin ajoute -a : [[español]], [[española]].' },
+    { type: 'choix', q: 'Écoute. D’où vient cette personne ?', choix: ['Du Mexique', 'D’Argentine', 'D’Espagne'], bon: 0, ecoute: 'Hola, soy Luis y soy de México.', aide: 'Écoute le dernier mot.', explique: '[[Soy de México]] : je suis du Mexique. Le x s’y prononce comme la jota.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « J’habite en Argentine. »', bon: ['Vivo', 'en', 'Argentina.'], pieges: ['la'], aide: 'Faut-il un article devant le pays ?', explique: 'Pas d’article devant le nom du pays : [[Vivo en Argentina.]]' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris au féminin : [[Pierre es francés. Julie es]] …', bon: 'francesa', aide: 'On ajoute -a, et l’accent disparaît.', explique: '[[francés]] devient [[francesa]], sans accent écrit.' },
+    { type: 'trous', q: 'Une carte postale.', texte: '[[Soy]] {de|en} [[Perú, pero vivo]] {en|de} [[Madrid.]]', aide: 'L’origine, puis le lieu où l’on habite.', explique: '[[ser de]] pour l’origine, [[vivir en]] pour le lieu où l’on habite.' },
+    { type: 'choix', q: 'Sur quel continent trouve-t-on le plus de pays hispanophones ?', choix: ['L’Amérique', 'L’Europe', 'L’Afrique'], bon: 0, aide: 'Pense au Mexique, au Pérou, au Chili…', explique: '19 des 21 pays sont en Amérique.' },
+  ],
+};

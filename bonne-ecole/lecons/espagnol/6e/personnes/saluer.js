@@ -1,0 +1,31 @@
+import { exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Saluer, se présenter et dire au revoir en espagnol.',
+  tuto: [
+    { t: 'Dire bonjour', texte: 'À tout moment : [[¡Hola!]]\n\nEt selon l’heure : [[Buenos días]] le matin, [[Buenas tardes]] l’après-midi, [[Buenas noches]] le soir et la nuit.',
+      schema: exemples(['[[¡Hola, Marta!]]', '[[Buenos días, señor.]]', '[[Buenas noches, mamá.]]'], 'es'),
+      dit: 'Pour saluer un ami, un mot suffit : [[¡Hola!]] Pour être poli, on change selon l’heure. Le matin : [[Buenos días.]] L’après-midi : [[Buenas tardes.]] Et le soir : [[Buenas noches.]]' },
+    { t: 'Les signes à l’envers', texte: 'En espagnol, une question ou une exclamation porte **deux** signes : un à l’envers au début, un à l’endroit à la fin.',
+      schema: exemples(['[[¿Qué tal?]] Ça va ?', '[[¡Muy bien!]] Très bien !'], 'es'),
+      dit: 'Regarde bien l’écriture. En espagnol, on annonce la question dès le début, avec un point d’interrogation à l’envers. Pareil pour l’exclamation. Comme ça, on sait tout de suite sur quel ton lire ! [[¿Qué tal? ¡Muy bien!]]' },
+    { t: 'Dire son prénom', texte: 'Pour demander : [[¿Cómo te llamas?]]\n\nPour répondre : [[Me llamo…]] ou [[Soy…]]',
+      schema: exemples(['[[¿Cómo te llamas?]] Comment t’appelles-tu ?', '[[Me llamo Diego.]] Je m’appelle Diego.'], 'es'),
+      dit: 'Pour connaître le prénom de quelqu’un, demande : [[¿Cómo te llamas?]] Cela veut dire : comment t’appelles-tu ? Et l’autre répond : [[Me llamo Diego.]] Ou plus court : [[Soy Diego.]]' },
+    { t: 'Faire connaissance', texte: 'On dit d’où l’on vient avec [[soy de]], et que l’on est content avec [[mucho gusto]] ou [[encantado]] ([[encantada]] pour une fille).',
+      schema: exemples(['[[Soy de Lyon.]] Je suis de Lyon.', '[[Mucho gusto.]] Enchanté.'], 'es'),
+      dit: 'Tu peux dire d’où tu viens : [[Soy de Lyon.]] Et quand on te présente quelqu’un, dis : [[Mucho gusto.]] C’est comme enchanté. Un garçon peut dire : [[encantado.]] Une fille : [[encantada.]]' },
+    { t: 'Se quitter', texte: '[[Adiós]] : au revoir.\n\n[[Hasta luego]] : à plus tard.\n\n[[Hasta mañana]] : à demain.',
+      dit: 'Il est temps de partir. [[Adiós]], c’est au revoir. Si tu revois la personne bientôt, dis [[hasta luego]], à plus tard. Et si tu la revois demain : [[hasta mañana.]] À toi !' },
+  ],
+  retenir: ['[[¡Hola!]], [[Buenos días]], [[Buenas tardes]], [[Buenas noches]].', '[[¿Cómo te llamas?]] [[Me llamo…]]', 'Deux signes autour d’une question : **¿ … ?** Autour d’une exclamation : **¡ … !**'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque salut à son moment.', paires: [['[[Buenos días]]', 'le matin'], ['[[Buenas tardes]]', 'l’après-midi'], ['[[Buenas noches]]', 'le soir'], ['[[Hasta mañana]]', 'quand on se quitte']], aide: 'días, c’est le jour qui commence.', explique: '[[Buenos días]] le matin, [[buenas tardes]] l’après-midi, [[buenas noches]] le soir. [[Hasta mañana]] veut dire à demain.' },
+    { type: 'trous', q: 'Diego dit son prénom.', texte: '{Me|Te} [[llamo Diego.]]', aide: 'Il parle de lui : je m’appelle.', explique: '[[Me llamo]] : je m’appelle. [[Te llamas]] : tu t’appelles.' },
+    { type: 'choix', q: 'Écoute. Que demande cette personne ?', choix: ['Comment tu t’appelles.', 'Quel âge tu as.', 'Où tu habites.'], bon: 0, ecoute: '¿Cómo te llamas?', aide: 'Tu entends llamas, du verbe s’appeler.', explique: '[[¿Cómo te llamas?]] veut dire : comment t’appelles-tu ?' },
+    { type: 'choix', q: 'Quelle question est bien écrite ?', choix: ['[[¿Qué tal?]]', '[[Qué tal?]]', '[[?Qué tal¿]]'], bon: 0, aide: 'Il faut deux signes, et le premier est à l’envers.', explique: 'Le signe à l’envers ouvre la question, le signe normal la ferme : [[¿Qué tal?]]' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je m’appelle Inés et je suis de Madrid. »', bon: ['Me', 'llamo', 'Inés', 'y', 'soy', 'de', 'Madrid.'], pieges: ['te'], aide: 'Commence par me. Le mot y veut dire et.', explique: '[[Me llamo Inés y soy de Madrid.]] Le mot [[te]] ne servait pas : Inés parle d’elle.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[Hasta]] … (à demain).', bon: 'mañana', aide: 'Il y a un n avec une petite vague.', explique: '[[Mañana]] veut dire demain. Avec le tilde sur le n : ñ.' },
+    { type: 'trous', q: 'Une rencontre, le matin.', texte: '{Buenos|Buenas} [[días.]] {¿Cómo|¿Qué} [[te llamas?]]', aide: 'Día est masculin. Et on demande « comment ».', explique: '[[Día]] est masculin : [[buenos días]]. Mais [[tarde]] et [[noche]] sont féminins : [[buenas]].' },
+    { type: 'choix', q: 'On présente Lucía à sa nouvelle voisine. Que peut-elle dire ?', choix: ['[[Encantada.]]', '[[Encantado.]]', '[[Hasta luego.]]'], bon: 0, aide: 'Lucía est une fille.', explique: 'Une fille dit [[encantada]], un garçon [[encantado]]. [[Hasta luego]] sert à se quitter.' },
+  ],
+};

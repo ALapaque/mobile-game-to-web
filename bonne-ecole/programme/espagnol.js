@@ -35,5 +35,16 @@ export default {
   }),
 };
 export const LECONS = {
+  '6e/personnes': [['saluer', 'Bonjour ! Comment tu t’appelles ?', 9]],
+  '6e/quotidien': [['famille', 'La famille', 9], ['heure', 'Quelle heure est-il ?', 9]],
+  '6e/pays': [['hispanophones', 'Où parle-t-on espagnol ?', 9], ['meteo', 'Quel temps fait-il ?', 8]],
+  '6e/contes': [['don-quichotte', 'Don Quichotte et les géants', 9]],
+  '6e/arts': [['couleurs', 'Couleurs et émotions devant un tableau', 8]],
+  '6e/ser-tener': [['qui-je-suis', 'Dire qui on est et son âge', 9]],
+  '6e/nom': [['articles', 'Le, la, les : el, la, los, las', 9]],
+  '6e/present': [['ar', 'Hablo, hablas, habla : les verbes en -ar', 9], ['er-ir', 'Como, vivo : les verbes en -er et -ir', 9]],
+  '6e/gustar': [['me-gusta', 'J’aime : me gusta, me gustan', 9]],
+  '6e/questions': [['mots-interrogatifs', 'Qui ? Quoi ? Où ? Poser une question', 8]],
+  '6e/sons': [['lettres', 'Les lettres qui surprennent', 9], ['accent', 'L’accent tonique', 8]],
   '5e/ser-estar': [['identite-ou-lieu', 'Ser pour être, estar pour se trouver', 9]],
 };

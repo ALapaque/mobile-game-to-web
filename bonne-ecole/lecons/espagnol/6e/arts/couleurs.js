@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Nommer les couleurs et dire ce qu’on ressent devant une œuvre.',
+  tuto: [
+    { t: 'Les couleurs', texte: 'Apprends-les par deux.',
+      schema: tableau([['Espagnol', 'Français'], ['[[rojo]]', 'rouge'], ['[[amarillo]]', 'jaune'], ['[[azul]]', 'bleu'], ['[[verde]]', 'vert'], ['[[blanco]]', 'blanc'], ['[[negro]]', 'noir']], 'es'),
+      dit: 'Voici les couleurs. [[Rojo]], rouge. [[Amarillo]], jaune. [[Azul]], bleu. [[Verde]], vert. [[Blanco]], blanc. [[Negro]], noir. Regarde autour de toi et nomme celles que tu vois.' },
+    { t: 'Une couleur s’accorde', texte: '**-o** devient **-a** au féminin. [[azul]] et [[verde]] ne changent pas. La couleur se met **après** le nom.',
+      schema: exemples(['[[una casa blanca]] une maison blanche', '[[una flor azul]] une fleur bleue'], 'es'),
+      dit: 'La couleur s’accorde et se place après le nom. [[Un coche rojo, una casa roja.]] Mais [[azul]] et [[verde]] restent pareils : [[un coche azul, una casa azul.]]' },
+    { t: 'Regarder un tableau', texte: 'Pour dire ce qu’on voit : [[hay]] (il y a) et [[veo]] (je vois).\n\n[[un cuadro]] : un tableau. [[un pintor]], [[una pintora]] : un ou une peintre.',
+      schema: exemples(['[[En el cuadro hay un perro.]] Dans le tableau, il y a un chien.'], 'es'),
+      dit: 'Devant un tableau, commence par ce que tu vois. [[En el cuadro hay una mujer.]] Dans le tableau, il y a une femme. [[Veo un perro.]] Je vois un chien.' },
+    { t: 'Trois grands peintres', texte: '**Velázquez** a peint *Les Ménines*. **Picasso** a peint *Guernica*. **Frida Kahlo**, mexicaine, a peint beaucoup d’autoportraits.',
+      schema: tableau([['Artiste', 'Pays'], ['Velázquez', 'Espagne'], ['Picasso', 'Espagne'], ['Frida Kahlo', 'Mexique']], 'es'),
+      dit: 'Trois noms à connaître. Diego Velázquez, qui a peint Les Ménines, avec une petite princesse. Pablo Picasso, qui a peint Guernica, en noir, blanc et gris. Et Frida Kahlo, une Mexicaine, qui se peignait elle-même.' },
+    { t: 'Ce que je ressens', texte: '[[Me gusta]] : ça me plaît.\n\n[[Es alegre]] : c’est joyeux. [[Es triste]] : c’est triste. [[Es bonito]] : c’est joli. [[Es feo]] : c’est laid.',
+      schema: exemples(['[[Me gusta porque es alegre.]] Ça me plaît parce que c’est joyeux.'], 'es'),
+      dit: 'Et toi, qu’est-ce que tu ressens ? [[Me gusta porque es alegre.]] Ça me plaît parce que c’est joyeux. [[No me gusta porque es triste.]] Ça ne me plaît pas parce que c’est triste. Donne ton avis !' },
+  ],
+  retenir: ['[[rojo, amarillo, azul, verde, blanco, negro]]', 'La couleur suit le nom et s’accorde : [[una casa roja]].', '[[hay]] : il y a. [[veo]] : je vois. [[porque]] : parce que.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque couleur.', paires: [['[[amarillo]]', 'jaune'], ['[[azul]]', 'bleu'], ['[[negro]]', 'noir'], ['[[verde]]', 'vert'], ['[[rojo]]', 'rouge']], aide: 'azul, comme l’azur du ciel.', explique: '[[amarillo]] jaune, [[azul]] bleu, [[negro]] noir, [[verde]] vert, [[rojo]] rouge.' },
+    { type: 'trous', q: 'Une maison blanche.', texte: '[[una casa]] {blanca|blanco}', aide: 'Casa est féminin.', explique: '[[casa]] est féminin : [[blanca]].' },
+    { type: 'choix', q: 'Écoute. De quelle couleur est la voiture ?', choix: ['Rouge', 'Bleue', 'Jaune'], bon: 0, ecoute: 'Mi coche es rojo.', aide: 'Le coche, c’est la voiture.', explique: '[[Mi coche es rojo]] : ma voiture est rouge.' },
+    { type: 'choix', q: 'Quel est le pays de Frida Kahlo ?', choix: ['Le Mexique', 'L’Espagne', 'L’Argentine'], bon: 0, aide: 'Elle vivait dans une maison bleue, à Mexico.', explique: 'Frida Kahlo est mexicaine. Sa Maison bleue est aujourd’hui un musée, à Mexico.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Dans le tableau, il y a une fleur jaune. »', bon: ['En', 'el cuadro', 'hay', 'una flor', 'amarilla.'], pieges: ['amarillo'], aide: 'Flor est féminin, et la couleur va après.', explique: '[[flor]] est féminin en espagnol : [[una flor amarilla.]]' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[dos coches]] … (rouges).', bon: 'rojos', aide: 'Masculin pluriel.', explique: 'Au pluriel, on ajoute -s : [[rojos]].' },
+    { type: 'trous', q: 'Donne ton avis.', texte: '[[Me gusta el cuadro]] {porque|por qué} [[es]] {alegre|triste}[[. ¡Qué colores!]]', aide: 'On explique. Et l’avis est positif.', explique: '[[porque]], en un mot, répond à pourquoi. Le ton est enthousiaste : [[alegre]], joyeux.' },
+    { type: 'choix', q: 'Quel tableau Picasso a-t-il peint ?', choix: ['*Guernica*', '*Les Ménines*', '*La Joconde*'], bon: 0, aide: 'Il est en noir, blanc et gris.', explique: '*Guernica* est de Picasso, en 1937. *Les Ménines* sont de Velázquez.' },
+  ],
+};

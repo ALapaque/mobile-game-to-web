@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir le bon article et former le pluriel.',
+  tuto: [
+    { t: 'Quatre petits mots', texte: 'En français : le, la, les. En espagnol, il y en a **quatre**, car le pluriel distingue masculin et féminin.',
+      schema: tableau([['', 'Masculin', 'Féminin'], ['un seul', '[[el libro]]', '[[la mesa]]'], ['plusieurs', '[[los libros]]', '[[las mesas]]']], 'es'),
+      dit: 'En français, on a le, la, les. L’espagnol en a quatre. [[El libro]], le livre. [[La mesa]], la table. [[Los libros]], les livres. [[Las mesas]], les tables.' },
+    { t: 'Masculin ou féminin ?', texte: 'Un mot en **-o** est souvent masculin, un mot en **-a** souvent féminin.\n\nQuelques exceptions : [[el día]] (le jour), [[la mano]] (la main), [[el mapa]] (la carte).',
+      schema: exemples(['[[el cuaderno]] le cahier', '[[la mochila]] le sac à dos', '[[la mano]] la main'], 'es'),
+      dit: 'Comment savoir ? Regarde la fin. En o, c’est souvent masculin : [[el libro.]] En a, souvent féminin : [[la mesa.]] Mais retiens les rebelles : [[el día]], le jour, [[el mapa]], la carte, et [[la mano]], la main.' },
+    { t: 'Un, une, des', texte: '[[un]], [[una]], et au pluriel [[unos]], [[unas]].\n\nAu pluriel, l’espagnol ne met souvent **rien** : [[Tengo libros]] veut dire « J’ai des livres ».',
+      schema: exemples(['[[un perro]] un chien', '[[una casa]] une maison', '[[Tengo libros.]] J’ai des livres.'], 'es'),
+      dit: 'Un et une se disent [[un]] et [[una]]. [[Un perro, una casa.]] Et pour des, le plus souvent, on ne met rien du tout : [[Tengo libros.]] J’ai des livres.' },
+    { t: 'Former le pluriel', texte: 'Mot en **voyelle** : on ajoute **-s**.\n\nMot en **consonne** : on ajoute **-es**.\n\nMot en **-z** : il devient **-ces**.',
+      schema: tableau([['Un', 'Plusieurs'], ['[[gato]]', '[[gatos]]'], ['[[profesor]]', '[[profesores]]'], ['[[lápiz]]', '[[lápices]]']], 'es'),
+      dit: 'Pour le pluriel, regarde la dernière lettre. Une voyelle ? On ajoute un s : [[libro, libros.]] Une consonne ? On ajoute e, s : [[profesor, profesores.]] Et le z devient c : [[lápiz, lápices.]]' },
+    { t: 'Les mots de la classe', texte: '[[el lápiz]] : le crayon. [[el bolígrafo]] : le stylo. [[la regla]] : la règle. [[la silla]] : la chaise. [[la pizarra]] : le tableau.',
+      dit: 'Entraîne-toi avec ta trousse. [[El lápiz]], le crayon. [[El bolígrafo]], le stylo. [[La regla]], la règle. [[La silla]], la chaise. [[La pizarra]], le tableau. C’est parti !' },
+  ],
+  retenir: ['[[el, la, los, las]] : le, la, les.', '**-o** souvent masculin, **-a** souvent féminin. Mais [[el día]], [[el mapa]], [[la mano]].', 'Pluriel : voyelle + **-s**, consonne + **-es**, **-z** devient **-ces**.'],
+  exos: [
+    { type: 'trous', q: 'Choisis l’article.', texte: '{El|La} [[libro está en]] {la|el} [[mesa.]]', aide: 'Regarde la dernière lettre de chaque nom.', explique: '[[libro]] est masculin, [[mesa]] est féminin.' },
+    { type: 'paires', q: 'Relie chaque article à un nom.', paires: [['[[el]]', '[[cuaderno]]'], ['[[la]]', '[[silla]]'], ['[[los]]', '[[gatos]]'], ['[[las]]', '[[casas]]']], aide: 'Masculin ou féminin ? Un seul ou plusieurs ?', explique: '[[el cuaderno, la silla, los gatos, las casas]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris au pluriel : [[el profesor, los]] …', bon: 'profesores', aide: 'Il finit par une consonne.', explique: 'Après une consonne, on ajoute -es : [[profesores]].' },
+    { type: 'choix', q: 'Lequel de ces mots est féminin ?', choix: ['[[mano]]', '[[día]]', '[[mapa]]'], bon: 0, aide: 'C’est une exception qui finit par -o.', explique: 'On dit [[la mano]], mais [[el día]] et [[el mapa]].' },
+    { type: 'choix', q: 'Écoute. Qu’as-tu entendu ?', choix: ['[[Las mesas blancas]]', '[[La mesa blanca]]', '[[Los gatos blancos]]'], bon: 0, ecoute: 'Las mesas blancas.', aide: 'Écoute les -s.', explique: 'Tous les mots portent le -s du pluriel : [[las mesas blancas]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris au pluriel : [[un lápiz, dos]] …', bon: 'lápices', aide: 'Le z se transforme.', explique: 'Le z devient c devant e : [[lápices]].' },
+    { type: 'trous', q: 'Le sac de Lola.', texte: '[[En]] {la|el} [[mochila hay]] {unos|unas} [[cuadernos y]] {una|un} [[regla.]]', aide: 'mochila, cuaderno, regla : quel est leur genre ?', explique: '[[la mochila]], [[unos cuadernos]], [[una regla]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « J’ai des livres et un stylo. »', bon: ['Tengo', 'libros', 'y', 'un bolígrafo.'], pieges: ['los'], aide: 'Faut-il traduire « des » ?', explique: '« Des » ne se traduit pas ici : [[Tengo libros y un bolígrafo.]]' },
+  ],
+};
