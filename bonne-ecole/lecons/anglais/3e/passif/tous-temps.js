@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Utiliser le passif au présent, au passé, au present perfect et avec un modal.',
+  tuto: [
+    { t: 'Un seul principe', texte: 'Le passif, c’est toujours ==be + participe passé==. On conjugue seulement **be**.',
+      schema: tableau([['Le temps', 'Exemple'], ['présent', '[[It is repaired.]]'], ['prétérit', '[[It was repaired.]]'], ['present perfect', '[[It has been repaired.]]'], ['will', '[[It will be repaired.]]'], ['modal', '[[It must be repaired.]]']]),
+      dit: 'Tu sais déjà former le passif : être, plus un participe passé. Pour le mettre à un autre temps, conjugue seulement être. [[It is repaired. It was repaired. It has been repaired. It will be repaired. It must be repaired.]] Le participe, lui, ne bouge jamais.' },
+    { t: 'Has been : le résultat', texte: 'Une nouvelle, un changement visible : ==has / have been + participe==.',
+      schema: exemples(['[[The bridge has been closed.]]', '[[My phone has been stolen!]]', '[[Three people have been rescued.]]']),
+      dit: 'Le passif au present perfect est partout dans les informations. [[The bridge has been closed]] : le pont a été fermé, et il l’est encore. [[Three people have been rescued]] : trois personnes ont été secourues. Résultat présent, auteur sans importance.' },
+    { t: 'Avec un modal', texte: 'Modal + ==be== + participe.',
+      schema: exemples(['[[Dogs must be kept on a lead.]]', '[[It can be recycled.]]', '[[Phones should be switched off.]]']),
+      dit: 'Sur les panneaux et les emballages, tu verras surtout le passif avec un modal. [[Dogs must be kept on a lead]] : les chiens doivent être tenus en laisse. [[It can be recycled]] : c’est recyclable. Le modal, puis [[be]], puis le participe.' },
+    { t: 'En cours de…', texte: '==is being + participe== : on est en train de le faire.',
+      schema: exemples(['[[The road is being repaired.]]', '[[Dinner is being prepared.]]']),
+      dit: 'Et si l’action est en cours ? [[The road is being repaired]] : la route est en train d’être réparée. Le panneau routier le plus vu du Royaume-Uni. C’est un peu long, mais c’est logique : être en i, n, g, puis le participe.' },
+    { t: 'On m’a donné', texte: 'Avec [[give]], [[tell]], [[offer]], la **personne** peut devenir sujet !',
+      schema: tableau([['En français', 'En anglais'], ['On m’**a donné** un livre.', '[[I was given a book.]]'], ['On nous **a dit** d’attendre.', '[[We were told to wait.]]']]),
+      dit: 'Une tournure très anglaise pour finir. On m’a donné un livre : [[I was given a book.]] Mot à mot, j’ai été donné un livre. Impossible en français, parfait en anglais. Et : [[We were told to wait]], on nous a dit d’attendre.' },
+  ],
+  retenir: ['On conjugue **be**, le participe ne change pas.', '[[has been closed]], [[will be closed]], [[must be closed]], [[is being closed]].', '[[I was given]]… : on m’a donné…'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque phrase à son sens.', paires: [['[[It was sold.]]', 'ça a été vendu, c’est du passé'], ['[[It will be sold.]]', 'ce sera vendu'], ['[[It must be sold.]]', 'il faut le vendre'], ['[[It is being sold.]]', 'on est en train de le vendre']], aide: 'Regarde seulement la forme de be.', explique: 'Le participe [[sold]] ne bouge pas : tout se joue sur *be*.' },
+    { type: 'trous', q: 'Un panneau.', texte: '[[Shoes must]] {be|been} {removed|remove} [[before you enter.]]', aide: 'Modal + be + participe.', explique: 'Après un modal : *be*, puis le participe passé.' },
+    { type: 'choix', q: 'Mets au passif : [[Somebody has eaten my sandwich.]]', choix: ['[[My sandwich has been eaten.]]', '[[My sandwich was been eaten.]]', '[[My sandwich has eaten.]]', '[[My sandwich has being eaten.]]'], bon: 0, aide: 'be au present perfect : has been.', explique: '*has been* + [[eaten]]. Et *by somebody* n’apporterait rien.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Les résultats seront annoncés demain. »', bon: ['The results', 'will', 'be', 'announced', 'tomorrow.'], pieges: ['been', 'are'], aide: 'will, be, participe.', explique: 'Futur passif : *will be* + participe passé.' },
+    { type: 'choix', q: 'Écoute. Peut-on prendre l’ascenseur ?', ecoute: 'The lift is being repaired.', choix: ['Non, la réparation est en cours.', 'Oui, il a été réparé.', 'Oui, il sera réparé demain.', 'Non, il faudra le réparer.'], bon: 0, aide: 'is being : en ce moment.', explique: '[[is being repaired]] : on est en train de le réparer. [[lift]], ascenseur au Royaume-Uni.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec deux mots : « Mon vélo **a été** volé ! » [[My bike]] … [[stolen!]]', bon: ['has been', 'was'], aide: 'Le résultat est visible : il n’est plus là.', explique: '[[has been stolen]] pour annoncer la nouvelle. [[was stolen]] convient avec une date, et nous l’acceptons ici.' },
+    { type: 'choix', q: 'Traduis : « On m’a offert un emploi. »', choix: ['[[I was offered a job.]]', '[[One offered me a job by people.]]', '[[I offered a job.]]', '[[I have offered to a job.]]'], bon: 0, aide: 'La personne devient sujet.', explique: '[[I was offered]] : on m’a offert.' },
+    { type: 'trous', q: 'Aux informations.', texte: '[[A new species]] {has been discovered|has discovered} [[in Scotland. It]] {was seen|saw} [[for the first time last May. It]] {will be called|will call} [[the "blue kilt". It]] {must be protected|must protect}[[, scientists say.]]', aide: 'L’animal subit tout.', explique: 'Nouvelle : *has been*. Date : *was*. Futur : *will be*. Obligation : *must be*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « On nous a dit d’attendre ici. »', bon: ['We', 'were', 'told', 'to', 'wait', 'here.'], pieges: ['have', 'said'], aide: 'tell devient told.', explique: '[[be told to]] + verbe : on nous a dit de.' },
+  ],
+};

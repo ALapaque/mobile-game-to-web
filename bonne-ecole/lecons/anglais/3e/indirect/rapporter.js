@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Passer du discours direct au discours indirect.',
+  tuto: [
+    { t: 'Say ou tell ?', texte: '==[[tell]]== + **la personne**, directement. ==[[say]]== sans la personne, ou avec [[to]].',
+      schema: exemples(['[[She told me that she was tired.]]', '[[She said that she was tired.]]']),
+      dit: 'Pour rapporter des paroles, deux verbes. [[Tell]] veut une personne juste derrière : [[She told me]]. [[Say]] n’en a pas besoin : [[She said that]]. Dire [[she said me]] est l’une des fautes préférées des Français. Maintenant, tu l’éviteras.' },
+    { t: 'On recule d’un temps', texte: 'Si le verbe introducteur est au **passé**, les temps **reculent**.',
+      schema: tableau([['Direct', 'Indirect'], ['présent : [[I am ill.]]', '[[He said he was ill.]]'], ['prétérit : [[I lost it.]]', '[[He said he had lost it.]]'], ['will : [[I will come.]]', '[[He said he would come.]]'], ['can : [[I can swim.]]', '[[He said he could swim.]]']]),
+      dit: 'Quand tu racontes ce que quelqu’un a dit, tout recule d’un cran. Le présent devient prétérit : [[I am ill]], [[he said he was ill]]. Le prétérit devient past perfect. [[Will]] devient [[would]], [[can]] devient [[could]]. Comme en français : il a dit qu’il était malade.' },
+    { t: 'On change de point de vue', texte: 'Les **pronoms** et certains **repères** changent aussi.',
+      schema: tableau([['Direct', 'Indirect'], ['[[I, my]]', '[[he / she, his / her]]'], ['[[today]]', '[[that day]]'], ['[[tomorrow]]', '[[the next day]]'], ['[[here]]', '[[there]]']]),
+      dit: 'Ce n’est plus toi qui parles, donc les pronoms changent. [[I love my dog]] devient [[she said she loved her dog]]. Et les repères aussi : [[tomorrow]] devient [[the next day]], le lendemain. [[Here]] devient [[there]].' },
+    { t: 'Rapporter une question', texte: 'Plus d’inversion, plus de *do*, plus de point d’interrogation. Oui ou non ? On ajoute ==[[if]]==.',
+      schema: tableau([['Question directe', 'Question rapportée'], ['[[Where do you live?]]', '[[She asked me where I lived.]]'], ['[[Are you ready?]]', '[[She asked me if I was ready.]]']]),
+      dit: 'Une question rapportée n’est plus une question. On remet les mots dans l’ordre normal. [[Where do you live?]] devient : [[She asked me where I lived.]] Plus de [[do]], plus d’inversion. Et si on attendait oui ou non, on met [[if]] : [[She asked me if I was ready.]]' },
+    { t: 'Rapporter un ordre', texte: '==[[tell]]== ou ==[[ask]]== + personne + ==[[to]]== + verbe. Pour interdire : [[not to]].',
+      schema: exemples(['[[Sit down! : He told us to sit down.]]', '[[Don’t run! : He told us not to run.]]']),
+      dit: 'Enfin, les ordres. [[Sit down!]] devient : [[He told us to sit down]], il nous a dit de nous asseoir. Et l’interdiction, [[don’t run]], devient [[not to run]] : [[He told us not to run.]] Avec [[ask]], c’est plus poli. Te voilà prêt à raconter toutes les conversations de la cantine.' },
+  ],
+  retenir: ['[[tell]] + personne. [[say]] sans personne : [[She told me]], [[She said]].', 'Les temps **reculent** : am, was. will, would. can, could.', 'Question : ordre normal, avec [[if]] ou le mot interrogatif.', 'Ordre : [[told me to]], [[told me not to]].'],
+  exos: [
+    { type: 'trous', q: 'Say ou tell ?', texte: '[[She]] {said|told} [[that she was busy. She]] {told|said} [[me to come back later.]]', aide: 'Y a-t-il une personne juste après ?', explique: '*tell* est suivi de la personne, *say* non.' },
+    { type: 'choix', q: 'Rapporte : [[I’m hungry.]]', choix: ['[[He said he was hungry.]]', '[[He said he is hungry yesterday.]]', '[[He said me he was hungry.]]', '[[He told he was hungry.]]'], bon: 0, aide: 'Le temps recule, et say n’a pas de personne.', explique: '*am* devient *was*, *I* devient *he*.' },
+    { type: 'paires', q: 'Relie chaque forme à celle du discours indirect.', paires: [['[[am]]', '[[was]]'], ['[[will]]', '[[would]]'], ['[[can]]', '[[could]]'], ['[[lost]]', '[[had lost]]']], aide: 'Un cran en arrière.', explique: 'Présent, prétérit. Prétérit, past perfect. *will*, *would*. *can*, *could*.' },
+    { type: 'ordre', q: 'Rapporte la question [[Where do you live?]]', bon: ['She', 'asked me', 'where', 'I', 'lived.'], pieges: ['did', 'do'], aide: 'Plus d’inversion, plus d’assistant.', explique: 'Ordre normal : mot interrogatif, sujet, verbe.' },
+    { type: 'choix', q: 'Écoute. Qu’avait-il dit exactement ?', ecoute: 'He told us not to touch anything.', choix: ['[[Don’t touch anything!]]', '[[You didn’t touch anything.]]', '[[Do you touch anything?]]', '[[Touch everything!]]'], bon: 0, aide: 'not to : une interdiction rapportée.', explique: '[[told us not to]] rapporte un ordre négatif.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[Are you French? They asked me]] … [[I was French.]]', bon: ['if', 'whether'], aide: 'On attendait oui ou non.', explique: '*if*, ou [[whether]], plus soutenu, introduit une question fermée.' },
+    { type: 'choix', q: 'Rapporte : [[I will call you tomorrow.]]', choix: ['[[She said she would call me the next day.]]', '[[She said she will call you tomorrow.]]', '[[She said I would call her the next day.]]', '[[She told she would call me the next day.]]'], bon: 0, aide: 'Qui appelle qui ? Et quand ?', explique: '*will* devient *would*, *you* devient *me*, *tomorrow* devient [[the next day]].' },
+    { type: 'trous', q: 'Un témoin raconte.', texte: '[[The man]] {told|said} [[me that he]] {had lost|has lost} [[his key. He asked me]] {if|that} [[I]] {had|did have} [[a ladder. I told him]] {to wait|wait}[[. Then I called the police!]]', aide: 'Une personne après le verbe, puis une question fermée, puis un ordre.', explique: '*told me*, [[had lost]], *asked me if*, et *told him to* + verbe.' },
+    { type: 'ordre', q: 'Rapporte l’ordre [[Don’t be late!]]', bon: ['My mother', 'told me', 'not', 'to', 'be', 'late.'], pieges: ['don’t', 'said me'], aide: 'not passe devant to.', explique: '*tell* + personne + *not to* + verbe.' },
+  ],
+};

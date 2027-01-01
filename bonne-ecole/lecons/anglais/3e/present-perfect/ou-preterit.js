@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir le bon temps selon le lien avec le présent.',
+  tuto: [
+    { t: 'La grande question', texte: 'Le passé compose **une seule forme** en français (« j’ai mangé »), **deux** en anglais. Demande-toi : ==est-ce encore lié au présent ?==',
+      schema: tableau([['Present perfect', 'Prétérit'], ['un pont vers maintenant', 'une porte fermée'], ['[[I have lost my keys.]]', '[[I lost my keys yesterday.]]']]),
+      dit: 'J’ai perdu mes clés. En français, une seule forme. En anglais, tu dois choisir. [[I have lost my keys]] : je les cherche encore, c’est un pont vers maintenant. [[I lost my keys yesterday]] : c’est une histoire d’hier, la porte est fermée.' },
+    { t: 'Les mots qui ferment la porte', texte: 'Une date, un moment **terminé** : prétérit.',
+      schema: exemples(['[[yesterday, last week, in 2022, two days ago, when I was ten]]', '[[What time did you arrive?]]']),
+      dit: 'Certains mots ferment la porte. [[Yesterday, last week, in twenty twenty-two, two days ago.]] Le moment est terminé : prétérit obligatoire. Même chose pour les questions avec [[when]] et [[what time]] : [[What time did you arrive?]]' },
+    { t: 'Les mots qui construisent le pont', texte: 'Un moment **pas fini**, ou un bilan : present perfect.',
+      schema: exemples(['[[ever, never, just, already, yet]]', '[[so far, today, this week, since, for]]']),
+      dit: 'D’autres mots construisent un pont. [[Ever, never, just, already, yet.]] Tu les connais. Ajoute [[so far]], jusqu’à présent, et les périodes qui ne sont pas finies : [[this week]], [[today]]. [[I have drunk three coffees today]] : et la journée n’est pas terminée.' },
+    { t: 'Mort ou vivant ?', texte: 'Le temps peut dire si la personne vit encore !',
+      schema: tableau([['La phrase', 'On comprend'], ['[[She has written ten books.]]', 'Elle peut en écrire d’autres.'], ['[[She wrote ten books.]]', 'C’est fini : elle est morte, ou a arrêté.']]),
+      dit: 'Un exemple un peu macabre. [[She has written ten books]] : elle est vivante, un onzième peut venir. [[She wrote ten books]] : c’est terminé. Shakespeare, donc, c’est toujours au prétérit : [[Shakespeare wrote Hamlet.]] Il n’écrira plus rien.' },
+    { t: 'Dans une vraie conversation', texte: 'On ouvre au **present perfect**, puis on raconte au **prétérit**.',
+      schema: exemples(['[[I’ve broken my arm!]]', '[[Oh no! How did you do it?]]', '[[I fell off my bike.]]']),
+      dit: 'Dans une conversation, le schéma est presque toujours le même. On annonce la nouvelle au present perfect : [[I’ve broken my arm!]] Puis on entre dans les détails, et on passe au prétérit : [[How did you do it? I fell off my bike.]] Nouvelle, puis histoire.' },
+  ],
+  retenir: ['Lien avec maintenant, moment non fini : **present perfect**.', 'Date, moment terminé : **prétérit**.', 'On **annonce** au present perfect, on **raconte** au prétérit.'],
+  exos: [
+    { type: 'paires', q: 'Quel temps va avec chaque expression ?', paires: [['[[yesterday]]', 'prétérit'], ['[[so far]]', 'present perfect'], ['[[in 1999]]', 'prétérit'], ['[[yet]]', 'present perfect'], ['[[two days ago]]', 'prétérit']], aide: 'Le moment est-il terminé ?', explique: 'Date ou moment fini : prétérit. Bilan jusqu’à maintenant : present perfect.' },
+    { type: 'trous', q: 'Cherche l’indice.', texte: '[[I]] {saw|have seen} [[her last Friday. I]] {haven’t seen|didn’t see} [[her since then.]]', aide: 'last Friday, puis since.', explique: 'Date terminée : prétérit. *since* : le pont continue jusqu’à maintenant.' },
+    { type: 'choix', q: 'Quelle phrase suppose que la personne est toujours vivante ?', choix: ['[[He has made twenty films.]]', '[[He made twenty films.]]', '[[He was making films.]]', '[[He had made twenty films.]]'], bon: 0, aide: 'Laquelle laisse la porte ouverte ?', explique: 'Le present perfect fait un bilan provisoire : un vingt et unième film reste possible.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Quand as-tu acheté ce téléphone ? »', bon: ['When', 'did', 'you', 'buy', 'this phone?'], pieges: ['have', 'bought'], aide: 'When demande une date.', explique: '*when* appelle le prétérit : *did* + verbe simple.' },
+    { type: 'choix', q: 'Écoute. Que sait-on de la semaine ?', ecoute: 'I’ve had four tests this week.', choix: ['Elle n’est pas finie.', 'Elle est finie.', 'C’était la semaine dernière.', 'Elle n’a pas commencé.'], bon: 0, aide: 'Quel temps entends-tu ?', explique: 'Present perfect avec *this week* : la semaine dure encore, d’autres contrôles sont possibles.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le verbe au bon temps : [[Shakespeare]] … [[in Stratford.]] (*be born*, deux mots)', bon: 'was born', aide: 'Il est mort depuis longtemps.', explique: '[[was born]] : une naissance est un événement daté, toujours au prétérit.' },
+    { type: 'trous', q: 'La nouvelle, puis l’histoire.', texte: '[[Guess what! I]] {have found|found} [[a wallet! Really? Where]] {did you find|have you found} [[it? I]] {found|have found} [[it on the bus this morning at seven.]]', aide: 'On annonce, puis on raconte.', explique: 'La nouvelle au present perfect, les détails au prétérit.' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[I have met him in 2020.]]', '[[I met him in 2020.]]', '[[I have met him twice.]]', '[[I have known him since 2020.]]'], bon: 0, aide: 'Une date précise est une porte fermée.', explique: '*in 2020* : [[I met him in 2020]]. Avec *since 2020*, le present perfect convient.' },
+    { type: 'trous', q: 'L’interview.', texte: '[[You]] {have won|won} [[three medals so far. Which one]] {was|were} [[the hardest? The first one. I]] {trained|have trained} [[for two years before the 2024 Games.]] {Have you ever wanted|Did you ever wanted} [[to stop?]]', aide: 'so far, puis une histoire, puis une question sur toute la vie.', explique: '*so far* : bilan. L’histoire de 2024 est finie. *ever* : expérience.' },
+  ],
+};

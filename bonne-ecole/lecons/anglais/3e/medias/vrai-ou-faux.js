@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler des médias et vérifier une information en anglais.',
+  tuto: [
+    { t: 'Les mots de l’information', texte: 'Attention : ==[[news]]== est **singulier** et ne se compte pas.',
+      schema: tableau([['En anglais', 'En français'], ['[[the news is good]]', 'les nouvelles sont bonnes'], ['[[a headline]]', 'un gros titre'], ['[[a newspaper]]', 'un journal'], ['[[social media]]', 'les réseaux sociaux'], ['[[a source]]', 'une source']]),
+      dit: 'Premier piège : [[news]] finit par un s, mais c’est un singulier. [[The news is good.]] Et on ne dit pas une nouvelle avec [[a]] : on dit [[a piece of news]], ou [[some news]]. Un gros titre, c’est [[a headline]]. Les réseaux sociaux, [[social media]].' },
+    { t: 'Lire un gros titre', texte: 'Les titres anglais suppriment les petits mots et aiment le **présent**.',
+      schema: tableau([['Le titre', 'Ce qu’il veut dire'], ['[[DOG SAVES BOY]]', '[[A dog saved a boy.]]'], ['[[BRIDGE CLOSED AFTER STORM]]', '[[A bridge was closed after a storm.]]'], ['[[PM TO VISIT INDIA]]', '[[The Prime Minister is going to visit India.]]']]),
+      dit: 'Les gros titres ont leur propre grammaire. On supprime les articles et le verbe être. Le passé se raconte au présent : [[Dog saves boy.]] Un participe seul, c’est un passif : [[Bridge closed]]. Et [[to]] annonce le futur : [[P M to visit India]], le Premier ministre va se rendre en Inde.' },
+    { t: 'Vérifier', texte: 'Quatre questions avant de partager.',
+      schema: exemples(['[[Who wrote it?]]', '[[When was it published?]]', '[[What is the source?]]', '[[Do other websites say the same?]]']),
+      dit: 'Avant de partager, quatre questions. [[Who wrote it?]] Qui l’a écrit ? [[When was it published?]] De quand ça date ? [[What is the source?]] Quelle est la source ? Et surtout : [[Do other websites say the same?]] Est-ce que d’autres le disent aussi ? Si personne d’autre n’en parle, méfie-toi.' },
+    { t: 'Fait, opinion, publicité', texte: 'Les mots trahissent l’intention.',
+      schema: tableau([['C’est…', 'Exemple'], ['un fait', '[[The film lasts two hours.]]'], ['une opinion', '[[The film is far too long.]]'], ['une publicité', '[[The film everybody is talking about!]]']]),
+      dit: 'Un fait se vérifie : [[The film lasts two hours.]] Une opinion se discute : [[The film is far too long.]] Et une publicité veut te faire acheter : [[The film everybody is talking about!]] Cherche les adjectifs et les points d’exclamation, ce sont souvent eux qui vendent la mèche.' },
+    { t: 'Rapporter sans affirmer', texte: '==[[According to]]== : selon. ==[[It seems that]]== : il semble que. ==[[claim]]== : prétendre.',
+      schema: exemples(['[[According to the BBC, the storm is over.]]', '[[The website claims that cats can read.]]']),
+      dit: 'Pour citer, sans prendre la responsabilité : [[According to the BBC]], selon la BBC. [[It seems that]], il semble que. Et le verbe [[to claim]], prétendre, montre que tu doutes. [[The website claims that cats can read.]] Ce site prétend que les chats savent lire. On attend la source.' },
+  ],
+  retenir: ['[[news]] est singulier : [[The news is bad]].', 'Titres : présent = passé, participe = passif, [[to]] = futur.', '[[according to]], selon. [[claim]], prétendre. Toujours chercher la **source**.'],
+  exos: [
+    { type: 'trous', q: 'Singulier ou pluriel ?', texte: '[[The news]] {is|are} [[surprising. I have got]] {some|a} [[news for you!]]', aide: 'Ce -s n’est pas un pluriel.', explique: '*news* est un singulier indénombrable : *is*, et [[some news]].' },
+    { type: 'choix', q: 'Que veut dire le titre [[KING TO OPEN NEW HOSPITAL]] ?', choix: ['Le roi va inaugurer un hôpital.', 'Le roi a inauguré un hôpital.', 'Le roi doit aller à l’hôpital.', 'Un hôpital porte le nom du roi.'], bon: 0, aide: 'to, dans un titre…', explique: 'Dans un gros titre, *to* + verbe annonce le futur.' },
+    { type: 'choix', q: 'Laquelle de ces phrases est un **fait** ?', choix: ['[[The newspaper costs two pounds.]]', '[[The newspaper is too expensive.]]', '[[It’s the best newspaper ever!]]', '[[I don’t trust this newspaper.]]'], bon: 0, aide: 'Un fait se vérifie.', explique: 'Le prix se vérifie. Les autres phrases expriment un jugement.' },
+    { type: 'paires', q: 'Relie chaque titre à son sens.', paires: [['[[CAT FOUND ON ROOF]]', '[[A cat was found.]]'], ['[[CAT FINDS MOUSE]]', '[[A cat found a mouse.]]'], ['[[CAT TO APPEAR ON TV]]', '[[A cat will appear.]]']], aide: 'Participe, présent, to.', explique: 'Participe seul : passif. Présent : passé récent. *to* : futur.' },
+    { type: 'choix', q: 'Écoute. Qui donne l’information ?', ecoute: 'According to the police, nobody was hurt.', choix: ['La police', 'Un journaliste blessé', 'Un témoin', 'Personne'], bon: 0, aide: 'Selon…', explique: '[[according to]] présente la source. [[hurt]], blessé.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Quand cet article a-t-il été publié ? »', bon: ['When', 'was', 'this article', 'published?'], pieges: ['did', 'publish'], aide: 'L’article subit : passif.', explique: '*was* + sujet + participe passé.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : … [[to the website, it will snow in July.]] (*Selon*)', bon: 'according', aide: 'Il va avec to.', explique: '[[according to]] : selon. Pour juillet, vérifie quand même la source.' },
+    { type: 'choix', q: 'Lis : [[DOCTORS HATE HER! This grandmother learnt ten languages in one week with one simple trick. Click here!]] Quel indice ne prouve **pas** que c’est douteux ?', choix: ['Le texte parle d’une grand-mère.', 'Aucune source n’est citée.', 'La promesse est incroyable.', 'On te presse de cliquer.'], bon: 0, aide: 'Lequel est parfaitement normal ?', explique: 'Une grand-mère peut faire l’actualité. En revanche, promesse folle, absence de source et appel au clic sont de mauvais signes.' },
+    { type: 'trous', q: 'Le fact-checking de Nadia.', texte: '[[The website]] {claims|claim} [[that sharks live in the Thames. I checked the]] {source|origin}[[: the photo was]] {taken|took} [[in Australia! Other]] {newspapers|news} [[don’t talk about it, so I think]] {it’s|they’re} [[fake.]]', aide: 'Vérifie le sujet, puis le passif.', explique: '*the website claims*. Photo prise : [[was taken]]. Et pourtant, de petits requins vivent bien dans l’estuaire de la Tamise : un faux peut se mêler au vrai !' },
+  ],
+};

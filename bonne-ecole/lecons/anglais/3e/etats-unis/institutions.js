@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre les institutions américaines et l’équilibre des pouvoirs.',
+  tuto: [
+    { t: 'Une république fédérale', texte: '**50 États**, chacun avec son gouverneur, ses lois, sa capitale. Et un gouvernement **fédéral** à [[Washington, D.C.]]',
+      schema: exemples(['[[Each state has its own laws.]]', '[[The capital is Washington, D.C., not New York!]]']),
+      dit: 'Les États-Unis portent bien leur nom : cinquante États unis. Chacun a son gouverneur, [[a governor]], et ses propres lois. L’âge pour conduire, par exemple, change d’un État à l’autre. Au-dessus, il y a le gouvernement fédéral, à [[Washington D C]]. Et non, la capitale n’est pas New York.' },
+    { t: 'Trois pouvoirs séparés', texte: 'Aucun ne peut tout décider seul : ==[[checks and balances]]==.',
+      schema: tableau([['Le pouvoir', 'Qui ?', 'Où ?'], ['exécutif', '[[the President]]', '[[the White House]]'], ['législatif', '[[Congress]]', '[[the Capitol]]'], ['judiciaire', '[[nine judges]]', '[[the Supreme Court]]']]),
+      dit: 'La Constitution date de mille sept cent quatre-vingt-sept, et ses auteurs se méfiaient des rois. Ils ont donc coupé le pouvoir en trois. Le président gouverne, à la Maison-Blanche. Le Congrès vote les lois, au Capitole. Et la Cour suprême, neuf juges, vérifie qu’elles respectent la Constitution. Chacun surveille les deux autres : [[checks and balances.]]' },
+    { t: 'Le Congrès', texte: 'Deux chambres.',
+      schema: tableau([['La chambre', 'Ses élus'], ['[[the Senate]]', '100 sénateurs, deux par État'], ['[[the House of Representatives]]', '435 élus, selon la population']]),
+      dit: 'Le Congrès a deux chambres. Au Sénat, cent sénateurs, deux par État, que l’État soit minuscule ou immense. À la Chambre des représentants, quatre cent trente-cinq élus, répartis selon la population. Comme ça, les petits et les grands États y trouvent leur compte.' },
+    { t: 'L’élection présidentielle', texte: 'Tous les **quatre ans**, en novembre. Le peuple choisit des [[electors]], qui élisent le président. Il en faut ==270 sur 538==. Deux mandats au maximum.',
+      schema: exemples(['[[Americans vote every four years.]]', '[[A president can only be elected twice.]]']),
+      dit: 'Tous les quatre ans, un mardi de novembre, les Américains votent. Mais attention, ils n’élisent pas directement leur président. Dans chaque État, ils choisissent des grands électeurs, [[electors]]. Il en faut deux cent soixante-dix pour gagner. On peut donc perdre avec plus de voix que son adversaire. C’est arrivé en deux mille, et en deux mille seize.' },
+    { t: 'Deux grands partis', texte: 'Les **Démocrates**, [[Democrats]] (l’âne), et les **Républicains**, [[Republicans]] (l’éléphant).',
+      schema: tableau([['Le mot', 'Le sens'], ['[[to vote for]]', 'voter pour'], ['[[to elect]]', 'élire'], ['[[a campaign]]', 'une campagne'], ['[[the First Amendment]]', 'liberté d’expression, de religion, de la presse']]),
+      dit: 'Deux grands partis dominent : les Démocrates, avec un âne pour emblème, et les Républicains, avec un éléphant. Et au-dessus des partis, un texte que tous citent : le premier amendement, [[the First Amendment]], qui protège la liberté d’expression, de religion, et de la presse.' },
+  ],
+  retenir: ['Trois pouvoirs : [[the President]], [[Congress]], [[the Supreme Court]].', 'Sénat : deux élus par État. Chambre : selon la population.', 'Élection tous les **quatre ans**, 270 grands électeurs pour gagner.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque lieu à son occupant.', paires: [['[[the White House]]', '[[the President]]'], ['[[the Capitol]]', '[[Congress]]'], ['[[the Supreme Court]]', '[[nine judges]]']], aide: 'Trois pouvoirs, trois bâtiments.', explique: 'Exécutif, législatif, judiciaire : chacun son adresse, toutes à Washington.' },
+    { type: 'choix', q: 'Le Wyoming a peu d’habitants, la Californie énormément. Combien de sénateurs pour chacun ?', choix: ['Deux chacun', 'Un pour le Wyoming, dix pour la Californie', 'Selon la population', 'Aucun pour le Wyoming'], bon: 0, aide: 'C’est à la Chambre que la population compte.', explique: 'Deux sénateurs par État, sans exception. La population compte à la [[House of Representatives]].' },
+    { type: 'choix', q: 'Écoute. Combien de fois peut-on être élu président ?', ecoute: 'A president can only be elected twice.', choix: ['Deux fois au maximum', 'Une seule fois', 'Trois fois', 'Autant qu’on veut'], bon: 0, aide: 'twice.', explique: '[[twice]], deux fois. Cette limite date du XXIIe amendement, en 1951.' },
+    { type: 'trous', q: 'Complète.', texte: '[[Americans vote]] {every|all} [[four years. They vote]] {for|to} [[electors. The new president]] {moves|move} [[into the White House in January.]]', aide: 'Tous les quatre ans : un seul petit mot.', explique: '[[every four years]]. [[vote for]]. Et *-s* avec *the president*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Chaque État a ses propres lois. »', bon: ['Each', 'state', 'has', 'its', 'own', 'laws.'], pieges: ['have', 'their'], aide: 'Each est suivi d’un singulier.', explique: '*each* + singulier. [[its own]], ses propres.' },
+    { type: 'choix', q: 'À quoi servent les [[checks and balances]] ?', choix: ['À empêcher un pouvoir de tout décider seul', 'À compter les votes', 'À payer les sénateurs', 'À choisir le président'], bon: 0, aide: 'Chacun surveille les autres.', explique: 'Le président peut bloquer une loi, le Congrès peut passer outre, la Cour peut annuler.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[freedom of]] … (*la liberté d’expression*, un mot)', bon: ['speech', 'expression'], aide: 'Le même mot que « discours ».', explique: '[[freedom of speech]], garantie par le premier amendement.' },
+    { type: 'choix', q: 'Une candidate obtient la majorité des voix du pays, mais seulement 232 grands électeurs. Que se passe-t-il ?', choix: ['Elle perd.', 'Elle gagne.', 'On recommence le vote.', 'La Cour suprême choisit.'], bon: 0, aide: 'Combien en faut-il ?', explique: 'Il faut 270 grands électeurs. Le total des voix dans le pays ne suffit pas.' },
+    { type: 'trous', q: 'Le quiz d’un futur citoyen.', texte: '[[Who]] {makes|does} [[the laws? Congress]] {does|makes}[[. How]] {long|many} [[is a president elected for? Four]] {years|year}. {What|Which one} [[does the First Amendment protect? Free speech.]]', aide: 'Fabriquer des lois, puis une réponse courte.', explique: '[[make laws]]. La réponse courte reprend *does*. [[How long]] pour une durée.' },
+  ],
+};
