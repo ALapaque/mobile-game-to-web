@@ -1,6 +1,6 @@
 // Le suivi à distance. Le téléphone de l'enfant envoie un résumé chiffré ; celui du parent le relit.
 // Le code d'invitation (12 signes) fabrique l'adresse du résumé et sa clé. Le serveur ne reçoit que l'adresse et un bloc illisible :
-// ni le prénom, ni les notes, ni le code ne lui sont connus. Le téléphone de l'enfant reste la seule vraie mémoire.
+// ni le prénom, ni les notes, ni le code ne lui sont connus. Avec le même code, un nouveau téléphone peut reprendre la progression.
 import { S, garde, hasard, enfantPropre } from './save.js';
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', API = new URL('../../api/suivi/', import.meta.url).href, MINI = 20000, cles = {};
 const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); }, deb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -19,13 +19,15 @@ export async function chiffre(code, o) { const { k } = await cle(code), iv = cry
 export async function dechiffre(code, s) { const { k } = await cle(code), b = deb64(s); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, k, b.subarray(12)))); }
 
 /* ---------- côté enfant ---------- */
+/** Les questions ratées ne partent que pour les soixante dernières leçons : le reste tient en quelques chiffres. */
+const allege = f => Object.fromEntries(Object.entries(f).sort((a, b) => b[1].le - a[1].le).map(([k, v], i) => [k, i < 60 ? v : { ...v, rate: [] }]));
 /** Ce que le parent verra : le prénom, la classe, les leçons faites, le temps et les étapes par jour, et l'exercice en cours. Rien d'autre. */
-export const resume = (e, ici) => ({ v: 1, le: Date.now(), ici: ici || null, enfant: { id: e.id, nom: e.nom, classe: e.classe, couleur: e.couleur, tenue: e.tenue, coq: e.coq, etapes: Object.fromEntries(Object.entries(e.etapes).sort().slice(-30)), faits: e.faits, journal: e.journal.slice(0, 40), jours: Object.fromEntries(Object.entries(e.jours).sort().slice(-30)) } });
+export const resume = (e, ici) => ({ v: 1, le: Date.now(), ici: ici || null, enfant: { id: e.id, nom: e.nom, classe: e.classe, couleur: e.couleur, tenue: e.tenue, coq: e.coq, etapes: e.etapes, coffres: e.coffres, faits: allege(e.faits), journal: e.journal.slice(0, 40), jours: Object.fromEntries(Object.entries(e.jours).sort().slice(-30)) } });
 const attente = {}, dernier = {}, surplace = {};
 async function envoie(e, keepalive) {
   clearTimeout(attente[e.id]); delete attente[e.id]; dernier[e.id] = Date.now();
   for (const l of [...e.liens]) try {
-    const { id } = await cle(l.code), r = await fetch(`${API}?id=${id}`, { method: 'PUT', body: await chiffre(l.code, resume(e, surplace[e.id])), keepalive });
+    const { id } = await cle(l.code), r = await fetch(`${API}?id=${id}${surplace[e.id] ? '' : '&fin=1'}`, { method: 'PUT', body: await chiffre(l.code, resume(e, surplace[e.id])), keepalive });
     if (r.status === 410) { e.liens = e.liens.filter(x => x.code !== l.code); garde(); }   // le parent a arrêté le suivi
   } catch { /* pas de réseau : le prochain envoi portera tout */ }
 }
@@ -50,3 +52,5 @@ export async function nouvelles(s) {
     s.enfant = e; s.vu = le; s.ici = d.ici && typeof d.ici.l === 'string' ? { l: d.ici.l.slice(0, 90), q: d.ici.q === 'exos' ? 'exos' : 'cours', n: +d.ici.n || 0, sur: +d.ici.sur || 0 } : null; garde(); return 'neuf';
   } catch { return 'reseau'; }
 }
+/** Un code déjà accepté : rend l'enfant gardé en ligne, ou rien. */
+export async function retrouve(code) { try { const { id } = await cle(code), r = await fetch(`${API}?id=${id}`, { cache: 'no-store' }); return r.ok ? enfantPropre((await dechiffre(code, await r.text()))?.enfant) : null; } catch { return null; } }
