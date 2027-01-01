@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Distinguer l’épithète et le complément du nom.',
+  tuto: [
+    { t: 'Le noyau et son déterminant', texte: 'Un **groupe nominal** (GN) est organisé autour d’un **nom noyau**.\n\nLe minimum : déterminant + nom.\nCe qu’on ajoute s’appelle une **expansion du nom**.',
+      schema: exemples(['==un château==', 'un ==vieux== château ==en ruine==']),
+      dit: 'Un château. Voilà un groupe nominal tout simple : un déterminant et un nom. Ajoutons des détails : un vieux château en ruine. Le nom château reste le noyau. Ce qu’on a ajouté s’appelle des expansions du nom.' },
+    { t: 'L’épithète', texte: 'L’adjectif placé à côté du nom est **épithète**.\nIl peut être avant ou après le nom, et il **s’accorde** avec lui.',
+      schema: exemples(['une ==longue== route ==déserte==']),
+      dit: 'Première expansion : l’adjectif épithète. Il est collé au nom, avant ou après lui. Une longue route déserte. Et bien sûr, il s’accorde avec lui.' },
+    { t: 'Le complément du nom', texte: 'C’est un groupe introduit par une **préposition** : *de, à, en, sans, pour…*',
+      schema: exemples(['un verre ==d’eau==', 'une robe ==à fleurs==', 'une nuit ==sans lune==']),
+      dit: 'Deuxième expansion : le complément du nom. Il commence par une préposition. Un verre d’eau. Une robe à fleurs. Une nuit sans lune. Il ne s’accorde pas avec le nom qu’il complète : des verres d’eau, sans s à eau.' },
+    { t: 'Épithète ou attribut ?', texte: 'Cherche s’il y a un verbe entre le nom et l’adjectif.',
+      schema: tableau([['Phrase', 'Fonction de « noir »'], ['un chat **noir**', 'épithète (dans le GN)'], ['Le chat est **noir**.', 'attribut (après *être*)']]),
+      dit: 'Ne confonds pas. Un chat noir : l’adjectif est dans le groupe, c’est une épithète. Le chat est noir : il y a le verbe être entre les deux, c’est un attribut du sujet.' },
+    { t: 'Réduire pour comprendre', texte: 'Supprime les expansions : tu retrouves le **noyau**, et donc l’accord.\nLes feuilles tombent : le verbe est au pluriel.',
+      schema: exemples(['==Les feuilles== mortes du grand chêne ==tombent==.']),
+      dit: 'Pourquoi est-ce utile ? Regarde : les feuilles mortes du grand chêne tombent. Enlève les expansions : les feuilles tombent. Tu vois tout de suite avec quoi s’accorde le verbe. Et pour tes rédactions, fais l’inverse : ajoute des expansions ! À toi.' },
+  ],
+  retenir: ['Le **nom noyau** commande tout le groupe nominal.', '**Épithète** : adjectif à côté du nom, il s’accorde.', '**Complément du nom** : introduit par une préposition.'],
+  exos: [
+    { type: 'choix', q: 'Quel est le nom noyau dans « une petite maison de pierre au bord du lac » ?', choix: ['maison', 'pierre', 'bord', 'lac'], bon: 0, aide: 'Supprime tout ce qui peut l’être.', explique: '« une maison » : le reste ne fait que la préciser.' },
+    { type: 'paires', q: 'Relie chaque expansion à sa fonction.', paires: [['un *grand* arbre', 'épithète'], ['un arbre *de Noël*', 'complément du nom'], ['L’arbre est *grand*.', 'attribut du sujet']], aide: 'Préposition ? Verbe être ?', explique: 'Préposition : complément du nom. Verbe « être » : attribut. Sinon : épithète.' },
+    { type: 'choix', q: 'Quel groupe contient un complément du nom ?', choix: ['un sac à dos', 'un sac lourd', 'un joli sac', 'mon sac'], bon: 0, aide: 'Cherche la préposition.', explique: '« à dos » est introduit par la préposition « à ».' },
+    { type: 'trous', q: 'Accorde l’épithète.', texte: 'des histoires {drôles|drôle} et une soupe {chaude|chaud}', aide: 'Genre et nombre du nom !', explique: '« histoires » est au pluriel, « soupe » est féminin singulier.' },
+    { type: 'ordre', q: 'Construis un groupe nominal enrichi.', bon: ['une', 'étrange', 'lumière', 'verte', 'dans la nuit'], aide: 'Un adjectif avant le nom, un autre après.', explique: '« étrange » et « verte » sont épithètes de « lumière ».' },
+    { type: 'choix', q: 'Réduis au minimum : « les courageux pompiers de la ville ».', choix: ['les pompiers', 'la ville', 'les courageux', 'les pompiers de la ville'], bon: 0, aide: 'Garde le déterminant et le noyau.', explique: 'Sans épithète ni complément du nom, il reste « les pompiers ».' },
+    { type: 'choix', q: '« Le bruit des vagues … le silence. » Quelle forme convient ?', choix: ['trouble', 'troublent', 'troubles'], bon: 0, aide: 'Réduis le groupe sujet.', explique: 'Le noyau est « bruit » : *il trouble*. « des vagues » est un complément du nom.' },
+    { type: 'saisie', clavier: 'texte', q: 'Trouve le complément du nom : « une tasse de café brûlant ». (avec sa préposition)', bon: ['de café', 'de café brûlant'], aide: 'Il commence par une préposition.', explique: '« de café brûlant » complète « tasse », et « brûlant » est épithète de « café ».' },
+  ],
+};

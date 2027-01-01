@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Éviter les pièges de l’accord du verbe.',
+  tuto: [
+    { t: 'Le sujet décide', texte: 'On n’entend pas la différence, mais on l’écrit. Trois gestes :\n\n1. trouver le **verbe** ; 2. trouver le **sujet** ; 3. accorder.',
+      schema: exemples(['Le chien aboi==e==. Les chiens aboi==ent==.']),
+      dit: 'Le chien aboie. Les chiens aboient. À l’oreille, rien ne change. À l’écrit, si ! Alors, trois gestes : je trouve le verbe, je cherche son sujet, j’accorde. Trois petites secondes qui évitent beaucoup de fautes.' },
+    { t: 'Plusieurs sujets', texte: 'Deux sujets au singulier valent un pluriel.',
+      schema: exemples(['Le lion ==et== la lionne dor==ment==.', 'Toi ==et== moi part==ons==. (= nous)', 'Toi ==et== lui part==ez==. (= vous)']),
+      dit: 'Plusieurs sujets ? Le verbe se met au pluriel. Le lion et la lionne dorment. Si moi est dans la liste, c’est nous : toi et moi partons. Si toi est dans la liste, sans moi, c’est vous : toi et lui partez.' },
+    { t: 'Le sujet inversé', texte: 'Demande : *qu’est-ce qui brille ?* Les phares. Le verbe est au pluriel, même si *loin* est juste avant.',
+      schema: exemples(['Au loin brill==ent== les phares.']),
+      dit: 'Le sujet peut être derrière. Au loin brillent les phares. Ce ne sont pas les mots au loin qui brillent. Ce sont les phares. Pose toujours la question : qu’est-ce qui brille ?' },
+    { t: 'Les intrus entre les deux', texte: '*Les*, devant un verbe, est un pronom complément : il ne commande rien !',
+      schema: exemples(['Le panier de fruits ==est== lourd.', 'Mon frère ==les== range==.==']),
+      dit: 'Méfie-toi des intrus. Le panier de fruits est lourd : c’est le panier qui est lourd, pas les fruits. Mon frère les range : les est un complément, il ne commande pas le verbe. C’est mon frère qui range.' },
+    { t: 'Des sujets particuliers', texte: 'Certains mots cachent leur nombre.',
+      schema: tableau([['Sujet', 'Verbe'], ['on, chacun, tout le monde', 'singulier'], ['beaucoup de gens', 'pluriel'], ['qui', 'comme le mot remplacé']]),
+      dit: 'Quelques cas à connaître. On, chacun, tout le monde : singulier. Tout le monde rit. Beaucoup de gens rient : pluriel. Et avec qui, regarde le mot remplacé : c’est moi qui ai gagné, comme j’ai gagné. À toi !' },
+  ],
+  retenir: ['Trouve le **verbe**, puis le **sujet**, puis accorde.', 'Plusieurs sujets : **pluriel**.', 'Ignore les **intrus** : compléments du nom et pronoms *le, la, les*.', '*Tout le monde* et *on* : **singulier**.'],
+  exos: [
+    { type: 'trous', q: 'Accorde le verbe.', texte: 'Les vagues {roulent|roule} et le vent les {pousse|poussent}.', aide: 'Qui pousse ?', explique: 'Les vagues roulent. C’est *le vent* qui pousse : singulier.' },
+    { type: 'choix', q: '« La couleur des murs me … » Quelle forme convient ?', choix: ['plaît', 'plaisent', 'plais'], bon: 0, aide: 'Supprime le complément du nom.', explique: '*La couleur* me plaît : « des murs » est un intrus.' },
+    { type: 'saisie', clavier: 'texte', q: '« Ma tante et son fils (habiter) ici. » Écris le verbe au présent.', bon: 'habitent', aide: 'Combien de sujets ?', explique: 'Deux sujets : *ils* habit**ent**.' },
+    { type: 'trous', q: 'Cherche le sujet derrière.', texte: 'Dans la cour {jouent|joue} trois enfants. Où {dort|dorment} le chat ?', aide: 'Qui joue ? Qui dort ?', explique: '*Trois enfants* jouent. *Le chat* dort.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Tout le monde applaudit.', 'Tout le monde applaudissent.', 'Tout le monde applaudis.', 'Toute le monde applaudit.'], bon: 0, aide: 'Un seul groupe, au singulier.', explique: '« Tout le monde » désigne beaucoup de gens, mais se conjugue au singulier, comme *il*.' },
+    { type: 'paires', q: 'Relie chaque sujet à la bonne forme.', paires: [['Toi et moi', 'rions'], ['Toi et lui', 'riez'], ['Elle et lui', 'rient'], ['On', 'rit']], aide: 'Remplace par nous, vous, ils ou il.', explique: 'Toi et moi = nous. Toi et lui = vous. Elle et lui = ils.' },
+    { type: 'trous', q: 'Accorde avec le mot remplacé par « qui ».', texte: 'C’est moi qui {suis|est} en retard. C’est toi qui {as|a} raison.', aide: 'Je suis, tu as.', explique: '« qui » prend la personne de *moi* (je) puis de *toi* (tu).' },
+    { type: 'choix', q: '« Les élèves de la classe de ma sœur … au musée. »', choix: ['vont', 'va', 'vas'], bon: 0, aide: 'Trouve le noyau du sujet.', explique: 'Le noyau est « élèves » : *ils vont*. « de la classe de ma sœur » est un complément.' },
+    { type: 'saisie', clavier: 'texte', q: '« Je les (regarder) partir. » Écris le verbe au présent.', bon: 'regarde', aide: 'Qui regarde ?', explique: 'Le sujet est « je » : regard**e**. « les » est COD.' },
+  ],
+};

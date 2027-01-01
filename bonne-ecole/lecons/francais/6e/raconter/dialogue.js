@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Insérer des paroles dans un récit avec la bonne ponctuation.',
+  tuto: [
+    { t: 'Faire entendre les voix', texte: 'Un **dialogue** rend le récit vivant : on entend les personnages.',
+      schema: exemples(['Zoé demanda :', '« Tu as vu mon chat ?', '- Non, répondit Hugo. »']),
+      dit: 'Un récit, c’est bien. Un récit où l’on entend les personnages, c’est mieux ! Zoé demanda : tu as vu mon chat ? Non, répondit Hugo. Mais à l’écrit, comment savoir qui parle, et quand ? Grâce à la ponctuation.' },
+    { t: 'Les quatre signes', texte: 'On va **à la ligne** à chaque nouvelle réplique.',
+      schema: tableau([['Signe', 'Rôle'], ['**:**', 'annonce les paroles'], ['**«**', 'ouvre le dialogue'], ['**-** (tiret)', 'change de personnage'], ['**»**', 'ferme le dialogue']]),
+      dit: 'Quatre signes à connaître. Les deux-points annoncent les paroles. Les guillemets ouvrent et ferment le dialogue. Le tiret indique qu’un autre personnage prend la parole. Et chaque fois que la parole change, on va à la ligne.' },
+    { t: 'Les verbes de parole', texte: '*Dire* n’est pas le seul !',
+      schema: tableau([['Pour', 'Verbes'], ['demander', 'interroger, questionner'], ['répondre', 'répliquer, rétorquer'], ['fort', 'crier, hurler, s’exclamer'], ['bas', 'murmurer, chuchoter']]),
+      dit: 'Ne répète pas dit-il toute la page. Il existe tant de verbes : demander, répliquer, s’exclamer, hurler, murmurer, chuchoter. Chacun donne en plus un ton, une émotion.' },
+    { t: 'La proposition incise', texte: 'Placée **au milieu** ou **à la fin** des paroles, elle inverse le sujet.\nOn ajoute un **t** entre deux voyelles : *demanda-==t==-il*.',
+      schema: exemples(['« Viens, ==murmura-t-elle==, suis-moi. »', '« Jamais ! » ==cria le roi==.']),
+      dit: 'On peut glisser le verbe de parole au milieu. Viens, murmura-t-elle, suis-moi. C’est une incise. Son sujet passe après le verbe. Et entre deux voyelles, on ajoute un petit t pour la prononciation : demanda-t-il.' },
+    { t: 'Paroles utiles seulement', texte: 'Un bon dialogue **apprend** quelque chose ou **fait avancer** l’histoire.\n\nÀ éviter : *« Bonjour. - Bonjour. - Ça va ? - Ça va. »*',
+      dit: 'Dernier conseil : ne fais parler tes personnages que s’ils ont quelque chose à dire. Bonjour, bonjour, ça va, ça va : ton lecteur s’endort ! Une bonne réplique révèle un secret, montre un caractère, ou déclenche une action. À toi !' },
+  ],
+  retenir: ['**: « - »** : annoncer, ouvrir, changer de voix, fermer.', 'À la ligne à chaque **nouvelle réplique**.', 'Dans l’**incise**, le sujet suit le verbe : *dit-il, demanda-t-elle*.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque signe à son rôle.', paires: [['deux-points', 'annoncer les paroles'], ['guillemets', 'ouvrir et fermer'], ['tiret', 'changer de personnage']], aide: 'Lequel vient en premier ?', explique: 'Ces signes remplacent la voix : ils disent qui parle et quand.' },
+    { type: 'choix', q: 'Quelle incise est correcte ?', choix: ['demanda-t-il', 'demanda il', 'demanda-il', 'il demanda-t'], bon: 0, aide: 'Deux voyelles se touchent : que faut-il ajouter ?', explique: 'On ajoute un « t » entre deux traits d’union.' },
+    { type: 'trous', q: 'Choisis le verbe qui convient.', texte: '« Chut, ne réveille pas le bébé », {chuchota|hurla}-t-elle. « Au feu ! » {cria|murmura} le gardien.', aide: 'Fort ou doucement ?', explique: 'Le verbe de parole doit s’accorder avec la situation.' },
+    { type: 'ordre', q: 'Remets le dialogue dans l’ordre.', bon: ['Le gardien demanda :', '« Qui va là ?', '- C’est moi, souffla Lou.', '- Entre vite ! »'], aide: 'L’annonce, puis l’ouverture des guillemets.', explique: 'La phrase d’annonce, la question, la réponse, puis la dernière réplique qui ferme les guillemets.' },
+    { type: 'choix', q: 'Quand va-t-on à la ligne dans un dialogue ?', choix: ['À chaque nouvelle réplique', 'Après chaque mot important', 'Jamais', 'Seulement à la fin'], bon: 0, aide: 'Comment voir que la parole change ?', explique: 'Une réplique, une ligne : on suit facilement qui parle.' },
+    { type: 'saisie', clavier: 'texte', q: 'Transforme en incise : « il répondit » → « répondit-… »', bon: 'il', aide: 'Le sujet passe après.', explique: '*répondit-il* : pas besoin de « t » supplémentaire, le verbe finit déjà par « t ».' },
+    { type: 'choix', q: 'Quel verbe montre la colère ?', choix: ['rugit-il', 'soupira-t-il', 'bredouilla-t-il', 'plaisanta-t-il'], bon: 0, aide: 'Pense à un lion.', explique: '*rugir* évoque un cri puissant. *soupirer* évoque la tristesse ou l’ennui, *bredouiller* la gêne.' },
+    { type: 'choix', q: 'Quelle réplique fait avancer l’histoire ?', choix: ['« La clé… elle est sous l’eau ! »', '« Bonjour, ça va ? »', '« Oui. »', '« Il fait beau, non ? »'], bon: 0, aide: 'Laquelle change quelque chose pour le héros ?', explique: 'Elle révèle une information nouvelle et annonce une épreuve.' },
+  ],
+};

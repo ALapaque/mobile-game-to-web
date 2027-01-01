@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir le mot juste selon le sens et la situation.',
+  tuto: [
+    { t: 'Même sens, ou presque', texte: 'Deux **synonymes** ont un sens proche et la **même classe grammaticale**.\nIls évitent les répétitions, mais ne sont pas toujours interchangeables.',
+      schema: exemples(['content, joyeux, ravi', 'maison, demeure, logis']),
+      dit: 'Des synonymes sont des mots de sens proche. Content, joyeux, ravi. Ils appartiennent à la même classe : un adjectif se remplace par un adjectif. Ils sont précieux pour éviter les répétitions. Mais attention, ravi est plus fort que content.' },
+    { t: 'Le sens contraire', texte: 'Deux **antonymes** ont des sens opposés.',
+      schema: exemples(['chaud, froid', 'monter, descendre', 'visible, ==in==visible']),
+      dit: 'Les antonymes sont des contraires. Chaud, froid. Monter, descendre. Parfois, un simple préfixe suffit : visible, invisible. L’antonyme aussi garde la même classe que le mot de départ.' },
+    { t: 'Un mot, plusieurs sens', texte: 'Un mot qui a plusieurs sens est **polysémique**. C’est le **contexte** qui permet de choisir.',
+      schema: exemples(['une ==feuille== d’arbre, une ==feuille== de papier', 'le ==bureau== du directeur, un ==bureau== en bois']),
+      dit: 'Une feuille d’arbre, une feuille de papier. Le même mot, deux sens. On dit qu’il est polysémique. Comment choisir ? Grâce aux mots qui l’entourent : c’est le contexte. Le dictionnaire, lui, numérote les différents sens.' },
+    { t: 'Les registres de langue', texte: 'On choisit selon la **situation** : un copain, un professeur, un poème.',
+      schema: tableau([['Familier', 'Courant', 'Soutenu'], ['bouquin', 'livre', 'ouvrage'], ['bosser', 'travailler', 'œuvrer'], ['flotte', 'eau', 'onde (poésie)']]),
+      dit: 'On ne parle pas à son copain comme à son directeur. Bouquin est familier. Livre est courant. Ouvrage est soutenu. Aucun registre n’est mauvais. Il faut choisir celui qui convient à la situation.' },
+    { t: 'Chasser le verbe passe-partout', texte: '*Faire, avoir, dire, mettre, il y a* reviennent trop souvent.',
+      schema: tableau([['Passe-partout', 'Plus précis'], ['faire un gâteau', 'préparer un gâteau'], ['dire un secret', 'révéler un secret'], ['il y a un arbre', 'un arbre se dresse']]),
+      dit: 'Un conseil pour tes rédactions. Chasse les verbes passe-partout. Au lieu de dire un secret, écris révéler un secret. Au lieu de il y a un arbre : un arbre se dresse. Ton texte devient tout de suite plus vivant. À toi !' },
+  ],
+  retenir: ['**Synonymes** : sens proche, même classe. **Antonymes** : sens contraire.', 'Le **contexte** donne le bon sens d’un mot.', 'Trois registres : **familier, courant, soutenu**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à son synonyme.', paires: [['effrayé', 'apeuré'], ['rapide', 'véloce'], ['fatigué', 'épuisé'], ['gentil', 'aimable']], aide: 'Même idée, même classe.', explique: 'Les synonymes ont un sens proche, parfois plus fort : *épuisé* est plus fort que *fatigué*.' },
+    { type: 'paires', q: 'Relie chaque mot à son antonyme.', paires: [['courageux', 'lâche'], ['accepter', 'refuser'], ['étroit', 'large'], ['début', 'fin']], aide: 'Le contraire !', explique: 'Un antonyme garde la classe du mot : verbe pour verbe, nom pour nom.' },
+    { type: 'choix', q: 'Quel mot est du registre familier ?', choix: ['godasses', 'chaussures', 'souliers'], bon: 0, aide: 'Lequel n’écrirais-tu pas dans une rédaction ?', explique: '*Godasses* est familier, *chaussures* est courant.' },
+    { type: 'choix', q: '« Ce comédien a joué un grand rôle dans la *pièce*. » Quel est le sens de « pièce » ?', choix: ['Une œuvre de théâtre', 'Une salle', 'Une monnaie', 'Un morceau'], bon: 0, aide: 'Quel mot du contexte t’aide ?', explique: '« comédien » et « rôle » orientent vers le théâtre.' },
+    { type: 'trous', q: 'Remplace « faire » par un verbe précis.', texte: '{Rédiger|Cuisiner} une lettre, {bâtir|écrire} une maison, {commettre|construire} une erreur.', aide: 'Quel verbe va bien avec chaque nom ?', explique: 'Un verbe précis évite la répétition de *faire*.' },
+    { type: 'choix', q: 'Tu écris à la directrice. Quelle phrase choisis-tu ?', choix: ['Je vous prie d’excuser mon retard.', 'Désolé d’être à la bourre.', 'Scusez, j’ai loupé mon car.', 'J’suis en retard, quoi.'], bon: 0, aide: 'Pense à la situation.', explique: 'Un message officiel demande un registre courant ou soutenu.' },
+    { type: 'saisie', clavier: 'texte', q: 'Trouve l’antonyme de « utile » avec un préfixe.', bon: 'inutile', aide: 'Comme « visible ».', explique: 'in- + utile = **inutile**.' },
+    { type: 'choix', q: 'Vrai ou faux : Un verbe peut être le synonyme d’un nom.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Pense à la classe grammaticale.', explique: '*Courir* et *course* sont de la même famille, mais pas synonymes : ils n’ont pas la même classe.' },
+  ],
+};

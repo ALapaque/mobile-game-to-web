@@ -1,0 +1,32 @@
+import { exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître l’adverbe, la préposition et la conjonction.',
+  tuto: [
+    { t: 'Toujours la même forme', texte: 'Certains mots ne prennent jamais de *s*, ne s’accordent pas, ne se conjuguent pas : ce sont les **mots invariables**.\n\nBonne nouvelle : une fois appris, leur orthographe ne bouge plus.',
+      dit: 'Voici des mots bien pratiques : ils ne changent jamais. Pas de pluriel, pas de féminin, pas de conjugaison. On les appelle les mots invariables. Tu apprends leur orthographe une fois, et c’est pour la vie !' },
+    { t: 'L’adverbe', texte: 'L’**adverbe** modifie le sens d’un verbe, d’un adjectif ou d’un autre adverbe.\nBeaucoup finissent par **-ment**. D’autres sont courts : *hier, ici, trop, bien, jamais*.',
+      schema: exemples(['Elle parle ==doucement==.', 'Il est ==très== grand.']),
+      dit: 'L’adverbe apporte une précision. Elle parle doucement. Il est très grand. Beaucoup d’adverbes finissent par ment : doucement, lentement. Mais il y en a des courts : hier, ici, trop, bien, jamais.' },
+    { t: 'La préposition', texte: 'La **préposition** introduit un groupe de mots : *à, dans, par, pour, en, vers, avec, de, sans, sous, sur, chez*.',
+      schema: exemples(['un gâteau ==sans== sucre', 'dormir ==chez== Léa']),
+      dit: 'La préposition se place devant un groupe de mots et l’accroche au reste de la phrase. Un gâteau sans sucre. Dormir chez Léa. Pour retenir les principales, on récite : à, dans, par, pour, en, vers, avec, de, sans, sous.' },
+    { t: 'La conjonction de coordination', texte: 'Elle relie deux éléments de **même importance**. Il y en a sept :\n\n**mais, ou, et, donc, or, ni, car**',
+      schema: exemples(['du pain ==et== du fromage', 'Il pleut, ==mais== je sors.']),
+      dit: 'La conjonction de coordination relie deux éléments qui ont la même importance : du pain et du fromage. Il y en a sept, et une phrase pour les retenir : mais où est donc Ornicar ? Mais, ou, et, donc, or, ni, car.' },
+    { t: 'La conjonction de subordination', texte: '*Que, quand, si, comme, lorsque, parce que, puisque* : elle introduit une proposition qui **dépend** d’une autre.',
+      schema: exemples(['Je reste ==parce que== tu es là.']),
+      dit: 'Dernière famille : la conjonction de subordination. Que, quand, si, comme, lorsque, parce que. Je reste parce que tu es là. Parce que tu es là ne tient pas debout tout seul : il dépend du reste. À toi maintenant !' },
+  ],
+  retenir: ['**Adverbe** : modifie un verbe, un adjectif, un adverbe.', '**Préposition** : *à, dans, par, pour, en, vers, avec, de, sans, sous…*', '**Coordination** : *mais, ou, et, donc, or, ni, car*.', '**Subordination** : *que, quand, si, comme, lorsque, parce que…*'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa classe.', paires: [['lentement', 'adverbe'], ['sous', 'préposition'], ['car', 'conj. de coordination'], ['lorsque', 'conj. de subordination']], aide: '« Mais où est donc Ornicar ? »', explique: '« car » fait partie des sept conjonctions de coordination.' },
+    { type: 'choix', q: 'Quel mot est un adverbe ?', choix: ['souvent', 'sous', 'souris', 'et'], bon: 0, aide: 'Lequel précise un verbe : « il rit… » ?', explique: '« Il rit souvent » : l’adverbe précise le verbe.' },
+    { type: 'choix', q: 'Quelle est la préposition dans « Il part avec son sac » ?', choix: ['avec', 'Il', 'part', 'son'], bon: 0, aide: 'Quel mot introduit le groupe « son sac » ?', explique: '« avec » introduit « son sac » et l’accroche au verbe.' },
+    { type: 'trous', q: 'Complète avec le mot qui convient.', texte: 'Il est tard, {donc|sur} je rentre. Je mets mon pull {parce que|très} j’ai froid.', aide: 'Cherche un lien logique entre les deux idées.', explique: '« donc » annonce une conséquence, « parce que » annonce une cause.' },
+    { type: 'choix', q: 'Vrai ou faux : Les adverbes s’accordent au pluriel.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: '« Elles parlent doucement. » Y a-t-il un « s » ?', explique: 'L’adverbe est invariable : *elles parlent doucement*.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris l’adverbe en « -ment » formé sur « lente ».', bon: 'lentement', aide: 'Féminin de l’adjectif + ment.', explique: 'lente + ment = **lentement**. Même recette pour *doucement*, *franchement*.' },
+    { type: 'choix', q: '« Ils sont très fatigués, mais ils avancent vers le refuge. » Quels mots sont invariables ?', choix: ['très, mais, vers', 'Ils, sont, fatigués', 'fatigués, avancent', 'le, refuge'], bon: 0, aide: 'Essaie de mettre les mots au singulier.', explique: '« Il est très fatigué, mais il avance vers le refuge » : ces trois mots n’ont pas bougé.' },
+    { type: 'choix', q: 'Dans quelle phrase « fort » est-il un adverbe ?', choix: ['Elles crient fort.', 'Cet homme est fort.', 'Le fort domine la mer.'], bon: 0, aide: 'Dans une des phrases, il précise un verbe et ne s’accorde pas.', explique: '« Elles crient fort » : pas de « -es ». C’est un adverbe. Ailleurs, adjectif puis nom.' },
+    { type: 'ordre', q: 'Remets la phrase dans l’ordre.', bon: ['Nous', 'partirons', 'quand', 'la pluie', 'cessera.'], pieges: ['sous'], aide: 'Le mot de trop est une préposition.', explique: '« quand » introduit la proposition subordonnée « la pluie cessera ».' },
+  ],
+};

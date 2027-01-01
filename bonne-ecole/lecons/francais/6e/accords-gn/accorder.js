@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Accorder tous les mots du groupe nominal.',
+  tuto: [
+    { t: 'La chaîne d’accord', texte: 'Dans un groupe nominal, le **nom** donne son **genre** et son **nombre** au déterminant et à l’adjectif.',
+      schema: exemples(['==un== petit chat noir', '==des== petit==s== chat==s== noir==s==', '==une== petit==e== chatte noir==e==']),
+      dit: 'Imagine des wagons accrochés à une locomotive. La locomotive, c’est le nom. Le déterminant et l’adjectif le suivent. Un petit chat noir. Des petits chats noirs : le s se propage partout. Une petite chatte noire : le e aussi.' },
+    { t: 'Le féminin des adjectifs', texte: 'En général, on ajoute **-e**. Parfois la fin change.',
+      schema: tableau([['Masculin', 'Féminin'], ['heureux', 'heur**euse**'], ['neuf', 'neu**ve**'], ['léger', 'lég**ère**'], ['gentil', 'gent**ille**'], ['blanc', 'blan**che**'], ['beau', '**belle**']]),
+      dit: 'Pour le féminin, on ajoute un e. Mais souvent la fin se transforme. Heureux, heureuse. Neuf, neuve. Léger, légère. Gentil, gentille. Blanc, blanche. Et beau devient belle, comme nouveau devient nouvelle.' },
+    { t: 'Le pluriel des noms', texte: 'Exceptions : *des pneus, des bleus ; des bals, des festivals, des carnavals*.',
+      schema: tableau([['Finale', 'Pluriel'], ['la plupart', '+ s'], ['-s, -x, -z', 'ne changent pas'], ['-eau, -au, -eu', '+ x'], ['-al', '-aux']]),
+      dit: 'Au pluriel, on ajoute un s. Mais un nez, des nez : rien ne change. Un château, des châteaux : un x. Un cheval, des chevaux : al devient aux. Quelques rebelles : des pneus, des bleus, des bals, des festivals, des carnavals.' },
+    { t: 'Les sept en -ou', texte: 'La plupart des noms en *-ou* prennent un **s** : *des clous*. Sept prennent un **x** :\n\n==bijou, caillou, chou, genou, hibou, joujou, pou==',
+      dit: 'Les noms en ou prennent un s : des clous, des fous, des trous. Sauf sept célèbres : bijou, caillou, chou, genou, hibou, joujou, pou. Ceux-là prennent un x. Récite-les comme une comptine !' },
+    { t: 'Deux noms, un adjectif', texte: 'Deux noms : pluriel. S’il y a au moins **un masculin**, l’adjectif est au masculin pluriel.',
+      schema: exemples(['une jupe et une veste ver==tes==', 'une jupe et un pull ver==ts==']),
+      dit: 'Et si l’adjectif concerne deux noms ? Il se met au pluriel. Une jupe et une veste vertes : deux féminins, donc féminin. Une jupe et un pull verts : dès qu’il y a un masculin, l’adjectif est au masculin pluriel. À toi !' },
+  ],
+  retenir: ['Le **nom** commande le déterminant et l’adjectif.', '**-al → -aux**, **-eau → -eaux**. Mais : *bals, festivals, carnavals, pneus, bleus*.', 'Sept noms en -ou prennent un **x** : *bijou, caillou, chou, genou, hibou, joujou, pou*.'],
+  exos: [
+    { type: 'trous', q: 'Accorde les adjectifs.', texte: 'Des nuits {claires|clairs} et un ciel {étoilé|étoilée}.', aide: 'Une nuit, un ciel.', explique: '« nuits » : féminin pluriel. « ciel » : masculin singulier.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au pluriel : « un journal » → « des … »', bon: 'journaux', aide: '-al devient…', explique: '-al → **-aux** : des journaux.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au féminin : « un garçon sportif » → « une fille … »', bon: 'sportive', aide: 'Comme « neuf ».', explique: '-f → **-ve** : sportive.' },
+    { type: 'paires', q: 'Relie chaque singulier à son pluriel.', paires: [['un genou', 'des genoux'], ['un trou', 'des trous'], ['un festival', 'des festivals'], ['un animal', 'des animaux']], aide: 'Lequel fait partie des sept en -ou ?', explique: '*genou* prend un « x », *trou* un « s ». *festival* est une exception.' },
+    { type: 'choix', q: 'Quel groupe est sans faute ?', choix: ['des gâteaux délicieux', 'des gâteaus délicieux', 'des gâteaux délicieuxs', 'des gâteau délicieux'], bon: 0, aide: 'Un mot en -x ne change pas au pluriel.', explique: '-eau prend « x ». *délicieux* finit déjà par « x ».' },
+    { type: 'trous', q: 'Accorde avec les deux noms.', texte: 'Une pomme et une poire {mûres|mûrs|mûre}. Un citron et une orange {mûrs|mûres|mûr}.', aide: 'Y a-t-il un masculin ?', explique: 'Deux féminins : *mûres*. Un masculin et un féminin : *mûrs*.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['Ces belles journées ensoleillées', 'Ces belle journées ensoleillées', 'Ces belles journées ensoleillés', 'Cette belles journées ensoleillées'], bon: 0, aide: 'Vérifie chaque mot un par un.', explique: '*journées* est féminin pluriel : tous les mots du groupe suivent.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au pluriel : « un hibou » → « des … »', bon: 'hiboux', aide: 'Récite la comptine.', explique: '*hibou* est l’un des sept noms en -ou qui prennent un **x**.' },
+    { type: 'trous', q: 'Un petit texte.', texte: 'Les {vieux|vieuxs} bateaux {bleus|bleux} longent les quais {déserts|désertes}.', aide: 'Un quai : masculin.', explique: '*vieux* ne change pas, *bleu* prend un « s », *quai* est masculin.' },
+  ],
+};

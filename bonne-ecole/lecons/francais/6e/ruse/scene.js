@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître répliques, didascalies, scènes et apartés.',
+  tuto: [
+    { t: 'Un texte fait pour être joué', texte: 'Au théâtre, pas de narrateur : ce sont les personnages qui parlent. Le texte est écrit pour des **comédiens**, une **scène** et un **public**.',
+      dit: 'Un texte de théâtre ne se lit pas comme un roman. Il n’y a presque jamais de narrateur. Les personnages parlent, et c’est tout. Ce texte attend des comédiens, une scène, et un public. En le lisant, essaie de voir la scène dans ta tête.' },
+    { t: 'Répliques et didascalies', texte: 'Une **réplique** est ce que dit un personnage. Une **didascalie**, souvent en italique, donne un geste, un ton, un décor. Elle ne se prononce pas.',
+      schema: exemples(['LÉO, *à voix basse*. Cache-toi vite !', 'ZOÉ. Où ça ? *(Elle plonge sous la table.)*']),
+      dit: 'Il y a deux sortes de texte. La réplique, c’est ce que le personnage dit. La didascalie, souvent en italique, indique comment il le dit, ou ce qu’il fait. À voix basse. Elle plonge sous la table. Attention : le comédien ne la dit pas, il la joue.' },
+    { t: 'Actes et scènes', texte: 'Une pièce longue est découpée en **actes**. Un acte est découpé en **scènes**. En général, on change de scène quand un personnage **entre ou sort**.',
+      dit: 'Une grande pièce se découpe en actes, et chaque acte en scènes. Comment savoir qu’on change de scène ? Le plus souvent, c’est simple : un personnage entre, ou un personnage sort.' },
+    { t: 'Des façons de parler', texte: 'Quatre mots à connaître pour parler d’une scène.',
+      schema: tableau([['Mot', 'Ce que c’est'], ['dialogue', 'plusieurs personnages se parlent'], ['monologue', 'un personnage parle seul'], ['tirade', 'une très longue réplique'], ['aparté', 'une phrase que seul le public entend']]),
+      dit: 'Les personnages ont plusieurs façons de parler. Dans un dialogue, ils se répondent. Dans un monologue, l’un d’eux parle tout seul. Une tirade, c’est une très longue réplique. Et l’aparté, c’est une phrase dite pour le public, que les autres font semblant de ne pas entendre.' },
+    { t: 'L’aparté, arme de la ruse', texte: 'Le public sait ce que le marchand ignore : il devient **complice**, et il rit.',
+      schema: exemples(['LE MARCHAND. Ce tapis est neuf.', 'LA CLIENTE, *à part*. Il a un trou ! *(Haut.)* Quelle merveille…']),
+      dit: 'L’aparté est l’arme préférée des rusés. Ce tapis est neuf, dit le marchand. Il a un trou, souffle la cliente au public. Puis, tout haut : quelle merveille ! Nous savons ce que le marchand ne sait pas. Nous sommes ses complices, et nous rions. À toi maintenant !' },
+  ],
+  retenir: ['**Réplique** : ce qui est dit. **Didascalie** : ce qui est joué.', 'On change de **scène** quand un personnage entre ou sort.', 'L’**aparté** rend le public complice.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa définition.', paires: [['réplique', 'parole d’un personnage'], ['didascalie', 'indication de jeu'], ['monologue', 'personnage seul qui parle'], ['aparté', 'phrase pour le public']], aide: '« Mono » veut dire « un seul ».', explique: 'Ces quatre mots suffisent pour décrire la plupart des scènes.' },
+    { type: 'choix', q: '« MARTIN, *en colère*. Sors d’ici ! » Quelle est la didascalie ?', choix: ['en colère', 'Sors d’ici !', 'MARTIN'], bon: 0, aide: 'Qu’est-ce que le comédien joue sans le dire ?', explique: '« en colère » indique le ton. « Sors d’ici ! » est la réplique.' },
+    { type: 'choix', q: 'Vrai ou faux : Le comédien doit dire les didascalies à voix haute.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'À qui s’adressent-elles ?', explique: 'Elles s’adressent aux comédiens, au metteur en scène et au lecteur. On les joue, on ne les dit pas.' },
+    { type: 'trous', q: 'Complète.', texte: 'Une pièce est divisée en {actes|strophes}, eux-mêmes divisés en {scènes|vers}.', aide: 'Strophes et vers appartiennent à la poésie.', explique: 'Au théâtre : actes, puis scènes.' },
+    { type: 'choix', q: 'Pourquoi passe-t-on en général de la scène 2 à la scène 3 ?', choix: ['Un personnage entre ou sort', 'La page est finie', 'Le public applaudit', 'Un personnage éternue'], bon: 0, aide: 'Regarde qui est présent sur le plateau.', explique: 'L’entrée ou la sortie d’un personnage marque le changement de scène.' },
+    { type: 'choix', q: '« LE VALET, *à part*. Il a tout cru, le nigaud ! » Qui entend cette phrase ?', choix: ['Le public', 'Son maître', 'Tous les personnages', 'Personne'], bon: 0, aide: '« à part » annonce un aparté.', explique: 'L’aparté est une convention : les autres personnages sont censés ne rien entendre.' },
+    { type: 'ordre', q: 'Remets cette petite scène dans l’ordre.', bon: ['LE ROI. Qui a volé ma tarte ?', 'LE PAGE, *la bouche pleine*. Pas moi !', 'LE ROI. Et ces miettes ?', 'LE PAGE. C’est la mode, Majesté.'], aide: 'Chaque réplique répond à la précédente.', explique: 'Question, mensonge, preuve, excuse absurde : la ruse ratée fait rire.' },
+    { type: 'choix', q: 'Pourquoi l’aparté fait-il rire ?', choix: ['Le public en sait plus que le personnage trompé', 'Le comédien oublie son texte', 'Il est toujours en vers', 'Il est très long'], bon: 0, aide: 'Qui connaît le secret ?', explique: 'Nous voyons le personnage tomber dans le piège que nous connaissons déjà.' },
+  ],
+};

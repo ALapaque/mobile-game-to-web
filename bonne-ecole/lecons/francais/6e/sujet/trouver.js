@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Repérer le sujet, même quand il se cache.',
+  tuto: [
+    { t: 'Qui commande le verbe ?', texte: 'Le **sujet** dit de qui ou de quoi on parle. C’est lui qui **commande l’accord** du verbe.',
+      schema: exemples(['==Les vagues== frappent le rocher.']),
+      dit: 'Le sujet, c’est le chef du verbe. C’est lui qui décide de sa terminaison. Les vagues frappent le rocher. Qui frappe ? Les vagues. C’est le sujet, et le verbe se met au pluriel.' },
+    { t: 'Deux tests sûrs', texte: '**Encadrer** par *c’est… qui* (ou *ce sont… qui*) :\n**Remplacer** par *il, elle, ils, elles* :',
+      schema: exemples(['==Ce sont== les vagues ==qui== frappent le rocher.', '==Elles== frappent le rocher.']),
+      dit: 'Deux tests ne trompent jamais. Le premier : encadre avec c’est, qui. Ce sont les vagues qui frappent le rocher. Le deuxième : remplace par un pronom. Elles frappent le rocher. Si les deux marchent, tu as trouvé le sujet en entier.' },
+    { t: 'Qui peut être sujet ?', texte: 'Pas seulement un nom !',
+      schema: tableau([['Sujet', 'Exemple'], ['un nom propre', '*Lila* rit.'], ['un groupe nominal', '*Le chat du voisin* dort.'], ['un pronom', '*Nous* partons.'], ['un infinitif', '*Nager* détend.']]),
+      dit: 'Le sujet peut prendre plusieurs costumes. Un nom propre : Lila rit. Un groupe nominal : le chat du voisin dort. Un pronom : nous partons. Et même un verbe à l’infinitif : nager détend.' },
+    { t: 'Le sujet caché derrière', texte: 'Le sujet peut être placé **après** le verbe : on dit qu’il est **inversé**.',
+      schema: exemples(['Dans le ciel passent ==les oies sauvages==.', 'Où vont ==tes parents== ?']),
+      dit: 'Attention, le sujet aime jouer à cache-cache. Dans le ciel passent les oies sauvages. Qui passe ? Pas le ciel : les oies sauvages. Le sujet est derrière le verbe, on dit qu’il est inversé. Cela arrive souvent dans les questions.' },
+    { t: 'Le sujet éloigné', texte: 'Des mots peuvent se glisser entre le sujet et le verbe.\nDans le second exemple, *les* n’est pas sujet : c’est *je* qui regarde.',
+      schema: exemples(['==Les joueurs== de l’équipe ==s’entraînent==.', 'Je ==les== regarde.']),
+      dit: 'Dernier piège : des mots s’installent entre le sujet et le verbe. Les joueurs de l’équipe s’entraînent. Ce n’est pas l’équipe qui s’entraîne, ce sont les joueurs. Et dans : je les regarde, qui regarde ? Je ! Le petit mot les n’est pas le sujet. À toi !' },
+  ],
+  retenir: ['Le **sujet** commande l’accord du verbe.', 'Test : **c’est… qui**, ou remplacer par *il, elle, ils, elles*.', 'Le sujet peut être **inversé** ou **éloigné** du verbe.'],
+  exos: [
+    { type: 'choix', q: 'Quel est le sujet dans « Mon petit cousin adore les dinosaures » ?', choix: ['Mon petit cousin', 'cousin', 'les dinosaures', 'adore'], bon: 0, aide: 'C’est… qui adore.', explique: '« C’est mon petit cousin qui adore » : prends le groupe entier.' },
+    { type: 'choix', q: 'Quel est le sujet dans « Au fond du jardin coule un ruisseau » ?', choix: ['un ruisseau', 'Au fond du jardin', 'jardin', 'coule'], bon: 0, aide: 'Qu’est-ce qui coule ?', explique: 'Le sujet est inversé : « C’est un ruisseau qui coule. »' },
+    { type: 'trous', q: 'Remplace le sujet par le bon pronom.', texte: '« Ma tante et sa fille » : {elles|ils}. « Le vent et la pluie » : {ils|elles}.', aide: 'Dès qu’il y a un masculin, le pluriel est masculin.', explique: 'Deux féminins : elles. Un masculin et un féminin : ils.' },
+    { type: 'paires', q: 'Relie chaque phrase à la nature de son sujet.', paires: [['Rire fait du bien.', 'infinitif'], ['Paul arrive.', 'nom propre'], ['Ils jouent.', 'pronom'], ['Le train siffle.', 'groupe nominal']], aide: '« Rire » ne se conjugue pas ici.', explique: 'Le sujet n’est pas toujours un nom : un infinitif peut aussi commander le verbe.' },
+    { type: 'choix', q: 'Dans « Ces fleurs, je les arrose chaque soir », quel est le sujet de « arrose » ?', choix: ['je', 'les', 'Ces fleurs', 'chaque soir'], bon: 0, aide: 'C’est… qui arrose.', explique: '« C’est moi qui arrose » : le sujet est « je », même si « les » touche le verbe.' },
+    { type: 'choix', q: 'Vrai ou faux : Le sujet est toujours placé avant le verbe.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Pense aux questions.', explique: '« Où dort le chat ? » : le sujet « le chat » suit le verbe.' },
+    { type: 'saisie', clavier: 'texte', q: 'Dans « Les élèves de la classe chantent », quel nom commande l’accord du verbe ? (un seul mot)', bon: 'élèves', aide: 'Le verbe est au pluriel.', explique: 'Le noyau du groupe est « élèves » : *ils* chantent. « la classe » ne fait que préciser.' },
+    { type: 'ordre', q: 'Remets dans l’ordre une phrase à sujet inversé.', bon: ['Sur la branche', 'chantent', 'deux', 'merles.'], aide: 'Commence par le lieu.', explique: '« deux merles » est le sujet, après le verbe : *ce sont deux merles qui chantent*.' },
+  ],
+};

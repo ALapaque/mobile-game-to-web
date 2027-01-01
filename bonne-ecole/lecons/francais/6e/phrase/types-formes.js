@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître les trois types de phrases et leurs formes.',
+  tuto: [
+    { t: 'Une phrase, qu’est-ce que c’est ?', texte: 'Une phrase est une suite de mots qui a du **sens**. Elle commence par une **majuscule** et se termine par un **point** (. ? ! ou …).',
+      dit: 'Une phrase, c’est une suite de mots qui a du sens. Elle commence par une majuscule, et elle finit par un point : un point simple, un point d’interrogation, un point d’exclamation, ou des points de suspension.' },
+    { t: 'Trois types de phrases', texte: 'Le type dit **pourquoi** l’on parle.',
+      schema: tableau([['Type et rôle', 'Exemple'], ['**déclarative** : informer', 'Tu viens ce soir.'], ['**interrogative** : questionner', 'Viens-tu ce soir ?'], ['**impérative** : ordonner, conseiller', 'Viens ce soir.']]),
+      dit: 'Il y a trois types de phrases. La déclarative donne une information : tu viens ce soir. L’interrogative pose une question : viens-tu ce soir ? L’impérative donne un ordre ou un conseil : viens ce soir. Une phrase n’a qu’un seul type.' },
+    { t: 'Poser une question', texte: 'Trois façons, de la plus familière à la plus soignée :\nDans la dernière, le sujet passe **après** le verbe, avec un trait d’union.',
+      schema: exemples(['Tu aimes la mer ?', '==Est-ce que== tu aimes la mer ?', '==Aimes-tu== la mer ?']),
+      dit: 'On peut poser une question de trois façons. Avec la voix : tu aimes la mer ? Avec est-ce que : est-ce que tu aimes la mer ? Et la plus soignée : aimes-tu la mer ? Là, le sujet passe derrière le verbe, et on ajoute un trait d’union.' },
+    { t: 'Les formes', texte: 'Chaque type peut prendre une ou plusieurs **formes**.',
+      schema: tableau([['Forme', 'Exemple'], ['affirmative', 'Il dort.'], ['négative', 'Il *ne* dort *pas*.'], ['exclamative', '*Comme* il dort bien !']]),
+      dit: 'À ces types s’ajoutent des formes. Affirmative : il dort. Négative : il ne dort pas. Exclamative, pour exprimer un sentiment : comme il dort bien ! Une même phrase peut combiner un type et plusieurs formes.' },
+    { t: 'La négation a deux morceaux', texte: '*Ne… pas, ne… plus, ne… jamais, ne… rien, ne… personne*.\nÀ l’oral, on oublie souvent le **ne**. À l’écrit, il est obligatoire.',
+      schema: exemples(['Je ==n’==ai ==jamais== vu la neige.']),
+      dit: 'La négation a deux morceaux, comme deux tranches de pain autour du verbe. Ne, pas. Ne, plus. Ne, jamais. En parlant, on avale souvent le ne : j’ai jamais vu la neige. À l’écrit, il faut le mettre : je n’ai jamais vu la neige. À toi !' },
+  ],
+  retenir: ['Trois **types** : déclarative, interrogative, impérative.', 'Des **formes** : affirmative ou négative, et exclamative.', 'À l’écrit, la négation a toujours **deux** morceaux.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque phrase à son type.', paires: [['Range ta chambre.', 'impérative'], ['Où es-tu ?', 'interrogative'], ['La Terre tourne.', 'déclarative']], aide: 'Ordre, question ou information ?', explique: 'Le type dépend de ce que l’on veut faire en parlant.' },
+    { type: 'choix', q: 'Quelle phrase est à la forme négative ?', choix: ['Elle ne mange plus.', 'Elle mange trop.', 'Mange-t-elle ?', 'Comme elle mange !'], bon: 0, aide: 'Cherche les deux morceaux.', explique: '« ne… plus » encadre le verbe.' },
+    { type: 'trous', q: 'Complète la négation.', texte: 'Il {n’|l’}a {rien|tout} vu et il {ne|le} dira {rien|tout}.', aide: 'Il faut deux morceaux à chaque fois.', explique: '« n’… rien » et « ne… rien » encadrent chaque verbe.' },
+    { type: 'choix', q: 'Quel est le type de « Fermez la porte, s’il vous plaît. » ?', choix: ['Impératif', 'Interrogatif', 'Déclaratif'], bon: 0, aide: 'C’est poli, mais on demande de faire quelque chose.', explique: 'Le verbe est à l’impératif, sans sujet : la phrase est impérative, même avec une formule de politesse.' },
+    { type: 'ordre', q: 'Pose la question de la façon la plus soignée.', bon: ['Connais-tu', 'le nom', 'de cette fleur ?'], pieges: ['Tu connais', 'Est-ce que'], aide: 'Le sujet passe après le verbe.', explique: 'L’inversion du sujet donne la question la plus soignée.' },
+    { type: 'choix', q: 'Mets à la forme négative : « J’ai encore faim. »', choix: ['Je n’ai plus faim.', 'Je n’ai pas encore faim.', 'J’ai plus faim.', 'Je n’ai jamais faim.'], bon: 0, aide: 'Le contraire de « encore » est « ne… plus ».', explique: '*Encore* devient *ne… plus*. « J’ai plus faim » oublie le « n’ ».' },
+    { type: 'choix', q: 'Vrai ou faux : Une phrase peut être à la fois déclarative et exclamative.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 0, aide: 'Un type peut se combiner avec plusieurs formes.', explique: '« Il fait si beau ! » donne une information (type déclaratif) avec un sentiment (forme exclamative).' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris la phrase au complet, à la forme affirmative : « Elle ne sourit jamais. » (utilise « toujours »)', bon: ['Elle sourit toujours', 'Elle sourit toujours.'], aide: 'Enlève « ne » et « jamais ».', explique: 'Le contraire de *ne… jamais* est *toujours*.' },
+  ],
+};

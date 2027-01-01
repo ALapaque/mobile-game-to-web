@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir entre quatre mots qui sonnent presque pareil.',
+  tuto: [
+    { t: 'Quatre mots, un son', texte: 'On entend presque la même chose, mais chacun a son métier.',
+      schema: exemples(['==Ces== nuages annoncent la pluie.', 'Léo met ==ses== bottes.', '==C’est== l’heure.', 'Il ==s’est== caché.']),
+      dit: 'Écoute : ces nuages, ses bottes, c’est l’heure, il s’est caché. Quatre fois presque le même son, et quatre écritures. Pas de panique. Deux questions suffisent. Y a-t-il un nom juste après ? Ou bien le verbe être ?' },
+    { t: 'ces : on montre', texte: '**Ces** est le pluriel de *ce, cet, cette*. Il sert à **montrer**.',
+      schema: exemples(['==Ces== montagnes sont hautes. → *cette montagne*']),
+      dit: 'Ces, avec un c, sert à montrer, comme si tu pointais du doigt. Ces montagnes, là-bas. Au singulier, tu dirais : cette montagne.' },
+    { t: 'ses : on possède', texte: '**Ses** est le pluriel de *son, sa*. Il indique la **possession**.',
+      schema: exemples(['Nora range ==ses== cahiers. → *son cahier*, les siens']),
+      dit: 'Ses, avec un s, indique à qui c’est. Nora range ses cahiers, les siens. Au singulier : son cahier. S, comme la possession : ses, son, sa.' },
+    { t: 'c’est : cela est', texte: '**C’est** = *cela est*. On peut dire **c’était**.',
+      schema: exemples(['==C’est== dommage. → *c’était dommage*', '==C’est== mon voisin.']),
+      dit: 'C’est, avec un c et une apostrophe, veut dire : cela est. Essaie avec c’était. C’était dommage : ça marche. C’est présente ou commente quelque chose.' },
+    { t: 's’est : toujours avec un verbe', texte: '**S’est** est suivi d’un **participe passé**. On peut dire **je me suis**.',
+      schema: tableau([['Mot', 'Test'], ['ces', 'cette'], ['ses', 'son, sa'], ['c’est', 'c’était, cela est'], ['s’est', 'je me suis']]),
+      dit: 'Enfin, s’est, avec un s et une apostrophe, accompagne un verbe comme se tromper. Il s’est trompé. Change de personne : je me suis trompé. Ça marche ! Voilà tes quatre tests. À toi !' },
+  ],
+  retenir: ['**ces** : on montre (*cette*). **ses** : on possède (*son, sa*).', '**c’est** : *cela est, c’était*.', '**s’est** + participe passé : *je me suis*.'],
+  exos: [
+    { type: 'trous', q: 'Montrer ou posséder ?', texte: 'Regarde {ces|ses} étoiles ! Papa cherche {ses|ces} lunettes.', aide: 'Cette étoile, sa paire de lunettes.', explique: 'On montre les étoiles : *ces*. Les lunettes sont à papa : *ses*.' },
+    { type: 'trous', q: 'Choisis.', texte: '{C’est|S’est} froid. Elle {s’est|c’est} brûlée.', aide: 'C’était froid. Je me suis brûlée.', explique: '*cela est* froid : c’est. *je me suis* brûlée : s’est.' },
+    { type: 'paires', q: 'Relie chaque mot à son test.', paires: [['ces', 'cette'], ['ses', 'son'], ['c’est', 'cela est'], ['s’est', 'je me suis']], aide: 'Cherche la même première lettre.', explique: 'c pour montrer (ce, cette, cela), s pour la personne (son, se).' },
+    { type: 'choix', q: 'Quel mot complète : « Il … levé tôt. » ?', choix: ['s’est', 'c’est', 'ses', 'ces'], bon: 0, aide: 'Je me suis levé tôt.', explique: '« levé » est un participe passé : *se lever*.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['C’est lui qui s’est trompé.', 'S’est lui qui c’est trompé.', 'C’est lui qui c’est trompé.', 'Ces lui qui s’est trompé.'], bon: 0, aide: 'Deux tests à faire.', explique: '*C’était* lui, *je me suis* trompé.' },
+    { type: 'trous', q: 'Un petit texte.', texte: '{C’est|Ses} l’hiver. Zoé met {ses|ces} gants. Elle {s’est|ses} enrhumée hier, {c’est|s’est} bien dommage.', aide: 'Prends-les un par un.', explique: 'c’était l’hiver, son gant, je me suis enrhumée, c’était dommage.' },
+    { type: 'choix', q: '« Il a rangé … livres. » On sait que les livres sont à lui. Qu’écrit-on ?', choix: ['ses', 'ces', 'c’est', 's’est'], bon: 0, aide: 'Les siens.', explique: 'La possession se marque par **ses**. « ces livres » voudrait dire : ceux que l’on montre.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au pluriel : « cette maison » → « … maisons »', bon: 'ces', aide: 'On montre.', explique: '*cette* devient **ces**.' },
+  ],
+};

@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Se repérer à Londres et présenter ses monuments.',
+  tuto: [
+    { t: 'La Tamise et ses ponts', texte: 'Londres est traversée par la ==[[Thames]]==. Le th se prononce **t** !',
+      schema: tableau([['Le lieu', 'Ce que c’est'], ['[[Tower Bridge]]', 'le pont qui s’ouvre'], ['[[the London Eye]]', 'la grande roue'], ['[[the Houses of Parliament]]', 'le Parlement']]),
+      dit: 'Bienvenue à Londres ! Voici la Tamise, [[the Thames]]. Tu as bien entendu : [[the Thames]], avec un t, l’un des rares mots où t, h se dit t. Sur ses rives, il y a [[Tower Bridge]], le pont qui s’ouvre pour laisser passer les bateaux, et [[the London Eye]], la grande roue.' },
+    { t: 'Big Ben n’est pas une tour', texte: '==[[Big Ben]]== est le surnom de la grosse **cloche**. La tour s’appelle [[Elizabeth Tower]] depuis 2012.',
+      dit: 'Tout le monde se trompe, alors profites-en pour briller. Big Ben, ce n’est pas la tour, c’est la cloche qui est à l’intérieur ! La tour s’appelle [[Elizabeth Tower]], en l’honneur de la reine Elizabeth deux.' },
+    { t: 'Des rois et des prisonniers', texte: 'Deux adresses royales, deux ambiances.',
+      schema: tableau([['Le lieu', 'À savoir'], ['[[Buckingham Palace]]', 'la résidence officielle du souverain, avec la relève de la garde'], ['[[the Tower of London]]', 'une forteresse du 11e siècle, ancienne prison, où sont gardés les joyaux de la Couronne']]),
+      dit: 'À [[Buckingham Palace]], tu peux voir la relève de la garde, avec les grands bonnets noirs. À la Tour de Londres, c’est moins joyeux : c’était une prison. On y garde les joyaux de la Couronne, et des corbeaux, [[ravens]]. La légende dit que s’ils partent, le royaume tombera.' },
+    { t: 'Musées gratuits', texte: 'Les grands musées nationaux sont **gratuits** : [[free]].',
+      schema: exemples(['[[The British Museum is free.]]', '[[You can see dinosaurs at the Natural History Museum.]]', '[[How much is a ticket for the Tower?]]']),
+      dit: 'Bonne nouvelle pour ton porte-monnaie : les collections des grands musées nationaux sont gratuites. [[Free]] veut dire gratuit, mais aussi libre. Au [[Natural History Museum]], tu verras des dinosaures. Ailleurs, demande : [[How much is a ticket?]] On paie en livres, [[pounds]], et en [[pence]].' },
+    { t: 'Organiser sa journée', texte: 'Raconte ton programme avec ==[[going to]]== : ce que tu as prévu.',
+      schema: exemples(['[[First, we’re going to take the Tube.]]', '[[Then we’re going to visit the Tower.]]', '[[Finally, we’re going to eat fish and chips.]]']),
+      dit: 'Et voilà ta journée. [[First, we’re going to take the Tube. Then we’re going to visit the Tower. Finally, we’re going to eat fish and chips.]] D’abord le métro, ensuite la Tour, et pour finir, du poisson frit et des frites. Bon appétit !' },
+  ],
+  retenir: ['[[the Thames]] se dit avec un **t**.', '[[Big Ben]] est la cloche, pas la tour.', '[[free]] : gratuit. On paie en [[pounds]] et en [[pence]].'],
+  exos: [
+    { type: 'choix', q: 'Qu’est-ce que Big Ben, exactement ?', choix: ['Une cloche', 'Une tour', 'Un pont', 'Un roi'], bon: 0, aide: 'La tour a un autre nom.', explique: '[[Big Ben]] est la grosse cloche de l’[[Elizabeth Tower]].' },
+    { type: 'paires', q: 'Relie chaque lieu à sa description.', paires: [['[[Buckingham Palace]]', 'la résidence du souverain'], ['[[the London Eye]]', 'une grande roue'], ['[[the Thames]]', 'un fleuve'], ['[[Tower Bridge]]', 'un pont qui s’ouvre']], aide: 'eye, l’œil : il est rond et il voit loin.', explique: 'Ne confonds pas [[Tower Bridge]] avec [[London Bridge]], bien plus simple.' },
+    { type: 'choix', q: 'Écoute. Qu’apprend-on ?', ecoute: 'The museum is free.', choix: ['L’entrée est gratuite.', 'Le musée est fermé.', 'Le musée est vide.', 'L’entrée coûte trois livres.'], bon: 0, aide: 'free n’est pas three !', explique: '[[free]], gratuit. [[three]], trois. Un seul son change.' },
+    { type: 'trous', q: 'Au guichet.', texte: '[[How]] {much|many} [[is a ticket? It’s twelve]] {pounds|euros}[[. Can I]] {take|to take} [[photos? Yes, you]] {can|do}.', aide: 'On demande un prix, à Londres.', explique: '*how much* pour un prix, la livre sterling, et *can* repris dans la réponse.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Nous allons visiter la Tour. »', bon: ['We', 'are', 'going to', 'visit', 'the Tower.'], pieges: ['visiting'], aide: 'C’est prévu : be going to.', explique: '*be going to* + verbe tout simple.' },
+    { type: 'choix', q: 'Que garde-t-on à la Tour de Londres ?', choix: ['[[the Crown Jewels]]', '[[Big Ben]]', '[[the King’s horses]]', '[[the British Parliament]]'], bon: 0, aide: 'Ça brille.', explique: '[[the Crown Jewels]], les joyaux de la Couronne.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le nom anglais de la Tamise. [[the]] …', bon: 'Thames', aide: 'Ça commence par Th, même si on entend t.', explique: '[[the Thames]] : le h est muet.' },
+    { type: 'choix', q: 'Lis : [[We got off the Tube at Westminster. We saw the clock tower and then we crossed the bridge. On the other side, we went up in the big wheel.]] Quels lieux ont-ils vus, dans l’ordre ?', choix: ['La tour de Big Ben, puis la London Eye', 'La London Eye, puis la tour de Big Ben', 'Tower Bridge, puis Buckingham Palace', 'Un musée, puis le Parlement'], bon: 0, aide: 'clock tower, la tour de l’horloge. wheel, la roue.', explique: 'Westminster est la station au pied de l’Elizabeth Tower. La grande roue est juste de l’autre côté du pont.' },
+    { type: 'trous', q: 'Le programme de samedi.', texte: '[[First, we’re]] {going|go} [[to see the Crown Jewels. Then we’re going to]] {walk|walking} {across|between} [[Tower Bridge. Finally, we’re going to eat]] {on|in} [[a boat]] {on|at} [[the Thames!]]', aide: 'across : d’un côté à l’autre.', explique: '*going to* + verbe simple. [[across the bridge]], en traversant. [[on a boat]], [[on the Thames]].' },
+  ],
+};

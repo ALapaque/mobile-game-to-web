@@ -1,0 +1,30 @@
+import { exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître une comparaison, une métaphore, une personnification.',
+  tuto: [
+    { t: 'Le poète voit autrement', texte: 'Pour dire que la lune est ronde et blanche, on peut aussi dire qu’elle ressemble à une pièce d’argent. Le poète rapproche deux choses : il crée une **image**.',
+      dit: 'Un poète ne dit pas seulement : la lune est blanche. Il dit : la lune ressemble à une pièce d’argent. Il rapproche deux choses qui n’ont rien à voir, et soudain, on voit le monde autrement. C’est ce qu’on appelle une image.' },
+    { t: 'La comparaison', texte: 'Elle rapproche deux éléments avec un **mot de comparaison** : *comme, tel, pareil à, ressembler à*.',
+      schema: exemples(['La lune brille ==comme== une pièce.', 'Ses yeux ==ressemblent à== deux lacs.']),
+      dit: 'Première image : la comparaison. Elle utilise toujours un outil : comme, tel, pareil à, ressembler à. La lune brille comme une pièce. Ses yeux ressemblent à deux lacs. Tu vois l’outil ? C’est une comparaison.' },
+    { t: 'La métaphore', texte: 'Elle rapproche deux éléments **sans** mot de comparaison.',
+      schema: exemples(['La lune est une pièce d’argent.', 'Cette ==pièce d’argent== éclaire la nuit.']),
+      dit: 'Deuxième image : la métaphore. C’est une comparaison sans outil. La lune est une pièce d’argent. On ne dit plus comme. Parfois même, on remplace tout à fait : cette pièce d’argent éclaire la nuit. À toi de deviner que c’est la lune !' },
+    { t: 'La personnification', texte: 'Elle donne à une chose ou à un animal des gestes ou des sentiments **humains**.',
+      schema: exemples(['Le vent ==murmure==.', 'La vieille maison ==s’ennuie==.']),
+      dit: 'Troisième image : la personnification. On fait comme si une chose était une personne. Le vent murmure. La vieille maison s’ennuie. Le vent ne parle pas, une maison ne s’ennuie pas, mais on les sent vivants.' },
+    { t: 'Expliquer une image', texte: 'Trois étapes : **qui** est comparé, **à quoi**, et leur **point commun**.\n\n*Ses cheveux sont des flammes.* Les cheveux, comparés à des flammes : ils sont roux, ou ils bougent.',
+      dit: 'Et pour expliquer une image, pose-toi trois questions. Qui est comparé ? À quoi ? Quel est leur point commun ? Ses cheveux sont des flammes : on compare les cheveux au feu, parce qu’ils sont roux, ou parce qu’ils ondulent. À toi !' },
+  ],
+  retenir: ['**Comparaison** : avec un outil (*comme, tel, pareil à*).', '**Métaphore** : sans outil.', '**Personnification** : une chose agit comme un être humain.'],
+  exos: [
+    { type: 'choix', q: '« Il court comme le vent. » Quelle image est-ce ?', choix: ['Une comparaison', 'Une métaphore', 'Une personnification'], bon: 0, aide: 'Cherche l’outil.', explique: '« comme » est un mot de comparaison.' },
+    { type: 'choix', q: '« Cet homme est un ours. » Quelle image est-ce ?', choix: ['Une métaphore', 'Une comparaison', 'Une personnification'], bon: 0, aide: 'Y a-t-il « comme » ?', explique: 'L’homme est rapproché de l’ours sans aucun outil : c’est une métaphore.' },
+    { type: 'choix', q: '« La forêt retient son souffle. » Quelle image est-ce ?', choix: ['Une personnification', 'Une comparaison', 'Une rime'], bon: 0, aide: 'Qui peut retenir son souffle ?', explique: 'La forêt fait un geste humain : elle est personnifiée.' },
+    { type: 'trous', q: 'Choisis l’outil de comparaison.', texte: 'La neige est {pareille à|puis} du sucre. Le chat file {comme|car} une flèche.', aide: 'L’outil doit rapprocher deux choses.', explique: '« pareille à » et « comme » introduisent une comparaison. « puis » et « car » relient des actions ou des raisons.' },
+    { type: 'paires', q: 'Relie chaque image à son point commun.', paires: [['des dents de perle', 'la blancheur'], ['un cœur de pierre', 'la dureté'], ['une pluie de coups', 'le grand nombre'], ['une voix de miel', 'la douceur']], aide: 'Quelle qualité partagent les deux choses ?', explique: 'Trouver le point commun, c’est comprendre l’image.' },
+    { type: 'choix', q: 'Transforme en métaphore : « Le soleil est comme un ballon d’or. »', choix: ['Le soleil est un ballon d’or.', 'Le soleil ressemble à un ballon d’or.', 'Le soleil brille fort.', 'Le soleil est tel un ballon d’or.'], bon: 0, aide: 'Supprime l’outil, garde l’image.', explique: 'Sans « comme », « tel » ou « ressembler à », la comparaison devient une métaphore.' },
+    { type: 'choix', q: '« La mer, ce grand miroir, dormait. » Combien y a-t-il d’images, et lesquelles ?', choix: ['Deux : une métaphore et une personnification', 'Une seule : une comparaison', 'Deux comparaisons', 'Aucune'], bon: 0, aide: 'Regarde « miroir », puis « dormait ».', explique: 'La mer est un miroir (métaphore), et elle dort comme un être vivant (personnification).' },
+    { type: 'saisie', clavier: 'texte', q: 'Dans « La route était un ruban de clair de lune », à quoi compare-t-on la route ?', bon: ['un ruban', 'ruban', 'à un ruban', 'un ruban de clair de lune', 'à un ruban de clair de lune'], aide: 'C’est long, fin, et cela ondule.', explique: 'La route est longue, étroite et sinueuse comme un **ruban**.' },
+  ],
+};

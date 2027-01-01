@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Former l’imparfait et savoir quand l’employer.',
+  tuto: [
+    { t: 'Une seule série de terminaisons', texte: 'Bonne nouvelle : l’imparfait a les **mêmes terminaisons pour tous les verbes**.\n\n==ais, ais, ait, ions, iez, aient==',
+      schema: exemples(['je chantais, je finissais, j’étais']),
+      dit: 'L’imparfait est un temps très sympathique : il a les mêmes terminaisons pour tous les verbes, sans exception. Je chantais, tu chantais, il chantait, nous chantions, vous chantiez, ils chantaient. Apprends-les une fois, et c’est gagné.' },
+    { t: 'Trouver le radical', texte: 'Prends le verbe au présent avec **nous**, et enlève **-ons**.\nSeule exception : **être** → *j’étais*.',
+      schema: tableau([['Présent', 'Imparfait'], ['nous pren-ons', 'je pren**ais**'], ['nous finiss-ons', 'je finiss**ais**'], ['nous voy-ons', 'je voy**ais**']]),
+      dit: 'Et le radical ? Dis le verbe au présent avec nous, puis enlève o n s. Nous prenons : je prenais. Nous finissons : je finissais. Un seul verbe n’obéit pas : être, qui fait j’étais.' },
+    { t: 'Les lettres qui piquent', texte: 'Avec *nous* et *vous*, n’oublie pas le **i**, même après un *i* ou un *y*.',
+      schema: exemples(['je mang==e==ais, mais nous mangions', 'je lan==ç==ais, mais nous lancions', 'nous cri==i==ons, nous pay==i==ons']),
+      dit: 'Attention à quelques lettres. Je mangeais prend un e, mais nous mangions n’en a pas besoin. Je lançais prend une cédille. Et nous criions prend deux i : celui du verbe, et celui de l’imparfait !' },
+    { t: 'À quoi sert l’imparfait ?', texte: 'L’imparfait plante le **décor** du passé.',
+      schema: tableau([['Emploi', 'Exemple'], ['décrire', 'La mer **était** calme.'], ['dire une habitude', 'Chaque soir, il **lisait**.'], ['une action en cours', 'Je **dormais** quand tu as sonné.']]),
+      dit: 'Quand l’utilise-t-on ? Pour décrire : la mer était calme. Pour une habitude : chaque soir, il lisait. Pour une action en train de se faire : je dormais quand tu as sonné. C’est le temps du décor.' },
+    { t: 'Le petit test', texte: 'On entend pareil *-ais, -ait, -aient* et parfois *-er, -é*. Remplace par **vendait** ou **vendre** :\n\n*Il chant… (vendait)* → ==chantait==. *Il va chant… (vendre)* → ==chanter==.',
+      dit: 'Dernière astuce. Tu hésites entre il chantait et chanter ? Remplace par le verbe vendre. Il vendait des fleurs : ça marche, c’est l’imparfait, avec a i t. Il va vendre : c’est l’infinitif, avec e r. À toi !' },
+  ],
+  retenir: ['Terminaisons : **ais, ais, ait, ions, iez, aient**.', 'Radical : celui de **nous** au présent. Exception : **j’étais**.', 'L’imparfait sert à **décrire**, à dire une **habitude**, une action **en cours**.'],
+  exos: [
+    { type: 'trous', q: 'Choisis la terminaison.', texte: 'Tu {dormais|dormait} pendant qu’ils {jouaient|jouait}.', aide: 'Regarde le sujet.', explique: 'tu : -ais. ils : -aient.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets à l’imparfait : « je (finir) ». Écris seulement le verbe.', bon: 'finissais', aide: 'Nous finissons : enlève -ons.', explique: 'finiss- + ais = **finissais**.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets à l’imparfait : « nous (être) ». Écris seulement le verbe.', bon: 'étions', aide: 'C’est la seule exception.', explique: '*être* : j’étais, nous **étions**.' },
+    { type: 'choix', q: 'Quelle forme est à l’imparfait ?', choix: ['nous riions', 'nous rions', 'nous rirons', 'nous avons ri'], bon: 0, aide: 'Cherche deux « i ».', explique: '« nous rions » est au présent. Avec le « i » de l’imparfait : nous **riions**.' },
+    { type: 'paires', q: 'Relie chaque phrase à l’emploi de l’imparfait.', paires: [['Tous les jeudis, il nageait.', 'habitude'], ['La maison était bleue.', 'description'], ['Je lisais quand il entra.', 'action en cours']], aide: '« Tous les jeudis » est un indice.', explique: 'L’imparfait raconte ce qui dure ou se répète dans le passé.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Nous mangions et il mangeait.', 'Nous mangeions et il mangeait.', 'Nous mangions et il mangait.', 'Nous mangions et il mangeais.'], bon: 0, aide: 'Le « e » ne sert que devant « a » ou « o ».', explique: '« mangions » n’a pas besoin de « e », « mangeait » si, pour garder le son « j ».' },
+    { type: 'trous', q: 'Fais le test avec « vendre ».', texte: 'Elle {chantait|chanter|chanté} pour {amuser|amusait|amusé} sa sœur.', aide: 'Elle vendait… pour vendre…', explique: '« Elle vendait » : imparfait. « pour vendre » : infinitif.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets à l’imparfait : « vous (prendre) ». Écris seulement le verbe.', bon: 'preniez', aide: 'Nous prenons.', explique: 'pren- + iez = **preniez**.' },
+    { type: 'ordre', q: 'Remets la phrase dans l’ordre.', bon: ['Quand j’étais', 'petit,', 'nous habitions', 'près d’un moulin.'], pieges: ['nous habitons'], aide: 'Toute la phrase est au passé.', explique: 'Deux imparfaits qui décrivent une situation ancienne.' },
+  ],
+};
