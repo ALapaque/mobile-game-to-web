@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Deviner un mot savant grâce à ses morceaux.',
+  tuto: [
+    { t: 'Des mots venus de loin', texte: 'La plupart des mots français viennent du **latin**. Beaucoup de mots savants viennent du **grec**.\n\n*Aqua* (eau, en latin) → *aquatique, aquarium*. Par l’usage populaire, *aqua* a aussi donné… ==eau== !',
+      dit: 'Notre langue vient surtout du latin, parlé par les Romains. Le mot aqua, l’eau, a donné aquatique et aquarium. Et le mot eau lui-même ? C’est aussi aqua, usé par des siècles de conversation. Le grec, lui, a donné beaucoup de mots savants.' },
+    { t: 'Quelques racines grecques', texte: 'Elles servent partout en sciences.',
+      schema: tableau([['Racine', 'Sens', 'Mot'], ['bio-', 'vie', 'biologie'], ['géo-', 'terre', 'géographie'], ['chrono-', 'temps', 'chronomètre'], ['hydro-', 'eau', 'hydravion'], ['thermo-', 'chaleur', 'thermomètre']]),
+      dit: 'Voici cinq clés grecques. Bio, la vie. Géo, la terre. Chrono, le temps. Hydro, l’eau. Thermo, la chaleur. Avec ces cinq-là, tu ouvres des dizaines de mots.' },
+    { t: 'À la fin des mots', texte: '*-vore* et *-cide* viennent du latin.',
+      schema: tableau([['Racine', 'Sens', 'Mot'], ['-logie', 'étude', 'zoologie'], ['-graphie', 'écriture', 'orthographe'], ['-phobe', 'qui craint', 'arachnophobe'], ['-vore', 'qui mange', 'herbivore'], ['-cide', 'qui tue', 'insecticide']]),
+      dit: 'D’autres racines se placent à la fin. Logie, l’étude. Graphie, l’écriture. Phobe, qui a peur de. Vore, qui mange : c’est du latin. Cide, qui tue : du latin aussi. Un insecticide tue les insectes.' },
+    { t: 'Dérivé ou composé ?', texte: 'Deux grandes façons de fabriquer un mot.',
+      schema: exemples(['==re==lire, lect==ure== → **dérivation** (préfixe, suffixe)', 'chou-fleur, porte-clés → **composition** (deux mots)', 'chrono + mètre → **composition savante**']),
+      dit: 'Deux grandes façons de fabriquer des mots. La dérivation ajoute un préfixe ou un suffixe : relire, lecture. La composition colle deux mots : chou-fleur, porte-clés. Et si les deux morceaux viennent du grec ou du latin, on parle de composition savante.' },
+    { t: 'Les préfixes de quantité', texte: 'Ils disent combien.',
+      schema: tableau([['Préfixe', 'Nombre', 'Mot'], ['mono-, uni-', '1', 'monologue, uniforme'], ['bi-, di-', '2', 'bicyclette'], ['tri-', '3', 'triangle'], ['poly-, multi-', 'plusieurs', 'polygone'], ['omni-', 'tout', 'omnivore']]),
+      dit: 'Et pour finir, compter. Mono et uni : un. Bi : deux. Tri : trois. Poly et multi : plusieurs. Omni : tout. Un omnivore mange de tout. Un polyglotte parle plusieurs langues. À toi de deviner !' },
+  ],
+  retenir: ['**bio** vie, **géo** terre, **chrono** temps, **hydro** eau, **thermo** chaleur.', '**-logie** étude, **-phobe** qui craint, **-vore** qui mange.', '**Dérivation** : préfixe, suffixe. **Composition** : deux mots.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque racine à son sens.', paires: [['bio-', 'vie'], ['chrono-', 'temps'], ['hydro-', 'eau'], ['géo-', 'terre']], aide: 'Biologie, chronomètre, hydravion, géographie.', explique: 'Une racine connue aide à comprendre toute une série de mots.' },
+    { type: 'choix', q: 'Que fait un insectivore ?', choix: ['Il mange des insectes', 'Il étudie les insectes', 'Il tue les insectes', 'Il a peur des insectes'], bon: 0, aide: 'Comme « herbivore ».', explique: '*-vore* vient du latin et signifie « qui mange ».' },
+    { type: 'choix', q: 'Qu’étudie la géologie ?', choix: ['La Terre, ses roches', 'Les animaux', 'Les étoiles', 'Les langues'], bon: 0, aide: 'géo + logie.', explique: '*géo* : terre. *-logie* : étude.' },
+    { type: 'choix', q: 'Quel mot est composé de deux mots français ?', choix: ['tire-bouchon', 'bouchonner', 'débouchage', 'boucher'], bon: 0, aide: 'Cherche un trait d’union.', explique: '*tirer* + *bouchon*. Les autres sont des dérivés.' },
+    { type: 'saisie', clavier: 'texte', q: 'Quel mot désigne une personne qui parle seule en scène : « mono… » ?', bon: 'monologue', aide: 'mono + logue (parole).', explique: '*mono* (seul) + *logue* (parole) : **monologue**.' },
+    { type: 'trous', q: 'Complète avec la bonne racine.', texte: 'Un appareil qui mesure la chaleur : un {thermo|chrono}mètre. Qui a peur de l’eau : {hydro|bio}phobe.', aide: 'Chaleur, puis eau.', explique: '*thermo* + mètre. *hydro* + phobe.' },
+    { type: 'saisie', q: 'Combien de côtés a un « hexagone », si « hexa » veut dire la même chose que le chiffre après cinq ?', bon: 6, aide: 'On surnomme ainsi la France.', explique: '*hexa* : six, *gone* : angle. L’hexagone a six côtés.' },
+    { type: 'choix', q: 'Un « polyglotte » est une personne qui…', choix: ['parle plusieurs langues', 'mange de tout', 'voyage seule', 'écrit mal'], bon: 0, aide: 'poly + glotte (langue).', explique: '*poly* : plusieurs, *glotte* : langue.' },
+    { type: 'ordre', q: 'Construis le mot savant : « instrument qui mesure l’eau ».', bon: ['hydro', 'mètre'], pieges: ['graphe', 'thermo'], aide: 'Comme chronomètre.', explique: '*hydro* (eau) + *mètre* (mesure).' },
+  ],
+};

@@ -1,0 +1,30 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre comment les mots naissent, voyagent et changent.',
+  tuto: [
+    { t: 'Les mots naissent', texte: 'Un **néologisme** est un mot nouveau : *covoiturage, divulgâcher, infox*.\n\nOn le fabrique avec des morceaux connus, pour nommer une chose ou une idée nouvelle.',
+      dit: 'Une langue vit, et des mots naissent chaque année. On les appelle des néologismes. Covoiturage : co, ensemble, et voiture. Infox : information et intox. Divulgâcher : divulguer et gâcher, pour dire spoiler en français. Avoue que c’est bien trouvé !' },
+    { t: 'Des mots voyageurs', texte: 'Beaucoup de mots viennent d’autres langues : ce sont des **emprunts**.',
+      schema: tableau([['Mot', 'Origine'], ['algèbre, sirop', 'arabe'], ['piano, balcon', 'italien'], ['chocolat', 'nahuatl, par l’espagnol'], ['week-end', 'anglais']]),
+      dit: 'D’autres mots ont voyagé. Algèbre et sirop viennent de l’arabe. Piano et balcon, de l’italien. Chocolat vient du nahuatl, la langue des Aztèques, en passant par l’espagnol. Week-end, de l’anglais. Le français parle un peu toutes les langues.' },
+    { t: 'Abréger, assembler', texte: 'Un **mot-valise** mélange deux mots qui se chevauchent.',
+      schema: exemples(['télévision → ==télé== (troncation)', 'Organisation des Nations unies → ==ONU== (sigle)', 'foule + multitude → ==foultitude== (mot-valise)']),
+      dit: 'On raccourcit : télévision devient télé. On garde les initiales : O N U. On mélange deux mots : c’est le mot-valise. Foule et multitude donnent foultitude. Et si tu inventais le tien ?' },
+    { t: 'Trois registres', texte: 'Le même message, trois situations.\nLe vocabulaire change, et aussi la **grammaire** : le *ne* disparaît à l’oral familier.',
+      schema: tableau([['Registre', 'Exemple'], ['familier', 'J’ai pas capté.'], ['courant', 'Je n’ai pas compris.'], ['soutenu', 'Je n’ai pas saisi vos propos.']]),
+      dit: 'La langue change aussi selon la situation. J’ai pas capté, entre amis. Je n’ai pas compris, en classe. Je n’ai pas saisi vos propos, dans une lettre officielle. Remarque que le registre ne change pas que les mots, il change aussi la grammaire.' },
+    { t: 'Le sens bouge aussi', texte: '*Formidable* voulait dire **effrayant**. *Énerver*, c’était **ôter les nerfs**, donc affaiblir.\n\nDans un texte ancien, méfie-toi des mots que tu crois connaître.',
+      dit: 'Enfin, les mots changent de sens. Chez Corneille, formidable veut dire effrayant. Autrefois, énerver voulait dire affaiblir. Alors, quand tu lis un texte ancien, méfie-toi des mots que tu crois connaître. Ce sont de vieux amis qui ont changé. À toi !' },
+  ],
+  retenir: ['**Néologisme** : mot nouveau. **Emprunt** : mot venu d’une autre langue.', 'Registres : **familier, courant, soutenu**, selon la situation.', 'Le **sens** d’un mot peut changer avec le temps.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à son origine.', paires: [['algèbre', 'arabe'], ['piano', 'italien'], ['week-end', 'anglais']], aide: 'Un mot de maths, un de musique, un de repos.', explique: 'Les mots voyagent avec le commerce, les sciences et les arts.' },
+    { type: 'choix', q: 'Qu’est-ce qu’un néologisme ?', choix: ['Un mot nouveau', 'Un mot oublié', 'Une faute', 'Un mot très long'], bon: 0, aide: '*Néo* veut dire « nouveau ».', explique: '*néo* (nouveau) + *logos* (mot).' },
+    { type: 'trous', q: 'Choisis le registre qui convient pour écrire au maire.', texte: 'Monsieur le maire, je vous {écris|balance ce mot} pour {demander|réclamer fissa} un parc.', aide: 'Familier ou courant ?', explique: 'Une lettre officielle exige un registre courant ou soutenu.' },
+    { type: 'choix', q: 'D’où vient « infox » ?', choix: ['information + intox', 'infirmerie + fox', 'infini + boxe', 'inform + axe'], bon: 0, aide: 'C’est une fausse nouvelle.', explique: 'Un mot-valise : deux mots se chevauchent pour nommer une information mensongère.' },
+    { type: 'paires', q: 'Relie chaque mot familier à son équivalent courant.', paires: [['boulot', 'travail'], ['fringues', 'vêtements'], ['se grouiller', 'se dépêcher']], aide: 'Lequel écrirais-tu dans une rédaction ?', explique: 'Le registre courant convient partout.' },
+    { type: 'saisie', clavier: 'texte', q: '« Cinéma » est une abréviation de « cinématographe ». Abrège encore « cinéma ».', bon: 'ciné', aide: 'On dit souvent : aller au…', explique: 'cinématographe, cinéma, **ciné** : le mot raccourcit avec l’usage.' },
+    { type: 'choix', q: 'Dans une tragédie du XVIIe siècle, « un ennemi formidable » est un ennemi…', choix: ['effrayant', 'sympathique', 'très drôle', 'inconnu'], bon: 0, aide: 'Le mot a changé de sens.', explique: '*Formidable* vient d’un mot latin qui signifie « qu’on redoute ».' },
+    { type: 'choix', q: 'Quelle phrase est au registre soutenu ?', choix: ['Nous ne saurions accepter cette offre.', 'On n’en veut pas, de ton offre.', 'On ne veut pas de cette offre.', 'Ton offre, c’est non.'], bon: 0, aide: 'Laquelle lirais-tu dans une lettre officielle ?', explique: 'La tournure « nous ne saurions » est soutenue.' },
+  ],
+};

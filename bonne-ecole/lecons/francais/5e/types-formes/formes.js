@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Combiner types et formes de phrases.',
+  tuto: [
+    { t: 'Le type : ce que je fais en parlant', texte: 'Chaque phrase a **un seul** type.',
+      schema: tableau([['Type', 'Je…'], ['**déclaratif**', 'donne une information'], ['**interrogatif**', 'pose une question'], ['**impératif**', 'donne un ordre, un conseil']]),
+      dit: 'Chaque phrase a un type, et un seul. Je donne une information : type déclaratif. Je pose une question : type interrogatif. Je donne un ordre ou un conseil : type impératif.' },
+    { t: 'La forme : comment je le dis', texte: 'Une phrase est **affirmative** ou **négative**. Elle peut aussi être **exclamative**.',
+      schema: exemples(['Tu viens. → déclarative, affirmative', 'Ne viens-tu pas ? → interrogative, négative', 'Comme tu as grandi ! → exclamative']),
+      dit: 'Le type se combine avec des formes. Affirmative, ou négative. Exclamative, si l’on exprime un sentiment fort. Ne viens-tu pas ? Cette phrase est interrogative, et négative. On peut donc tout décrire avec deux mots.' },
+    { t: 'L’interrogation : totale ou partielle', texte: '**Totale** : on répond par *oui* ou *non*. **Partielle** : on attend une information.\nMots interrogatifs : *qui, que, où, quand, comment, pourquoi, combien, quel*.',
+      schema: exemples(['Aimes-tu le jazz ? → totale', '==Pourquoi== ris-tu ? → partielle']),
+      dit: 'Il y a deux sortes de questions. Aimes-tu le jazz ? Tu réponds oui, ou non : l’interrogation est totale. Pourquoi ris-tu ? Là, oui ou non ne suffit pas : elle est partielle. Elle commence souvent par un mot interrogatif.' },
+    { t: 'L’exclamation', texte: '*Quel* s’accorde avec le nom : *quelle joie, quels exploits*.',
+      schema: exemples(['==Quel== match ! ==Que== c’est beau !', '==Comme== il chante bien !']),
+      dit: 'Pour s’exclamer, on dispose de petits mots : quel, que, comme. Quel match ! Que c’est beau ! Comme il chante bien ! Attention, quel s’accorde avec le nom qui suit : quelle joie, quels exploits.' },
+    { t: 'La restriction', texte: '*Ne… que* n’est **pas** une vraie négation : il signifie **seulement**.',
+      schema: exemples(['Il ==ne== mange ==que== des pâtes. = Il mange seulement des pâtes.']),
+      dit: 'Un piège. Il ne mange que des pâtes. Est-ce négatif ? Non ! Il mange bien quelque chose : seulement des pâtes. Ne, que, c’est une restriction. Remplace par seulement, et tout devient clair. À toi !' },
+  ],
+  retenir: ['Un **type** : déclaratif, interrogatif ou impératif. Plus une ou plusieurs **formes**.', 'Question **totale** : *oui ou non*. **Partielle** : une information.', '*Ne… que* = **seulement** : ce n’est pas une négation.'],
+  exos: [
+    { type: 'choix', q: '« N’oublie pas ton casque. » Comment décrire cette phrase ?', choix: ['Impérative, négative', 'Déclarative, négative', 'Interrogative, affirmative', 'Impérative, affirmative'], bon: 0, aide: 'Un ordre, et deux petits mots autour du verbe.', explique: 'Verbe à l’impératif, encadré par « n’… pas ».' },
+    { type: 'paires', q: 'Relie chaque question à son type.', paires: [['Viens-tu ?', 'totale'], ['Où vas-tu ?', 'partielle']], aide: 'Peux-tu répondre « oui » ?', explique: '« Où » demande une information : l’interrogation est partielle.' },
+    { type: 'trous', q: 'Accorde le mot exclamatif.', texte: '{Quelle|Quel} aventure ! {Quels|Quel|Quelles} beaux chevaux !', aide: 'Une aventure, des chevaux.', explique: '*aventure* : féminin singulier. *chevaux* : masculin pluriel.' },
+    { type: 'choix', q: 'Que signifie « Elle ne boit que de l’eau » ?', choix: ['Elle boit seulement de l’eau', 'Elle ne boit pas d’eau', 'Elle ne boit jamais', 'Elle boit trop d’eau'], bon: 0, aide: 'Essaie avec « seulement ».', explique: '*Ne… que* exprime une restriction.' },
+    { type: 'choix', q: 'Quelle question est partielle ?', choix: ['Quand part le train ?', 'Le train est-il parti ?', 'Est-ce que le train part ?', 'Prends-tu le train ?'], bon: 0, aide: 'Cherche le mot interrogatif.', explique: '« Quand » demande un moment. Aux autres, on répond oui ou non.' },
+    { type: 'ordre', q: 'Forme une question négative en registre soutenu.', bon: ['Ne', 'vois-tu', 'pas', 'le danger ?'], pieges: ['Est-ce que', 'tu vois'], aide: 'L’inversion se place entre les deux morceaux de la négation.', explique: '*Ne vois-tu pas le danger ?* : interrogative et négative.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets à la forme affirmative, en gardant le sens : « Il ne reste qu’un gâteau. » → « Il reste … un gâteau. »', bon: 'seulement', aide: 'Un adverbe en -ment.', explique: '*Ne… que* se remplace par **seulement**.' },
+    { type: 'choix', q: 'Dans quelle phrase y a-t-il une vraie négation ?', choix: ['Il n’a rien mangé.', 'Il n’a mangé que du riz.', 'Il a mangé seulement du riz.', 'Il a tout mangé.'], bon: 0, aide: 'Méfie-toi de « que ».', explique: '« n’… rien » nie totalement. « n’… que » restreint.' },
+    { type: 'choix', q: 'Vrai ou faux : Une phrase exclamative se termine toujours par un verbe.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: '« Quel match ! »', explique: 'Une exclamation peut même n’avoir aucun verbe : *Quelle joie !*' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre comment une histoire fait passer une leçon.',
+  tuto: [
+    { t: 'Le bonbon et le médicament', texte: '**La Fontaine**. Un *précepte* est une règle de conduite. Une histoire agréable fait passer la leçon.',
+      schema: exemples(['Une morale nue apporte de l’ennui ;', 'Le conte fait passer le précepte avec lui.']),
+      dit: 'Une leçon de morale, c’est ennuyeux. Une histoire, c’est un plaisir. Alors, mélangeons ! C’est ce que dit La Fontaine : une morale nue apporte de l’ennui, le conte fait passer le précepte avec lui. Comme un bonbon qui fait avaler un médicament.' },
+    { t: 'L’apologue', texte: 'Un **apologue** est un court récit qui contient un **enseignement**. La fable, certains contes et la parabole sont des apologues.\n\nDeux parties : le **récit** (pour plaire) et la **morale** (pour instruire).',
+      dit: 'Un récit court qui porte une leçon s’appelle un apologue. La fable en est un. Beaucoup de contes aussi. On y trouve deux choses : un récit, pour plaire, et une morale, pour instruire. Plaire et instruire, retiens bien ces deux verbes.' },
+    { t: 'Le conte merveilleux', texte: 'Lieu et temps **vagues**, personnages **types** (le roi, la fée), magie **acceptée** sans surprise, épreuves souvent par **trois**, fin heureuse.\n\n**Charles Perrault** termine ses contes par une *moralité* en vers (1697).',
+      schema: exemples(['Il était une fois…']),
+      dit: 'Il était une fois. Ces mots ouvrent la porte du conte merveilleux. On ne sait ni où ni quand. La magie n’étonne personne. Les épreuves vont souvent par trois. En seize cent quatre-vingt-dix-sept, Charles Perrault publie ses contes, et termine chacun par une moralité.' },
+    { t: 'Trouver la morale cachée', texte: 'Une morale **implicite** n’est pas écrite. Demande-toi :\n\n1. Qui réussit, qui échoue ?\n2. **À cause de quelle qualité ou de quel défaut ?**\n3. Que doit-on en conclure pour tout le monde ?',
+      dit: 'Et si la morale n’est pas écrite ? Trois questions. Qui réussit, et qui échoue ? À cause de quel défaut, ou grâce à quelle qualité ? Et qu’est-ce que cela veut dire pour nous tous ? Tu formules alors une phrase générale, au présent.' },
+    { t: 'Un exemple', texte: 'La tortue et le lièvre font la course. Le lièvre s’amuse en route et part trop tard. La tortue gagne.\nLe **présent** donne à la morale une valeur de **vérité générale**.',
+      schema: exemples(['« Rien ne sert de courir ; il faut partir à point. »']),
+      dit: 'Prenons un exemple. Le lièvre, sûr de lui, s’amuse et part trop tard. La tortue avance sans s’arrêter, et gagne. La morale : rien ne sert de courir, il faut partir à point. Regarde le verbe : il est au présent, parce que la leçon vaut pour tous, et pour toujours. À toi !' },
+  ],
+  retenir: ['**Apologue** : un récit pour **plaire**, une leçon pour **instruire**.', 'Morale **explicite** : écrite. **Implicite** : à deviner.', 'La morale est au **présent de vérité générale**.'],
+  exos: [
+    { type: 'choix', q: 'Selon La Fontaine, pourquoi raconter une histoire ?', choix: ['Pour faire passer la leçon sans ennui', 'Pour cacher la vérité', 'Pour faire peur', 'Pour gagner du temps'], bon: 0, aide: 'Que fait le conte du « précepte » ?', explique: 'Le plaisir de l’histoire aide à recevoir l’enseignement.' },
+    { type: 'trous', q: 'Complète.', texte: 'Un apologue doit {plaire|plaider} par le récit et {instruire|construire} par la morale.', aide: 'Les deux buts de la fable.', explique: 'Plaire et instruire : la devise du XVIIe siècle.' },
+    { type: 'choix', q: 'Quel détail appartient au conte merveilleux ?', choix: ['Une citrouille devient carrosse, sans étonner personne', 'La date exacte d’une bataille', 'L’adresse du héros', 'Une explication scientifique'], bon: 0, aide: 'La magie y est-elle normale ?', explique: 'Dans le merveilleux, la magie fait partie du monde.' },
+    { type: 'paires', q: 'Relie chaque fable à sa leçon.', paires: [['Le Lièvre et la Tortue', 'partir à temps'], ['Le Corbeau et le Renard', 'se méfier des flatteurs'], ['Le Lion et le Rat', 'même un petit peut aider']], aide: 'Le rat ronge le filet du lion.', explique: '« On a souvent besoin d’un plus petit que soi », dit la fable du lion et du rat.' },
+    { type: 'ordre', q: 'Remets la méthode dans l’ordre pour trouver une morale implicite.', bon: ['Repérer qui réussit et qui échoue', 'Chercher la qualité ou le défaut en cause', 'Formuler une règle générale'], aide: 'Du récit vers la règle.', explique: 'On part des faits pour arriver à une leçon valable pour tous.' },
+    { type: 'choix', q: 'Une fourmi refuse l’aide de toutes ses voisines. Son grain, trop lourd, l’écrase. Quelle morale convient ?', choix: ['L’orgueil refuse l’aide et le paie cher.', 'Les grains sont dangereux.', 'Il ne faut pas manger.', 'La fourmi s’appelait Zoé.'], bon: 0, aide: 'La morale doit parler de nous tous.', explique: 'Le défaut en cause est l’orgueil. Une morale est générale, pas limitée aux fourmis.' },
+    { type: 'choix', q: 'À quel temps écrit-on une morale ?', choix: ['Au présent', 'Au passé simple', 'Au futur', 'À l’imparfait'], bon: 0, aide: '« Tout flatteur *vit*… »', explique: 'Le présent de vérité générale montre que la leçon vaut toujours.' },
+    { type: 'choix', q: 'Quelle morale est formulée correctement ?', choix: ['La patience vient à bout de tout.', 'La tortue était patiente.', 'Sois patient, petite tortue !', 'La tortue a gagné la course.'], bon: 0, aide: 'Générale, et au présent.', explique: 'Les autres phrases parlent seulement de la tortue.' },
+    { type: 'choix', q: 'Vrai ou faux : Dans un apologue, la morale est toujours écrite à la fin.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Souviens-toi des deux sortes de morales.', explique: 'Elle peut ouvrir la fable, la fermer, ou rester implicite.' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Écrire un portrait organisé et expressif.',
+  tuto: [
+    { t: 'Une intention d’abord', texte: 'Avant d’écrire, choisis l’**impression** à donner : inquiétant, touchant, comique…\n\nTous les détails iront dans ce sens.',
+      dit: 'Un portrait n’est pas une liste. Avant d’écrire, décide : que doit ressentir le lecteur ? De la peur, de la tendresse, l’envie de rire ? Ensuite, chaque détail travaillera pour cette impression. Le reste, tu l’enlèves.' },
+    { t: 'Un ordre', texte: 'Du **général** au **détail**, ou de **haut en bas**.\nDes mots de lieu guident le regard.',
+      schema: exemples(['==De loin==, on ne voyait qu’un long manteau. ==Au-dessus==, un visage maigre. ==Enfin==, des yeux pâles.']),
+      dit: 'Suis un ordre. Comme une caméra qui s’approche. De loin, un long manteau. Plus près, un visage maigre. Enfin, des yeux pâles. Les mots de lieu, au-dessus, à côté, plus bas, guident le regard du lecteur.' },
+    { t: 'Des verbes vivants', texte: 'Évite *il y a, avait, était* à chaque phrase.',
+      schema: tableau([['Plat', 'Vivant'], ['Il avait une barbe.', 'Une barbe **mangeait** ses joues.'], ['Il y avait une cicatrice.', 'Une cicatrice **barrait** son front.'], ['Ses yeux étaient vifs.', 'Ses yeux **pétillaient**.']]),
+      dit: 'Chasse les verbes plats. Il avait une barbe : bof. Une barbe mangeait ses joues : on la voit ! Une cicatrice barrait son front. Ses yeux pétillaient. Mets la partie du corps en sujet, et donne-lui un verbe d’action.' },
+    { t: 'Des images et des sens', texte: 'Une **comparaison** bien choisie, et pas seulement la vue.',
+      schema: exemples(['Sa voix ==grinçait comme== un portail.', 'Il ==sentait== le tabac froid et la pluie.']),
+      dit: 'Ajoute une comparaison, une seule, mais bien choisie. Sa voix grinçait comme un portail. Et pense aux autres sens : la voix, l’odeur, la poignée de main. Il sentait le tabac froid et la pluie. On s’en souvient !' },
+    { t: 'Du physique au caractère', texte: 'Un détail peut révéler le **moral**.\nVerbes utiles : *trahir, révéler, laisser deviner*.',
+      schema: exemples(['Ses ongles rongés trahissaient son inquiétude.']),
+      dit: 'Dernier secret : fais parler les détails. Ses ongles rongés trahissaient son inquiétude. Tu décris une main, et tu racontes un caractère. Voilà un portrait qui raconte. Et pour un lieu, c’est pareil : une intention, un ordre, des images. À toi !' },
+  ],
+  retenir: ['Choisis une **impression**, puis un **ordre**.', 'Des **verbes d’action**, des **images**, plusieurs **sens**.', 'Un détail physique peut révéler le **caractère**.'],
+  exos: [
+    { type: 'ordre', q: 'Remets les étapes dans l’ordre.', bon: ['Choisir une impression', 'Chercher des détails', 'Les classer', 'Rédiger', 'Chasser les répétitions'], aide: 'On décide avant de chercher.', explique: 'L’intention guide le choix des détails, qui guide la rédaction.' },
+    { type: 'choix', q: 'Quelle phrase est la plus vivante ?', choix: ['Des mèches rebelles dansaient sur son front.', 'Il avait des cheveux.', 'Il y avait des mèches sur son front.', 'Ses cheveux étaient là.'], bon: 0, aide: 'Cherche un verbe d’action.', explique: '« dansaient » donne du mouvement au portrait.' },
+    { type: 'trous', q: 'Choisis le verbe précis.', texte: 'Un sourire {éclairait|avait} son visage et ses boucles {cascadaient|étaient} sur ses épaules.', aide: 'Lequel fait voir l’image ?', explique: 'Les verbes *avoir* et *être* n’apportent pas d’image.' },
+    { type: 'paires', q: 'Relie chaque détail à ce qu’il laisse deviner.', paires: [['des bottes boueuses', 'une longue marche'], ['des mains tremblantes', 'la peur'], ['une chemise impeccable', 'le soin'], ['des cernes', 'la fatigue']], aide: 'Mène l’enquête.', explique: 'Un détail bien choisi évite de tout expliquer.' },
+    { type: 'choix', q: 'Tu veux un portrait inquiétant. Quel détail gardes-tu ?', choix: ['Un sourire figé qui ne montait jamais aux yeux', 'Des joues roses et rondes', 'Un joli bonnet à pompon', 'Une odeur de gâteau chaud'], bon: 0, aide: 'Lequel met mal à l’aise ?', explique: 'Le contraste entre la bouche et le regard crée un malaise.' },
+    { type: 'ordre', q: 'Range du plus lointain au plus proche.', bon: ['Au loin, une silhouette avançait.', 'Bientôt, on distingua une cape rouge.', 'Plus près, un visage apparut.', 'Une larme brillait au coin de l’œil.'], aide: 'La caméra s’approche.', explique: 'Silhouette, vêtement, visage, œil : du général au détail.' },
+    { type: 'saisie', clavier: 'texte', q: 'Dans « Son rire sonnait comme une cloche », quel sens est sollicité ? Réponds par un nom : l’…', bon: ['ouïe', 'l’ouïe'], aide: 'Quelle partie du corps sert à entendre ? Le mot commence par « o ».', explique: 'L’**ouïe** : un portrait peut faire entendre une voix, un pas, un rire.' },
+    { type: 'choix', q: 'Quel mot évite la répétition dans « Le vieux marin entra. … s’assit. » ?', choix: ['Le loup de mer', 'Le vieux marin', 'La mer', 'Le bateau'], bon: 0, aide: 'Une expression désigne un marin expérimenté.', explique: '« Loup de mer » reprend « vieux marin » et ajoute une image.' },
+  ],
+};

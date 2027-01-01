@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Relier deux propositions et exprimer le bon lien logique.',
+  tuto: [
+    { t: 'Une ou plusieurs propositions ?', texte: 'Autant de **verbes conjugués**, autant de **propositions**.',
+      schema: exemples(['Le soleil ==se lève==. → phrase simple', 'Le soleil ==se lève== et la ville ==s’éveille==. → phrase complexe']),
+      dit: 'Petit rappel. Un verbe conjugué, une proposition. Le soleil se lève : une seule, la phrase est simple. Le soleil se lève et la ville s’éveille : deux, la phrase est complexe. Aujourd’hui, on regarde de près la colle entre les deux.' },
+    { t: 'Juxtaposer', texte: 'Un signe de ponctuation suffit : **, ; :**',
+      schema: tableau([['Signe', 'Effet'], [',', 'les actions s’enchaînent'], [';', 'deux idées proches, une petite pause'], [':', 'la suite explique']]),
+      dit: 'Juxtaposer, c’est poser côte à côte, avec un simple signe. La virgule enchaîne. Le point-virgule sépare un peu plus. Les deux-points annoncent une explication : je suis en retard, deux-points, le bus était plein. Le lien existe, mais c’est le lecteur qui le devine.' },
+    { t: 'Coordonner', texte: 'Sept conjonctions, sept sens différents.',
+      schema: tableau([['Conjonction', 'Sens'], ['mais', 'opposition'], ['ou', 'choix'], ['et', 'addition'], ['donc', 'conséquence'], ['or', 'nouvel élément important'], ['ni', 'addition négative'], ['car', 'cause']]),
+      dit: 'Coordonner, c’est choisir une conjonction, et chacune a un sens. Mais oppose. Ou propose un choix. Et additionne. Donc donne la conséquence. Car donne la cause. Ni additionne deux refus. Et or introduit un élément nouveau qui va compter.' },
+    { t: 'Cause ou conséquence ?', texte: 'Les mêmes faits, mais dans l’**autre sens**.',
+      schema: exemples(['Il est tombé ==car== le sol est mouillé. → cause', 'Le sol est mouillé, ==donc== il est tombé. → conséquence']),
+      dit: 'Ne confonds pas car et donc. Il est tombé car le sol est mouillé : car annonce la cause. Le sol est mouillé, donc il est tombé : donc annonce la conséquence. Ce sont les mêmes faits, vus dans l’autre sens.' },
+    { t: 'Coordonner avec un adverbe', texte: '*Puis, ensuite, pourtant, cependant, en effet, ainsi* relient aussi deux propositions.\nCes adverbes peuvent **changer de place** : *nous sommes pourtant sortis*.',
+      schema: exemples(['Il pleuvait, ==pourtant== nous sommes sortis.']),
+      dit: 'Certains adverbes font le même travail. Pourtant, cependant, puis, en effet, ainsi. Il pleuvait, pourtant nous sommes sortis. Leur particularité : ils peuvent bouger dans la phrase. Nous sommes pourtant sortis. Une conjonction, elle, reste à sa place. À toi !' },
+  ],
+  retenir: ['**Juxtaposition** : un signe (, ; :). **Coordination** : un mot de liaison.', '*Mais* oppose, *car* donne la cause, *donc* la conséquence.', 'Des **adverbes** relient aussi : *pourtant, puis, en effet…*'],
+  exos: [
+    { type: 'trous', q: 'Cause ou conséquence ?', texte: 'Je mets un manteau {car|donc} il gèle. Il gèle, {donc|car} je mets un manteau.', aide: 'Qu’est-ce qui provoque l’autre ?', explique: 'Le gel est la cause, le manteau la conséquence.' },
+    { type: 'choix', q: '« La porte était ouverte : quelqu’un était entré. » Que signifient les deux-points ?', choix: ['Une explication', 'Une question', 'Un choix', 'Un dialogue'], bon: 0, aide: 'Remplace par « car ».', explique: '*La porte était ouverte, car quelqu’un était entré* : la suite explique.' },
+    { type: 'paires', q: 'Relie chaque conjonction à son sens.', paires: [['mais', 'opposition'], ['donc', 'conséquence'], ['car', 'cause'], ['ou', 'choix']], aide: '« Je pense, donc je suis. »', explique: 'Choisir la bonne conjonction, c’est choisir le lien logique.' },
+    { type: 'choix', q: 'Comment les propositions sont-elles reliées dans « Le loup guettait ; le berger dormait » ?', choix: ['Par juxtaposition', 'Par coordination', 'Par subordination'], bon: 0, aide: 'Y a-t-il un mot entre les deux ?', explique: 'Un simple point-virgule : juxtaposition.' },
+    { type: 'trous', q: 'Choisis le bon lien.', texte: 'Il a beaucoup travaillé, {pourtant|donc} il a échoué. Elle adore la mer, {mais|car} elle ne sait pas nager.', aide: 'Le résultat est-il celui qu’on attendait ?', explique: 'Dans les deux cas, la suite surprend : il faut une opposition.' },
+    { type: 'choix', q: 'Ajoute le lien qui manque : « Le musée est gratuit, … nous y allons souvent. »', choix: ['donc', 'or', 'car', 'ni'], bon: 0, aide: 'La gratuité entraîne quoi ?', explique: 'La visite fréquente est la conséquence de la gratuité.' },
+    { type: 'ordre', q: 'Construis une phrase complexe coordonnée.', bon: ['Les acteurs', 'saluent', 'et', 'le public', 'applaudit.'], pieges: ['applaudissent'], aide: 'Accorde bien le dernier verbe.', explique: 'Deux verbes conjugués, reliés par « et ». « le public » est au singulier.' },
+    { type: 'saisie', q: 'Combien de propositions dans : « Il se leva, prit son sac, mais il oublia sa clé, car il était pressé. » ?', bon: 4, aide: 'Compte les verbes conjugués.', explique: 'se leva, prit, oublia, était : quatre.' },
+    { type: 'choix', q: 'Quel mot peut changer de place dans la phrase ? « Il avait peur, cependant il avança. »', choix: ['cependant', 'il', 'peur', 'avait'], bon: 0, aide: 'Conjonction ou adverbe ?', explique: '*Il avança cependant* : c’est un adverbe de liaison, mobile.' },
+  ],
+};

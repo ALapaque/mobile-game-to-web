@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Mettre en avant ce qui subit l’action, au présent et au prétérit.',
+  tuto: [
+    { t: 'Changer de vedette', texte: '**Actif** : qui fait l’action ? **Passif** : sur quoi porte l’action ?',
+      schema: tableau([['Actif', 'Passif'], ['[[Shakespeare wrote Hamlet.]]', '[[Hamlet was written by Shakespeare.]]'], ['La vedette : Shakespeare', 'La vedette : Hamlet']]),
+      dit: 'La voix passive, c’est une affaire de projecteur. [[Shakespeare wrote Hamlet]] : on éclaire Shakespeare. [[Hamlet was written by Shakespeare]] : on éclaire la pièce. Même événement, autre vedette.' },
+    { t: 'La construction', texte: '==be + participe passé==. C’est **be** qui porte le temps.',
+      schema: tableau([['Le temps', 'be', 'Exemple'], ['Présent', '[[am, is, are]]', '[[Tea is grown in India.]]'], ['Prétérit', '[[was, were]]', '[[It was built in 1894.]]']]),
+      dit: 'Pour construire le passif : être, plus un participe passé. La troisième colonne, encore elle ! Et c’est être qui donne le temps. Au présent : [[Tea is grown in India]], le thé est cultivé en Inde. Au prétérit : [[It was built in 1894]], il a été construit en mille huit cent quatre-vingt-quatorze. C’est l’année du [[Tower Bridge]].' },
+    { t: 'By : par qui ?', texte: 'On ajoute ==[[by]]== seulement si c’est **utile**.',
+      schema: exemples(['[[Penicillin was discovered by Fleming.]]', '[[My bike was stolen.]]']),
+      dit: 'Pour dire par qui, c’est [[by]]. [[Penicillin was discovered by Fleming.]] Mais souvent, on ne le dit pas. [[My bike was stolen]] : mon vélo a été volé. Par qui ? Si je le savais… On ne dit pas [[by someone]], ça n’apprend rien.' },
+    { t: 'Le passif traduit « on »', texte: 'Le français dit « on », l’anglais préfère souvent le passif.',
+      schema: tableau([['En français', 'En anglais'], ['**On** parle anglais ici.', '[[English is spoken here.]]'], ['**On** m’a invité.', '[[I was invited.]]'], ['**On** a trouvé un chat.', '[[A cat was found.]]']]),
+      dit: 'Un excellent réflexe pour bien traduire : quand le français dit on, pense au passif. On parle anglais ici : [[English is spoken here.]] On m’a invité : [[I was invited.]] C’est bien plus naturel que de traduire mot à mot.' },
+    { t: 'Nier et questionner', texte: 'Comme toujours avec **be**.',
+      schema: exemples(['[[It wasn’t made in China.]]', '[[Was it made in Wales?]]', '[[When was it built?]]']),
+      dit: 'Et puisqu’il y a être, la négation et la question sont faciles. [[It wasn’t made in China. Was it made in Wales? When was it built?]] Quand a-t-il été construit ? Parfait pour visiter un château.' },
+  ],
+  retenir: ['Passif : **be + participe passé**. Le temps est sur **be**.', '**by** seulement quand l’auteur est intéressant.', '« On » se traduit souvent par un passif : [[English is spoken here]].'],
+  exos: [
+    { type: 'trous', q: 'Is ou was ?', texte: '[[This bridge]] {was|is} [[built in 1863. Today, it]] {is|was} [[used by thousands of people.]]', aide: 'Une date passée, puis aujourd’hui.', explique: '*be* porte le temps : *was* pour 1863, *is* pour aujourd’hui.' },
+    { type: 'choix', q: 'Mets au passif : [[Fleming discovered penicillin.]]', choix: ['[[Penicillin was discovered by Fleming.]]', '[[Penicillin discovered by Fleming.]]', '[[Penicillin is discovered by Fleming.]]', '[[Fleming was discovered by penicillin.]]'], bon: 0, aide: 'Le verbe est au prétérit.', explique: '*be* au prétérit + participe passé + *by*. Il ne faut pas oublier *be* !' },
+    { type: 'choix', q: 'Traduis : « On parle français au Québec. »', choix: ['[[French is spoken in Quebec.]]', '[[French speaks in Quebec.]]', '[[French is speaking in Quebec.]]', '[[French is spoke in Quebec.]]'], bon: 0, aide: '« On » devient un passif.', explique: '*is* + participe passé [[spoken]]. C’est d’ailleurs la langue officielle du Québec.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ces photos ont été prises par ma sœur. »', bon: ['These photos', 'were', 'taken', 'by', 'my sister.'], pieges: ['was', 'took'], aide: 'Des photos : pluriel. Et la troisième colonne.', explique: '*were* + [[taken]] + *by*.' },
+    { type: 'choix', q: 'Écoute. Que s’est-il passé ?', ecoute: 'The thieves were caught yesterday.', choix: ['Les voleurs ont été attrapés.', 'Les voleurs ont attrapé quelqu’un.', 'Les voleurs se sont enfuis.', 'Les voleurs attrapent un bus.'], bon: 0, aide: 'were caught : passif.', explique: '[[were caught]] : ils subissent l’action. [[they caught]] voudrait dire qu’ils ont attrapé quelque chose.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le participe passé : [[The letter was]] … [[in 1912.]] (*write*)', bon: 'written', aide: 'write, wrote…', explique: 'Passif : *was* + [[written]].' },
+    { type: 'choix', q: 'Dans quelle phrase vaut-il mieux **supprimer** [[by]] et la suite ?', choix: ['[[My bag was stolen by somebody.]]', '[[Hamlet was written by Shakespeare.]]', '[[The Web was invented by Tim Berners-Lee.]]', '[[The goal was scored by my sister.]]'], bon: 0, aide: 'Laquelle n’apprend rien ?', explique: '[[by somebody]] n’apporte aucune information : [[My bag was stolen]] suffit.' },
+    { type: 'trous', q: 'La visite du château.', texte: '[[This castle]] {was built|built} [[in 1283. It]] {was attacked|attacked} [[twice. The east tower]] {was destroyed|destroyed} [[by a fire. Today, the castle]] {is visited|visits} [[by tourists, and the ghost]] {sleeps|is slept} [[all day.]]', aide: 'Le château subit, le fantôme agit.', explique: 'Passif pour tout ce que le château subit. Le fantôme, lui, dort tout seul : voix active.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Quand ce film a-t-il été tourné ? »', bon: ['When', 'was', 'this film', 'made?'], pieges: ['did', 'make'], aide: 'Be passe devant le sujet.', explique: '*When* + *was* + sujet + participe passé. « Tourner un film » : [[to make]] ou [[to shoot a film]].' },
+  ],
+};

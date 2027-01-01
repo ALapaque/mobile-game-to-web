@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître et former imparfait, passé simple et temps composés.',
+  tuto: [
+    { t: 'Simples ou composés', texte: 'À chaque temps simple correspond un temps composé.\nL’auxiliaire du temps composé est au temps simple d’en face.',
+      schema: tableau([['Simple', 'Composé'], ['présent : je finis', 'passé composé : j’ai fini'], ['imparfait : je finissais', 'plus-que-parfait : j’avais fini'], ['passé simple : je finis', 'passé antérieur : j’eus fini']]),
+      dit: 'Les temps vont par deux. Un simple, un composé. L’imparfait, je finissais, et le plus-que-parfait, j’avais fini. Regarde l’auxiliaire : avais est à l’imparfait. Il prend toujours le temps simple qui lui correspond. C’est très logique.' },
+    { t: 'Les quatre séries du passé simple', texte: 'Ajoute l’accent circonflexe avec *nous* et *vous* : *nous chantâmes*.',
+      schema: exemples(['en **a** : il chanta, ils chantèrent', 'en **i** : il prit, ils prirent', 'en **u** : il courut, ils coururent', 'en **in** : il vint, ils vinrent']),
+      dit: 'Le passé simple a quatre musiques. En a : il chanta, ils chantèrent. En i : il prit, ils prirent. En u : il courut, ils coururent. En in : il vint, ils vinrent. À toutes les personnes d’un verbe, la voyelle reste la même.' },
+    { t: 'Passé simple ou participe ?', texte: 'On entend le même son, mais ce n’est pas la même forme.',
+      schema: exemples(['Il ==finit== son livre. → passé simple, avec un **t**', 'Il a ==fini== son livre. → participe, sans **t**', 'Il ==prit== la clé. → passé simple', 'Il a ==pris== la clé. → participe']),
+      dit: 'Ne confonds pas il finit et il a fini. Le passé simple prend un t avec il. Le participe, non. Le test : y a-t-il un auxiliaire devant ? Si oui, c’est un participe passé. Sinon, c’est un verbe conjugué.' },
+    { t: 'je -ai ou je -ais ?', texte: 'Remplace par **il** : *il sauta* ou *il sautait*.',
+      schema: exemples(['Soudain, je saut==ai==. → passé simple', 'Chaque jour, je saut==ais==. → imparfait']),
+      dit: 'À la première personne, l’oreille hésite. Je sautai, ou je sautais ? Remplace je par il. Soudain, il sauta : passé simple, je sautai, a i. Chaque jour, il sautait : imparfait, je sautais, a i s.' },
+    { t: 'Le passé antérieur et le futur antérieur', texte: 'Deux temps composés plus rares.\nIls racontent une action **terminée avant** une autre.',
+      schema: exemples(['Dès qu’il ==eut mangé==, il sortit.', 'Quand j’==aurai fini==, je t’appellerai.']),
+      dit: 'Deux temps à reconnaître. Le passé antérieur : dès qu’il eut mangé, il sortit. Le futur antérieur : quand j’aurai fini, je t’appellerai. À chaque fois, l’action est terminée avant l’autre. C’est le rôle de tous les temps composés. À toi !' },
+  ],
+  retenir: ['Temps composé = **auxiliaire** au temps simple correspondant + participe.', 'Passé simple : **a, i, u, in**.', '*Je sautai* ou *je sautais* ? Remplace par **il**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque forme à son temps.', paires: [['il avait vu', 'plus-que-parfait'], ['il vit', 'passé simple'], ['il voyait', 'imparfait'], ['il a vu', 'passé composé']], aide: 'Regarde le temps de l’auxiliaire.', explique: '*avait* : imparfait, donc plus-que-parfait. *a* : présent, donc passé composé.' },
+    { type: 'trous', q: 'Fais le test avec « il ».', texte: 'Ce matin-là, je {trouvai|trouvais} une lettre. Autrefois, je {rêvais|rêvai} souvent.', aide: 'Il trouva, il rêvait.', explique: 'Action unique : passé simple. Habitude : imparfait.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passé simple : « ils (courir) ». Écris seulement le verbe.', bon: 'coururent', aide: 'Série en « u ».', explique: 'il courut, ils cour**urent**.' },
+    { type: 'trous', q: 'Auxiliaire ou pas ?', texte: 'Il {prit|pris} son sac et il a {mis|mit} son manteau.', aide: 'Y a-t-il un auxiliaire devant ?', explique: 'Sans auxiliaire : passé simple avec « t ». Après « a » : participe *mis*.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au plus-que-parfait : « nous (finir) » → « nous … fini ». Écris l’auxiliaire.', bon: 'avions', aide: 'Avoir, à l’imparfait.', explique: 'nous **avions** fini.' },
+    { type: 'choix', q: 'Quel verbe suit le modèle « il vint » ?', choix: ['tenir', 'finir', 'courir', 'chanter'], bon: 0, aide: 'Il t…', explique: '*tenir* : il tint, ils tinrent.' },
+    { type: 'choix', q: 'À quel temps est « il eut compris » ?', choix: ['Passé antérieur', 'Passé composé', 'Plus-que-parfait', 'Passé simple'], bon: 0, aide: 'À quel temps est « eut » ?', explique: '*eut* est le passé simple d’avoir : avec un participe, c’est le passé antérieur.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Il partit dès qu’il eut fini.', 'Il parti dès qu’il eut fini.', 'Il partit dès qu’il eut finit.', 'Il partis dès qu’il eut fini.'], bon: 0, aide: 'Un verbe conjugué, puis un participe.', explique: '*partit* : passé simple avec « t ». *fini* : participe sans « t ».' },
+    { type: 'ordre', q: 'Range de l’action la plus ancienne à la plus récente : « Elle rendit le livre qu’elle avait emprunté et qu’elle avait lu. »', bon: ['emprunter le livre', 'lire le livre', 'rendre le livre'], aide: 'On emprunte avant de lire.', explique: 'Les deux plus-que-parfaits précèdent le passé simple.' },
+  ],
+};

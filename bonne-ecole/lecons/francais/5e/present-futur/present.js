@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Écrire le présent des verbes difficiles et dire sa valeur.',
+  tuto: [
+    { t: 'Trois séries de terminaisons', texte: 'Tout dépend de l’infinitif.\nAu pluriel, presque toujours : **ons, ez, ent**.',
+      schema: tableau([['Verbes', 'Singulier'], ['en -er', 'e, es, e'], ['presque tous les autres', 's, s, t'], ['en -dre', 'ds, ds, d']]),
+      dit: 'Au présent, tout dépend de l’infinitif. En e r : e, e s, e. Presque tous les autres : s, s, t. Les verbes en d r e gardent leur d : je prends, il prend. Au pluriel, c’est presque toujours o n s, e z, e n t.' },
+    { t: 'Les verbes en -indre et -soudre', texte: 'Ils **perdent** leur *d* : on écrit *s, s, t*.',
+      schema: exemples(['peindre : je pein==s==, il pein==t==, nous pei==gn==ons', 'craindre : je crain==s==, il crain==t==', 'résoudre : je résou==s==, il résou==t==, nous réso==lv==ons']),
+      dit: 'Attention à deux familles. Les verbes en i n d r e, comme peindre et craindre, perdent leur d. Je peins, il peint, nous peignons. Même chose pour résoudre : je résous, il résout, nous résolvons. Et il vend, lui, garde son d.' },
+    { t: 'Les verbes comme ouvrir', texte: '*Ouvrir, offrir, souffrir, cueillir, accueillir* se conjuguent comme des verbes en -er.',
+      schema: exemples(['j’ouvr==e==, tu offr==es==, il cueill==e==']),
+      dit: 'Une petite bande se déguise. Ouvrir, offrir, souffrir, cueillir. Leur infinitif est en i r, mais au présent, ils prennent les terminaisons des verbes en e r. J’ouvre, tu offres, il cueille.' },
+    { t: 'Battre, mettre, vaincre', texte: '*Mettre* et *battre* n’ajoutent pas de second *t*.',
+      schema: exemples(['je me==ts==, il me==t== (un seul t)', 'je ba==ts==, il ba==t==', 'il vain==c==, nous vain==qu==ons']),
+      dit: 'Encore trois verbes. Mettre : je mets, il met, avec un seul t. Battre : je bats, il bat. Et vaincre, le roi des bizarres : il vainc, sans t du tout. Nous vainquons, avec q u.' },
+    { t: 'À quoi sert le présent ?', texte: 'Ses **valeurs** sont plus nombreuses qu’on ne croit.',
+      schema: tableau([['Valeur', 'Exemple'], ['moment où l’on parle', 'Chut, il dort.'], ['habitude', 'Je nage le mardi.'], ['vérité générale', 'L’eau bout à 100 degrés.'], ['présent de narration', 'Soudain, il bondit et crie.']]),
+      dit: 'Le présent ne parle pas que de maintenant. Chut, il dort : c’est le moment où l’on parle. Je nage le mardi : une habitude. L’eau bout à cent degrés : une vérité générale. Et dans un récit au passé, il peut surgir pour rendre la scène vivante : c’est le présent de narration. À toi !' },
+  ],
+  retenir: ['*-er* : **e, es, e**. Les autres : **s, s, t**. En *-dre* : **ds, ds, d**.', '*-indre* et *-soudre* perdent le **d** : *il peint, il résout*.', 'Valeurs : actualité, habitude, **vérité générale**, **narration**.'],
+  exos: [
+    { type: 'trous', q: 'Garde ou perd le « d » ?', texte: 'Il {vend|vent} son tableau, qu’il {peint|peind} en bleu.', aide: 'Vendre, mais peindre.', explique: '*-endre* garde le « d », *-indre* le perd.' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue au présent : « je (résoudre) ». Écris seulement le verbe.', bon: 'résous', aide: 'Ce verbe perd son « d ».', explique: 'je réso**us**, il résout, nous résolvons.' },
+    { type: 'choix', q: 'Quelle forme est correcte ?', choix: ['il cueille', 'il cueillie', 'il cueilt', 'il cueilles'], bon: 0, aide: 'Comme un verbe en -er.', explique: '*cueillir* prend les terminaisons des verbes en -er : il cueill**e**.' },
+    { type: 'paires', q: 'Relie chaque phrase à la valeur du présent.', paires: [['La Terre est ronde.', 'vérité générale'], ['Je cours tous les soirs.', 'habitude'], ['Regarde, il neige !', 'moment présent']], aide: 'Toujours vrai, souvent, ou maintenant ?', explique: 'C’est la situation qui donne la valeur, pas la forme du verbe.' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue au présent : « nous (peindre) ». Écris seulement le verbe.', bon: 'peignons', aide: 'On entend « gn ».', explique: 'nous pei**gn**ons, comme *craignons, joignons*.' },
+    { type: 'trous', q: 'Attention à la finale.', texte: 'Tu {mets|met} ton casque, il {bat|batt} le record, j’{offre|offres} un verre.', aide: 'Mettre, battre, offrir.', explique: 'tu mets, il bat (un seul « t »), j’offre (comme un verbe en -er).' },
+    { type: 'choix', q: '« Nous marchions depuis l’aube. Soudain, un ours *surgit* et nous *barre* la route. » Quelle est la valeur du présent ?', choix: ['Narration', 'Vérité générale', 'Habitude', 'Ordre'], bon: 0, aide: 'Le récit était au passé.', explique: 'Le présent de narration rend l’action plus vive, comme si on y était.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Elle craint l’orage et attend la fin.', 'Elle craind l’orage et attend la fin.', 'Elle craint l’orage et attent la fin.', 'Elle craint l’orage et attends la fin.'], bon: 0, aide: 'Un verbe en -indre, un verbe en -endre.', explique: '*craindre* perd le « d », *attendre* le garde.' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue au présent : « vous (dire) ». Écris seulement le verbe.', bon: 'dites', aide: 'L’une des trois exceptions.', explique: 'vous êtes, vous faites, vous **dites**.' },
+  ],
+};

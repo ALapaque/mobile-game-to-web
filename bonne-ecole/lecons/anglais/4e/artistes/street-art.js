@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Décrire une œuvre, l’interpréter et dire ce qu’elle dénonce.',
+  tuto: [
+    { t: 'Décrire d’abord', texte: 'Commence par la nature de l’œuvre, puis ce qu’on voit, du plus visible au détail.',
+      schema: tableau([['En anglais', 'En français'], ['[[a painting]]', 'un tableau'], ['[[a mural]]', 'une peinture murale'], ['[[in the foreground]]', 'au premier plan'], ['[[in the background]]', 'à l’arrière-plan']]),
+      dit: 'Devant une œuvre, ne saute pas tout de suite à l’opinion. D’abord, dis ce que c’est : [[This is a mural]], une peinture murale. Puis ce qu’on voit : [[in the foreground]], au premier plan, [[in the background]], à l’arrière-plan. Et comme on décrit une image, on utilise be et i, n, g : [[A girl is holding a balloon.]]' },
+    { t: 'Banksy, l’inconnu célèbre', texte: '[[Banksy is a street artist from England. Nobody knows his real name for sure. He paints at night, with stencils, because it is quicker. In 2018, one of his paintings was sold for more than one million pounds. Seconds later, it went through a shredder hidden in the frame!]]',
+      schema: tableau([['Le mot', 'Le sens'], ['[[a stencil]]', 'un pochoir'], ['[[a shredder]]', 'un broyeur à papier'], ['[[a frame]]', 'un cadre']]),
+      dit: 'Écoute l’histoire de Banksy. [[Banksy is a street artist from England. Nobody knows his real name for sure. He paints at night, with stencils.]] En deux mille dix-huit, un de ses tableaux est vendu plus d’un million de livres. Quelques secondes plus tard, il passe dans un broyeur caché dans le cadre ! L’œuvre à moitié détruite vaut aujourd’hui encore plus cher.' },
+    { t: 'Interpréter', texte: '==[[It might mean that]]== : ça veut peut-être dire que. ==[[The artist wants to show that]]==… ==[[denounce]]== : dénoncer.',
+      schema: exemples(['[[The balloon might be a symbol of hope.]]', '[[The artist wants to denounce war.]]']),
+      dit: 'Maintenant, interprète. Personne n’est sûr, alors reste prudent : [[The balloon might be a symbol of hope]], le ballon est peut-être un symbole d’espoir. Puis l’intention : [[The artist wants to denounce war]], l’artiste veut dénoncer la guerre.' },
+    { t: 'La musique aussi', texte: 'Le **blues** est né chez les Afro-Américains du Sud des États-Unis. Le **reggae** vient de Jamaïque. À Londres, le carnaval de **Notting Hill** célèbre la culture caribéenne.',
+      schema: exemples(['[[Blues songs talk about hard lives.]]', '[[Reggae often calls for peace and justice.]]']),
+      dit: 'L’art qui parle, c’est aussi la musique. Le [[blues]] est né chez les Afro-Américains du Sud, des champs et de la douleur. Le [[reggae]], venu de Jamaïque, réclame souvent paix et justice. Et chaque mois d’août, le carnaval de [[Notting Hill]], à Londres, fait danser deux jours entiers de culture caribéenne.' },
+    { t: 'Donner son avis', texte: 'Dépasse le [[I like it]] : ==[[It makes me think of]]==… ==[[What I like about it is]]==…',
+      schema: exemples(['[[It makes me think of my childhood.]]', '[[What I like about it is the colours.]]']),
+      dit: 'Et toi, qu’en penses-tu ? Dépasse le simple : j’aime bien. [[It makes me think of my childhood]] : ça me fait penser à mon enfance. [[What I like about it is the colours]] : ce que j’aime, ce sont les couleurs. Ton professeur va adorer.' },
+  ],
+  retenir: ['D’abord décrire ([[in the foreground]]), puis interpréter, puis donner son avis.', 'Être prudent : [[It might mean that]]…', '[[It makes me think of]]… : ça me fait penser à…'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[a stencil]]', 'un pochoir'], ['[[a frame]]', 'un cadre'], ['[[a mural]]', 'une peinture murale'], ['[[hope]]', 'l’espoir']], aide: 'mural ressemble beaucoup au français.', explique: '[[hope]] est aussi un verbe : [[I hope so]], je l’espère.' },
+    { type: 'choix', q: 'Dans quel ordre présente-t-on une œuvre ?', choix: ['Décrire, interpréter, donner son avis', 'Donner son avis, décrire, interpréter', 'Interpréter, donner son avis, décrire'], bon: 0, aide: 'On montre avant d’expliquer.', explique: 'On dit ce qu’on voit, puis ce que cela signifie, et enfin ce qu’on en pense.' },
+    { type: 'trous', q: 'Décris l’image.', texte: '{In|On} [[the foreground, a boy]] {is painting|paints} [[a heart on a wall. In the]] {background|back plan}[[, we can see a city.]]', aide: 'Une image se décrit comme une scène en cours.', explique: '[[in the foreground]], et *be* + *-ing* pour décrire une image.' },
+    { type: 'choix', q: 'Pourquoi Banksy utilise-t-il des pochoirs ?', choix: ['C’est plus rapide.', 'C’est plus cher.', 'C’est obligatoire.', 'Il ne sait pas peindre.'], bon: 0, aide: '[[because it is quicker]]', explique: 'Peindre dans la rue sans autorisation demande d’aller vite : le pochoir est prêt à l’avance.' },
+    { type: 'choix', q: 'Écoute. Que dit cette personne de l’œuvre ?', ecoute: 'It makes me think of the sea.', choix: ['Elle lui fait penser à la mer.', 'Elle représente la mer.', 'Elle est bleue.', 'Elle a été peinte à la mer.'], bon: 0, aide: 'make + me + think.', explique: '[[It makes me think of]] : une impression personnelle, pas une description.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « L’artiste veut dénoncer la guerre. »', bon: ['The artist', 'wants', 'to', 'denounce', 'war.'], pieges: ['the war'], aide: 'La guerre en général.', explique: 'Pas d’article devant *war* quand on parle en général.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : « C’est **peut-être** un symbole de paix. » [[It]] … [[be a symbol of peace.]]', bon: ['might', 'may', 'could'], aide: 'Un modal de la prudence.', explique: '[[might]], [[may]] et [[could]] expriment une possibilité.' },
+    { type: 'choix', q: 'Quelle musique est née chez les Afro-Américains du Sud des États-Unis ?', choix: ['[[the blues]]', '[[reggae]]', '[[Irish folk]]', '[[bagpipe music]]'], bon: 0, aide: 'Son nom est une couleur, au pluriel.', explique: 'Avoir [[the blues]], c’est avoir le cafard. Le jazz et le rock lui doivent beaucoup.' },
+    { type: 'trous', q: 'Une critique.', texte: '[[This is a]] {mural|murals} [[by a Jamaican artist.]] {In|On} [[the background, people are dancing. It]] {might|must to} [[be a party. What I like about it]] {is|are} [[the energy. It]] {makes|does} [[me want to dance!]]', aide: 'Un seul tableau, puis un plan, un modal, un singulier.', explique: '[[might]] + verbe simple. [[What I like about it is]]. [[make]] + personne + verbe simple.' },
+  ],
+};

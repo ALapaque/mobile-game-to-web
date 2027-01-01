@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler d’un résultat présent avec just, already et yet.',
+  tuto: [
+    { t: 'Un passé qui se voit maintenant', texte: 'Le present perfect relie une action passée à son **résultat présent**.',
+      schema: tableau([['L’action', 'Le résultat, maintenant'], ['[[I have lost my keys.]]', 'Je ne peux pas rentrer.'], ['[[She has broken her leg.]]', 'Elle a un plâtre.'], ['[[Somebody has eaten the cake!]]', 'L’assiette est vide.']]),
+      dit: 'Autre emploi de ce temps : un passé qui laisse une trace. [[I have lost my keys]] : j’ai perdu mes clés. Résultat, je suis devant ma porte. [[Somebody has eaten the cake!]] Quelqu’un a mangé le gâteau, et l’assiette est vide. Ce qui compte, c’est maintenant.' },
+    { t: 'Just : à l’instant', texte: '==[[have just]] + participe== : « venir de ».',
+      schema: exemples(['[[I have just finished.]]', '[[He has just left.]]']),
+      dit: '[[I have just finished]] : je viens de finir. [[He has just left]] : il vient de partir. Le français utilise venir de. L’anglais glisse [[just]] avant le participe. Tu viens de l’apprendre : [[you have just learnt it!]]' },
+    { t: 'Already : déjà', texte: '==[[already]]== : déjà, plus tôt que prévu. Dans une affirmation.',
+      schema: exemples(['[[I have already done my homework.]]', '[[She has already seen this film.]]']),
+      dit: '[[Already]], déjà, dans une phrase affirmative. [[I have already done my homework]] : j’ai déjà fait mes devoirs. Il se place aussi avant le participe. Une phrase qui fait toujours plaisir aux parents.' },
+    { t: 'Yet : pas encore', texte: '==[[yet]]== va **à la fin**. Négation : pas encore. Question : déjà ?',
+      schema: exemples(['[[I haven’t finished yet.]]', '[[Have you finished yet?]]']),
+      dit: '[[Yet]] est l’inverse, et il va à la fin. Dans une négation, il veut dire pas encore : [[I haven’t finished yet]]. Dans une question, il veut dire : ça y est ? [[Have you finished yet?]] As-tu déjà fini ?' },
+    { t: 'La forme courte', texte: '[[I’ve]], [[she’s]], [[haven’t]], [[hasn’t]]. Attention : [[’s]] peut être *is* ou *has*.',
+      schema: tableau([['La phrase', 'Le ’s'], ['[[She’s finished.]]', '[[she has]]'], ['[[She’s tired.]]', '[[she is]]']]),
+      dit: 'À l’oral, on raccourcit : [[I’ve finished. He’s left. They haven’t arrived.]] Et voilà notre vieux piège : [[she’s finished]], ici, c’est [[she has]]. [[She’s tired]], c’est [[she is]]. S’il y a un participe passé d’action derrière, pense à avoir.' },
+  ],
+  retenir: ['Une action passée, un **résultat présent** : present perfect.', '[[I have just]]… : je viens de…', '**already** avant le participe, en affirmation. **yet** à la fin, en négation et question.'],
+  exos: [
+    { type: 'trous', q: 'Just, already ou yet ?', texte: '[[Don’t touch the wall: I have]] {just|yet} [[painted it. Has the paint dried]] {yet|already}[[? No, not]] {yet|just}.', aide: 'Tout frais, puis deux fois en fin de phrase.', explique: '*just* : je viens de peindre. *yet* : ça y est ? pas encore.' },
+    { type: 'choix', q: 'Traduis : « Le train vient de partir. »', choix: ['[[The train has just left.]]', '[[The train comes from leaving.]]', '[[The train has left yet.]]', '[[The train is just leave.]]'], bon: 0, aide: '« Venir de » ne se traduit pas mot à mot.', explique: '[[has just]] + participe passé.' },
+    { type: 'paires', q: 'Relie chaque action à son résultat.', paires: [['[[I have lost my phone.]]', '[[I can’t call you.]]'], ['[[He has eaten too much.]]', '[[He feels sick.]]'], ['[[They have missed the bus.]]', '[[They are walking.]]'], ['[[She has passed her exam.]]', '[[She’s very happy.]]']], aide: 'Cherche la conséquence la plus logique.', explique: 'Chaque action passée explique une situation présente : c’est l’idée même du present perfect.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je n’ai pas encore mangé. »', bon: ['I', 'haven’t', 'eaten', 'yet.'], pieges: ['already', 'ate'], aide: 'Pas encore va à la fin.', explique: '*haven’t* + participe passé + *yet*.' },
+    { type: 'choix', q: 'Écoute. Que veut dire le « ’s » ?', ecoute: 'She’s already left.', choix: ['[[has]]', '[[is]]', '[[was]]'], bon: 0, aide: 'left est un participe passé.', explique: '[[She has already left]] : elle est déjà partie.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le participe passé : [[Somebody has]] … [[my pen!]] (*take*)', bon: 'taken', aide: 'take, took…', explique: '[[take]], [[took]], [[taken]].' },
+    { type: 'choix', q: 'Ta mère demande : [[Have you tidied your room yet?]] Tu n’as pas commencé. Que réponds-tu honnêtement ?', choix: ['[[No, I haven’t. Not yet.]]', '[[Yes, I’ve just done it.]]', '[[I’ve already done it.]]', '[[No, I didn’t yesterday.]]'], bon: 0, aide: 'Honnêtement !', explique: '[[not yet]], pas encore. Et on reprend *have* dans la réponse courte.' },
+    { type: 'trous', q: 'La liste avant le départ.', texte: '[[We have]] {already|yet} [[packed the bags. Dad hasn’t]] {found|find} [[the passports]] {yet|already}[[. Oh wait, he has]] {just|yet} [[found them in the fridge!]]', aide: 'Fait, pas encore fait, puis à l’instant.', explique: '*already* en affirmation, *yet* à la fin de la négation, *just* pour ce qui vient d’arriver.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Elle a déjà lu ce livre. »', bon: ['She', 'has', 'already', 'read', 'this', 'book.'], pieges: ['yet', 'have'], aide: 'Déjà se glisse devant le participe.', explique: '[[read]] s’écrit pareil aux trois colonnes, mais le participe se dit « red ».' },
+  ],
+};

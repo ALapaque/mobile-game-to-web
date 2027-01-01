@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Exprimer une obligation venue de l’extérieur, une possibilité, une permission.',
+  tuto: [
+    { t: 'Have to : je n’ai pas le choix', texte: '==[[have to]]== + verbe : l’obligation vient d’une **règle** ou de la **situation**.',
+      schema: exemples(['[[I have to get up at six.]]', '[[She has to wear glasses.]]', '[[Do you have to go?]]']),
+      dit: 'Tu connais [[must]]. Voici son cousin, très courant : [[have to]]. [[I have to get up at six]] : je dois me lever à six heures, parce que le bus est tôt, pas par plaisir. Attention, ce n’est pas un vrai modal : il prend un s, [[she has to]], et il utilise [[do]] pour la question.' },
+    { t: 'Le grand piège : don’t have to', texte: '==[[mustn’t]]== : interdit. ==[[don’t have to]]== : pas **obligé**.',
+      schema: tableau([['La phrase', 'Le sens'], ['[[You mustn’t come.]]', 'Interdit de venir !'], ['[[You don’t have to come.]]', 'Viens si tu veux.']]),
+      dit: 'Ouvre grand les oreilles. [[You mustn’t come]] : tu n’as pas le droit de venir. [[You don’t have to come]] : tu n’es pas obligé de venir, c’est comme tu veux. En français, tu ne dois pas venir est proche des deux. En anglais, la différence peut te coûter une amitié.' },
+    { t: 'Had to : il a fallu', texte: '**must** n’a pas de passé. On utilise ==[[had to]]==.',
+      schema: exemples(['[[I had to wait for an hour.]]', '[[Did you have to pay?]]']),
+      dit: 'Et au passé ? [[Must]] n’a pas de passé. On prend [[had to]]. [[I had to wait for an hour]] : j’ai dû attendre une heure. Au futur, c’est [[will have to]] : [[You will have to work.]] Tu devras travailler.' },
+    { t: 'Might : peut-être', texte: '==[[might]]== ou ==[[may]]== + verbe : c’est **possible**, sans être sûr.',
+      schema: exemples(['[[It might rain.]]', '[[She may be at home.]]', '[[I might not come.]]']),
+      dit: '[[Might]] et [[may]] expriment le peut-être. [[It might rain]] : il va peut-être pleuvoir. [[She may be at home]] : elle est peut-être chez elle. Ce sont de vrais modaux : pas de s, verbe tout simple. Écoute la différence avec [[must]] : celui qui dit [[might]] hésite.' },
+    { t: 'Be allowed to : avoir le droit', texte: 'Une **permission**, à n’importe quel temps.',
+      schema: exemples(['[[We are allowed to use our phones at lunch.]]', '[[I wasn’t allowed to go out.]]']),
+      dit: 'Enfin, la permission. [[Be allowed to]], avoir le droit de. [[We are allowed to use our phones at lunch.]] On peut le mettre au passé : [[I wasn’t allowed to go out]], je n’avais pas le droit de sortir. Une phrase à garder pour tes mémoires.' },
+  ],
+  retenir: ['[[have to]] : obligation extérieure. Passé : [[had to]].', '[[mustn’t]] : **interdit**. [[don’t have to]] : **pas obligé**.', '[[might]], [[may]] : peut-être. [[be allowed to]] : avoir le droit.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque phrase à son sens.', paires: [['[[You mustn’t go.]]', 'c’est interdit'], ['[[You don’t have to go.]]', 'ce n’est pas obligatoire'], ['[[You might go.]]', 'c’est possible'], ['[[You have to go.]]', 'c’est obligatoire']], aide: 'Deux phrases négatives, deux sens très différents.', explique: '*mustn’t* interdit, *don’t have to* laisse libre.' },
+    { type: 'choix', q: 'C’est dimanche. Ta mère te laisse dormir. Que dit-elle ?', choix: ['[[You don’t have to get up.]]', '[[You mustn’t get up.]]', '[[You have to get up.]]', '[[You didn’t have to get up.]]'], bon: 0, aide: 'Tu es libre de te lever, ou pas.', explique: '[[don’t have to]] : pas obligé. *mustn’t* t’interdirait de sortir du lit !' },
+    { type: 'trous', q: 'Conjugue have to.', texte: '[[My brother]] {has to|have to} [[work on Saturdays.]] {Does|Has} [[he have to wear a tie?]]', aide: 'have to n’est pas un vrai modal.', explique: '*he has to*, et la question se fait avec *does*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il va peut-être neiger demain. »', bon: ['It', 'might', 'snow', 'tomorrow.'], pieges: ['to', 'snows'], aide: 'Peut-être, c’est un seul petit mot ici.', explique: '*might* + verbe tout simple.' },
+    { type: 'choix', q: 'Écoute. Que s’est-il passé ?', ecoute: 'We had to run because of the rain.', choix: ['Ils ont dû courir.', 'Ils doivent courir.', 'Ils ont eu envie de courir.', 'Ils n’ont pas pu courir.'], bon: 0, aide: 'had to : au passé.', explique: '[[had to]] : une obligation passée. *must* ne peut pas se mettre au passé.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète (deux mots) : « J’ai **dû** attendre. » [[I]] … [[wait.]]', bon: 'had to', aide: 'Le passé de have to.', explique: '[[had to]] + verbe simple.' },
+    { type: 'choix', q: 'Une seule phrase exprime une **possibilité**. Laquelle ?', choix: ['[[He may be lost.]]', '[[He has to be quiet.]]', '[[He is allowed to stay.]]', '[[He mustn’t be late.]]'], bon: 0, aide: 'Peut-être que…', explique: '[[may be]], en deux mots : il est peut-être perdu. [[maybe]], en un mot, est l’adverbe.' },
+    { type: 'trous', q: 'Le règlement du camping.', texte: '[[You]] {don’t have to|mustn’t} [[bring a tent: we have got lots. You]] {mustn’t|don’t have to} [[make a fire: it’s too dangerous. You are]] {allowed|allow} [[to swim, but it]] {might|has to} [[be cold!]]', aide: 'Pas obligé, interdit, permis, possible.', explique: 'Les tentes sont fournies : pas obligé. Le feu est interdit. [[be allowed to]], avoir le droit.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Nous n’avons pas le droit de courir ici. »', bon: ['We', 'are', 'not', 'allowed', 'to', 'run', 'here.'], pieges: ['don’t', 'running'], aide: 'be allowed to, à la forme négative.', explique: '*be* + *not* + *allowed to* + verbe simple.' },
+  ],
+};

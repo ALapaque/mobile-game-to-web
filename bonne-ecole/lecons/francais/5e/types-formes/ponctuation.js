@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Placer la virgule, les deux-points et les guillemets à bon escient.',
+  tuto: [
+    { t: 'Une virgule peut sauver une vie', texte: 'Dans la première phrase, on **s’adresse** aux enfants. Dans la seconde… la virgule manque !',
+      schema: exemples(['Et si on mangeait, les enfants ?', 'Et si on mangeait les enfants ?']),
+      dit: 'Écoute bien. Et si on mangeait, les enfants ? Tout le monde passe à table. Et si on mangeait les enfants ? Là, c’est un ogre qui parle ! Une seule virgule fait la différence. La ponctuation n’est pas une décoration.' },
+    { t: 'Les points', texte: 'Après eux, une **majuscule** si une nouvelle phrase commence.',
+      schema: tableau([['Signe', 'Il indique'], ['.', 'la fin d’une idée'], ['? !', 'une question, une émotion'], ['…', 'une suite qu’on tait, une hésitation']]),
+      dit: 'Les points ferment la phrase. Le point simple termine une idée. Le point d’interrogation pose une question. Le point d’exclamation montre une émotion. Les points de suspension laissent imaginer la suite, ou montrent une hésitation.' },
+    { t: 'La virgule', texte: 'Elle sépare :\n\n- une **énumération** : *du pain, du lait et du miel* ;\n- un **complément en tête de phrase** : *Ce matin, il neige* ;\n- la personne à qui l’on parle : *Viens, Léa*.',
+      dit: 'La virgule a trois grands emplois. Elle sépare les éléments d’une liste : du pain, du lait et du miel. Elle suit un complément placé en tête : ce matin, virgule, il neige. Elle isole la personne à qui l’on parle : viens, virgule, Léa.' },
+    { t: 'Jamais entre le sujet et le verbe', texte: 'Pas de virgule entre *classe* et *préparent*, même si le sujet est long.',
+      schema: exemples(['Les élèves de la classe préparent un spectacle.']),
+      dit: 'Une interdiction : jamais de virgule entre le sujet et son verbe. Les élèves de la classe préparent un spectacle. Même si le sujet est très long et que tu as envie de respirer, tu n’en mets pas.' },
+    { t: 'Deux-points et guillemets', texte: '**:** annonce une **liste**, une **explication** ou des **paroles**.\n\n**« »** encadrent des paroles ou une **citation**.',
+      schema: exemples(['Il manque trois choses : une corde, une lampe et du courage.']),
+      dit: 'Les deux-points annoncent quelque chose : une liste, une explication, des paroles. Les guillemets encadrent ce qui a été dit ou écrit par quelqu’un d’autre. Quand tu cites un texte, pense toujours à eux. À toi !' },
+  ],
+  retenir: ['La virgule sépare une **énumération**, un complément **en tête**, un **appel**.', '**Jamais** de virgule entre le sujet et le verbe.', '**:** annonce. **« »** encadrent des paroles ou une citation.'],
+  exos: [
+    { type: 'choix', q: 'Dans quelle phrase s’adresse-t-on à Paul ?', choix: ['On attend, Paul.', 'On attend Paul.', 'Paul attend.', 'On attendra Paul.'], bon: 0, aide: 'Qui attend qui ?', explique: 'La virgule isole la personne à qui l’on parle.' },
+    { type: 'choix', q: 'Où faut-il une virgule ? « Après la pluie les escargots sortent. »', choix: ['Après « pluie »', 'Après « escargots »', 'Après « les »', 'Nulle part'], bon: 0, aide: 'Quel est le complément placé en tête ?', explique: '« Après la pluie » est un CC de temps en tête de phrase.' },
+    { type: 'paires', q: 'Relie chaque signe à son rôle.', paires: [['…', 'suite non dite'], [':', 'annonce'], ['« »', 'paroles ou citation'], ['?', 'question']], aide: 'Lequel ouvre une liste ?', explique: 'Chaque signe donne une indication précise au lecteur.' },
+    { type: 'choix', q: 'Quelle phrase est bien ponctuée ?', choix: ['Ma petite sœur adore les crêpes.', 'Ma petite sœur, adore les crêpes.', 'Ma, petite sœur adore les crêpes.', 'Ma petite sœur adore, les crêpes.'], bon: 0, aide: 'Ne sépare pas ce qui va ensemble.', explique: 'Pas de virgule entre le sujet et le verbe, ni entre le verbe et son COD.' },
+    { type: 'trous', q: 'Choisis le signe.', texte: 'Il me faut trois couleurs {:|,} du rouge {,|:} du bleu et du vert {.|?}', aide: 'On annonce une liste, puis on énumère.', explique: 'Les deux-points annoncent, la virgule énumère, le point conclut.' },
+    { type: 'choix', q: 'Le professeur dit l’élève est un âne. Comment ponctuer pour que ce soit l’élève qui parle ?', choix: ['Le professeur, dit l’élève, est un âne.', 'Le professeur dit : « L’élève est un âne. »', 'Le professeur dit l’élève, est un âne.'], bon: 0, aide: '« dit l’élève » doit devenir une incise.', explique: 'Deux virgules isolent l’incise, et le sens s’inverse !' },
+    { type: 'choix', q: 'Vrai ou faux : On peut mettre une virgule entre un sujet très long et son verbe.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'C’est l’interdiction de la leçon.', explique: 'Aucune virgule seule ne sépare le sujet de son verbe, même quand il est long.' },
+    { type: 'ordre', q: 'Replace les morceaux dans l’ordre.', bon: ['Ce soir,', 'dit le capitaine,', 'nous', 'toucherons terre.'], aide: 'Commence par le moment.', explique: 'L’incise « dit le capitaine » est entourée de virgules.' },
+  ],
+};

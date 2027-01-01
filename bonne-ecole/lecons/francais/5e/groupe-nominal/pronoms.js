@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Trouver ce que remplace un pronom et éviter les ambiguïtés.',
+  tuto: [
+    { t: 'L’antécédent', texte: 'Un pronom **reprend** souvent un mot déjà dit : son **antécédent**.\n*Elle* reprend *la renarde*.\n\nMais *je* et *tu* ne reprennent rien : ils désignent ceux qui parlent.',
+      schema: exemples(['La renarde guette. ==Elle== a faim.']),
+      dit: 'Un pronom évite de répéter. La renarde guette. Elle a faim. Elle, c’est la renarde, son antécédent. Mais je et tu sont différents. Ils ne remplacent aucun mot. Ils désignent celui qui parle, et celui à qui l’on parle.' },
+    { t: 'Plusieurs familles', texte: 'Le nom de chaque famille dit ce que fait le pronom.',
+      schema: tableau([['Pronom', 'Exemples'], ['personnel', 'je, il, la, lui, eux'], ['démonstratif', 'celui-ci, cela, ceux'], ['possessif', 'le mien, la tienne'], ['indéfini', 'quelqu’un, tout, rien'], ['relatif', 'qui, que, dont, où']]),
+      dit: 'Il y a plusieurs familles. Les personnels : je, il, la, lui, eux. Les démonstratifs montrent : celui-ci, cela. Les possessifs disent à qui : le mien, la tienne. Les indéfinis restent vagues : quelqu’un, rien. Les relatifs relient : qui, que, dont, où.' },
+    { t: 'Déterminant ou pronom ?', texte: 'Le déterminant accompagne un nom, le pronom le remplace.',
+      schema: exemples(['==Cette== tasse est fêlée. → déterminant', '==Celle-ci== est neuve. → pronom', '==Leur== chien aboie. → déterminant', 'Je ==leur== parle. → pronom']),
+      dit: 'Le déterminant accompagne un nom. Le pronom le remplace. Cette tasse est fêlée : cette est un déterminant. Celle-ci est neuve : celle-ci est un pronom. Pour choisir, regarde s’il y a un nom juste après.' },
+    { t: 'Attention au flou', texte: 'Qui est furieux ? On ne sait pas ! Le pronom est **ambigu**.\n\nPour corriger : répéter le nom, ou écrire *ce dernier*.',
+      schema: exemples(['Hugo a vu Tom. ==Il== était furieux.']),
+      dit: 'Un piège d’écriture. Hugo a vu Tom. Il était furieux. Qui est furieux ? Hugo, ou Tom ? Impossible de savoir. Quand un pronom peut avoir deux antécédents, répète le nom, ou écris : ce dernier, pour désigner le plus proche.' },
+    { t: 'Une chaîne de reprises', texte: 'Pour désigner un même personnage, varie :\nPronoms **et** groupes nominaux se relaient.',
+      schema: exemples(['==Le loup== approcha. ==Il== flaira la porte. ==L’animal== avait faim. ==Cette bête rusée==…']),
+      dit: 'Dans un bon texte, un personnage porte plusieurs noms. Le loup approcha. Il flaira la porte. L’animal avait faim. Cette bête rusée. C’est une chaîne de reprises. Pas de répétition, et à chaque maillon, une information nouvelle. À toi !' },
+  ],
+  retenir: ['L’**antécédent** est le mot repris par le pronom.', 'Devant un nom : **déterminant**. À la place d’un nom : **pronom**.', 'Si deux antécédents sont possibles, **répète le nom**.'],
+  exos: [
+    { type: 'choix', q: '« Sonia a acheté des cerises. Elle les a mangées. » Que remplace « les » ?', choix: ['des cerises', 'Sonia', 'Elle', 'acheté'], bon: 0, aide: 'Qu’est-ce qui a été mangé ?', explique: '« les » est COD et reprend « des cerises ».' },
+    { type: 'paires', q: 'Relie chaque pronom à sa famille.', paires: [['lui', 'personnel'], ['celui-là', 'démonstratif'], ['le nôtre', 'possessif'], ['personne', 'indéfini']], aide: '« Le nôtre » dit à qui.', explique: 'Le nom de la famille décrit le rôle : montrer, posséder, rester vague…' },
+    { type: 'trous', q: 'Déterminant ou pronom ?', texte: '« Ces gants » : {déterminant|pronom}. « Ceux-ci » : {pronom|déterminant}.', aide: 'Y a-t-il un nom après ?', explique: '« Ces » accompagne *gants*. « Ceux-ci » le remplace.' },
+    { type: 'choix', q: 'Quelle phrase contient un pronom ambigu ?', choix: ['Anna a croisé Lucie ; elle souriait.', 'Anna a croisé Marc ; il souriait.', 'Anna a croisé ses amis ; ils souriaient.', 'Anna souriait.'], bon: 0, aide: 'Combien de personnes le pronom peut-il désigner ?', explique: '« elle » peut reprendre Anna ou Lucie.' },
+    { type: 'saisie', clavier: 'texte', q: 'Remplace par un pronom possessif : « ton vélo et mon vélo » → « ton vélo et le … »', bon: 'mien', aide: 'À moi.', explique: '*mon vélo* devient **le mien**.' },
+    { type: 'choix', q: 'Dans « Je leur ai écrit », « leur » est…', choix: ['un pronom personnel', 'un déterminant possessif', 'un pronom possessif', 'un adjectif'], bon: 0, aide: 'Qu’y a-t-il après ?', explique: 'Il est devant un verbe et signifie « à eux » : pronom personnel, sans « s ».' },
+    { type: 'ordre', q: 'Range cette chaîne pour qu’elle forme un texte.', bon: ['Un vieux pêcheur vivait seul.', 'Il sortait chaque nuit.', 'Cet homme silencieux connaissait la mer.', 'Elle était sa seule amie.'], aide: 'Un pronom vient après ce qu’il reprend.', explique: '« Il » reprend le pêcheur, « Elle » reprend la mer, citée juste avant.' },
+    { type: 'choix', q: 'Comment corriger « Le chien poursuit le chat. Il grimpe à l’arbre. » ?', choix: ['Ce dernier grimpe à l’arbre.', 'Lui grimpe à l’arbre.', 'Celui grimpe à l’arbre.', 'On grimpe à l’arbre.'], bon: 0, aide: 'Qui grimpe, selon toi, et comment le dire ?', explique: '« Ce dernier » désigne le dernier nommé : le chat.' },
+  ],
+};
