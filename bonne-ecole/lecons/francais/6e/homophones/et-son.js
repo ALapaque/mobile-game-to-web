@@ -15,7 +15,7 @@ export default {
       schema: exemples(['Les rues ==sont== vides. → *étaient vides*']),
       dit: 'Même chose au pluriel. Sont, avec un t, c’est le verbe être. Les rues étaient vides : ça marche. On écrit s o n t.' },
     { t: 'son : un déterminant', texte: '*Son* est suivi d’un **nom**. On peut dire **mon** ou **ton**.',
-      schema: tableau([['Le mot', 'Le test'], ['est', 'était'], ['et', 'et puis'], ['sont', 'étaient'], ['son', 'mon']]),
+      schema: exemples(['Il range ==son== vélo. → *mon vélo*']) + tableau([['Le mot', 'Le test'], ['est', 'était'], ['et', 'et puis'], ['sont', 'étaient'], ['son', 'mon']]),
       dit: 'Son, sans t, est un déterminant, devant un nom. Il range son vélo. On peut dire : mon vélo. Voilà tes quatre tests : était, et puis, étaient, mon. À toi !' },
   ],
   retenir: ['**est** = était. **et** = et puis.', '**sont** = étaient. **son** = mon, ton.'],

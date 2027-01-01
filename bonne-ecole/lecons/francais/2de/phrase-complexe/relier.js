@@ -9,7 +9,7 @@ export default {
       schema: tableau([['Lien', 'Outil'], ['**juxtaposition**', ', ; :'], ['**coordination**', 'mais, ou, et, donc, or, ni, car'], ['**subordination**', 'que, qui, quand, si, parce que…']]),
       dit: 'Pour relier, trois moyens. La ponctuation seule, c’est la juxtaposition. Une conjonction de coordination, c’est la coordination. Et si une proposition dépend de l’autre, c’est la subordination, avec que, qui, quand, si, parce que.' },
     { t: 'Trois familles de subordonnées', texte: 'Demande-toi **ce que** la subordonnée complète.',
-      schema: tableau([['Subordonnée', 'Complète'], ['**relative**', 'un **nom**'], ['**conjonctive** en *que*', 'un **verbe**'], ['**circonstancielle**', 'toute la **phrase**']]),
+      schema: tableau([['Subordonnée', 'Complète'], ['**relative**', 'un **nom**'], ['**conjonctive** en *que*', 'un **verbe**'], ['**circonstancielle**', 'toute la **phrase**']]) + exemples(['le livre **qui brûle** / je crois **qu’il brûle** / je crie **quand il brûle**']),
       dit: 'Une subordonnée complète toujours quelque chose. Un nom ? C’est une relative : le livre qui brûle. Un verbe ? C’est une conjonctive, souvent complément d’objet : je crois qu’il brûle. Toute la phrase ? C’est une circonstancielle : je crie quand il brûle.' },
     { t: 'Deviner le lien caché', texte: 'La juxtaposition laisse le lecteur **deviner** le lien logique.',
       schema: exemples(['Il pleut, je reste. = Il pleut, **donc** je reste.', 'Il pleut, je sors. = **Bien qu’**il pleuve, je sors.']),

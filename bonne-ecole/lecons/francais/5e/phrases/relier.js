@@ -6,7 +6,7 @@ export default {
       schema: exemples(['Le soleil ==se lève==. → phrase simple', 'Le soleil ==se lève== et la ville ==s’éveille==. → phrase complexe']),
       dit: 'Petit rappel. Un verbe conjugué, une proposition. Le soleil se lève : une seule, la phrase est simple. Le soleil se lève et la ville s’éveille : deux, la phrase est complexe. Aujourd’hui, on regarde de près la colle entre les deux.' },
     { t: 'Juxtaposer', texte: 'Un signe de ponctuation suffit : **, ; :**',
-      schema: tableau([['Signe', 'Effet'], [',', 'les actions s’enchaînent'], [';', 'deux idées proches, une petite pause'], [':', 'la suite explique']]),
+      schema: tableau([['Signe', 'Effet'], [',', 'les actions s’enchaînent'], [';', 'deux idées proches, une petite pause'], [':', 'la suite explique']]) + exemples(['Je suis en retard ==:== le bus était plein.']),
       dit: 'Juxtaposer, c’est poser côte à côte, avec un simple signe. La virgule enchaîne. Le point-virgule sépare un peu plus. Les deux-points annoncent une explication : je suis en retard, deux-points, le bus était plein. Le lien existe, mais c’est le lecteur qui le devine.' },
     { t: 'Coordonner', texte: 'Sept conjonctions, sept sens différents.',
       schema: tableau([['Conjonction', 'Sens'], ['mais', 'opposition'], ['ou', 'choix'], ['et', 'addition'], ['donc', 'conséquence'], ['or', 'nouvel élément important'], ['ni', 'addition négative'], ['car', 'cause']]),

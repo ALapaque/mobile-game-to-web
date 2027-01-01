@@ -15,7 +15,7 @@ export default {
       schema: tableau([['Phrase', 'Complément'], ['Il parle **au** voisin.', 'COI'], ['Il rêve **du** désert.', 'COI'], ['Il mange **du** pain.', 'COD']]),
       dit: 'Attention aux mots qui cachent une préposition. Au, c’est à plus le. Du, c’est souvent de plus le. Il rêve du désert : complément indirect. Mais il mange du pain : ici, du veut dire une certaine quantité, c’est un déterminant. C’est un complément direct !' },
     { t: 'Le test du pronom', texte: 'Remplace le complément par un pronom : sa forme donne la réponse.',
-      schema: tableau([['Complément', 'Pronoms'], ['COD', 'le, la, l’, les'], ['COI avec *à* (personne)', 'lui, leur'], ['COI avec *de*', 'en']]),
+      schema: tableau([['Complément', 'Pronoms'], ['COD', 'le, la, l’, les'], ['COI avec *à* (personne)', 'lui, leur'], ['COI avec *de*', 'en']]) + exemples(['Je range les livres. Je ==les== range.']),
       dit: 'Le meilleur test, c’est le pronom. Je range les livres, je les range : complément direct. Je parle à ma mère, je lui parle : complément indirect. Il rêve du désert, il en rêve : indirect aussi.' },
     { t: 'Ne pas confondre', texte: '*Lundi* peut être déplacé ou supprimé : ce n’est pas un complément d’objet.',
       schema: exemples(['==La pluie== tombe. → sujet', 'Il est ==roi==. → attribut', 'Il part ==lundi==. → complément circonstanciel']),

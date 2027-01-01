@@ -15,7 +15,7 @@ export default {
       schema: frise([['1', 'Brève **introduction** : texte, question, annonce'], ['2', 'Deux ou trois **parties**, citations analysées', 1], ['3', '**Conclusion** qui répond']]),
       dit: 'Pas de grande introduction. Présente, pose la question, annonce. Puis deux ou trois parties. Monte d’un degré chaque fois : ce que le texte montre, ce qu’il suppose, ce qu’il révèle. Cite, et analyse chaque citation. Termine par une réponse nette.' },
     { t: 'Lire l’implicite', texte: 'Une phrase se lit à **trois niveaux**.',
-      schema: tableau([['Niveau', 'Lecture'], ['dit', 'il aime son maître'], ['suggéré', 'cet amour est un **attachement** forcé'], ['enjeu', 'peut-on aimer sa **servitude** ?']]),
+      schema: exemples(['« Il aimait son maître comme le chien aime la laisse. »']) + tableau([['Niveau', 'Lecture'], ['dit', 'il aime son maître'], ['suggéré', 'cet amour est un **attachement** forcé'], ['enjeu', 'peut-on aimer sa **servitude** ?']]),
       dit: 'Voyons une phrase inventée. Il aimait son maître comme le chien aime la laisse. En surface, il l’aime. Mais la comparaison grince. Un chien n’aime pas la laisse, il y est habitué. Et voilà l’enjeu : peut-on aimer ce qui nous attache ? Interpréter, c’est descendre ces trois marches. À toi !' },
   ],
   retenir: ['**4 h**, deux questions sur **10**.', 'Interpréter : **expliquer**, pas donner son avis.', '**Dit, suggéré, enjeu** : trois degrés.', 'Chaque **citation** est analysée.'],

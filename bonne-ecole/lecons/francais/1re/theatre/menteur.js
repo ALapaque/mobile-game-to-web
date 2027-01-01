@@ -1,4 +1,4 @@
-import { tableau, exemples } from '../../../../js/schemas.js';
+import { tableau, exemples, frise } from '../../../../js/schemas.js';
 export default {
   but: 'Comprendre la comédie de Corneille et son parcours, « Mensonge et comédie ».',
   tuto: [
@@ -8,7 +8,7 @@ export default {
       schema: tableau([['Personnage', 'Rôle'], ['**Dorante**', 'le menteur'], ['**Cliton**', 'son valet lucide'], ['**Géronte**', 'son père'], ['**Alcippe**', 'le rival jaloux']]),
       dit: 'Dorante débarque de Poitiers. Étudiant en droit, c’est banal. Alors il s’invente quatre ans de guerre en Allemagne. Il aborde deux jeunes filles, Clarice et Lucrèce, et se trompe de nom. Le quiproquo est lancé. Cliton, son valet, n’en croit pas ses oreilles.' },
     { t: 'Trois grands mensonges', texte: 'Chaque mensonge en **appelle** un autre.',
-      schema: exemples(['Il faut bonne mémoire après qu’on a menti.']),
+      schema: frise([['1', 'Je reviens de la **guerre**'], ['2', 'J’ai offert une **fête** sur l’eau'], ['3', 'Je suis déjà **marié**, à Poitiers !', 1]]) + exemples(['Il faut bonne mémoire après qu’on a menti.']),
       dit: 'Il invente une guerre. Il invente une fête sur la rivière, avec musique et festin. Puis il invente un mariage, avec pistolet et porte enfoncée, pour éviter celui que son père prépare. Le problème, dit son valet, c’est qu’il faut bonne mémoire après qu’on a menti.' },
     { t: 'Le menteur est un artiste', texte: 'Ses récits sont pleins de **détails**. Il invente, il joue, il improvise : c’est un **auteur** et un **acteur**.\n\nLe théâtre aussi est un **mensonge** qui nous ravit : c’est du **théâtre dans le théâtre**.',
       dit: 'Pourquoi aimons-nous ce menteur ? Parce qu’il a du génie. Il donne des détails, il fait voir, il entraîne. C’est un auteur de théâtre ! Et nous, dans la salle, nous payons pour croire à une histoire fausse. Corneille fait l’éloge de son propre art.' },

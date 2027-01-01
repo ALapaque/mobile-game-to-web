@@ -7,7 +7,7 @@ export default {
       dit: 'Voici la carte. La relative complète un nom. La complétive complète un verbe. La circonstancielle ajoute une circonstance. Et une quatrième, plus discrète : l’interrogative indirecte, je me demande si, je ne sais pas où. Avec cette carte, tu peux analyser n’importe quelle phrase.' },
     { t: 'La méthode', texte: '1. Entoure les **verbes conjugués**.\n2. Trouve le **mot** qui introduit chaque subordonnée.\n3. Demande ce qu’elle **complète**.\n4. Donne sa **nature**, puis sa **fonction**.',
       dit: 'Au brevet, procède par étapes. Un : les verbes conjugués. Deux : le mot qui introduit chaque subordonnée. Trois : qu’est-ce qu’elle complète ? Quatre : tu donnes la nature, puis la fonction. Nature, c’est ce qu’elle est. Fonction, c’est son rôle.' },
-    { t: 'Nature et fonction', texte: '*Nature* : subordonnée conjonctive complétive. *Fonction* : COD de *sais*.\n*Nature* : subordonnée relative. *Fonction* : complément de l’antécédent *livre*.',
+    { t: 'Nature et fonction', texte: '**Que tu viendras** : conjonctive complétive, COD de *sais*.\n\n**Que tu lis** : relative, complément de l’antécédent *livre*.',
       schema: exemples(['Je sais ==que tu viendras==.', 'Le livre ==que tu lis== est à moi.']),
       dit: 'Deux exemples complets. Je sais que tu viendras : nature, subordonnée conjonctive complétive. Fonction, complément d’objet direct de sais. Le livre que tu lis : nature, subordonnée relative. Fonction, complément de l’antécédent livre. Deux informations à donner, toujours.' },
     { t: 'Le mot que, champion du déguisement', texte: 'Regarde ce qui l’entoure.',

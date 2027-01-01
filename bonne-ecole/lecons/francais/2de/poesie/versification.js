@@ -6,7 +6,7 @@ export default {
       schema: exemples(['Mi/gno/nn(e) al/lons/voir/si/la/ro(se)']),
       dit: 'Pour mesurer un vers, on compte ses syllabes. Le piège, c’est le e. Devant une consonne, il compte. Devant une voyelle, ou à la fin du vers, il disparaît. Chez Ronsard, Mignonne, allons voir si la rose fait huit syllabes. C’est un octosyllabe.' },
     { t: 'Trois vers à connaître', texte: 'L’alexandrin classique a une **césure** au milieu. Chaque moitié est un **hémistiche**.',
-      schema: tableau([['Vers', 'Effet fréquent'], ['octosyllabe (8)', 'léger, chantant'], ['décasyllabe (10)', 'coupé en 4 + 6'], ['alexandrin (12)', 'ample, équilibré']]),
+      schema: tableau([['Vers', 'Effet fréquent'], ['octosyllabe (8)', 'léger, chantant'], ['décasyllabe (10)', 'coupé en 4 + 6'], ['alexandrin (12)', 'ample, équilibré']]) + exemples(['Heureux qui, comme Ulysse, // a fait un beau voyage (Du Bellay)']),
       dit: 'Trois mètres dominent jusqu’au dix-huitième siècle. L’octosyllabe, léger. Le décasyllabe, cher à la Renaissance. Et l’alexandrin, douze syllabes, coupé en deux moitiés par une pause, la césure. Chaque moitié s’appelle un hémistiche.' },
     { t: 'Une ou deux syllabes ?', texte: 'Dans *passion* ou *lion*, deux voyelles se suivent.\nLa diérèse **étire** le mot : elle attire l’attention sur lui.',
       schema: tableau([['Lecture', 'Syllabes'], ['**diérèse**', 'pas-si-on (3)'], ['**synérèse**', 'pas-sion (2)']]),

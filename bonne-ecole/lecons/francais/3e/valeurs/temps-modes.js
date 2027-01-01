@@ -9,7 +9,7 @@ export default {
       schema: tableau([['Aspect', 'Temps', 'Effet'], ['**non borné**', 'imparfait', 'on est dedans'], ['**borné**', 'passé simple', 'on la voit entière'], ['**accompli**', 'temps composés', 'elle est terminée']]),
       dit: 'Un mot savant, mais utile : l’aspect. C’est la façon dont on regarde l’action. L’imparfait ne montre pas ses limites, on est dedans. Le passé simple la montre en entier. Les temps composés la montrent terminée. Ce n’est pas une question de durée, mais de regard.' },
     { t: 'Présent et futur, encore', texte: 'Le **futur historique** anticipe dans un récit du passé.',
-      schema: tableau([['Forme', 'Valeur'], ['présent', 'énonciation, habitude, vérité générale, narration'], ['futur', 'action à venir, ordre, vérité historique']]),
+      schema: tableau([['Forme', 'Valeur'], ['présent', 'énonciation, habitude, vérité générale, narration'], ['futur', 'action à venir, ordre, vérité historique']]) + exemples(['Hugo meurt en 1885. Deux millions de personnes ==suivront== son cercueil.']),
       dit: 'Le présent a quatre grandes valeurs, tu les connais. Le futur, lui, peut surprendre. Victor Hugo meurt. Deux millions de personnes suivront son cercueil. C’est du passé, et pourtant c’est au futur : l’historien se place au moment de l’événement, et regarde devant lui.' },
     { t: 'Les modes : du réel au rêve', texte: 'Le conditionnel est aujourd’hui classé dans l’**indicatif**, mais il garde ces valeurs.',
       schema: tableau([['Mode', 'Présente l’action comme'], ['indicatif', 'réelle, certaine'], ['conditionnel', 'soumise à condition, incertaine'], ['subjonctif', 'voulue, crainte, jugée'], ['impératif', 'ordonnée, conseillée']]),

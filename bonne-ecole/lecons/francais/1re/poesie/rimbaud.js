@@ -10,7 +10,7 @@ export default {
     { t: 'Marcher, sentir', texte: 'Le manteau est si **usé** qu’il n’existe plus qu’en **idée**. La misère devient **fête**.',
       schema: exemples(['Je m’en allais, les poings dans mes poches crevées ;', 'Mon paletot aussi devenait idéal. (*Ma Bohème*)']),
       dit: 'Je m’en allais, les poings dans mes poches crevées. Mon paletot aussi devenait idéal. Quelle trouvaille ! Le manteau est si troué qu’il n’est plus qu’une idée de manteau. Le vagabond se rit de sa pauvreté. La route le rend poète.' },
-    { t: 'Le Dormeur du val', texte: '…et au dernier vers :\nLe premier *trou* **annonce** les deux autres.',
+    { t: 'Le Dormeur du val', texte: 'Voici le **premier** et le **dernier** vers. Le premier *trou* **annonce** les deux autres.',
       schema: exemples(['C’est un trou de verdure où chante une rivière', 'Tranquille. Il a deux trous rouges au côté droit.']),
       dit: 'Un soldat dort dans un vallon plein de lumière. Tout est doux, tout est frais. Mais des signes inquiètent : il est pâle, il a froid. Et le dernier vers tombe : il a deux trous rouges au côté droit. Il est mort. Relis le premier vers : un trou de verdure. Tout était dit.' },
     { t: 'Jouer avec les règles', texte: 'Il écrit surtout des **alexandrins** et des **sonnets**, mais il les **bouscule** : rejets, mots familiers, mots crus, rimes moqueuses.\n\nIl apprend la règle **et** la casse : c’est l’émancipation **créatrice**.',
