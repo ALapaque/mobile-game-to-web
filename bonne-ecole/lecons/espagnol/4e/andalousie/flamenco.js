@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de la musique et des fêtes andalouses.',
+  tuto: [
+    { t: 'Trois arts en un', texte: 'Le flamenco réunit [[el cante]] (le chant), [[el baile]] (la danse) et [[el toque]] (la guitare).',
+      schema: tableau([['Espagnol', 'Français'], ['[[el cante]]', 'le chant'], ['[[el baile]]', 'la danse'], ['[[el toque]]', 'la guitare'], ['[[las palmas]]', 'les mains frappées']], 'es'),
+      dit: 'Le flamenco, ce n’est pas qu’une danse. C’est trois arts ensemble. [[El cante]], le chant. [[El baile]], la danse. [[El toque]], la guitare. Et on tape dans ses mains : [[las palmas.]]' },
+    { t: 'D’où vient-il ?', texte: 'Il naît en Andalousie, au **18e et au 19e siècle**, du mélange de plusieurs cultures. Les **Gitans** d’Andalousie y ont joué un rôle essentiel.\n\nIl est inscrit au patrimoine de l’**UNESCO** depuis 2010.',
+      schema: exemples(['[[Expresa la alegría y el dolor.]] Il exprime la joie et la douleur.'], 'es'),
+      dit: 'Le flamenco est né en Andalousie, d’un mélange de cultures. Les Gitans, [[los gitanos]], y ont joué un rôle essentiel. Il exprime la joie comme la douleur. Depuis deux mille dix, l’UNESCO le protège.' },
+    { t: 'La feria de abril', texte: 'Au printemps, **Séville** fait la fête une semaine. On danse les [[sevillanas]] dans des tentes, [[las casetas]], en robe à volants.',
+      schema: exemples(['[[La gente baila y canta.]] Les gens dansent et chantent.'], 'es'),
+      dit: 'Au printemps, à Séville, c’est [[la Feria de Abril.]] Des centaines de tentes, [[las casetas]], des chevaux, et des robes à volants. On danse [[las sevillanas]] jusque tard dans la nuit.' },
+    { t: 'La Semaine sainte', texte: 'Avant Pâques, de grandes **processions** traversent les villes, au son des tambours : [[la Semana Santa]].',
+      dit: 'Juste avant Pâques, l’ambiance est tout autre. Pendant [[la Semana Santa]], des processions portent de lourdes statues à travers la ville. C’est solennel et impressionnant.' },
+    { t: 'Un singulier qui parle de tous', texte: '[[la gente]] veut dire **les gens**, mais le verbe est au **singulier** : [[La gente baila.]]',
+      schema: exemples(['[[La gente está contenta.]] Les gens sont contents.'], 'es'),
+      dit: 'Un piège de grammaire pour finir. [[La gente]], les gens, c’est un singulier en espagnol ! On dit : [[la gente baila]], les gens dansent. Pas de n. À toi !' },
+  ],
+  retenir: ['Flamenco : [[cante, baile, toque]].', '[[la Feria de Abril]] et [[la Semana Santa]], à Séville.', '[[la gente]] + verbe au **singulier**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[el cante]]', 'le chant'], ['[[el baile]]', 'la danse'], ['[[el toque]]', 'la guitare'], ['[[la gente]]', 'les gens']], aide: 'tocar la guitarra : jouer de la guitare.', explique: 'Les trois arts du flamenco, et les gens qui regardent.' },
+    { type: 'trous', q: 'Les gens chantent.', texte: '[[La gente]] {canta|cantan}.', aide: 'gente est au singulier.', explique: '[[la gente]] est un singulier : [[canta]].' },
+    { type: 'choix', q: 'Écoute. Que fait cette personne ?', choix: ['Elle joue de la guitare.', 'Elle danse.', 'Elle chante.'], bon: 0, ecoute: 'Mi abuelo toca la guitarra.', aide: 'toca vient de tocar.', explique: '[[tocar la guitarra]] : jouer de la guitare.' },
+    { type: 'choix', q: 'Quand a lieu la Feria de Abril de Séville ?', choix: ['Au printemps', 'En été', 'À Noël'], bon: 0, aide: 'Son nom contient un mois.', explique: 'Au printemps, une à deux semaines après Pâques.' },
+    { type: 'choix', q: 'Quel peuple a joué un rôle essentiel dans le flamenco ?', choix: ['Les Gitans d’Andalousie', 'Les Incas', 'Les Basques'], bon: 0, aide: 'los gitanos.', explique: 'Les Gitans d’Andalousie l’ont développé et transmis.' },
+    { type: 'trous', q: 'Un instrument ou un jeu ?', texte: '[[Ana]] {toca|juega} [[la guitarra y]] {juega|toca} [[al tenis.]]', aide: 'Jouer a deux traductions.', explique: '[[tocar]] un instrument, [[jugar a]] un jeu ou un sport.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Les gens sont dans la rue. »', bon: ['La gente', 'está', 'en', 'la calle.'], pieges: ['están'], aide: 'Singulier !', explique: '[[La gente está en la calle.]]' },
+    { type: 'choix', q: 'Lis : [[Hay velas, tambores y mucho silencio. Los hombres llevan una estatua muy pesada.]] De quelle fête parle-t-on ?', choix: ['[[la Semana Santa]]', '[[la Feria de Abril]]', '[[el Día de Muertos]]'], bon: 0, aide: 'Silence et statue lourde.', explique: 'Bougies, tambours, statue portée : une procession de la Semaine sainte.' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Remplacer un complément par un pronom et bien le placer.',
+  tuto: [
+    { t: 'Éviter de répéter', texte: '[[¿Compras el pan? Sí, lo compro.]] Oui, je **l’**achète.',
+      schema: exemples(['[[¿Compras el pan?]] Tu achètes le pain ?', '[[Sí, lo compro.]] Oui, je l’achète.'], 'es'),
+      dit: 'Achètes-tu le pain ? Oui, je l’achète. [[¿Compras el pan? Sí, lo compro.]] Le petit mot [[lo]] remplace [[el pan.]]' },
+    { t: 'Le, la, les', texte: '[[lo, la, los, las]] selon le nom remplacé.',
+      schema: tableau([['Nom remplacé', 'Pronom'], ['[[el libro]]', '[[lo]]'], ['[[la carta]]', '[[la]]'], ['[[los libros]]', '[[los]]'], ['[[las cartas]]', '[[las]]']], 'es'),
+      dit: 'Quatre formes, comme pour les articles. [[Veo la película, la veo.]] [[Compro los libros, los compro.]] [[Como las manzanas, las como.]]' },
+    { t: 'Lui, leur', texte: '[[le]] : lui, à lui ou à elle. [[les]] : leur.\n\n[[Le escribo a Ana.]] : j’écris à Ana.',
+      schema: exemples(['[[Le escribo una carta.]] Je lui écris une lettre.', '[[Les hablo.]] Je leur parle.'], 'es'),
+      dit: 'Si tu fais quelque chose à quelqu’un : [[le]], lui. [[Les]], leur. [[Le escribo una carta.]] Je lui écris une lettre. [[Les hablo.]] Je leur parle.' },
+    { t: 'Devant ou collé', texte: 'Devant un verbe conjugué : [[Lo compro.]]\n\n**Collé à la fin** d’un infinitif, d’un gérondif ou d’un ordre : [[comprarlo, comprándolo, ¡cómpralo!]] C’est l’**enclise**.',
+      schema: tableau([['Forme', 'Exemple'], ['présent', '[[lo compro]]'], ['infinitif', '[[comprarlo]]'], ['gérondif', '[[comprándolo]]'], ['ordre', '[[¡cómpralo!]]']], 'es'),
+      dit: 'Où le mettre ? Devant un verbe conjugué : [[lo compro.]] Mais à l’infinitif, au gérondif et pour donner un ordre, on le colle à la fin. [[Quiero comprarlo. Estoy comprándolo. ¡Cómpralo!]] On appelle ça l’enclise.' },
+    { t: 'Un accent pour garder le rythme', texte: 'Quand le mot s’allonge, on écrit parfois un accent pour que la même syllabe reste forte : [[compra]], [[cómpralo]].',
+      dit: 'Le mot s’allonge, mais la syllabe forte ne bouge pas. Alors on écrit un accent. [[Compra, cómpralo. Mira, mírame.]] Regarde, regarde-moi. C’est ton tour !' },
+  ],
+  retenir: ['[[lo, la, los, las]] : le, la, les. [[le, les]] : lui, leur.', 'Devant le verbe conjugué : [[lo veo]].', 'Collé à l’infinitif, au gérondif, à l’ordre : [[verlo, viéndolo, ¡míralo!]]'],
+  exos: [
+    { type: 'trous', q: 'Je l’achète (le livre).', texte: '[[¿El libro?]] {Lo|La} [[compro.]]', aide: 'libro est masculin.', explique: '[[el libro]] : [[lo]].' },
+    { type: 'paires', q: 'Relie chaque nom à son pronom.', paires: [['[[la canción]]', '[[la]]'], ['[[el coche]]', '[[lo]]'], ['[[los zapatos]]', '[[los]]'], ['[[las llaves]]', '[[las]]']], aide: 'Genre et nombre.', explique: 'Masculin [[lo, los]], féminin [[la, las]].' },
+    { type: 'choix', q: 'Écoute. Que fait-elle ?', choix: ['Elle lui écrit.', 'Elle l’écrit.', 'Elle leur écrit.'], bon: 0, ecoute: 'Le escribe todos los días.', aide: 'le, et non lo.', explique: '[[le]] : lui, à lui ou à elle.' },
+    { type: 'trous', q: 'Lui ou leur ?', texte: '[[A mis abuelos]] {les|le} [[hablo los domingos.]]', aide: 'À mes grands-parents : ils sont deux.', explique: '[[les]] : leur.' },
+    { type: 'saisie', clavier: 'texte', q: 'Remplace [[la película]] : [[Quiero ver la película. Quiero]] …', bon: 'verla', aide: 'Après l’infinitif, tout collé.', explique: 'À l’infinitif, le pronom se colle : [[verla]].' },
+    { type: 'choix', q: 'Comment dire « Achète-le ! » à un ami ?', choix: ['[[¡Cómpralo!]]', '[[¡Lo compra!]]', '[[¡Compra lo!]]'], bon: 0, aide: 'C’est un ordre : enclise.', explique: 'À l’impératif, le pronom se colle, et un accent apparaît.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je ne la connais pas. »', bon: ['No', 'la', 'conozco.'], pieges: ['lo'], aide: 'La : féminin. Et no vient en premier.', explique: '[[No la conozco.]] Le pronom reste juste devant le verbe.' },
+    { type: 'trous', q: 'Une lettre.', texte: '[[Ana escribe una carta y]] {la|lo} [[manda a su tío. Él]] {la|le} [[lee y]] {le|lo} [[contesta.]]', aide: 'Il la lit. Il lui répond.', explique: '[[la]] remplace [[la carta]]. [[le contesta]] : il lui répond.' },
+  ],
+};

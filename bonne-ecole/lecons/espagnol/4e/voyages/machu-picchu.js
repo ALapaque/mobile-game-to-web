@@ -1,0 +1,31 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de voyage et découvrir la cité inca.',
+  tuto: [
+    { t: 'Préparer son voyage', texte: '[[la maleta]] : la valise. [[la mochila]] : le sac à dos. [[el billete]] : le billet. [[el pasaporte]] : le passeport.',
+      schema: exemples(['[[¡Buen viaje!]] Bon voyage !', '[[Hago la maleta.]] Je fais ma valise.'], 'es'),
+      dit: 'On part ! Prends [[la mochila]], le sac à dos, [[el billete]], le billet, et [[el pasaporte.]] [[¡Buen viaje!]] Bon voyage !' },
+    { t: 'Les transports', texte: 'On voyage **en** : [[en tren, en avión, en coche, en barco, en autobús]].\n\nMais [[a pie]] : à pied.',
+      schema: tableau([['Espagnol', 'Français'], ['[[en tren]]', 'en train'], ['[[en avión]]', 'en avion'], ['[[en barco]]', 'en bateau'], ['[[a pie]]', 'à pied']], 'es'),
+      dit: 'On voyage [[en tren]], [[en avión]], [[en barco]], en bateau. Toujours avec [[en.]] Une exception : [[a pie]], à pied.' },
+    { t: 'La cité dans les nuages', texte: 'Au **Pérou**, à environ **2 400 m** d’altitude, les **Incas** ont bâti le Machu Picchu au **15e siècle**.',
+      schema: frise([['vers 1450', 'Les Incas construisent la cité.'], ['16e siècle', 'Elle est abandonnée.'], ['1911', 'L’Américain Hiram Bingham la fait connaître au monde.']]),
+      dit: 'Au Pérou, dans les Andes, se cache une merveille : le Machu Picchu. Les Incas l’ont construit au quinzième siècle, à deux mille quatre cents mètres d’altitude, sans roue et sans outil en fer !' },
+    { t: 'Le chemin de l’Inca', texte: 'On peut y aller en train, ou à pied par [[el Camino Inca]], une ancienne route inca.\n\nLe nombre de visiteurs est **limité** chaque jour, pour protéger le site.',
+      schema: exemples(['[[Hay que proteger el lugar.]] Il faut protéger le lieu.'], 'es'),
+      dit: 'Les plus courageux y vont à pied, par le chemin de l’Inca, en quatre jours. Mais on ne laisse entrer qu’un nombre limité de personnes par jour. [[Hay que proteger el lugar.]] Il faut protéger le lieu.' },
+    { t: 'Raconter son voyage', texte: '[[He visto…]] : j’ai vu. [[He visitado…]] : j’ai visité. [[¡Qué maravilla!]] : quelle merveille !',
+      dit: 'De retour, tu racontes. [[He visitado el Machu Picchu. ¡Qué maravilla!]] J’ai visité le Machu Picchu. Quelle merveille ! Et toi, où veux-tu aller ?' },
+  ],
+  retenir: ['[[en tren, en avión, en barco]], mais [[a pie]].', 'Machu Picchu : cité **inca** du 15e siècle, au **Pérou**.', '[[el viaje, el billete, la maleta, la mochila]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[la maleta]]', 'la valise'], ['[[el billete]]', 'le billet'], ['[[el barco]]', 'le bateau'], ['[[la mochila]]', 'le sac à dos']], aide: 'maleta ressemble à mallette.', explique: '[[maleta]] valise, [[billete]] billet, [[barco]] bateau, [[mochila]] sac à dos.' },
+    { type: 'trous', q: 'Comment voyager ?', texte: '[[Voy]] {en|a} [[tren y después]] {a|en} [[pie.]]', aide: 'Il y a une seule exception.', explique: '[[en tren]], mais [[a pie]].' },
+    { type: 'choix', q: 'Dans quel pays se trouve le Machu Picchu ?', choix: ['Au Pérou', 'Au Mexique', 'En Espagne'], bon: 0, aide: 'Dans les Andes.', explique: 'Il est au Pérou, près de Cuzco.' },
+    { type: 'choix', q: 'Écoute. Comment voyagent-ils ?', choix: ['En bateau', 'En avion', 'À pied'], bon: 0, ecoute: 'Viajan a Cuba en barco.', aide: 'barco ressemble à barque.', explique: '[[en barco]] : en bateau.' },
+    { type: 'choix', q: 'Quel peuple a construit le Machu Picchu ?', choix: ['Les Incas', 'Les Aztèques', 'Les Mayas'], bon: 0, aide: 'Les deux autres vivaient plus au nord.', explique: 'Les Incas vivaient dans les Andes. Aztèques et Mayas vivaient au Mexique et en Amérique centrale.' },
+    { type: 'ordre', q: 'Remets dans l’ordre du temps.', bon: ['Los incas construyen la ciudad.', 'La abandonan.', 'Bingham llega en 1911.', 'Llegan los turistas.'], aide: 'Construite, abandonnée, puis retrouvée.', explique: 'Construction au 15e siècle, abandon au 16e, Bingham en 1911, puis les touristes.' },
+    { type: 'choix', q: 'Pourquoi limite-t-on le nombre de visiteurs ?', choix: ['Pour protéger le site', 'Parce qu’il est trop loin', 'Parce qu’il est fermé l’été'], bon: 0, aide: '[[Hay que proteger el lugar.]]', explique: 'Trop de pas abîment les pierres et le sol : il faut protéger le lieu.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « en avion » : [[Vamos a Lima en]] …', bon: 'avión', aide: 'N’oublie pas l’accent.', explique: '[[en avión]], avec un accent sur le o.' },
+  ],
+};

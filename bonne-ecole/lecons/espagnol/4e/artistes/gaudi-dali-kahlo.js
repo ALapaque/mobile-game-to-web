@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Présenter une œuvre et un artiste.',
+  tuto: [
+    { t: 'Parler d’un artiste', texte: '[[un pintor, una pintora]] : un, une peintre. [[un arquitecto]] : un architecte. [[una obra]] : une œuvre. [[nació en…]] : il est né, elle est née à…',
+      schema: exemples(['[[Dalí nació en Figueras.]] Dalí est né à Figueras.', '[[Es una obra muy famosa.]] C’est une œuvre très célèbre.'], 'es'),
+      dit: 'Pour présenter un artiste : [[nació en]], il est né à. [[Una obra]], une œuvre. [[Su obra más famosa es]], son œuvre la plus célèbre est.' },
+    { t: 'Antoni Gaudí', texte: 'Architecte catalan (1852-1926). À **Barcelone** : la **Sagrada Familia**, le **Parc Güell**.\n\nIl s’inspire de la **nature** : arbres, os, vagues.',
+      dit: 'Gaudí, l’architecte de Barcelone. Il n’aime pas les lignes droites : il imite la nature. Dans la Sagrada Familia, les colonnes ressemblent à des arbres. Le chantier a commencé en mille huit cent quatre-vingt-deux !' },
+    { t: 'Salvador Dalí', texte: 'Peintre **surréaliste** (1904-1989). Il peint des rêves. Son tableau aux **montres molles**, *La Persistance de la mémoire*, date de 1931.',
+      schema: exemples(['[[Parece un sueño.]] On dirait un rêve.'], 'es'),
+      dit: 'Dalí, sa moustache et ses montres molles ! Il est surréaliste : il peint des rêves. [[Los relojes blandos]], les montres molles, c’est un tableau de mille neuf cent trente et un. [[Parece un sueño.]] On dirait un rêve.' },
+    { t: 'Frida Kahlo', texte: 'Peintre **mexicaine** (1907-1954). Gravement blessée dans un accident de bus à 18 ans, elle commence à peindre dans son lit. Elle peint souvent des **autoportraits**.',
+      schema: tableau([['Artiste', 'Un mot'], ['Gaudí', 'la nature'], ['Dalí', 'les rêves'], ['Kahlo', 'l’autoportrait']], 'es'),
+      dit: 'Frida Kahlo est mexicaine. À dix-huit ans, un accident la cloue au lit. Alors elle peint ce qu’elle connaît le mieux : elle-même. [[Pinta sus autorretratos.]] On y voit ses douleurs, mais aussi sa force.' },
+    { t: 'Décrire un tableau', texte: '[[En el centro]] : au centre. [[A la izquierda, a la derecha]] : à gauche, à droite. [[Al fondo]] : à l’arrière-plan. [[En primer plano]] : au premier plan.\n\n[[Se ve…]] : on voit…',
+      dit: 'Pour décrire un tableau, guide le regard. [[En primer plano se ve una mujer.]] Au premier plan, on voit une femme. [[Al fondo hay una montaña.]] Au fond, il y a une montagne. [[Me llama la atención el color]] : ce qui attire mon attention, c’est la couleur.' },
+  ],
+  retenir: ['**Gaudí** : Barcelone, la nature. **Dalí** : les rêves. **Kahlo** : l’autoportrait.', '[[En primer plano, en el centro, al fondo, a la izquierda]]', '[[Se ve…]] : on voit… [[Parece…]] : on dirait…'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque artiste à une œuvre.', paires: [['Gaudí', 'la Sagrada Familia'], ['Dalí', 'les montres molles'], ['Kahlo', 'des autoportraits']], aide: 'Un seul des trois est architecte.', explique: 'Gaudí a bâti, Dalí a peint des rêves, Kahlo s’est peinte elle-même.' },
+    { type: 'trous', q: 'Où dans le tableau ?', texte: '[[En primer]] {plano|plan} [[hay una mujer y al]] {fondo|final} [[una casa.]]', aide: 'Devant, puis derrière.', explique: '[[en primer plano]] : au premier plan. [[al fondo]] : au fond.' },
+    { type: 'choix', q: 'Dans quelle ville admire-t-on la Sagrada Familia ?', choix: ['Barcelone', 'Madrid', 'Séville'], bon: 0, aide: 'En Catalogne.', explique: 'Elle est à Barcelone.' },
+    { type: 'choix', q: 'Écoute. De quel artiste parle-t-on ?', choix: ['Frida Kahlo', 'Salvador Dalí', 'Antoni Gaudí'], bon: 0, ecoute: 'Es una pintora mexicana muy famosa.', aide: 'mexicana.', explique: '[[una pintora mexicana]] : une peintre mexicaine.' },
+    { type: 'choix', q: '[[Parece un sueño.]] Que veut dire cette phrase ?', choix: ['On dirait un rêve.', 'Il a sommeil.', 'Il apparaît dans un rêve.'], bon: 0, aide: 'parecer : sembler.', explique: '[[parecer]] : sembler, avoir l’air de. [[un sueño]] : un rêve.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « À gauche, on voit un arbre. »', bon: ['A la izquierda', 'se ve', 'un árbol.'], pieges: ['se ven'], aide: 'Un seul arbre.', explique: '[[se ve]] avec une chose, [[se ven]] avec plusieurs.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[Frida Kahlo]] … [[en México en 1907.]] (est née)', bon: 'nació', aide: 'Passé simple, avec un accent.', explique: '[[nació]] : il est né, elle est née.' },
+    { type: 'trous', q: 'Gaudí en deux phrases.', texte: '[[Gaudí]] {era|estaba} [[arquitecto. Se inspiraba]] {en|de} [[la naturaleza.]]', aide: 'Le métier. Et inspirarse demande une autre préposition qu’en français.', explique: 'Le métier se dit avec [[ser]] : [[era]]. On dit [[inspirarse en]].' },
+  ],
+};

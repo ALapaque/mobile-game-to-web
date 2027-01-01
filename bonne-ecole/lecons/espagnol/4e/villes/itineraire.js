@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre et donner un itinéraire.',
+  tuto: [
+    { t: 'Les lieux de la ville', texte: '[[la calle]] : la rue. [[la plaza]] : la place. [[el ayuntamiento]] : la mairie. [[la estación]] : la gare. [[el barrio]] : le quartier. [[la tienda]] : le magasin.',
+      schema: tableau([['Espagnol', 'Français'], ['[[la calle]]', 'la rue'], ['[[la tienda]]', 'le magasin'], ['[[el ayuntamiento]]', 'la mairie'], ['[[el barrio]]', 'le quartier']], 'es'),
+      dit: 'Nous voilà en ville. [[La calle]], la rue. [[La plaza]], la place. [[La tienda]], le magasin. [[La estación]], la gare. Et [[el ayuntamiento]], la mairie.' },
+    { t: 'Poser la question', texte: '[[Perdone, ¿dónde está…?]] : pardon, où est… ?\n\n[[¿Cómo se va a…?]] : comment va-t-on à… ?',
+      schema: exemples(['[[Perdone, ¿dónde está el museo?]]', '[[¿Cómo se va a la plaza?]]'], 'es'),
+      dit: 'Pour demander poliment : [[Perdone, ¿dónde está la estación?]] Ou : [[¿Cómo se va a la plaza?]] Comment va-t-on à la place ?' },
+    { t: 'Tourner, continuer', texte: '[[todo recto]] : tout droit. [[a la derecha]] : à droite. [[a la izquierda]] : à gauche. [[la primera calle]] : la première rue.',
+      schema: tableau([['Espagnol', 'Français'], ['[[todo recto]]', 'tout droit'], ['[[a la derecha]]', 'à droite'], ['[[a la izquierda]]', 'à gauche']], 'es'),
+      dit: 'La réponse arrive, attention ! [[Todo recto]] : tout droit. Pas à droite ! À droite, c’est [[a la derecha.]] Et à gauche, [[a la izquierda.]] [[Tome la segunda calle a la derecha.]] Prenez la deuxième rue à droite.' },
+    { t: 'Donner un ordre simple', texte: 'À un ami : [[sigue]] (continue), [[gira]] (tourne), [[toma]] (prends), [[cruza]] (traverse).\n\nÀ un adulte vouvoyé : [[siga, gire, tome, cruce]].',
+      schema: tableau([['À un ami', 'À un adulte'], ['[[sigue]]', '[[siga]]'], ['[[gira]]', '[[gire]]'], ['[[toma]]', '[[tome]]'], ['[[cruza]]', '[[cruce]]']], 'es'),
+      dit: 'À un ami, dis : [[Sigue todo recto y gira a la izquierda.]] Continue tout droit et tourne à gauche. À un adulte, la dernière lettre change : [[Siga. Gire. Tome. Cruce.]]' },
+    { t: 'Ville ou village ?', texte: '[[la ciudad]] : la ville. [[el pueblo]] : le village.\n\n[[ruidoso]] : bruyant. [[tranquilo]] : calme. [[hay mucho que hacer]] : il y a beaucoup à faire.',
+      dit: 'Préfères-tu la ville, [[la ciudad]], ou le village, [[el pueblo]] ? [[El pueblo es más tranquilo.]] Le village est plus calme. [[En la ciudad hay más tiendas.]] En ville, il y a plus de magasins.' },
+  ],
+  retenir: ['[[todo recto]], [[a la derecha]], [[a la izquierda]]', '[[¿Dónde está…? ¿Cómo se va a…?]]', '[[sigue, gira, toma]] à un ami ; [[siga, gire, tome]] à un adulte.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque direction.', paires: [['[[todo recto]]', 'tout droit'], ['[[a la derecha]]', 'à droite'], ['[[a la izquierda]]', 'à gauche'], ['[[la esquina]]', 'le coin de la rue']], aide: 'recto ne veut pas dire à droite.', explique: '[[recto]] droit devant, [[derecha]] droite, [[izquierda]] gauche, [[esquina]] coin.' },
+    { type: 'choix', q: 'Écoute. Que faut-il faire ?', choix: ['Tourner à gauche', 'Tourner à droite', 'Aller tout droit'], bon: 0, ecoute: 'Gira a la izquierda.', aide: 'izquierda.', explique: '[[Gira a la izquierda]] : tourne à gauche.' },
+    { type: 'trous', q: 'La gare, s’il vous plaît.', texte: '[[Perdone, ¿dónde]] {está|es} [[la estación?]]', aide: 'Un lieu demande quel verbe être ?', explique: 'Le lieu se dit avec [[estar]].' },
+    { type: 'choix', q: 'Qu’est-ce que [[el ayuntamiento]] ?', choix: ['La mairie', 'L’école', 'Le marché'], bon: 0, aide: 'Le maire y travaille.', explique: '[[el ayuntamiento]] : la mairie.' },
+    { type: 'trous', q: 'Parle à un ami.', texte: '{Sigue|Siga} [[todo recto y]] {gira|gire} [[a la derecha.]]', aide: 'À un ami, on tutoie.', explique: '[[sigue, gira]] pour tutoyer. [[siga, gire]] pour vouvoyer.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Prends la deuxième rue à gauche. »', bon: ['Toma', 'la segunda', 'calle', 'a la', 'izquierda.'], pieges: ['el segundo'], aide: 'calle est féminin.', explique: '[[Toma la segunda calle a la izquierda.]]' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris en espagnol : le village.  [[el]] …', bon: 'pueblo', aide: 'Le mot veut aussi dire peuple.', explique: '[[el pueblo]] : le village, ou le peuple.' },
+    { type: 'choix', q: 'Lis : [[Cruza la plaza, sigue todo recto y el museo está al final de la calle.]] Où est le musée ?', choix: ['Au bout de la rue', 'Sur la place', 'À droite de la place'], bon: 0, aide: 'al final de.', explique: '[[al final de la calle]] : au bout de la rue.' },
+  ],
+};
