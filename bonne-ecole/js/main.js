@@ -7,7 +7,7 @@ import * as voix from './voix.js';
 import * as suivi from './suivi.js';
 import * as rappel from './rappel.js';
 import { DESSINS, I } from './dessins.js';
-import { pince, coquille, TENUES } from './pince.js';
+import { pince, visage, coquille, TENUES } from './pince.js';
 import { trace, etoiles, LARGE } from './parcours.js';
 import { ETAPES, JOURNEE, part, faite, avance, escaleFinie, suivante, serie, aujourdhui, prochaineTenue, finit } from './progres.js';
 import { son, inter, confettis } from './fete.js';
@@ -20,7 +20,7 @@ let quitte = () => { }, seance = 0, vient = null;   // vient : l'étape qui vien
 function ecran(sorte, html, couleur = '') { app.className = sorte; app.dataset.m = couleur; app.innerHTML = html; document.querySelector('meta[name=theme-color]').content = sorte.startsWith('cahier') ? '#ffffff' : sorte === 'parcours' ? getComputedStyle(app).getPropertyValue('--c').trim() : '#d4f2f5'; scrollTo(0, 0); const h = $('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 const haut = (retour, titre, droite = '') => `<header><a class="rond" href="${retour}" aria-label="Retour">${I.retour}</a><h1>${titre}</h1>${droite}</header>`;
 const choixClasse = c => CLASSES.map(k => `<option value="${k}"${k === c ? ' selected' : ''}>${NOM_CLASSE[k]}</option>`).join('');
-const etiquette = e => `<span class="etiquette">${crabe(e)}<b>${ech(e.nom)}</b><span>${NOM_CLASSE[e.classe]}</span></span>`;
+const etiquette = e => `<span class="etiquette">${visage(e)}<b>${ech(e.nom)}</b><span>${NOM_CLASSE[e.classe]}</span></span>`;
 const jauge = (n, sur) => `<span class="jauge"><i style="width:${sur ? n / sur * 100 : 0}%"></i></span>`;
 const trois = n => `<span class="trois" role="img" aria-label="${Math.min(n, JOURNEE)} étapes sur ${JOURNEE} aujourd’hui">${[0, 1, 2].map(k => coquille(k < n)).join('')}</span>`;
 // Le premier toucher ouvre le son : ensuite Pince peut parler et les réponses sonnent
@@ -33,16 +33,22 @@ function accueil() {
     <a class="lien" href="#/code">J’ai un code de parent</a><a class="parent" href="#/parent"><b>Espace parent</b><span>Suivre le travail, ici ou depuis un autre téléphone</span>${I.suite}</a></main>`);
   app.onclick = e => { const b = e.target.closest('[data-e]'); if (b) { S.moi = b.dataset.e; garde(); va('bureau'); } else if (e.target.closest('#ajout')) fiche(null, n => { S.moi = n.id; garde(); va('bureau'); }); };
 }
+/** Une photo choisie devient un petit carré de 192 points : elle reste légère, et la position du lieu de prise de vue disparaît. */
+const reduit = f => new Promise((ok, ko) => { const u = URL.createObjectURL(f), i = new Image(); i.onerror = () => { URL.revokeObjectURL(u); ko(); }; i.onload = () => { const c = document.createElement('canvas'), n = Math.min(i.naturalWidth, i.naturalHeight), x = c.getContext('2d'); c.width = c.height = 192; x.fillStyle = '#fff'; x.fillRect(0, 0, 192, 192); x.drawImage(i, (i.naturalWidth - n) / 2, (i.naturalHeight - n) / 2, n, n, 0, 0, 192, 192); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .82)); }; i.src = u; });
 /** Le popup d'un enfant : l'ajouter, ou changer son prénom, sa classe, son crabe, et qui le suit. */
 function fiche(e, apres) {
-  const d = document.createElement('dialog'), teinte = e ? e.couleur : S.enfants.length % 6; let sur = false;
+  const d = document.createElement('dialog'), teinte = e ? e.couleur : S.enfants.length % 6; let sur = false, photo = e?.photo || '';
   d.innerHTML = `<form method="dialog"><h2>${e ? 'Ma fiche' : 'Ajouter un enfant'}</h2><label>Prénom<input name="nom" maxlength="20" autocomplete="off" required value="${e ? ech(e.nom) : ''}"></label><label>Classe<select name="classe">${choixClasse(e?.classe || '6e')}</select></label>
-    <fieldset class="teintes"><legend>Ton crabe</legend>${[0, 1, 2, 3, 4, 5].map(k => `<label><input type="radio" name="couleur" value="${k}" aria-label="Couleur ${k + 1}"${k === teinte ? ' checked' : ''}>${pince({ couleur: k })}</label>`).join('')}</fieldset>
+    <fieldset class="teintes"><legend>Ton crabe ou ta photo</legend>${[0, 1, 2, 3, 4, 5].map(k => `<label><input type="radio" name="couleur" value="${k}" aria-label="Couleur ${k + 1}"${k === teinte && !photo ? ' checked' : ''}>${pince({ couleur: k })}</label>`).join('')}<label class="laphoto"${photo ? '' : ' hidden'}><input type="radio" name="couleur" value="photo" aria-label="Ta photo"${photo ? ' checked' : ''}><img class="photo" alt=""${photo ? ` src="${photo}"` : ''}></label><label class="choisir"><input type="file" accept="image/*" aria-label="Choisir une photo">${I.plus}<span>${photo ? 'Changer' : 'Photo'}</span></label></fieldset><p role="alert" class="alerte" hidden>Cette image ne s’ouvre pas. Essaies-en une autre.</p>
     ${e ? `<label class="coche2"><input type="checkbox" name="sons"${S.sons ? ' checked' : ''}>Sons et vibrations</label><div class="liens"><h3>Qui suit mon travail ?</h3>${e.liens.length ? e.liens.map((l, i) => `<p>Un parent, depuis le ${new Date(l.le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ')} <button type="button" data-coupe="${i}" class="lien">Arrêter</button></p>`).join('') : '<p>Personne, à part ce téléphone.</p>'}${e.liens.length ? `<p>${{ actif: 'Tu reçois les rappels de tes parents.', installer: 'Pour recevoir leurs rappels, installe d’abord l’app sur l’écran d’accueil et ouvre-la de là.', refuse: 'Les rappels sont bloqués. Autorise les notifications de l’app dans les réglages du téléphone.', non: '' }[rappel.etat()] ?? '<button type="button" data-rappel class="lien">Recevoir leurs rappels</button>'}</p>` : ''}<button type="button" data-code class="lien">J’ai un code de parent</button></div>` : ''}
     <button type="submit" class="gros">${e ? 'Enregistrer' : 'Ajouter'}</button><button type="button" data-non class="lien">Annuler</button>${e ? '<button type="button" data-ote class="lien rouge">Retirer cet enfant du téléphone</button>' : ''}</form>`;
+  d.querySelector('[type=file]').onchange = async ev => {
+    const f = ev.target.files[0], al = d.querySelector('.alerte'); if (!f) return; ev.target.value = ''; try { photo = await reduit(f); al.hidden = true; } catch { al.hidden = false; return; }
+    const l = d.querySelector('.laphoto'); l.hidden = false; l.querySelector('img').src = photo; l.querySelector('input').checked = true; d.querySelector('.choisir span').textContent = 'Changer';
+  };
   d.onclose = () => d.remove(); d.querySelector('form').onsubmit = ev => {
     ev.preventDefault(); const f = new FormData(ev.target), nom = f.get('nom').trim(); if (!nom) return;
-    if (e) { e.nom = nom; e.classe = f.get('classe'); S.sons = f.has('sons'); } else e = ajoute(nom, f.get('classe')); e.couleur = +f.get('couleur'); garde(); suivi.publie(e); d.close(); apres(e);
+    if (e) { e.nom = nom; e.classe = f.get('classe'); S.sons = f.has('sons'); } else e = ajoute(nom, f.get('classe')); if (f.get('couleur') === 'photo') e.photo = photo; else { e.couleur = +f.get('couleur'); e.photo = ''; } garde(); suivi.publie(e); d.close(); apres(e);
   };
   d.onclick = ev => {
     const t = ev.target; if (t === d || t.closest('[data-non]')) d.close();
@@ -201,7 +207,7 @@ function inviter(code) {
   const q = qrcode(0, 'M'); q.addData(suivi.lien(code)); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`;
   ecran('ardoise', `${haut('#/parent', 'Inviter un enfant')}<main class="etroit invite"><p>Sur le téléphone de l’enfant, scanne ce code avec l’appareil photo, ou envoie-lui le lien.</p><svg class="qr" viewBox="-3 -3 ${n + 6} ${n + 6}" role="img" aria-label="Code QR de l’invitation"><path fill="#fff" d="M-3 -3h${n + 6}v${n + 6}h-${n + 6}z"/><path fill="#16212a" d="${d}"/></svg>
     <button type="button" id="envoyer" class="gros">${I.partage}Envoyer le lien</button><p>Si l’app est déjà installée sur son iPhone, il vaut mieux l’ouvrir et taper ce code dans « Ma fiche » :</p><p class="code">${suivi.joli(code)}</p><p role="status" id="att"><i class="point"></i>En attente de l’enfant…</p>
-    <p class="petit">Tu verras son prénom, sa classe, ses leçons, ses résultats et son temps de travail. Tout est chiffré entre vos deux téléphones : notre serveur ne peut rien lire.</p><button type="button" id="annule" class="lien">Annuler cette invitation</button></main>`);
+    <p class="petit">Tu verras son prénom, son image, sa classe, ses leçons, ses résultats et son temps de travail. Tout est chiffré entre vos deux téléphones : notre serveur ne peut rien lire.</p><button type="button" id="annule" class="lien">Annuler cette invitation</button></main>`);
   $('#envoyer').onclick = async ev => { const url = suivi.lien(code), b = ev.currentTarget; try { if (navigator.share) return await navigator.share({ title: 'Bonne École', text: 'Ouvre ce lien pour que je puisse suivre tes leçons.', url }); await navigator.clipboard.writeText(url); b.textContent = 'Lien copié'; } catch (x) { if (x.name !== 'AbortError') b.textContent = url; } };
   $('#annule').onclick = () => { S.suivis.splice(S.suivis.indexOf(s), 1); garde(); suivi.arrete(code); va('parent'); };
   veille([s], r => { if (r) location.replace('#/suivi/' + code); }, 4000);
@@ -241,7 +247,7 @@ function code(recu) {
     $('#f').onsubmit = ev => { ev.preventDefault(); const t = suivi.lisCode(ev.target.c.value); if (t) code(t); else $('.alerte').textContent = 'Le code a douze signes, sans I, L, O, 0 ni 1. Vérifie-le.'; }; return;
   }
   if (S.suivis.some(s => s.code === c)) { ecran('ardoise', `${haut('#/parent', 'C’est ton invitation')}<main class="etroit"><p>Ce lien est à ouvrir sur le téléphone de l’enfant, pas sur celui du parent.</p><a class="gros" href="#/inviter/${c}">Revoir l’invitation</a></main>`); return; }
-  ecran('ardoise', `${haut('#/', 'Un parent t’invite')}<main class="etroit"><p>Il pourra voir depuis son téléphone ton prénom, ta classe, tes leçons, tes résultats et ton temps de travail. Rien d’autre : ni tes jeux, ni tes messages.</p><p>Tu pourras arrêter quand tu veux, dans « Ma fiche ».</p><h2>Qui es-tu ?</h2><div class="eleves">${S.enfants.map(e => `<button type="button" data-e="${e.id}">${etiquette(e)}</button>`).join('')}<button type="button" id="ajout" class="vide">${I.plus}${S.enfants.length ? 'Quelqu’un d’autre' : 'Écrire mon prénom'}</button></div><a class="lien" href="#/">Non merci</a></main>`);
+  ecran('ardoise', `${haut('#/', 'Un parent t’invite')}<main class="etroit"><p>Il pourra voir depuis son téléphone ton prénom, ton image, ta classe, tes leçons, tes résultats et ton temps de travail. Rien d’autre : ni tes jeux, ni tes messages.</p><p>Tu pourras arrêter quand tu veux, dans « Ma fiche ».</p><h2>Qui es-tu ?</h2><div class="eleves">${S.enfants.map(e => `<button type="button" data-e="${e.id}">${etiquette(e)}</button>`).join('')}<button type="button" id="ajout" class="vide">${I.plus}${S.enfants.length ? 'Quelqu’un d’autre' : 'Écrire mon prénom'}</button></div><a class="lien" href="#/">Non merci</a></main>`);
   // Le code a déjà servi : c'est peut-être le même enfant, avec un nouveau téléphone
   if (!S.enfants.some(e => e.liens.some(l => l.code === c))) suivi.retrouve(c).then(e => {
     if (!e || !$('#ajout') || !location.hash.match(/rejoindre|code/)) return;

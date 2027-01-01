@@ -3,7 +3,7 @@
 import { lecons } from '../programme/index.js';
 import { nbFaites, faite, escaleFinie, suivante, ETAPES } from './progres.js';
 import { points } from './save.js';
-import { pince } from './pince.js';
+import { visage } from './pince.js';
 import { I } from './dessins.js';
 export const LARGE = 350;
 const s = (w, h, c) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${c}</svg>`;
@@ -45,7 +45,7 @@ export function trace(e, M, c) {
           if (k === 1) objet(X, y - 14);
           h.push(`<button type="button" class="noeud ${ok ? 'ok' : libre ? 'libre' : 'ferme'}${moi ? ' moi' : ''}" data-l="${x.id}" data-k="${k}" style="left:${X - 41}px;top:${y}px" aria-label="${x.titre}, ${E.nom}${ok ? ', faite' : libre ? '' : ', à débloquer'}">${ok || libre ? ICONE[k] : I.cadenas}</button>`);
           if (k === 2 && ok) h.push(`<span class="etoiles" style="left:${X - 41}px;top:${y + 82}px">${etoiles(points(f))}</span>`);
-          if (moi) h.push(`<span class="ici" style="left:${X > LARGE / 2 ? X - 128 : X + 44}px;top:${y - 8}px">${pince({ couleur: e.couleur, tenue: e.tenue })}</span>`);
+          if (moi) h.push(`<span class="ici" style="left:${X > LARGE / 2 ? X - 128 : X + 44}px;top:${y - 8}px">${visage(e)}</span>`);
           y += 112;
         });
       });

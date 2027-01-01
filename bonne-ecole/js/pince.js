@@ -24,5 +24,7 @@ export function pince({ couleur = 0, tenue = 'rien', humeur = 'content', classe 
   const [a, b] = COULEURS[couleur % 6] || COULEURS[0], t = TENUES.find(t => t.id === tenue) || TENUES[0];
   return `<svg class="pince ${humeur} ${classe}" style="--a:${a};--b:${b}" viewBox="-4 -6 128 108" aria-hidden="true"><g class="pattes" fill="none" stroke="var(--b)" stroke-width="6" stroke-linecap="round"><path d="M32 78 18 86 14 96M42 84 32 92 31 99M88 78 102 86 106 96M78 84 88 92 89 99"/></g>${bras(-1)}${bras(1)}${oeil(46, humeur)}${oeil(74, humeur)}<path fill="var(--b)" d="M18 60C18 38 38 30 60 30S102 38 102 60C102 82 82 92 60 92S18 82 18 60Z"/><path fill="var(--a)" d="M18 58C18 37 38 30 60 30S102 37 102 58C102 77 82 85 60 85S18 77 18 58Z"/><g fill="#fff" opacity=".22"><circle cx="34" cy="48" r="5"/><circle cx="44" cy="41" r="3"/></g><g fill="#ff3d5a" opacity=".35"><ellipse cx="36" cy="64" rx="6" ry="4"/><ellipse cx="84" cy="64" rx="6" ry="4"/></g>${BOUCHES[humeur] || BOUCHES.content}${t.d}</svg>`;
 }
+/** L'enfant : sa photo s'il en a mis une, sinon son crabe. */
+export const visage = e => e.photo ? `<img class="photo" src="${e.photo}" alt="">` : pince({ couleur: e.couleur, tenue: e.tenue });
 /** Un coquillage : la récompense de chaque étape. */
 export const coquille = (gagne = true) => `<svg class="coq${gagne ? '' : ' vide'}" viewBox="0 0 32 32" aria-hidden="true"><path class="c1" d="M16 29 4 17A12.500 12.500 0 0 1 28 17Z"/><path class="c2" d="M16 28 8 10M16 28V5M16 28 24 10"/><path class="c1" d="M10 26H22V30H10Z"/></svg>`;
