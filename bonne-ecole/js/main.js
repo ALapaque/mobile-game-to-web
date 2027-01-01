@@ -9,7 +9,7 @@ import { DESSINS, I } from './dessins.js';
 import { pince, coquille, TENUES } from './pince.js';
 import { trace, etoiles, LARGE } from './parcours.js';
 import { ETAPES, JOURNEE, part, faite, avance, escaleFinie, suivante, serie, aujourdhui, prochaineTenue, finit } from './progres.js';
-import { son, confettis } from './fete.js';
+import { son, inter, confettis } from './fete.js';
 import qrcode from '../../loup-y-es-tu/vendor/qrcode.js';
 const app = document.getElementById('app'), $ = (s, r = app) => r.querySelector(s), ech = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const va = h => { location.hash = '#/' + h; }, pl = (n, m, p = m + 's') => `${n} ${n > 1 ? p : m}`, calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -23,7 +23,7 @@ const etiquette = e => `<span class="etiquette">${crabe(e)}<b>${ech(e.nom)}</b><
 const jauge = (n, sur) => `<span class="jauge"><i style="width:${sur ? n / sur * 100 : 0}%"></i></span>`;
 const trois = n => `<span class="trois" role="img" aria-label="${Math.min(n, JOURNEE)} étapes sur ${JOURNEE} aujourd’hui">${[0, 1, 2].map(k => coquille(k < n)).join('')}</span>`;
 // Le premier toucher ouvre le son : ensuite Pince peut parler et les réponses sonnent
-addEventListener('pointerdown', () => voix.reveille(), { passive: true });
+for (const t of ['pointerdown', 'pointerup', 'click']) addEventListener(t, () => voix.reveille(), { passive: true, capture: true });   // iOS n'accepte qu'au moment où le doigt se lève
 
 /* ---------- qui joue ? ---------- */
 function accueil() {
@@ -37,7 +37,7 @@ function fiche(e, apres) {
   const d = document.createElement('dialog'), teinte = e ? e.couleur : S.enfants.length % 6; let sur = false;
   d.innerHTML = `<form method="dialog"><h2>${e ? 'Ma fiche' : 'Ajouter un enfant'}</h2><label>Prénom<input name="nom" maxlength="20" autocomplete="off" required value="${e ? ech(e.nom) : ''}"></label><label>Classe<select name="classe">${choixClasse(e?.classe || '6e')}</select></label>
     <fieldset class="teintes"><legend>Ton crabe</legend>${[0, 1, 2, 3, 4, 5].map(k => `<label><input type="radio" name="couleur" value="${k}" aria-label="Couleur ${k + 1}"${k === teinte ? ' checked' : ''}>${pince({ couleur: k })}</label>`).join('')}</fieldset>
-    ${e ? `<label class="coche2"><input type="checkbox" name="sons"${S.sons ? ' checked' : ''}>Sons du jeu</label><div class="liens"><h3>Qui suit mon travail ?</h3>${e.liens.length ? e.liens.map((l, i) => `<p>Un parent, depuis le ${new Date(l.le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} <button type="button" data-coupe="${i}" class="lien">Arrêter</button></p>`).join('') : '<p>Personne, à part ce téléphone.</p>'}<button type="button" data-code class="lien">J’ai un code de parent</button></div>` : ''}
+    ${e ? `<label class="coche2"><input type="checkbox" name="sons"${S.sons ? ' checked' : ''}>Sons et vibrations</label><div class="liens"><h3>Qui suit mon travail ?</h3>${e.liens.length ? e.liens.map((l, i) => `<p>Un parent, depuis le ${new Date(l.le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} <button type="button" data-coupe="${i}" class="lien">Arrêter</button></p>`).join('') : '<p>Personne, à part ce téléphone.</p>'}<button type="button" data-code class="lien">J’ai un code de parent</button></div>` : ''}
     <button type="submit" class="gros">${e ? 'Enregistrer' : 'Ajouter'}</button><button type="button" data-non class="lien">Annuler</button>${e ? '<button type="button" data-ote class="lien rouge">Retirer cet enfant du téléphone</button>' : ''}</form>`;
   d.onclose = () => d.remove(); d.querySelector('form').onsubmit = ev => {
     ev.preventDefault(); const f = new FormData(ev.target), nom = f.get('nom').trim(); if (!nom) return;
@@ -109,7 +109,7 @@ async function ouvreLecon(id, k) {
   const pied = () => app.style.setProperty('--pied', $('footer').offsetHeight + 'px');
   const cadre = (k, n, corps, bas) => {
     const av = $('.avance i')?.style.width; ecran('cahier lecon', `<header><a class="rond" href="${chemin}" aria-label="Quitter l’étape">${I.fermer}</a><div class="avance" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${k}" aria-label="Avancement"><i style="width:${av || '4%'}"></i></div>${corps.son || ''}</header><main class="page">${corps.html}</main><footer><div id="retour" role="status"></div><div class="bas">${bas}</div></footer>`, mid);
-    const b = $('.avance i'); b.offsetWidth; b.style.width = Math.max(4, k / n * 100) + '%'; pied();
+    const b = $('.avance i'); b.offsetWidth; b.style.width = Math.max(4, k / n * 100) + '%'; pied(); inter(app.querySelectorAll('footer .gros'));
   };
   const mots = () => { const M = $('main'); M.onkeydown = ev => { if (ev.key === 'Enter' && ev.target.matches('.mot')) { ev.stopPropagation(); ev.target.click(); } }; M.addEventListener('click', ev => { const m = ev.target.closest('.mot'); if (m) { parle = true; etat(); voix.mot(m.textContent, m.lang).then(() => { parle = false; etat(); }); } }); };
   let etat = () => { };
@@ -125,7 +125,7 @@ async function ouvreLecon(id, k) {
     const lit = () => { parle = true; etat(); voix.dis(texte, { langue: L }).then(f => { if (f) { parle = false; etat(); } }); }, tais = () => { voix.tais(); parle = false; etat(); };
     if (b) b.onclick = () => parle ? tais() : lit();
     $('#voix').onclick = ev => { S.voix = !S.voix; garde(); ev.currentTarget.innerHTML = S.voix ? I.son : I.muet; ev.currentTarget.ariaPressed = S.voix; S.voix ? texte && lit() : tais(); };
-    const tourne = j => { tais(); voix.reveille(); if (j > T.length) return bilan(0, 0, []); cours(j); };
+    const tourne = j => { tais(); voix.reveille(); if (j <= T.length) son('page'); if (j > T.length) return bilan(0, 0, []); cours(j); };
     $('#suite').onclick = () => tourne(k + 1); if (k) $('#avant').onclick = () => tourne(k - 1);
     document.onkeydown = ev => { if (ev.key === 'ArrowRight') tourne(k + 1); if (ev.key === 'ArrowLeft' && k) tourne(k - 1); };
     if (S.voix && texte && voix.contexte()?.state === 'running') lit();   // le téléphone refuse le son avant le premier toucher
@@ -136,18 +136,18 @@ async function ouvreLecon(id, k) {
     const suivant = () => {
       const q = file.shift(); if (!q) return bilan(bons, total, rate);
       const x = tire(q.x); suivi.publie(e, { l: id, q: 'exos', n: Math.min(total, vus + 1), sur: total });
-      cadre(faits, faits + file.length + 1, { html: `<h1 class="numero">${q.encore ? 'On réessaie' : k === 2 ? 'Le défi' : 'Entraînement'}</h1><div id="exo"></div>` }, `${x.aide ? `<button type="button" id="aide" class="lire">${I.aide}<span>Aide</span></button>` : ''}<button type="button" id="ok" class="gros" disabled>Vérifier</button>`);
+      cadre(faits, faits + file.length + 1, { html: `<h1 class="numero">${q.encore ? 'On réessaie' : k === 2 ? 'Le défi' : 'Entraînement'}</h1><div id="exo"></div>` }, `${x.aide ? `<button type="button" id="aide" class="lire">${I.aide}<span>Aide</span></button>` : ''}<button type="button" id="ok" class="gros" disabled><span>Vérifier</span></button>`);
       const ok = $('#ok'), dit = $('#retour'), F = $('footer'), montre = (classe, humeur, titre, texte) => { F.className = classe; dit.innerHTML = `${crabe(e, humeur)}<div>${titre ? `<b class="titre">${titre}</b>` : ''}${texte}</div>`; pied(); };
-      const E = pose(x, $('#exo'), () => { ok.disabled = !E.pret(); son('touche'); if (F.className === 'presque') { F.className = dit.innerHTML = ''; pied(); } }, L); mots(); let juge = false;
+      const E = pose(x, $('#exo'), () => { ok.disabled = !E.pret(); son('touche'); if (F.className === 'presque') { F.className = dit.innerHTML = ''; pied(); } }, L); mots(); inter($('#exo').querySelectorAll('.pave button')); let juge = false;
       const entend = () => { parle = true; voix.mot(x.ecoute, x.langue || L).then(() => { parle = false; }); }; if (x.ecoute) { $('[data-ecoute]').onclick = entend; if (S.voix) setTimeout(() => mien === seance && entend(), 350); }
       if (x.aide) $('#aide').onclick = ev => { montre('aide', 'pense', '', paragraphes(x.aide, L)); ev.currentTarget.disabled = true; };
       const verifie = () => {
-        if (juge) { voix.tais(); parle = false; return suivant(); } if (ok.disabled) return; voix.reveille(); const r = E.juge();
-        if (typeof r === 'string') return montre('presque', 'pense', '', `<p>${r}</p>`);
-        juge = true; E.fige(r); daffilee = r ? daffilee + 1 : 0; faits++; son(r ? 'bon' : 'faux', daffilee - 1); if (!q.encore) { vus++; if (r) bons++; else rate.push(nu(x.texte ? x.texte.replace(/\{([^|}]+)[^}]*\}/g, '…') : x.q)); } if (!r && !q.encore) file.push({ ...q, encore: true });
+        if (juge) { voix.tais(); parle = false; son('page'); return suivant(); } if (ok.disabled) return; voix.reveille(); const r = E.juge();
+        if (typeof r === 'string') return son('touche'), montre('presque', 'pense', '', `<p>${r}</p>`);
+        juge = true; E.fige(r); daffilee = r ? daffilee + 1 : 0; faits++; son(r ? 'bon' : 'faux', daffilee - 1); if (daffilee >= 3) son('suite', daffilee - 3); if (!q.encore) { vus++; if (r) bons++; else rate.push(nu(x.texte ? x.texte.replace(/\{([^|}]+)[^}]*\}/g, '…') : x.q)); } if (!r && !q.encore) file.push({ ...q, encore: true });
         const b = $('.avance i'); b.style.width = faits / (faits + file.length) * 100 + '%'; if (daffilee >= 3) app.insertAdjacentHTML('beforeend', `<b class="suite3">${daffilee} d’affilée !</b>`);
         montre(r ? 'juste' : 'erreur', r ? 'joie' : 'pense', r ? ['Très bien !', 'Exact !', 'Bravo !', 'C’est ça !'][Math.floor(Math.random() * 4)] : q.encore ? 'Pas encore.' : 'Pas tout à fait.', paragraphes(x.explique, L));
-        const a = $('#aide'); if (a) a.hidden = true; ok.textContent = 'Continuer'; ok.focus({ preventScroll: true }); if (!r) $('#exo .faux')?.classList.add('tremble');
+        const a = $('#aide'); if (a) a.hidden = true; ok.firstChild.textContent = 'Continuer'; ok.focus({ preventScroll: true }); if (!r) $('#exo .faux')?.classList.add('tremble');
         if (!r) $('#exo .reponse').scrollIntoView({ block: 'nearest', behavior: calme ? 'auto' : 'smooth' });
       };
       ok.onclick = verifie; document.onkeydown = ev => { if (ev.key === 'Enter' && !ev.target.closest('button,a')) { ev.preventDefault(); verifie(); } else $('#exo').clavier?.(ev); };
@@ -163,7 +163,7 @@ async function ouvreLecon(id, k) {
       <ul class="gains">${gain(g.neuve ? 'Étape réussie' : 'Étape refaite', '', g.etape)}${g.coffre ? gain('Coffre de l’escale', g.escale, g.coffre, '', 'cadeau') : gain(g.escale, `${pl(g.n, 'étape')} sur ${g.sur} avant le coffre`, 0, jauge(g.n, g.sur))}${g.jour ? gain('Journée gagnée', 'Tu peux t’arrêter là, ou continuer pour le plaisir.', g.jour, '', 'cadeau') : n < JOURNEE ? gain('Aujourd’hui', `Encore ${pl(JOURNEE - n, 'étape')}`, 0, trois(n)) : ''}${g.tenue ? `<li class="cadeau" style="--n:${i++}"><span><b>Nouvelle tenue</b><small>${g.tenue.nom}</small></span>${pince({ couleur: e.couleur, tenue: g.tenue.id, humeur: 'joie' })}</li>` : T ? gain(T.nom, `Encore ${pl(T.prix - e.coq, 'coquillage')}`, 0, jauge(e.coq, T.prix)) : ''}</ul>
       ${rate.length ? `<section class="arevoir"><h2>À revoir</h2><ul>${rate.slice(0, 4).map(t => `<li>${ech(t)}</li>`).join('')}</ul></section>` : ''}</main>
       <footer><div class="bas">${p < .5 ? `<button type="button" id="encore" class="lire">Refaire</button>` : ''}${g.tenue ? '<button type="button" id="mets" class="lire">La porter</button>' : ''}<a class="gros" href="${chemin}">${S2 ? 'Continuer' : 'Voir le parcours'}</a></div></footer>`, mid);
-    app.style.setProperty('--pied', $('footer').offsetHeight + 'px'); son(fini || g.jour || g.tenue ? 'coffre' : 'fini'); if (p >= .5) confettis(fini || g.jour ? 80 : 40);
+    app.style.setProperty('--pied', $('footer').offsetHeight + 'px'); son(fini || g.jour || g.tenue ? 'coffre' : 'fini'); [...app.querySelectorAll('.gains li')].forEach((li, n) => { if (li.querySelector('.plus')) son('coquille', n * 2, .75 + n * .16); }); if (p >= .5) confettis(fini || g.jour ? 80 : 40);
     if ($('#encore')) $('#encore').onclick = exos; if ($('#mets')) $('#mets').onclick = ev => { e.tenue = g.tenue.id; garde(); son('coquille'); $('.fin>.pince').outerHTML = crabe(e, 'joie'); ev.currentTarget.remove(); };
   }
   k ? exos() : cours(0);
