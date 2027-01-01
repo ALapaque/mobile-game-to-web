@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler du climat, des transports et du tourisme.',
+  tuto: [
+    { t: 'Les mots du climat', texte: '[[el cambio climático]] : le changement climatique. [[la sequía]] : la sécheresse. [[la contaminación]] : la pollution. [[reciclar]] : recycler. [[ahorrar agua]] : économiser l’eau.',
+      schema: tableau([['Espagnol', 'Français'], ['[[la contaminación]]', 'la pollution'], ['[[la sequía]]', 'la sécheresse'], ['[[la basura]]', 'les ordures'], ['[[la energía solar]]', 'l’énergie solaire']], 'es'),
+      dit: 'L’Espagne est en première ligne. [[La sequía]], la sécheresse, touche surtout le sud. [[La contaminación]], c’est la pollution, un faux ami ! Il faut [[ahorrar agua]], économiser l’eau.' },
+    { t: 'Des villes qui changent', texte: '**Pontevedra**, en Galice, a presque supprimé les voitures de son centre dès **1999**.\n\n**Barcelone** crée des [[supermanzanas]] : des pâtés de maisons rendus aux piétons.',
+      schema: exemples(['[[Los peatones son los reyes.]] Les piétons sont les rois.'], 'es'),
+      dit: 'À Pontevedra, en Galice, les voitures ont presque disparu du centre, et les enfants vont à l’école à pied. À Barcelone, on ferme des rues aux voitures : ce sont [[las supermanzanas.]] [[Una manzana]], c’est une pomme, mais aussi un pâté de maisons !' },
+    { t: 'Medellín se transforme', texte: 'En **Colombie**, la ville a relié ses quartiers pauvres des hauteurs au centre, par un **téléphérique** ([[el Metrocable]], 2004) et des bibliothèques.',
+      schema: exemples(['[[Ya no están aislados.]] Ils ne sont plus isolés.'], 'es'),
+      dit: 'Medellín était l’une des villes les plus violentes du monde. En deux mille quatre, un téléphérique relie les quartiers pauvres des collines au métro. [[Ya no están aislados.]] Ils ne sont plus isolés. Les transports peuvent changer la vie.' },
+    { t: 'Trop de touristes ?', texte: 'L’Espagne est l’un des deux pays **les plus visités** du monde, avec la France.\n\n[[el turismo de masas]] : le tourisme de masse. [[los vecinos]] : les habitants. [[el alquiler]] : le loyer.',
+      schema: tableau([['Ventajas', 'Inconvenientes'], ['[[crea empleo]]', '[[suben los alquileres]]'], ['[[trae dinero]]', '[[falta agua]]']], 'es'),
+      dit: 'Le tourisme crée des emplois, [[crea empleo.]] Mais à Barcelone ou aux Canaries, des habitants manifestent. [[Los alquileres suben.]] Les loyers montent. [[Falta agua.]] L’eau manque. Comment accueillir sans détruire ?' },
+    { t: 'Proposer, convaincre', texte: '[[Habría que…]] : il faudrait… [[Deberíamos…]] : nous devrions…\n\n[[en vez de]] + infinitif : au lieu de. [[cuanto más…, más…]] : plus…, plus…',
+      dit: 'Pour proposer : [[Habría que usar la bici en vez de coger el coche.]] Il faudrait utiliser le vélo au lieu de prendre la voiture. Et : [[cuanto más esperemos, más difícil será.]] Plus nous attendrons, plus ce sera difficile.' },
+  ],
+  retenir: ['[[la contaminación]] : la pollution. [[la sequía]] : la sécheresse.', 'Pontevedra, Barcelone, Medellín : trois villes qui se transforment.', '[[habría que]], [[deberíamos]], [[en vez de]] + infinitif'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[la sequía]]', 'la sécheresse'], ['[[la basura]]', 'les ordures'], ['[[el alquiler]]', 'le loyer'], ['[[el peatón]]', 'le piéton']], aide: 'Seco veut dire sec.', explique: '[[sequía]] sécheresse, [[basura]] ordures, [[alquiler]] loyer, [[peatón]] piéton.' },
+    { type: 'choix', q: 'Que signifie [[la contaminación del aire]] ?', choix: ['La pollution de l’air', 'Une épidémie', 'La climatisation'], bon: 0, aide: 'C’est un faux ami.', explique: '[[contaminación]] : pollution. Une épidémie se dit [[una epidemia]], et la contagion [[el contagio]].' },
+    { type: 'trous', q: 'Il faudrait…', texte: '[[Habría]] {que|de} [[usar menos plástico en vez]] {de|que} [[tirarlo.]]', aide: 'Deux expressions toutes faites.', explique: '[[habría que]] : il faudrait. [[en vez de]] : au lieu de.' },
+    { type: 'choix', q: 'Écoute. De quoi se plaignent les habitants ?', choix: ['Du prix des loyers', 'Du bruit des voitures', 'Du manque de touristes'], bon: 0, ecoute: 'Los vecinos dicen que los alquileres son demasiado caros.', aide: 'alquileres.', explique: '[[los alquileres son demasiado caros]] : les loyers sont trop chers.' },
+    { type: 'choix', q: 'Quelle ville a relié ses quartiers par un téléphérique en 2004 ?', choix: ['Medellín', 'Pontevedra', 'Barcelone'], bon: 0, aide: 'Elle est en Colombie.', explique: 'Medellín, avec le Metrocable.' },
+    { type: 'trous', q: 'Le débat.', texte: '[[El turismo]] {crea|cree} [[empleo; sin embargo, también]] {sube|suba} [[los precios.]]', aide: 'Ce sont des faits : indicatif.', explique: 'On affirme des faits : indicatif. [[sin embargo]] : cependant.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Nous devrions économiser l’eau. »', bon: ['Deberíamos', 'ahorrar', 'agua.'], pieges: ['ahorramos'], aide: 'Après deberíamos, un infinitif.', explique: '[[Deberíamos ahorrar agua.]]' },
+    { type: 'choix', q: 'Lis : [[Cuanto más verde es una ciudad, menos calor hace en verano.]] Quelle idée est exprimée ?', choix: ['Les arbres rafraîchissent la ville.', 'La ville est plus chaude avec des arbres.', 'Il y a moins d’arbres en été.'], bon: 0, aide: 'Cuanto más…, menos… : plus…, moins…', explique: 'Plus une ville est verte, moins il y fait chaud en été.' },
+  ],
+};

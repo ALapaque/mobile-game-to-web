@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Utiliser les tournures avec le gérondif.',
+  tuto: [
+    { t: 'Rappel : estar + gérondif', texte: 'L’action **en cours** : [[Está lloviendo.]]\n\n**-ando**, **-iendo**, et [[leyendo, diciendo, durmiendo, pidiendo]].',
+      schema: exemples(['[[Está lloviendo.]] Il est en train de pleuvoir.'], 'es'),
+      dit: 'Tu connais déjà [[estar]] avec le gérondif. [[Está lloviendo.]] Il est en train de pleuvoir. On va l’enrichir avec d’autres verbes, qui changent le film.' },
+    { t: 'Seguir : continuer', texte: '[[seguir]] ou [[continuar]] + **gérondif** : continuer à, être toujours en train de.\n\n[[Sigo estudiando.]] Pas de [[a]] !',
+      schema: exemples(['[[Sigue lloviendo.]] Il pleut toujours.', '[[Sigo viviendo aquí.]] J’habite encore ici.'], 'es'),
+      dit: 'Pour dire que l’action continue : [[seguir]] et le gérondif. [[Sigue lloviendo.]] Il pleut encore. [[Sigo viviendo en Lyon.]] J’habite toujours à Lyon. En français, continuer à. En espagnol, jamais de [[a.]]' },
+    { t: 'Ir : petit à petit', texte: '[[ir]] + **gérondif** : une action qui **progresse**.\n\n[[Voy entendiendo.]] Je comprends peu à peu.',
+      schema: exemples(['[[La situación va mejorando.]] La situation s’améliore peu à peu.'], 'es'),
+      dit: 'Avec [[ir]], l’action avance doucement. [[Voy entendiendo.]] Je comprends petit à petit. [[La situación va mejorando.]] La situation s’améliore peu à peu.' },
+    { t: 'Llevar : depuis', texte: '[[llevar]] + **durée** + **gérondif** : faire quelque chose **depuis**…\n\n[[Llevo dos años estudiando español.]]',
+      schema: exemples(['[[Llevo una hora esperando.]] J’attends depuis une heure.'], 'es'),
+      dit: 'Très espagnol : pour dire depuis, on emploie [[llevar.]] [[Llevo dos años estudiando español.]] J’étudie l’espagnol depuis deux ans. Mot à mot : je porte deux ans en étudiant.' },
+    { t: 'La manière', texte: 'Seul, le gérondif dit **comment** : [[Aprendo cantando]], j’apprends en chantant. Sans préposition !',
+      schema: tableau([['Tournure', 'Idée'], ['[[estar hablando]]', 'en cours'], ['[[seguir hablando]]', 'ça continue'], ['[[ir hablando]]', 'petit à petit'], ['[[llevar 2 horas hablando]]', 'depuis 2 heures']], 'es'),
+      dit: 'Enfin, le gérondif tout seul dit la manière. [[Aprendo cantando.]] J’apprends en chantant. Le français dit en chantant, l’espagnol ne met pas de petit mot devant. [[Salió corriendo.]] Il est sorti en courant.' },
+  ],
+  retenir: ['[[seguir]] + gérondif : continuer à. Jamais de [[a]].', '[[ir]] + gérondif : petit à petit.', '[[llevar]] + durée + gérondif : depuis.', '[[Aprendo cantando]] : en chantant, sans préposition.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque tournure à son idée.', paires: [['[[Está comiendo.]]', 'en cours'], ['[[Sigue comiendo.]]', 'ça continue'], ['[[Va comiendo.]]', 'petit à petit'], ['[[Lleva una hora comiendo.]]', 'depuis une heure']], aide: 'Le premier verbe porte le sens.', explique: '[[estar]] en cours, [[seguir]] continuité, [[ir]] progression, [[llevar]] durée.' },
+    { type: 'trous', q: 'Il pleut encore.', texte: '[[Sigue]] {lloviendo|a llover}.', aide: 'Jamais de a.', explique: '[[seguir]] + gérondif.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec [[llevar]] : [[Yo]] … [[tres años viviendo aquí.]]', bon: 'llevo', aide: 'Je, au présent.', explique: '[[Llevo tres años viviendo aquí]] : j’habite ici depuis trois ans.' },
+    { type: 'choix', q: 'Écoute. Que dit-on du malade ?', choix: ['Il va mieux petit à petit.', 'Il est guéri.', 'Il est encore plus malade.'], bon: 0, ecoute: 'El enfermo va mejorando.', aide: 'va mejorando.', explique: '[[va mejorando]] : il va mieux peu à peu.' },
+    { type: 'choix', q: 'Comment dire « Elle est entrée en riant » ?', choix: ['[[Entró riendo.]]', '[[Entró en riendo.]]', '[[Entró a reír.]]'], bon: 0, aide: 'Pas de préposition.', explique: 'Le gérondif de manière se met seul.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le gérondif de [[pedir]] : [[Sigue]] … [[ayuda.]]', bon: 'pidiendo', aide: 'Le e devient i.', explique: '[[pedir]] : [[pidiendo]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Nous cherchons la gare depuis une heure. »', bon: ['Llevamos', 'una hora', 'buscando', 'la estación.'], pieges: ['desde'], aide: 'llevar + durée + gérondif.', explique: '[[Llevamos una hora buscando la estación.]]' },
+    { type: 'trous', q: 'Trois tournures.', texte: '[[Ana]] {sigue|sigue a} [[trabajando en el hospital,]] {lleva|lleve} [[diez años allí y va]] {aprendiendo|aprender} [[cada día.]]', aide: 'Gérondif, présent, gérondif.', explique: '[[seguir]] + gérondif, [[llevar]] + durée, [[ir]] + gérondif.' },
+  ],
+};

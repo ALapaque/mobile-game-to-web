@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir entre passé simple, passé composé et imparfait.',
+  tuto: [
+    { t: 'Trois questions', texte: 'Est-ce un **décor** ou une habitude ? Imparfait.\n\nEst-ce un fait dans un moment **fini** ? Passé simple.\n\nEst-ce lié au **présent** ? Passé composé.',
+      schema: tableau([['Temps', 'Exemple'], ['imparfait', '[[Vivía en Lima.]]'], ['passé simple', '[[Viví allí en 2010.]]'], ['passé composé', '[[He vivido mucho.]]']], 'es'),
+      dit: 'Trois temps, trois questions. Je décris, ou je parle d’une habitude : imparfait. Le moment est terminé : passé simple. Le moment dure encore, ou le résultat compte maintenant : passé composé.' },
+    { t: 'Les mots repères', texte: '[[ayer, anoche, en 2010, hace un mes]] : passé simple.\n\n[[hoy, esta mañana, este año, ya, nunca]] : passé composé.\n\n[[antes, siempre, mientras]] : imparfait.',
+      schema: exemples(['[[Este año he leído mucho.]] Cette année, j’ai beaucoup lu.'], 'es'),
+      dit: 'Cherche le mot repère. [[Ayer]], hier : passé simple. [[Este año]], cette année : passé composé, car elle n’est pas finie. [[Antes]], avant : imparfait.' },
+    { t: 'Le piège du français', texte: '« J’**ai vu** Ana hier » : en français, passé composé. En espagnol : [[Ayer vi a Ana.]]',
+      schema: exemples(['[[Ayer vi a Ana.]] J’ai vu Ana hier.'], 'es'),
+      dit: 'Voilà l’erreur la plus fréquente des Français. J’ai vu Ana hier. On a envie de dire [[he visto.]] Mais avec hier, il faut le passé simple : [[Ayer vi a Ana.]]' },
+    { t: 'Des passés simples à revoir', texte: '[[andar]] : [[anduve]]. [[traer]] : [[traje]]. [[saber]] : [[supe]]. [[poner]] : [[puse]]. [[caber]] : [[cupe]].\n\n[[pedir]] : [[pidió, pidieron]]. [[dormir]] : [[durmió, durmieron]]. [[leer]] : [[leyó, leyeron]].',
+      schema: tableau([['Infinitif', 'Je', 'Il'], ['[[saber]]', '[[supe]]', '[[supo]]'], ['[[traer]]', '[[traje]]', '[[trajo]]'], ['[[pedir]]', '[[pedí]]', '[[pidió]]'], ['[[dormir]]', '[[dormí]]', '[[durmió]]']], 'es'),
+      dit: 'Quelques formes à revoir. [[Traer, traje. Saber, supe. Poner, puse. Andar, anduve.]] Et trois familles où seule la troisième personne change : [[pidió, durmió, leyó.]]' },
+    { t: 'Un même verbe, deux sens', texte: '[[Conocía a Ana]] : je connaissais Ana. [[Conocí a Ana]] : j’ai **fait la connaissance** d’Ana.\n\n[[Sabía]] : je savais. [[Supe]] : j’ai **appris**.',
+      dit: 'Le temps change parfois le sens ! [[Conocía a Ana]] : je la connaissais. [[Conocí a Ana]] : je l’ai rencontrée pour la première fois. [[Sabía la verdad]], je savais. [[Supe la verdad]], je l’ai apprise.' },
+  ],
+  retenir: ['**Imparfait** : décor, habitude. **Passé simple** : moment fini. **Passé composé** : lié au présent.', '« J’ai vu Ana hier » : [[Ayer vi a Ana.]]', '[[conocí]] : j’ai fait la connaissance de. [[supe]] : j’ai appris.'],
+  exos: [
+    { type: 'trous', q: 'Hier et aujourd’hui.', texte: '[[Ayer]] {vi|he visto} [[a Leo, pero hoy no lo]] {he visto|vi}.', aide: 'Le moment est-il fini ?', explique: '[[ayer]] : passé simple. [[hoy]] : passé composé.' },
+    { type: 'paires', q: 'Relie chaque mot repère à un temps.', paires: [['[[anoche]]', 'passé simple'], ['[[este año]]', 'passé composé'], ['[[mientras]]', 'imparfait'], ['[[hace un mes]]', 'passé simple']], aide: 'Fini, pas fini, ou en train de durer ?', explique: '[[anoche]] et [[hace un mes]] sont finis, [[este año]] continue, [[mientras]] dit une durée.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passé simple : [[Ella no]] … ([[dormir]]) [[nada.]]', bon: 'durmió', aide: 'Le o change à la 3e personne.', explique: '[[dormir]] : [[durmió]].' },
+    { type: 'choix', q: '[[En 2019 conocí a mi mejor amigo.]] Que signifie [[conocí]] ici ?', choix: ['J’ai rencontré', 'Je connaissais', 'Je reconnais'], bon: 0, aide: 'C’était la première fois.', explique: 'Au passé simple, [[conocer]] veut dire faire la connaissance de.' },
+    { type: 'choix', q: 'Écoute. Quand a-t-elle appris la nouvelle ?', choix: ['Lundi dernier', 'Ce matin', 'Elle la savait déjà.'], bon: 0, ecoute: 'Supe la noticia el lunes pasado.', aide: 'supe : j’ai appris.', explique: '[[el lunes pasado]] : lundi dernier.' },
+    { type: 'trous', q: 'Un souvenir.', texte: '[[Cuando]] {era|fui} [[niña,]] {pasábamos|pasamos} [[el verano en Cádiz. Un día]] {vimos|veíamos} [[un delfín.]]', aide: 'Époque, habitude, puis événement.', explique: '[[era]] et [[pasábamos]] à l’imparfait, [[vimos]] au passé simple avec [[un día]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passé simple : [[Mis tíos me]] … ([[traer]]) [[un regalo de Perú.]]', bon: 'trajeron', aide: 'Radical traj-, et pas de i après le j.', explique: '[[trajeron]], sans i.' },
+    { type: 'trous', q: 'Trois temps en une phrase.', texte: '[[Esta mañana]] {he perdido|perdía} [[el autobús porque]] {llovía|llovió} [[y no]] {encontraba|he encontrado} [[el paraguas.]]', aide: 'Le fait de ce matin, puis les circonstances.', explique: 'Un fait de ce matin : [[he perdido]]. Les circonstances : [[llovía, encontraba]].' },
+  ],
+};

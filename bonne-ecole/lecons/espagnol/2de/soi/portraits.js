@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de l’image que l’on donne de soi.',
+  tuto: [
+    { t: 'Se décrire, se montrer', texte: '[[la imagen]] : l’image. [[la apariencia]] : l’apparence. [[parecer]] : avoir l’air. [[mostrarse]] : se montrer. [[esconder]] : cacher.\n\n[[ser]] n’est pas [[parecer]].',
+      schema: exemples(['[[Parece seguro de sí mismo.]] Il a l’air sûr de lui.', '[[Esconde sus miedos.]] Il cache ses peurs.'], 'es'),
+      dit: 'Ce que je suis, ce que je montre : deux choses différentes. [[Ser y parecer.]] [[Parece seguro de sí mismo, pero es tímido.]] Il a l’air sûr de lui, mais il est timide.' },
+    { t: '*Les Ménines*, 1656', texte: '**Velázquez** peint l’infante Marguerite entourée de sa cour… et **se peint lui-même** devant sa toile. Le roi et la reine n’apparaissent que dans un **miroir**.',
+      schema: exemples(['[[El pintor se pinta a sí mismo.]] Le peintre se peint lui-même.'], 'es'),
+      dit: 'Dans Les Ménines, qui est le vrai sujet ? L’infante au centre ? Le roi et la reine, reflétés dans un miroir, [[un espejo]] ? Ou Velázquez, qui se représente, pinceau à la main ? Il affirme ainsi que le peintre a sa place à la cour.' },
+    { t: 'Frida Kahlo face à elle-même', texte: '« Je me peins parce que je suis souvent seule et parce que je suis le sujet que je connais le mieux », disait-elle.\n\nSes vêtements traditionnels affirment son identité **mexicaine**.',
+      schema: exemples(['[[Está orgullosa de sus raíces.]] Elle est fière de ses racines.'], 'es'),
+      dit: 'Frida Kahlo a peint des dizaines d’autoportraits. Elle y montre ses blessures sans les cacher. Ses robes traditionnelles disent aussi : je suis mexicaine, et j’en suis fière. [[Está orgullosa de sus raíces.]]' },
+    { t: 'Du tableau au selfie', texte: '[[un autorretrato]] : un autoportrait. [[posar]] : poser. [[un filtro]] : un filtre. [[retocar]] : retoucher. [[los demás]] : les autres. [[la mirada]] : le regard.',
+      schema: tableau([['Espagnol', 'Français'], ['[[los demás]]', 'les autres'], ['[[la mirada]]', 'le regard'], ['[[retocar]]', 'retoucher'], ['[[gustarse]]', 'se plaire']], 'es'),
+      dit: 'Et le selfie ? C’est un autoportrait aussi. On pose, on met un filtre, on retouche. [[Nos importa la mirada de los demás.]] Le regard des autres compte pour nous. Mais est-ce encore nous, sur la photo ?' },
+    { t: 'Commenter une image', texte: '[[La obra representa…]] : l’œuvre représente…\n\n[[Llama la atención…]] : ce qui frappe, c’est…\n\n[[Transmite una sensación de…]] : elle dégage une impression de…',
+      dit: 'Pour commenter, trois étapes. Ce que je vois : [[la obra representa.]] Ce qui me frappe : [[llama la atención.]] Ce que je ressens : [[transmite una sensación de tristeza.]] Puis j’explique pourquoi, avec [[ya que]], puisque.' },
+  ],
+  retenir: ['[[ser]] et [[parecer]] : ce qu’on est, ce qu’on a l’air d’être.', '*Les Ménines* : Velázquez s’y représente au travail (1656).', '[[La obra representa… Llama la atención… Transmite…]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[los demás]]', 'les autres'], ['[[la mirada]]', 'le regard'], ['[[el espejo]]', 'le miroir'], ['[[las raíces]]', 'les racines']], aide: 'mirada vient de mirar.', explique: '[[los demás]] les autres, [[la mirada]] le regard, [[el espejo]] le miroir, [[las raíces]] les racines.' },
+    { type: 'trous', q: 'Être ou avoir l’air.', texte: '{Parece|Parecer} [[fuerte, pero en realidad]] {es|está} [[muy sensible.]]', aide: 'sensible est un trait de caractère.', explique: 'Un trait de caractère se dit avec [[ser]] : [[es muy sensible]].' },
+    { type: 'choix', q: 'Dans *Les Ménines*, où voit-on le roi et la reine ?', choix: ['Dans un miroir', 'Au premier plan', 'Nulle part'], bon: 0, aide: 'un espejo.', explique: 'Leur reflet apparaît dans un miroir, au fond de la pièce.' },
+    { type: 'choix', q: 'Écoute. De quoi Ana est-elle fière ?', choix: ['De ses racines', 'De ses photos', 'De son travail'], bon: 0, ecoute: 'Ana está orgullosa de sus raíces.', aide: 'raíces.', explique: '[[orgullosa de sus raíces]] : fière de ses racines.' },
+    { type: 'trous', q: 'Commente le tableau.', texte: '[[La obra]] {representa|representan} [[a una mujer sola. Llama la]] {atención|intención} [[su mirada triste.]]', aide: 'L’œuvre : singulier. L’expression est toute faite.', explique: '[[llamar la atención]] : attirer l’attention.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « un autoportrait » : [[un]] …', bon: 'autorretrato', aide: 'retrato : portrait. Deux r au milieu.', explique: '[[auto]] + [[retrato]] : on double le r pour garder le son roulé.' },
+    { type: 'choix', q: 'Lis : [[En mis fotos siempre sonrío, aunque a veces estoy triste. Solo muestro lo mejor de mi vida.]] Que reconnaît cette personne ?', choix: ['Ses photos ne disent pas tout.', 'Elle est toujours heureuse.', 'Elle n’aime pas les photos.'], bon: 0, aide: 'aunque : même si. Solo : seulement.', explique: 'Elle sourit toujours, même quand elle est triste : elle ne montre que le meilleur.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Le regard des autres nous influence. »', bon: ['La mirada', 'de', 'los demás', 'nos', 'influye.'], pieges: ['otros'], aide: 'Les autres : los demás.', explique: '[[La mirada de los demás nos influye.]]' },
+  ],
+};

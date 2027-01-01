@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Employer le subjonctif pour le souhait, l’ordre, le doute.',
+  tuto: [
+    { t: 'La formation, en bref', texte: '« Je » du présent, sans **-o**, et voyelle échangée.\n\n[[hablo]] → [[hable]]. [[tengo]] → [[tenga]]. [[pido]] → [[pida]].\n\nIrréguliers : [[sea, vaya, esté, dé, sepa, haya]].',
+      schema: tableau([['Infinitif', 'Je', 'Nous'], ['[[hacer]]', '[[haga]]', '[[hagamos]]'], ['[[pedir]]', '[[pida]]', '[[pidamos]]'], ['[[dormir]]', '[[duerma]]', '[[durmamos]]'], ['[[ir]]', '[[vaya]]', '[[vayamos]]']], 'es'),
+      dit: 'Rappel express. On part de je au présent, on enlève le o, on échange la voyelle. [[Hablo, hable. Tengo, tenga. Pido, pida.]] Et six irréguliers : [[sea, vaya, esté, dé, sepa, haya.]]' },
+    { t: 'Ordre et demande', texte: '[[querer que, pedir que, exigir que, aconsejar que, prohibir que]]\n\nLe français dit « demander **de** » ; l’espagnol, [[pedir que]] + subjonctif.',
+      schema: exemples(['[[Te aconsejo que descanses.]] Je te conseille de te reposer.'], 'es'),
+      dit: 'Demander de, conseiller de, interdire de. En français, un infinitif. En espagnol, [[que]] et le subjonctif ! [[Te aconsejo que descanses.]] Je te conseille de te reposer. [[Le pide que se calle.]] Il lui demande de se taire.' },
+    { t: 'Sentiments et jugements', texte: '[[Me alegra que…]] : je suis content que… [[Siento que…]] : je regrette que… [[Es normal que…]], [[Es una pena que…]] (dommage que).',
+      schema: exemples(['[[Me alegra que estés aquí.]]', '[[Es una pena que no venga.]]'], 'es'),
+      dit: 'Les sentiments et les jugements demandent aussi le subjonctif. [[Me alegra que estés aquí.]] Je suis content que tu sois là. [[Es una pena que no venga.]] C’est dommage qu’il ne vienne pas.' },
+    { t: 'Le but et le temps', texte: '[[para que]] : pour que. [[antes de que]] : avant que. [[cuando]], [[en cuanto]] (dès que), [[hasta que]] (jusqu’à ce que) + action **à venir**.',
+      schema: exemples(['[[Te lo digo para que lo sepas.]]', '[[En cuanto llegue, te llamo.]]'], 'es'),
+      dit: '[[Te lo digo para que lo sepas.]] Je te le dis pour que tu le saches. Et pour l’avenir : [[en cuanto llegue, te llamo.]] Dès que j’arrive, je t’appelle. L’action n’est pas encore faite : subjonctif.' },
+    { t: 'La défense', texte: '[[no]] + subjonctif, toujours.\n\n[[No te preocupes]] : ne t’inquiète pas. [[No os vayáis]] : ne partez pas.',
+      dit: 'Et pour interdire ou rassurer : [[No te preocupes.]] Ne t’inquiète pas. [[No digas nada.]] Ne dis rien. [[No os vayáis.]] Ne partez pas. C’est le moment de t’entraîner.' },
+  ],
+  retenir: ['[[pedir que, aconsejar que, querer que]] + subjonctif', '[[me alegra que, es una pena que]] + subjonctif', '[[para que]], et [[cuando, en cuanto]] pour l’avenir, + subjonctif', 'Défense : [[no]] + subjonctif'],
+  exos: [
+    { type: 'trous', q: 'Il me demande de venir.', texte: '[[Me pide]] {que venga|de venir}.', aide: 'La construction n’est pas celle du français.', explique: '[[pedir que]] + subjonctif.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au subjonctif : [[Te aconsejo que]] … ([[dormir]]) [[más.]]', bon: 'duermas', aide: 'Tu, et une diphtongue.', explique: '[[duermo]] : [[duermas]].' },
+    { type: 'paires', q: 'Relie chaque expression à sa traduction.', paires: [['[[para que]]', 'pour que'], ['[[en cuanto]]', 'dès que'], ['[[hasta que]]', 'jusqu’à ce que'], ['[[antes de que]]', 'avant que']], aide: 'hasta : jusqu’à.', explique: 'Quatre expressions suivies du subjonctif quand l’action est à venir.' },
+    { type: 'choix', q: 'Écoute. Que ressent-elle ?', choix: ['Elle est contente que tu viennes.', 'Elle regrette que tu viennes.', 'Elle doute que tu viennes.'], bon: 0, ecoute: 'Me alegra que vengas a mi fiesta.', aide: 'me alegra.', explique: '[[Me alegra que vengas]] : je suis contente que tu viennes.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au subjonctif : [[Espero que todo]] … ([[ir]]) [[bien.]]', bon: 'vaya', aide: 'Irrégulier.', explique: '[[ir]] : [[vaya]].' },
+    { type: 'trous', q: 'Fait ou avenir ?', texte: '[[Cuando]] {llego|llegue} [[a casa, siempre ceno. Cuando]] {llegue|llego} [[mañana, cenaré contigo.]]', aide: 'Une habitude, puis une action à venir.', explique: 'Habitude : indicatif, [[llego]]. Avenir : subjonctif, [[llegue]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ne vous inquiétez pas » (à des amis).', bon: ['No', 'os', 'preocupéis.'], pieges: ['preocupáis'], aide: 'Défense : subjonctif.', explique: '[[No os preocupéis.]] -ar prend e.' },
+    { type: 'trous', q: 'Une lettre à un ami.', texte: '[[Es normal que]] {estés|estás} [[nervioso. Quiero que]] {sepas|sabes} [[que te apoyo. ¡No]] {te rindas|te rindes}!', aide: 'Jugement, volonté, défense.', explique: '[[estés, sepas, te rindas]] : trois subjonctifs.' },
+  ],
+};
