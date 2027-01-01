@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Mesurer un vers et dire ce que son rythme produit.',
+  tuto: [
+    { t: 'Compter les syllabes', texte: 'Le **e** se prononce devant une consonne. Il **s’efface** devant une voyelle et en fin de vers.\nHuit syllabes : c’est un **octosyllabe** (Ronsard).',
+      schema: exemples(['Mi/gno/nn(e) al/lons/voir/si/la/ro(se)']),
+      dit: 'Pour mesurer un vers, on compte ses syllabes. Le piège, c’est le e. Devant une consonne, il compte. Devant une voyelle, ou à la fin du vers, il disparaît. Chez Ronsard, Mignonne, allons voir si la rose fait huit syllabes. C’est un octosyllabe.' },
+    { t: 'Trois vers à connaître', texte: 'L’alexandrin classique a une **césure** au milieu. Chaque moitié est un **hémistiche**.',
+      schema: tableau([['Vers', 'Effet fréquent'], ['octosyllabe (8)', 'léger, chantant'], ['décasyllabe (10)', 'coupé en 4 + 6'], ['alexandrin (12)', 'ample, équilibré']]),
+      dit: 'Trois mètres dominent jusqu’au dix-huitième siècle. L’octosyllabe, léger. Le décasyllabe, cher à la Renaissance. Et l’alexandrin, douze syllabes, coupé en deux moitiés par une pause, la césure. Chaque moitié s’appelle un hémistiche.' },
+    { t: 'Une ou deux syllabes ?', texte: 'Dans *passion* ou *lion*, deux voyelles se suivent.\nLa diérèse **étire** le mot : elle attire l’attention sur lui.',
+      schema: tableau([['Lecture', 'Syllabes'], ['**diérèse**', 'pas-si-on (3)'], ['**synérèse**', 'pas-sion (2)']]),
+      dit: 'Le mot passion peut se dire en deux syllabes, passion, ou en trois, passi on. Quand le poète allonge, c’est une diérèse. Elle met le mot en relief. Quand il serre, c’est une synérèse.' },
+    { t: 'Quand la phrase déborde', texte: 'La phrase et le vers ne s’arrêtent pas toujours ensemble.',
+      schema: tableau([['Procédé', 'La phrase…'], ['**enjambement**', 'continue au vers suivant'], ['**rejet**', 'y laisse un ou deux mots'], ['**contre-rejet**', 'commence juste avant la fin du vers']]),
+      dit: 'Parfois la phrase déborde du vers. Si elle continue largement, c’est un enjambement. Si elle ne laisse qu’un mot au début du vers suivant, c’est un rejet, et ce mot ressort très fort. Si elle commence juste à la fin d’un vers, c’est un contre-rejet.' },
+    { t: 'Jouer avec les sons', texte: 'L’**allitération** répète une consonne, l’**assonance** une voyelle.\nLes **s** font entendre le sifflement. Ne relève jamais un procédé sans dire son **effet**.',
+      schema: exemples(['Pour qui sont ces serpents qui sifflent sur vos têtes ? (Racine)']),
+      dit: 'Dernière ressource, les sons. Écoute Racine : pour qui sont ces serpents qui sifflent sur vos têtes. Les s sifflent vraiment. C’est une allitération. Retiens la règle d’or du lycée : un procédé, toujours suivi de son effet. À toi !' },
+  ],
+  retenir: ['Le **e** s’efface devant une voyelle et en fin de vers.', 'Alexandrin : **6 // 6**, deux hémistiches.', '**Rejet** : un ou deux mots isolés au début du vers suivant.', 'Un procédé + son **effet**, toujours.'],
+  exos: [
+    { type: 'saisie', q: 'Combien de syllabes ? « Le temps a laissé son manteau »', bon: 8, unite: 'syllabes', aide: 'Le / temps / a / lais / sé…', explique: 'Charles d’Orléans écrit ici un **octosyllabe**.' },
+    { type: 'choix', q: '« Je vis, je meurs ; je me brûle et me noie » (Louise Labé). Quel est ce vers ?', choix: ['Un décasyllabe', 'Un octosyllabe', 'Un alexandrin'], bon: 0, aide: 'Le e de « brûle » est suivi d’une voyelle.', explique: 'Je/vis/je/meurs/je/me/brû/l(e) et/me/noi(e) : **10** syllabes, coupées 4 + 6.' },
+    { type: 'paires', q: 'Relie chaque mot à sa définition.', paires: [['césure', 'pause au milieu du vers'], ['hémistiche', 'moitié d’alexandrin'], ['diérèse', 'deux syllabes au lieu d’une'], ['assonance', 'voyelle répétée']], aide: '« Hémi » veut dire « demi ».', explique: 'Ce vocabulaire sert à décrire précisément ce que tu entends.' },
+    { type: 'trous', q: 'Choisis.', texte: 'Le e final de « rose » en fin de vers {ne compte pas|compte}. Le e de « belle fleur » {compte|ne compte pas}.', aide: 'Regarde la lettre qui suit.', explique: 'Devant la consonne **f**, le e de « belle » se prononce.' },
+    { type: 'choix', q: 'Où est la césure ? « Je suis jeune, il est vrai ; mais aux âmes bien nées » (Corneille)', choix: ['Après « vrai »', 'Après « jeune »', 'Après « âmes »'], bon: 0, aide: 'Compte six syllabes.', explique: 'Je/suis/jeu/n(e) il/est/vrai : six syllabes, puis six.' },
+    { type: 'choix', q: 'Un seul mot, « Mort », ouvre le vers suivant et finit la phrase. Quel procédé ?', choix: ['Un rejet', 'Un contre-rejet', 'Une césure', 'Une diérèse'], bon: 0, aide: 'Le mot est rejeté… où ?', explique: 'Isolé en tête de vers, le mot frappe le lecteur.' },
+    { type: 'choix', q: 'Quelle remarque est une vraie analyse ?', choix: ['L’allitération en « s » fait entendre les serpents', 'Il y a une allitération en « s »', 'Racine aime la lettre « s »', 'Le vers est joli'], bon: 0, aide: 'Cherche celle qui donne un effet.', explique: 'Nommer ne suffit pas : on dit ce que le procédé **fait au lecteur**.' },
+    { type: 'saisie', clavier: 'texte', q: 'Comment appelle-t-on la répétition d’un son consonne ?', bon: ['allitération', 'une allitération'], aide: 'Ce n’est pas l’assonance.', explique: 'Consonne : **allitération**. Voyelle : **assonance**.' },
+    { type: 'saisie', q: '« Ô temps, suspends ton vol ! et vous, heures propices » (Lamartine) : combien de syllabes ?', bon: 12, unite: 'syllabes', aide: 'Le e de « heures » est suivi d’un s puis d’un p.', explique: 'Ô/temps/sus/pends/ton/vol // et/vous/heu/res/pro/pi(ces) : un **alexandrin**.' },
+  ],
+};

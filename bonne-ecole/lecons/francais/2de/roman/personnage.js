@@ -1,0 +1,30 @@
+import { frise, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Suivre l’évolution du personnage de roman depuis le XVIIIe siècle.',
+  tuto: [
+    { t: 'Trois siècles de personnages', texte: 'Le personnage **raconte son époque**.',
+      schema: frise([['XVIIIe', 'L’individu et ses désirs : Prévost, Laclos'], ['1830-1850', 'L’ambitieux : Balzac, Stendhal', 1], ['1850-1900', 'La vie ordinaire : Flaubert, Maupassant, Zola'], ['XXe-XXIe', 'Antihéros, voix multiples, mémoires oubliées']]),
+      dit: 'Dis-moi quels sont tes héros, je te dirai ton époque. Au dix-huitième siècle, le roman explore l’individu et ses passions. Puis viennent les ambitieux de Balzac. Ensuite, des gens ordinaires. Et au vingtième siècle, des antihéros, des êtres perdus.' },
+    { t: 'Au XVIIIe : sentir et séduire', texte: '*Manon Lescaut* (Prévost, 1731) : une passion qui ruine. *Les Liaisons dangereuses* (Laclos, 1782) : un roman **épistolaire**, fait de **lettres**.\n\nChaque lettre a son « je » : le lecteur sait qui **ment**.',
+      dit: 'Au dix-huitième siècle, le roman dit je. Prévost raconte une passion qui détruit un jeune homme. Laclos, lui, compose tout son roman avec des lettres. On appelle cela un roman épistolaire. Comme nous lisons toutes les lettres, nous voyons les mensonges que les personnages ne voient pas.' },
+    { t: 'Réalisme : le miroir', texte: 'Le **roman d’apprentissage** suit un jeune qui entre dans le monde : **Julien Sorel**, **Rastignac**.',
+      schema: exemples(['Un roman : c’est un miroir qu’on promène le long d’un chemin. (*Le Rouge et le Noir*, 1830)']),
+      dit: 'Stendhal compare le roman à un miroir qu’on promène le long d’un chemin. Il doit tout refléter, l’azur et la boue. Ses héros sont jeunes, pauvres et ambitieux. Ils découvrent les règles du monde, et perdent leurs illusions. C’est le roman d’apprentissage.' },
+    { t: 'Naturalisme : l’enquête', texte: '**Zola** suit une famille sur **vingt romans** : *Les Rougon-Macquart*. Il observe l’effet du **milieu** et de l’**hérédité**.\n\nLe peuple entre dans le roman : mineurs, lingères, vendeuses.',
+      dit: 'Zola va plus loin. Il enquête comme un savant, carnet en main. Il suit une même famille sur vingt romans. Que font le milieu et l’hérédité à un être humain ? Et il donne le premier rôle à ceux qu’on ne voyait pas : mineurs, lingères, vendeuses.' },
+    { t: 'Le héros s’efface', texte: 'L’**antihéros** n’a ni courage éclatant ni grand destin. Emma Bovary rêve sa vie, Meursault semble étranger à la sienne.\n\nÉtudier un personnage : son **nom**, son **portrait**, ses **paroles**, ses **actes**, son **évolution**.',
+      dit: 'Peu à peu, le héros perd son auréole. Emma Bovary rêve sa vie au lieu de la vivre. Meursault, chez Camus, paraît étranger à la sienne. Ce sont des antihéros. Pour étudier un personnage, prends cinq entrées : nom, portrait, paroles, actes, évolution. À toi !' },
+  ],
+  retenir: ['**Épistolaire** : roman par lettres.', '**Réalisme** : refléter la société. **Naturalisme** : l’expliquer par le milieu et l’hérédité.', '**Roman d’apprentissage** : un jeune découvre le monde.', '**Antihéros** : un personnage sans grandeur héroïque.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque auteur à son œuvre.', paires: [['Laclos', 'Les Liaisons dangereuses'], ['Stendhal', 'Le Rouge et le Noir'], ['Zola', 'Germinal'], ['Flaubert', 'Madame Bovary']], aide: 'Les mineurs, c’est Zola.', explique: 'Quatre romans, quatre regards sur la société.' },
+    { type: 'saisie', clavier: 'texte', q: 'Comment appelle-t-on un roman fait de lettres ?', bon: ['épistolaire', 'roman épistolaire | un roman épistolaire'], aide: 'Du latin *epistola*, la lettre.', explique: '*Les Liaisons dangereuses* en est le modèle.' },
+    { type: 'ordre', q: 'Range ces personnages dans l’ordre de leur création.', bon: ['Manon Lescaut', 'Julien Sorel', 'Emma Bovary', 'Meursault'], aide: '1731, 1830, 1857, 1942.', explique: 'De la passion à l’indifférence : tout un parcours du roman.' },
+    { type: 'trous', q: 'Complète.', texte: 'Le réalisme veut {refléter|embellir} la société. Zola étudie le rôle du {milieu|hasard}.', aide: 'Pense au miroir.', explique: 'Le naturalisme prolonge le réalisme avec une ambition **scientifique**.' },
+    { type: 'choix', q: 'Un jeune provincial arrive à Paris, échoue, apprend, réussit. Quel type de roman ?', choix: ['Un roman d’apprentissage', 'Un roman épistolaire', 'Un roman policier', 'Une épopée'], bon: 0, aide: 'Il apprend quelque chose.', explique: '*Le Père Goriot* en est un bel exemple avec Rastignac.' },
+    { type: 'choix', q: 'Dans un roman par lettres, que sait le lecteur de plus que les personnages ?', choix: ['Il lit toutes les lettres', 'Il connaît l’auteur', 'Il connaît la fin', 'Rien'], bon: 0, aide: 'Qui a le courrier complet ?', explique: 'Ce **décalage** rend les mensonges visibles.' },
+    { type: 'choix', q: 'Pourquoi un romancier choisit-il un antihéros ?', choix: ['Pour montrer la vie sans l’idéaliser', 'Parce qu’il manque d’idées', 'Pour donner un modèle', 'Pour faire une épopée'], bon: 0, aide: 'Ressemble-t-il à un chevalier ?', explique: 'L’antihéros **questionne** au lieu de donner l’exemple.' },
+    { type: 'choix', q: '« Ses mains rouges, gercées par la lessive, n’osaient toucher la soie. » Que révèle ce portrait ?', choix: ['Une condition sociale', 'Une maladie', 'Un caractère cruel', 'Une richesse'], bon: 0, aide: 'Qui lave le linge ?', explique: 'Le corps porte la marque du **travail** : c’est typique du réalisme.' },
+    { type: 'choix', q: 'Vrai ou faux : Le personnage réaliste doit toujours être un modèle à imiter.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Le miroir montre aussi la boue.', explique: 'Il doit être **vraisemblable**, pas exemplaire.' },
+  ],
+};

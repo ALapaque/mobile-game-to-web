@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Expliquer la valeur d’un temps dans un texte.',
+  tuto: [
+    { t: 'Trois questions pour un verbe', texte: 'Une forme verbale répond souvent aux **trois**.',
+      schema: tableau([['Valeur', 'Question'], ['**temporelle**', 'quand ?'], ['**aspectuelle**', 'comment l’action se déroule ?'], ['**modale**', 'certain, imaginé, souhaité ?']]),
+      dit: 'Un verbe dit plus que quand. Il dit aussi comment l’action se déroule, terminée ou en cours : c’est l’aspect. Et il dit l’attitude de celui qui parle, sûr ou pas sûr : c’est la valeur modale. Trois questions, donc : quand, comment, et avec quelle certitude.' },
+    { t: 'L’aspect : le film ou la photo', texte: '*Lisait* : action **en cours**, sans bornes. *Éclata* : action vue **en entier**, avec un début et une fin.\n\nLes temps **composés** montrent l’action **accomplie** : *il a lu*.',
+      schema: exemples(['Il **lisait** quand l’orage **éclata**.']),
+      dit: 'Compare. Il lisait : l’action est en cours, on est dedans, comme dans un film. L’orage éclata : on voit l’action d’un seul bloc, comme sur une photo. Et il a lu : c’est fini, l’action est accomplie. Voilà l’aspect.' },
+    { t: 'Les valeurs du présent', texte: 'Le présent de **narration** rend le passé **vivant**.',
+      schema: tableau([['Valeur', 'Exemple'], ['énonciation', 'Je t’**écris** ce soir.'], ['vérité générale', 'La terre **tourne**.'], ['narration', 'Soudain, il **bondit**.'], ['habitude', 'Il **court** le lundi.']]),
+      dit: 'Le présent sait tout faire. Parler de maintenant. Énoncer une vérité générale. Dire une habitude. Et même raconter le passé : soudain, il bondit. Ce présent de narration nous jette au milieu de l’action.' },
+    { t: 'Les valeurs de l’imparfait', texte: 'Le **passé simple** porte le **premier plan**, l’imparfait le décor.',
+      schema: tableau([['Valeur', 'Exemple'], ['description', 'La mer **brillait**.'], ['habitude', 'Chaque soir, il **chantait**.'], ['arrière-plan', 'Il **dormait** quand…']]),
+      dit: 'L’imparfait peint le décor, installe une habitude, ou pose l’arrière-plan. Le passé simple fait avancer l’histoire. Quand un récit passe brusquement de l’un à l’autre, c’est que quelque chose arrive.' },
+    { t: 'Les valeurs modales', texte: 'Le **conditionnel** et le **subjonctif** s’éloignent du réel.',
+      schema: exemples(['Il **serait** malade. (information **non confirmée**)', 'Si j’étais riche, je **voyagerais**. (**imaginé**)', 'Que la fête **commence** ! (**ordre, souhait**)']),
+      dit: 'Le ministre serait malade : le journaliste n’en est pas sûr. Je voyagerais : c’est imaginé. Que la fête commence : c’est un souhait. L’indicatif affirme, le conditionnel imagine ou se méfie, le subjonctif souhaite. À toi !' },
+  ],
+  retenir: ['**Temporelle** : quand. **Aspectuelle** : en cours ou achevé. **Modale** : réel ou non.', '**Imparfait** : décor. **Passé simple** : premier plan.', '**Présent de narration** : un fait passé rendu vivant.', '**Conditionnel** : imaginé ou non confirmé.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque présent à sa valeur.', paires: [['L’eau bout à cent degrés', 'vérité générale'], ['Chaque été, je nage', 'habitude'], ['Tais-toi, je travaille', 'moment où l’on parle']], aide: 'Lequel est toujours vrai ?', explique: 'Même temps, trois valeurs.' },
+    { type: 'choix', q: '« En 1789, le peuple prend la Bastille. » Valeur du présent ?', choix: ['Narration', 'Vérité générale', 'Habitude', 'Énonciation'], bon: 0, aide: 'L’événement est-il actuel ?', explique: 'Il rend un fait **passé** présent sous nos yeux.' },
+    { type: 'trous', q: 'Choisis.', texte: '« Il pleuvait » : action {en cours|achevée}. « Il a plu » : action {achevée|en cours}.', aide: 'Temps simple ou composé ?', explique: 'Le temps composé montre l’action **accomplie**.' },
+    { type: 'choix', q: '« Le suspect aurait quitté le pays. » Que dit ce conditionnel ?', choix: ['L’information n’est pas confirmée', 'C’est un ordre', 'C’est certain', 'C’est une habitude'], bon: 0, aide: 'Le journaliste est-il sûr ?', explique: 'C’est le conditionnel **journalistique**.' },
+    { type: 'trous', q: 'Conjugue au bon temps.', texte: 'Elle {dormait|dormit} depuis une heure quand un cri la {réveilla|réveillait}.', aide: 'Arrière-plan, puis événement.', explique: 'Imparfait pour le **décor**, passé simple pour le **choc**.' },
+    { type: 'choix', q: '« Tous les dimanches, ils montaient au phare. » Valeur de l’imparfait ?', choix: ['Habitude', 'Description', 'Événement unique', 'Hypothèse'], bon: 0, aide: 'Quel indice de temps vois-tu ?', explique: '« Tous les dimanches » marque la **répétition**.' },
+    { type: 'choix', q: '« Qu’il entre ! » Quel mode, quelle valeur ?', choix: ['Subjonctif, ordre', 'Indicatif, certitude', 'Conditionnel, doute', 'Infinitif, conseil'], bon: 0, aide: 'On l’ordonne à une troisième personne.', explique: 'Le **subjonctif** remplace l’impératif, qui n’a pas de troisième personne.' },
+    { type: 'choix', q: 'Un récit au passé simple passe soudain au présent. Quel effet ?', choix: ['L’action semble se passer sous nos yeux', 'L’auteur s’est trompé', 'L’action devient une loi', 'L’histoire se termine'], bon: 0, aide: 'Quand sommes-nous, tout à coup ?', explique: 'Le présent de narration **accélère** et dramatise.' },
+    { type: 'choix', q: 'Dans « S’il venait, je partirais », que vaut « venait » ?', choix: ['Une hypothèse', 'Une habitude passée', 'Une description'], bon: 0, aide: 'Après « si »…', explique: 'L’imparfait a ici une valeur **modale** : rien ne dit qu’il viendra.' },
+  ],
+};

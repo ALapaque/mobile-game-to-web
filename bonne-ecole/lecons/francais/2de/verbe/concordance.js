@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir le bon temps dans la subordonnée.',
+  tuto: [
+    { t: 'Le principe', texte: 'Le temps de la subordonnée dépend du verbe **principal**.\nQuand le verbe principal passe au **passé**, toute la phrase **recule**.',
+      schema: exemples(['Je **sais** qu’il **viendra**.', 'Je **savais** qu’il **viendrait**.']),
+      dit: 'Deux verbes dans une phrase, c’est comme deux danseurs : si l’un recule, l’autre suit. Je sais qu’il viendra. Je savais qu’il viendrait. Ce réglage s’appelle la concordance des temps.' },
+    { t: 'À l’indicatif', texte: 'Après un verbe principal **au passé** :',
+      schema: tableau([['La subordonnée dit…', 'Temps'], ['avant', '**plus-que-parfait**'], ['pendant', '**imparfait**'], ['après', '**conditionnel présent**']]),
+      dit: 'Avec un verbe principal au passé, trois cas. L’action s’est passée avant : plus-que-parfait. En même temps : imparfait. Après : conditionnel présent. Ce conditionnel s’appelle le futur dans le passé. Rien à voir avec une hypothèse.' },
+    { t: 'Au subjonctif', texte: 'Dans la langue courante :',
+      schema: tableau([['La subordonnée dit…', 'Temps'], ['pendant ou après', 'subj. **présent**'], ['avant', 'subj. **passé**']]),
+      dit: 'Au subjonctif, c’est plus simple aujourd’hui. Subjonctif présent si l’action est en même temps ou après. Subjonctif passé si elle est déjà faite. Je voulais qu’il vienne. Je regrette qu’il soit parti.' },
+    { t: 'Le subjonctif littéraire', texte: 'Les textes classiques emploient l’**imparfait** du subjonctif.\nÀ la 3e personne : **-ât, -ît, -ût, -înt**. À savoir **reconnaître**.',
+      schema: exemples(['Je voulais qu’il **vînt**. Il fallait qu’elle **parlât**.']),
+      dit: 'Dans les textes anciens, tu liras : je voulais qu’il vînt. C’est l’imparfait du subjonctif. À la troisième personne, il porte toujours un accent circonflexe. Tu n’as pas besoin de l’écrire, mais tu dois le reconnaître.' },
+    { t: 'Après « si »', texte: 'Jamais de **-rais** juste après le *si* d’hypothèse.',
+      schema: exemples(['Si j’**ai** le temps, je **viendrai**.', 'Si j’**avais** le temps, je **viendrais**.', 'Si j’**avais eu** le temps, je **serais venu**.']),
+      dit: 'Dernier réglage, l’hypothèse. Présent, puis futur. Imparfait, puis conditionnel présent. Plus-que-parfait, puis conditionnel passé. Et jamais de conditionnel après si. Les si n’aiment pas les rais. À toi !' },
+  ],
+  retenir: ['Principale au passé : **imparfait**, **plus-que-parfait** ou **conditionnel**.', '**Futur dans le passé** : *il disait qu’il viendrait*.', '*Qu’il **vînt*** : imparfait du subjonctif.', '*Si j’**avais**…, je **viendrais***.'],
+  exos: [
+    { type: 'trous', q: 'Mets au passé.', texte: '« Je crois qu’il ment » devient : je croyais qu’il {mentait|mentira}. « Je crois qu’il mentira » : je croyais qu’il {mentirait|mentait}.', aide: 'Pendant, puis après.', explique: 'Présent → imparfait. Futur → **conditionnel**.' },
+    { type: 'choix', q: '« Elle affirmait qu’elle … la veille. »', choix: ['avait signé', 'signerait', 'signe', 'signera'], bon: 0, aide: 'La veille : avant ou après ?', explique: 'Action **antérieure** dans le passé : plus-que-parfait.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec « avoir » : « Si j’ … su, je serais resté. »', bon: 'avais', aide: 'Plus-que-parfait.', explique: '*Si j’**avais su***, puis conditionnel passé.' },
+    { type: 'paires', q: 'Relie les deux moitiés.', paires: [['Si tu viens,', 'je serai content.'], ['Si tu venais,', 'je serais content.'], ['Si tu étais venu,', 'j’aurais été content.']], aide: 'Présent avec futur…', explique: 'Trois degrés : possible, imaginé, **trop tard**.' },
+    { type: 'choix', q: '« Il promit qu’il reviendrait. » Que vaut ce conditionnel ?', choix: ['Un futur dans le passé', 'Une hypothèse', 'Une politesse', 'Un doute'], bon: 0, aide: 'Mets « promit » au présent.', explique: 'Il promet qu’il **reviendra** : c’est un futur vu depuis le passé.' },
+    { type: 'trous', q: 'Choisis le subjonctif courant.', texte: 'Je doute qu’il {ait|a} compris hier. Je voudrais qu’il {vienne|viendra} demain.', aide: 'Déjà fait, puis à venir.', explique: 'Subjonctif passé pour l’antériorité, présent pour la suite.' },
+    { type: 'choix', q: '« Il fallait qu’il partît. » Quel temps est « partît » ?', choix: ['Imparfait du subjonctif', 'Passé simple', 'Présent du subjonctif', 'Imparfait de l’indicatif'], bon: 0, aide: 'Regarde l’accent et « que ».', explique: 'Passé simple : il **partit**. Subjonctif : qu’il **partît**.' },
+    { type: 'choix', q: 'Quelle phrase est juste ?', choix: ['Si j’étais toi, je lirais la pièce', 'Si je serais toi, je lirais la pièce', 'Si j’étais toi, je lisais la pièce'], bon: 0, aide: 'Les « si » n’aiment pas les « rais ».', explique: 'Imparfait puis **conditionnel présent**.' },
+    { type: 'choix', q: 'Passe au discours indirect : « Je partirai demain », disait-il.', choix: ['Il disait qu’il partirait le lendemain', 'Il disait qu’il partira demain', 'Il disait qu’il partait hier'], bon: 0, aide: 'Le temps recule, et « demain » change aussi.', explique: 'Futur → conditionnel, *demain* → ***le lendemain***.' },
+  ],
+};

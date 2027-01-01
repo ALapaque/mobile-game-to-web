@@ -1,0 +1,32 @@
+import { tableau, exemples, frise } from '../../../../js/schemas.js';
+export default {
+  but: 'Situer une pièce dans l’histoire du théâtre.',
+  tuto: [
+    { t: 'Le duel classique (XVIIe)', texte: 'Molière d’un côté, Racine de l’autre.',
+      schema: tableau([['Comédie', 'Tragédie'], ['bourgeois, valets', 'rois, héros'], ['vie quotidienne', 'mythe, Histoire'], ['fin heureuse', 'fin malheureuse, souvent'], ['faire **rire**', '**terreur** et **pitié**']]),
+      dit: 'Au dix-septième siècle, les genres sont séparés. La comédie montre des gens ordinaires et finit bien. La tragédie montre des rois et des héros écrasés par leur destin. Molière fait rire, Racine fait trembler. Et on ne mélange pas.' },
+    { t: 'Les trois unités', texte: '**Lieu, temps, action.** S’y ajoutent la **vraisemblance** et la **bienséance** : rien de choquant sur scène.',
+      schema: exemples(['Qu’en un lieu, qu’en un jour, un seul fait accompli', 'Tienne jusqu’à la fin le théâtre rempli. (Boileau, 1674)']),
+      dit: 'Boileau résume la règle en deux vers. Un seul lieu. Un seul jour. Une seule action. On ajoute la vraisemblance, il faut pouvoir y croire, et la bienséance, pas de sang ni de mort violente sous les yeux du public. On raconte ces morts dans un récit.' },
+    { t: 'Le héros tragique', texte: 'Une force le dépasse : dieux, passion, devoir. Il est **ni tout à fait coupable, ni tout à fait innocent**.\n\nDans *Phèdre* (Racine, 1677), une reine aime malgré elle le fils de son mari. Sa **fatalité** s’appelle Vénus.',
+      dit: 'Le héros tragique se débat contre plus fort que lui. Phèdre, chez Racine, aime Hippolyte, le fils de son mari. Elle a honte, elle lutte, elle perd. Racine dit qu’elle n’est ni tout à fait coupable, ni tout à fait innocente. C’est pour cela qu’elle nous touche.' },
+    { t: 'La comédie critique', texte: 'Au XVIIIe siècle, le valet devient **porte-parole**. Figaro lance à son maître absent :\n*Le Mariage de Figaro* (Beaumarchais, joué en **1784**) annonce la fin des privilèges.',
+      schema: exemples(['Vous vous êtes donné la peine de naître, et rien de plus.']),
+      dit: 'Le rire devient une arme. Figaro, le valet de Beaumarchais, parle au comte absent. Qu’avez-vous fait pour tant de biens ? Vous vous êtes donné la peine de naître, et rien de plus. Cinq ans plus tard, c’est la Révolution.' },
+    { t: 'Tout mélanger, puis tout casser', texte: 'Au XIXe siècle, les règles **volent en éclats**.',
+      schema: frise([['1827', '**Hugo**, préface de *Cromwell* : mêler sublime et grotesque'], ['1830', '« Bataille » d’*Hernani* : le **drame romantique**', 1], ['Années 1950', 'Ionesco, Beckett : le théâtre de l’**absurde**'], ['Aujourd’hui', 'Récits, silence, images : tout est permis']]),
+      dit: 'Au dix-neuvième siècle, Victor Hugo refuse les règles. La vie mélange le beau et le laid, le théâtre aussi. C’est le drame romantique. Après la guerre, Ionesco et Beckett vont plus loin : plus d’intrigue, un langage qui tourne à vide. C’est l’absurde. À toi !' },
+  ],
+  retenir: ['**Trois unités** : lieu, temps, action.', '**Tragédie** : terreur et pitié. **Comédie** : corriger par le rire.', '**Drame romantique** : mêler sublime et grotesque.', '**Absurde** : le langage et l’action tournent à vide.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque auteur à son genre.', paires: [['Racine', 'tragédie classique'], ['Molière', 'comédie'], ['Hugo', 'drame romantique'], ['Beckett', 'théâtre de l’absurde']], aide: 'Phèdre, c’est Racine.', explique: 'Quatre noms pour quatre moments du théâtre.' },
+    { type: 'choix', q: 'Quelles sont les trois unités ?', choix: ['Lieu, temps, action', 'Lieu, décor, costume', 'Temps, rimes, actes', 'Roi, valet, confident'], bon: 0, aide: 'Un lieu, un jour, un fait.', explique: 'Elles concentrent la tension.' },
+    { type: 'ordre', q: 'Remets dans l’ordre.', bon: ['*Phèdre*', '*Le Mariage de Figaro*', '*Hernani*', '*En attendant Godot*'], aide: 'XVIIe, XVIIIe, XIXe, XXe.', explique: '1677, 1784, 1830, puis les années 1950.' },
+    { type: 'trous', q: 'Complète.', texte: 'La tragédie inspire la terreur et la {pitié|gaieté}. Ses héros sont souvent des {rois|valets}.', aide: 'Que ressent-on pour Phèdre ?', explique: 'L’idée vient du philosophe grec **Aristote**.' },
+    { type: 'choix', q: 'Pourquoi raconte-t-on la mort d’Hippolyte au lieu de la montrer ?', choix: ['Par bienséance', 'Par manque d’acteurs', 'Par oubli', 'Pour faire rire'], bon: 0, aide: 'Que ne doit-on pas montrer ?', explique: 'Le récit laisse aussi travailler l’**imagination**.' },
+    { type: 'choix', q: 'Que critique Figaro dans « vous vous êtes donné la peine de naître » ?', choix: ['Les privilèges de naissance', 'La paresse des valets', 'Le mariage', 'La pauvreté'], bon: 0, aide: 'Le comte a-t-il mérité sa place ?', explique: 'La noblesse vient du **hasard**, pas du mérite.' },
+    { type: 'choix', q: 'Une pièce où un roi côtoie un bouffon, où l’on rit puis l’on meurt, et qui change de lieu : quel genre ?', choix: ['Drame romantique', 'Tragédie classique', 'Comédie classique', 'Farce'], bon: 0, aide: 'Qui a voulu tout mélanger ?', explique: 'Mélange des genres, unités refusées : c’est **Hugo**.' },
+    { type: 'choix', q: 'Deux personnages attendent quelqu’un qui ne vient pas et parlent pour passer le temps. Quel théâtre ?', choix: ['L’absurde', 'La tragédie classique', 'Le drame romantique', 'La comédie de mœurs'], bon: 0, aide: 'Il ne se passe presque rien.', explique: 'C’est la situation d’*En attendant Godot*, de **Beckett**.' },
+    { type: 'choix', q: 'Vrai ou faux : Le héros tragique est un méchant puni pour ses crimes.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Rappelle-toi ce que Racine dit de Phèdre.', explique: 'Il n’est **ni tout à fait coupable, ni tout à fait innocent** : d’où la pitié.' },
+  ],
+};

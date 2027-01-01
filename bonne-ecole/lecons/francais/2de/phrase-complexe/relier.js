@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser une phrase complexe et le lien entre ses propositions.',
+  tuto: [
+    { t: 'Compter les verbes', texte: 'Une **proposition** s’organise autour d’un **verbe conjugué**.\nTrois verbes conjugués, trois propositions : la phrase est **complexe**.',
+      schema: exemples(['[Le vent **se lève**], [les voiles **claquent**] et [le navire **part**].']),
+      dit: 'Première étape, toujours la même : souligne les verbes conjugués. Un verbe, une proposition. Le vent se lève, les voiles claquent et le navire part. Trois verbes, trois propositions. La phrase est complexe.' },
+    { t: 'Trois façons de relier', texte: 'Regarde ce qu’il y a **entre** les propositions.',
+      schema: tableau([['Lien', 'Outil'], ['**juxtaposition**', ', ; :'], ['**coordination**', 'mais, ou, et, donc, or, ni, car'], ['**subordination**', 'que, qui, quand, si, parce que…']]),
+      dit: 'Pour relier, trois moyens. La ponctuation seule, c’est la juxtaposition. Une conjonction de coordination, c’est la coordination. Et si une proposition dépend de l’autre, c’est la subordination, avec que, qui, quand, si, parce que.' },
+    { t: 'Trois familles de subordonnées', texte: 'Demande-toi **ce que** la subordonnée complète.',
+      schema: tableau([['Subordonnée', 'Complète'], ['**relative**', 'un **nom**'], ['**conjonctive** en *que*', 'un **verbe**'], ['**circonstancielle**', 'toute la **phrase**']]),
+      dit: 'Une subordonnée complète toujours quelque chose. Un nom ? C’est une relative : le livre qui brûle. Un verbe ? C’est une conjonctive, souvent complément d’objet : je crois qu’il brûle. Toute la phrase ? C’est une circonstancielle : je crie quand il brûle.' },
+    { t: 'Deviner le lien caché', texte: 'La juxtaposition laisse le lecteur **deviner** le lien logique.',
+      schema: exemples(['Il pleut, je reste. = Il pleut, **donc** je reste.', 'Il pleut, je sors. = **Bien qu’**il pleuve, je sors.']),
+      dit: 'La juxtaposition ne dit pas tout. Il pleut, je reste : c’est une conséquence. Il pleut, je sors : c’est une opposition. À toi de deviner le lien. Souvent, l’auteur le tait exprès, pour aller vite ou pour surprendre.' },
+    { t: 'Et alors ? L’effet', texte: 'Une **longue** phrase suit une pensée qui cherche. Une suite de phrases **brèves** la hache.',
+      schema: tableau([['Phrase', 'Effet possible'], ['courtes juxtaposées', 'vitesse, urgence, choc'], ['longue et subordonnée', 'réflexion, souffle, détours']]),
+      dit: 'Et alors ? demande toujours le professeur. Des propositions courtes, posées côte à côte, donnent de la vitesse. Une longue phrase pleine de subordonnées suit les détours d’une pensée. La syntaxe, c’est le rythme de l’esprit. À toi !' },
+  ],
+  retenir: ['Autant de **verbes conjugués**, autant de propositions.', '**Juxtaposer** : ponctuation. **Coordonner** : mais, ou, et…', '**Subordonner** : l’une dépend de l’autre.', 'Relative → **nom**. En *que* → **verbe**. Circonstancielle → **phrase**.'],
+  exos: [
+    { type: 'saisie', q: '« Dès qu’il entre, tous se taisent et la fête s’arrête. » Combien de propositions ?', bon: 3, unite: 'propositions', aide: 'Cherche les verbes conjugués.', explique: '*Entre, se taisent, s’arrête* : **trois** propositions.' },
+    { type: 'choix', q: '« Il frappa, personne ne répondit. » Quel lien ?', choix: ['Juxtaposition', 'Coordination', 'Subordination'], bon: 0, aide: 'Qu’y a-t-il entre les deux ?', explique: 'Une simple **virgule** : juxtaposition.' },
+    { type: 'paires', q: 'Relie chaque phrase à son lien.', paires: [['Il rit, elle pleure.', 'juxtaposition'], ['Il rit mais elle pleure.', 'coordination'], ['Il rit quand elle pleure.', 'subordination']], aide: 'Virgule, « mais », « quand ».', explique: 'Le même couple d’actions, trois relations.' },
+    { type: 'trous', q: 'Quelle subordonnée ?', texte: '« le roman **que je lis** » : {relative|circonstancielle}. « je sais **que tu lis** » : {conjonctive|relative}.', aide: 'Que complète-t-elle : un nom ou un verbe ?', explique: 'Après un nom, relative. Après un verbe, **conjonctive**.' },
+    { type: 'choix', q: '« Il est tombé : il courait trop vite. » Quel lien logique ?', choix: ['La cause', 'La conséquence', 'L’opposition', 'Le but'], bon: 0, aide: 'Remplace les deux-points par « car ».', explique: 'La juxtaposition laisse deviner la **cause**.' },
+    { type: 'choix', q: 'Transforme en subordination : « Il est malade, mais il joue. »', choix: ['Bien qu’il soit malade, il joue.', 'Il est malade et il joue.', 'Parce qu’il est malade, il joue.'], bon: 0, aide: 'C’est une opposition.', explique: '*Bien que* demande le **subjonctif** : *soit*.' },
+    { type: 'ordre', q: 'Remets la phrase en ordre.', bon: ['Je pense', 'que tu comprendras', 'quand tu auras lu la fin.'], aide: 'La principale d’abord.', explique: 'Une principale, une conjonctive, une circonstancielle de **temps**.' },
+    { type: 'choix', q: '« On crie. On court. La porte cède. » Quel effet ?', choix: ['L’urgence', 'Le calme', 'L’ennui', 'L’hésitation'], bon: 0, aide: 'Lis à voix haute.', explique: 'Les propositions brèves **accélèrent** la scène.' },
+    { type: 'choix', q: 'Vrai ou faux : « Je veux partir demain » est une phrase complexe.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Combien de verbes **conjugués** ?', explique: '« Partir » est à l’infinitif : un seul verbe conjugué, phrase **simple**.' },
+  ],
+};

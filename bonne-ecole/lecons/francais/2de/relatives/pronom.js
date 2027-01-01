@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser une relative et la fonction du pronom relatif.',
+  tuto: [
+    { t: 'La relative complète un nom', texte: '*la lettre* est l’**antécédent**. *qui* est le **pronom relatif**. La relative est **complément de l’antécédent**.',
+      schema: exemples(['J’ouvre la lettre [**qui** vient d’arriver].']),
+      dit: 'J’ouvre la lettre qui vient d’arriver. Quelle lettre ? Celle qui vient d’arriver. Cette proposition complète le nom lettre, qu’on appelle l’antécédent. Le mot qui la relie est un pronom relatif.' },
+    { t: 'Le pronom a deux métiers', texte: 'Il **relie** les propositions, et il a une **fonction** dans la relative.\n\nMéthode : **remplace** le pronom par son antécédent.',
+      schema: exemples(['la lettre **que** j’ouvre → j’ouvre **la lettre** : COD']),
+      dit: 'Le pronom relatif a deux métiers. Il relie. Et il remplace l’antécédent à l’intérieur de la relative, où il a une fonction. Pour la trouver, refais la phrase. La lettre que j’ouvre. J’ouvre la lettre. La lettre est complément d’objet direct, donc que aussi.' },
+    { t: 'Chaque pronom, sa fonction', texte: 'La forme du pronom **révèle** souvent sa fonction.',
+      schema: tableau([['Pronom', 'Fonction'], ['**qui**', 'sujet'], ['**que**', 'COD'], ['**dont**', 'complément avec *de*'], ['**où**', 'lieu ou temps'], ['**auquel, duquel…**', 'après une préposition']]),
+      dit: 'Qui est sujet. Que est complément d’objet direct. Dont remplace un groupe qui commence par de. Où indique un lieu, ou un moment : le jour où il est parti. Et les formes composées, auquel, duquel, suivent une préposition.' },
+    { t: 'Le fameux « dont »', texte: 'On ne dit pas « le livre **que** je parle ».',
+      schema: exemples(['le livre **dont** je parle (parler **de** ce livre)', 'la maison **dont** le toit brille (le toit **de** la maison)']),
+      dit: 'Dont fait peur, mais il est simple : il cache un de. Je parle de ce livre : le livre dont je parle. Le toit de la maison brille : la maison dont le toit brille. Si tu entends de, pense à dont.' },
+    { t: 'Une virgule change le sens', texte: 'Sans virgule : **déterminative**, elle trie. Avec : **explicative**, elle ajoute.',
+      schema: exemples(['Les élèves **qui ont lu** ont réussi. (certains seulement)', 'Les élèves**,** qui ont lu**,** ont réussi. (tous)']),
+      dit: 'Deux virgules peuvent tout changer. Les élèves qui ont lu ont réussi : seulement ceux-là. La relative trie, elle est déterminative. Avec des virgules, tous ont lu et tous ont réussi. Elle ajoute une explication. À toi !' },
+  ],
+  retenir: ['La relative complète un **nom** : l’**antécédent**.', 'Remplace le pronom par l’antécédent pour trouver sa **fonction**.', '**Dont** cache un **de**.', 'Sans virgule, elle **trie**. Avec virgules, elle **explique**.'],
+  exos: [
+    { type: 'choix', q: '« Le poème que tu récites est long. » Quel est l’antécédent ?', choix: ['Le poème', 'Tu', 'Que', 'Long'], bon: 0, aide: 'Que récites-tu ?', explique: '« Que » remplace **le poème**.' },
+    { type: 'paires', q: 'Relie chaque pronom à sa fonction.', paires: [['l’homme qui parle', 'sujet'], ['l’homme que je vois', 'COD'], ['la ville où je vis', 'lieu']], aide: 'Refais la phrase sans pronom.', explique: 'L’homme parle, je vois l’homme, je vis **dans la ville**.' },
+    { type: 'trous', q: 'Choisis le pronom.', texte: 'C’est l’auteur {dont|que} je me souviens, celui {que|dont} tu aimes.', aide: 'On se souvient **de**.', explique: 'Avec *de* : **dont**. COD : **que**.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : « la chambre … il dort » (un pronom relatif)', bon: ['où', 'dans laquelle'], aide: 'Il dort dans la chambre.', explique: '**Où** marque le lieu.' },
+    { type: 'choix', q: 'Transforme : « J’ai vu un film. La fin de ce film m’a ému. »', choix: ['J’ai vu un film dont la fin m’a ému.', 'J’ai vu un film que la fin m’a ému.', 'J’ai vu un film dont sa fin m’a ému.'], bon: 0, aide: 'La fin **de** ce film.', explique: '« Dont » contient déjà l’idée de possession : pas de « sa ».' },
+    { type: 'trous', q: 'Choisis.', texte: 'Le projet {auquel|dont} je pense, le projet {dont|auquel} je rêve.', aide: 'Penser **à**, rêver **de**.', explique: '*À + lequel* = **auquel**. *De* → **dont**.' },
+    { type: 'choix', q: '« Les comédiens, qui étaient fatigués, ont salué. » Qui était fatigué ?', choix: ['Tous les comédiens', 'Certains comédiens', 'Le public'], bon: 0, aide: 'Vois-tu les virgules ?', explique: 'Relative **explicative** : elle vaut pour tous.' },
+    { type: 'choix', q: 'Dans « le jour dont je t’ai parlé », quelle est la fonction de « dont » ?', choix: ['COI', 'COD', 'Sujet', 'Complément de lieu'], bon: 0, aide: 'J’ai parlé **de** ce jour.', explique: 'Parler **de** quelque chose : complément d’objet **indirect**.' },
+    { type: 'choix', q: 'Laquelle contient une relative ?', choix: ['Je connais celui qui a gagné', 'Je crois qu’il a gagné', 'Je me demande qui a gagné', 'Je ris quand il gagne'], bon: 0, aide: 'Cherche un mot complété par « qui ».', explique: '« Qui a gagné » complète **celui**. Dans « je me demande qui… », c’est une interrogation indirecte.' },
+  ],
+};

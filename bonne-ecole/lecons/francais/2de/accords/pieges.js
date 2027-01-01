@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Éviter les fautes d’accord qui coûtent des points au lycée.',
+  tuto: [
+    { t: 'Remonter à la source', texte: 'Avant d’accorder un verbe, trouve son **sujet**, même loin, même après.\nLe mot juste avant le verbe est souvent un **piège**.',
+      schema: exemples(['Les **idées** que défend ce texte **étonnent**.', 'Dans la rue **défilent** les **manifestants**.']),
+      dit: 'Presque toutes les fautes d’accord ont la même cause : on accorde avec le mot le plus proche. Les idées que défend ce texte étonnent. Ce n’est pas le texte qui étonne, ce sont les idées. Prends une seconde, et demande-toi : qui est-ce qui ?' },
+    { t: 'Les sujets bizarres', texte: 'L’oreille hésite ? Apprends ces quatre cas.',
+      schema: tableau([['Sujet', 'Accord'], ['*la plupart (des gens)*', '**pluriel**'], ['*chacun, aucun, personne*', '**singulier**'], ['*c’est moi qui…*', '1re personne : *qui **ai***'], ['*tout le monde*', '**singulier**']]),
+      dit: 'Certains sujets trompent l’oreille. La plupart demande le pluriel : la plupart pensent. Chacun et tout le monde demandent le singulier. Et avec qui, regarde le mot d’avant : c’est moi qui ai raison, c’est toi qui as tort.' },
+    { t: 'Le participe passé', texte: 'Une seule question : quel **auxiliaire** ?',
+      schema: tableau([['Avec', 'Accord avec'], ['**être**', 'le **sujet**'], ['**avoir**', 'le **COD**, s’il est **avant**']]),
+      dit: 'Le participe passé, en deux règles. Avec être, il s’accorde avec le sujet. Avec avoir, il s’accorde avec le complément d’objet direct, seulement si ce complément est placé avant. Les lettres qu’il a écrites. Il a écrit des lettres.' },
+    { t: 'Les verbes pronominaux', texte: 'Cherche toujours le **COD**.',
+      schema: exemples(['Elles se sont **lavées**. (se = COD)', 'Elles se sont **lavé** les mains. (COD = les mains, après)', 'Elles se sont **parlé**. (parler **à** : pas de COD)']),
+      dit: 'Le cas le plus redouté : les verbes pronominaux. Cherche le complément direct. Elles se sont lavées : elles ont lavé qui ? Se. On accorde. Elles se sont lavé les mains : elles ont lavé quoi ? Les mains, placées après. Pas d’accord. Elles se sont parlé : parler à quelqu’un, donc pas d’accord.' },
+    { t: 'L’adjectif', texte: 'Un masculin **plus** un féminin : accord au **masculin pluriel**.',
+      schema: tableau([['Cas', 'Exemple'], ['noms de genres mêlés', 'un roman et une pièce **célèbres**'], ['couleur composée', 'des yeux **bleu clair**'], ['*demi* avant le nom', 'une **demi**-heure']]),
+      dit: 'Pour finir, l’adjectif. Un masculin et un féminin ensemble donnent un masculin pluriel. Une couleur en deux mots ne bouge pas : des yeux bleu clair. Et demi, placé devant le nom, reste toujours pareil. À toi !' },
+  ],
+  retenir: ['Le mot **le plus proche** n’est pas toujours le sujet.', '*La plupart* : **pluriel**. *Chacun, aucun* : **singulier**.', 'Avec **avoir** : accord avec le COD placé **avant**.', '*Elles se sont **parlé***, *elles se sont **lavées***.'],
+  exos: [
+    { type: 'trous', q: 'Accorde le verbe.', texte: 'La plupart des lecteurs {pensent|pense} que chacun de ces textes {mérite|méritent} d’être lu.', aide: 'La plupart : pluriel. Chacun : singulier.', explique: '« Chacun » veut dire un par un.' },
+    { type: 'choix', q: '« Les images qu’emploie le poète … »', choix: ['surprennent', 'surprend', 'surprends'], bon: 0, aide: 'Qui est-ce qui surprend ?', explique: 'Le sujet est **les images**, pas le poète.' },
+    { type: 'choix', q: '« C’est moi qui … raison. »', choix: ['ai', 'a', 'est'], bon: 0, aide: '*Moi* = je.', explique: '« Qui » reprend « moi » : **j’ai** raison, moi qui **ai** raison.' },
+    { type: 'saisie', clavier: 'texte', q: 'Accorde « écrire » : « les pages qu’elle a … »', bon: 'écrites', aide: 'Elle a écrit quoi ? Est-ce placé avant ?', explique: 'COD « que », mis pour **pages**, féminin pluriel, placé **avant**.' },
+    { type: 'trous', q: 'Choisis.', texte: 'Elle a {lu|lue} la scène. La scène qu’elle a {lue|lu}.', aide: 'Où est le COD ?', explique: 'Après le verbe, pas d’accord. Avant, accord.' },
+    { type: 'choix', q: '« Elles se sont … toute la nuit. » (parler)', choix: ['parlé', 'parlées', 'parlés'], bon: 0, aide: 'On parle **à** quelqu’un.', explique: '« Se » est COI : le participe ne s’accorde pas.' },
+    { type: 'choix', q: '« Elle s’est … la main. » (couper)', choix: ['coupé', 'coupée', 'couper'], bon: 0, aide: 'Elle a coupé quoi ?', explique: 'Le COD « la main » est **après** : pas d’accord.' },
+    { type: 'choix', q: 'Quelle phrase est juste ?', choix: ['Des yeux bleu clair et une demi-heure', 'Des yeux bleus clairs et une demie-heure', 'Des yeux bleu clair et une demie-heure'], bon: 0, aide: 'Couleur composée, puis « demi » devant le nom.', explique: 'Les deux restent **invariables**.' },
+    { type: 'choix', q: '« Dans ses lettres … une colère froide. »', choix: ['perce', 'percent', 'percer'], bon: 0, aide: 'Qui est-ce qui perce ?', explique: 'Le sujet inversé est **une colère** : singulier.' },
+  ],
+};

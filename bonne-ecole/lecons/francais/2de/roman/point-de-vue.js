@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Distinguer narrateur et point de vue, et en tirer du sens.',
+  tuto: [
+    { t: 'Trois personnes à ne pas confondre', texte: 'Le narrateur peut être dans l’histoire (« je ») ou en dehors (« il », « elle »).',
+      schema: tableau([['Qui ?', 'Rôle'], ['l’**auteur**', 'la personne réelle qui écrit'], ['le **narrateur**', 'la voix qui raconte'], ['le **personnage**', 'celui qui vit l’histoire']]),
+      dit: 'L’auteur a existé, il a écrit le livre. Le narrateur est une voix, inventée, qui raconte. Le personnage vit l’histoire. Parfois le narrateur est aussi un personnage, il dit je. Parfois il reste dehors. Ne dis donc pas que Maupassant a peur, si c’est son narrateur qui tremble.' },
+    { t: 'Les trois points de vue', texte: 'On dit aussi **focalisation**.',
+      schema: tableau([['Point de vue', 'Le lecteur sait…'], ['**omniscient**', 'tout, même les pensées de tous'], ['**interne**', 'ce que sait **un** personnage'], ['**externe**', 'ce que verrait une caméra']]),
+      dit: 'Qui voit la scène ? Si le narrateur sait tout, même le passé et les pensées, il est omniscient. Si l’on reste dans la tête d’un seul personnage, le point de vue est interne. Et si l’on ne voit que l’extérieur, comme une caméra, il est externe.' },
+    { t: 'Un exemple célèbre', texte: 'Dans *La Chartreuse de Parme* (1839), **Stendhal** montre Waterloo par les yeux de **Fabrice**, dix-sept ans. Il ne comprend rien : de la boue, du bruit, de la fumée.\n\nEffet : la grande bataille perd sa **gloire**.',
+      dit: 'Stendhal raconte Waterloo. On attendait un grand tableau héroïque. Mais on voit tout par les yeux de Fabrice, qui est perdu. De la boue, de la fumée, et aucune idée de ce qui se passe. Le point de vue interne change complètement le sens de la bataille.' },
+    { t: 'Faire entendre les pensées', texte: 'L’**indirect libre** glisse la voix du personnage dans le récit.',
+      schema: tableau([['Discours', 'Exemple'], ['direct', 'Elle pensa : « Je partirai demain. »'], ['indirect', 'Elle pensa qu’elle partirait le lendemain.'], ['**indirect libre**', 'Elle n’en pouvait plus. Oui, elle partirait demain !']]),
+      dit: 'Il y a trois façons de rapporter une pensée. Directe, avec des guillemets. Indirecte, avec que. Et indirecte libre, sans rien pour prévenir. Oui, elle partirait demain ! Qui parle ? Le narrateur et le personnage, en même temps. Flaubert est un maître de ce procédé.' },
+    { t: 'Du repérage à l’analyse', texte: 'Ne t’arrête pas à « le point de vue est interne ».\n**Procédé + citation + effet** : voilà une analyse.',
+      schema: exemples(['Le point de vue interne nous enferme dans la peur de l’héroïne : comme elle, nous ignorons qui frappe à la porte.']),
+      dit: 'Dire que le point de vue est interne, c’est un début. Demande-toi toujours : et alors ? Il nous enferme dans la peur de l’héroïne. Comme elle, nous ne savons pas qui frappe. Voilà une vraie analyse. À toi !' },
+  ],
+  retenir: ['**Auteur** réel, **narrateur** inventé.', '**Omniscient** : tout. **Interne** : un personnage. **Externe** : une caméra.', '**Indirect libre** : ni guillemets, ni « que ».', 'Toujours finir par : **quel effet** ?'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque point de vue à ce qu’on sait.', paires: [['omniscient', 'les pensées de tous'], ['interne', 'les pensées d’un seul'], ['externe', 'seulement ce qui se voit']], aide: '« Omni » veut dire « tout ».', explique: 'La quantité d’informations change tout.' },
+    { type: 'choix', q: '« Un homme entra, posa un paquet et ressortit sans un mot. » Quel point de vue ?', choix: ['Externe', 'Interne', 'Omniscient'], bon: 0, aide: 'A-t-on accès à une pensée ?', explique: 'On reste à la surface : le **mystère** grandit.' },
+    { type: 'choix', q: '« Elle se sentit rougir. Savait-il ? Impossible de le deviner. » Quel point de vue ?', choix: ['Interne', 'Externe', 'Omniscient'], bon: 0, aide: 'On est dans la tête de qui ?', explique: 'On partage les doutes d’**elle** seule.' },
+    { type: 'choix', q: '« Ni l’un ni l’autre n’avouait ce que tous deux ressentaient. » Quel point de vue ?', choix: ['Omniscient', 'Interne', 'Externe'], bon: 0, aide: 'Qui peut lire dans deux cœurs à la fois ?', explique: 'Le narrateur **sait tout** des deux personnages.' },
+    { type: 'trous', q: 'Qui est-ce ?', texte: 'Celui qui signe le livre : {l’auteur|le narrateur}. La voix qui raconte : {le narrateur|l’auteur}.', aide: 'L’un est réel.', explique: 'Dans une analyse, on écrit « le narrateur raconte ».' },
+    { type: 'choix', q: 'Lequel est au discours indirect libre ?', choix: ['Il hésita. Fallait-il vraiment partir ?', 'Il se demanda s’il fallait partir.', 'Il dit : « Dois-je partir ? »'], bon: 0, aide: 'Ni guillemets, ni « s’il ».', explique: 'L’imparfait garde le récit, la question garde la **voix** du personnage.' },
+    { type: 'choix', q: 'Pourquoi montrer Waterloo par les yeux de Fabrice ?', choix: ['Pour ôter à la guerre son air héroïque', 'Pour expliquer la stratégie', 'Pour faire l’éloge de Napoléon', 'Pour gagner du temps'], bon: 0, aide: 'Comprend-il ce qu’il voit ?', explique: 'La confusion du héros devient une **critique** de l’épopée.' },
+    { type: 'choix', q: 'Quelle phrase est une analyse complète ?', choix: ['Le point de vue externe cache l’identité de l’homme et crée du suspense', 'Le point de vue est externe', 'C’est un texte intéressant', 'Le narrateur n’est pas l’auteur'], bon: 0, aide: 'Cherche procédé et effet.', explique: 'Procédé : point de vue externe. Effet : **suspense**.' },
+    { type: 'choix', q: 'Vrai ou faux : Un narrateur qui dit « je » peut mentir au lecteur.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 0, aide: 'Est-il obligé d’être honnête ?', explique: 'On parle de narrateur **non fiable** : un piège délicieux pour le lecteur.' },
+  ],
+};

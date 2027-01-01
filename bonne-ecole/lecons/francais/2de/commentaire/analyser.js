@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Passer d’une première lecture à des idées d’analyse.',
+  tuto: [
+    { t: 'Ce qu’on te demande', texte: 'Le **commentaire** explique **comment** un texte produit son effet et **quel sens** il construit.\n\nCe n’est **ni un résumé**, **ni une paraphrase**.',
+      schema: exemples(['Paraphrase : « Le poète dit qu’il est triste. »']),
+      dit: 'Commenter un texte, ce n’est pas le redire avec d’autres mots. Ça, c’est la paraphrase, l’ennemi numéro un. Commenter, c’est montrer comment le texte agit sur nous, et ce qu’il veut dire. Le comment, et le pourquoi.' },
+    { t: 'Première lecture : ta réaction', texte: 'Note trois choses :',
+      schema: tableau([['Question', 'Exemple'], ['Qu’est-ce que je **ressens** ?', 'un malaise'], ['Qu’est-ce qui me **surprend** ?', 'une fête sans un rire'], ['Quel **mouvement** ?', 'du bruit au silence']]),
+      dit: 'D’abord, lis sans stylo. Que ressens-tu ? Qu’est-ce qui te surprend ? Le texte change-t-il en route ? Ces réactions sont précieuses. Ton commentaire servira à les expliquer.' },
+    { t: 'Deuxième lecture : les indices', texte: 'Cherche ce qui **explique** ta première impression.',
+      schema: tableau([['Regarde…', 'Par exemple'], ['qui parle', 'narrateur, « je », point de vue'], ['les **mots**', 'champs lexicaux, connotations'], ['les **phrases**', 'longueur, temps, ponctuation'], ['les **images**', 'métaphore, personnification']]),
+      dit: 'Ensuite, mène l’enquête. Qui parle ? Quels mots reviennent ? Comment sont les phrases, longues ou hachées ? Quelles images ? Souligne, entoure, relie. Mais ne garde que ce qui explique ta première impression.' },
+    { t: 'Citer, nommer, interpréter', texte: 'Ce trio est la **brique** de tout commentaire.',
+      schema: exemples(['Le verbe « **dévorait** » [citation] est une **métaphore** [procédé] : la ville devient un **monstre** [interprétation].']),
+      dit: 'Voici la brique de base. Je cite : la ville dévorait les passants. Je nomme : c’est une métaphore. J’interprète : la ville devient un monstre qui détruit ses habitants. Citer, nommer, interpréter. Si l’un des trois manque, la brique casse.' },
+    { t: 'Le projet de lecture', texte: 'C’est la **question** à laquelle répond tout le commentaire.\nIl part d’un **contraste** ou d’une **surprise** du texte.',
+      schema: exemples(['Comment cette scène de fête devient-elle une scène d’angoisse ?']),
+      dit: 'Avec tes briques, il te faut un fil. C’est le projet de lecture, ou problématique. Une bonne question naît d’une surprise. Comment cette fête devient-elle une angoisse ? Si ta question marche pour n’importe quel texte, elle est trop vague. À toi !' },
+  ],
+  retenir: ['**Ni résumé, ni paraphrase** : on explique comment le texte agit.', 'Brique : **citer, nommer, interpréter**.', 'Le **projet de lecture** ne vaut que pour **ce** texte.'],
+  exos: [
+    { type: 'choix', q: 'Quelle phrase est une paraphrase ?', choix: ['L’auteur dit que la forêt est sombre', 'La forêt, comparée à un tombeau, annonce la mort', 'Le champ lexical du noir inquiète le lecteur'], bon: 0, aide: 'Laquelle n’apporte rien de plus ?', explique: 'Elle redit le texte, sans procédé ni interprétation.' },
+    { type: 'ordre', q: 'Remets les étapes en ordre.', bon: ['Lire et noter ses impressions', 'Relever des procédés', 'Interpréter les relevés', 'Formuler un projet de lecture'], aide: 'Du ressenti vers la question.', explique: 'La question vient **après** l’enquête.' },
+    { type: 'paires', q: 'Relie chaque morceau à son rôle.', paires: [['« les vagues rugissent »', 'citation'], ['une personnification', 'procédé'], ['la mer devient un fauve', 'interprétation']], aide: 'Lequel donne le sens ?', explique: 'Les trois ensemble font une **analyse**.' },
+    { type: 'trous', q: 'Complète la brique.', texte: 'L’{anaphore|interprétation} « Plus de pain, plus de feu » insiste sur le {manque|bonheur}.', aide: 'Les mêmes mots reviennent au début.', explique: 'Procédé nommé, effet trouvé.' },
+    { type: 'choix', q: '« Le silence **hurlait**. » Quel procédé ?', choix: ['Un oxymore', 'Une comparaison', 'Une litote', 'Une énumération'], bon: 0, aide: 'Un silence peut-il hurler ?', explique: 'Deux termes **opposés** réunis : le silence devient insupportable.' },
+    { type: 'choix', q: 'Quel projet de lecture est le meilleur pour une fête qui tourne au malaise ?', choix: ['Comment la fête devient-elle inquiétante ?', 'Que raconte ce texte ?', 'Le texte est-il bien écrit ?', 'Qui est l’auteur ?'], bon: 0, aide: 'Lequel ne marche que pour ce texte ?', explique: 'Il part du **contraste** et appelle une démonstration.' },
+    { type: 'choix', q: '« L’auteur utilise une métaphore. » Que manque-t-il ?', choix: ['La citation et l’interprétation', 'Rien', 'Le nom du procédé', 'La date'], bon: 0, aide: 'Citer, nommer, interpréter.', explique: 'Un procédé seul n’est qu’une **étiquette**.' },
+    { type: 'choix', q: '« Il prit son chapeau. Il sortit. Il ne revint pas. » Quelle interprétation convient ?', choix: ['Les phrases brèves rendent le départ froid et définitif', 'Le personnage aime les chapeaux', 'L’auteur est pressé', 'Le passé simple est un temps du passé'], bon: 0, aide: 'Lis le rythme.', explique: 'La forme sèche **mime** la rupture.' },
+    { type: 'choix', q: 'Vrai ou faux : Il faut relever le plus de procédés possible, même sans savoir quoi en dire.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'À quoi sert un procédé ?', explique: 'Mieux vaut **peu** de procédés, bien **interprétés**.' },
+  ],
+};

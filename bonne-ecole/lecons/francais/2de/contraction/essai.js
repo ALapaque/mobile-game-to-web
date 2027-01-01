@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Réduire un texte fidèlement, puis défendre son avis.',
+  tuto: [
+    { t: 'Deux exercices, un même thème', texte: 'Au bac, c’est l’une des épreuves de la **voie technologique**.',
+      schema: tableau([['Exercice', 'But'], ['**contraction**', 'réduire le texte **sans donner ton avis**'], ['**essai**', 'répondre à une question **avec** ton avis']]),
+      dit: 'Cet exercice a deux faces. Dans la contraction, tu réduis un texte d’idées, et tu te fais oublier. Dans l’essai, c’est le contraire : tu prends la parole et tu défends ta position. On passe l’épreuve en première, dans la voie technologique.' },
+    { t: 'Réduire au quart', texte: 'Environ **le quart** du texte, avec une marge de **10 %**.\nOn indique le **nombre de mots** à la fin.',
+      schema: exemples(['Texte de 800 mots → 200 mots, entre **180 et 220**.']),
+      dit: 'La contraction fait le quart du texte, à dix pour cent près. Pour huit cents mots, il t’en faut deux cents : entre cent quatre-vingts et deux cent vingt. Tu écris le nombre de mots à la fin de ta copie.' },
+    { t: 'Les règles du jeu', texte: 'Tu écris **à la place** de l’auteur.',
+      schema: tableau([['À faire', 'À éviter'], ['garder l’**ordre** des idées', 'ajouter une idée'], ['garder le « je » de l’auteur', '« L’auteur dit que… »'], ['**reformuler**', 'recopier des phrases'], ['garder les **liens logiques**', 'empiler les détails']]),
+      dit: 'Quatre règles. Garde l’ordre des idées. Garde le système du texte : si l’auteur dit je, tu écris je. Reformule avec tes mots. Et conserve les liens logiques. N’écris jamais : l’auteur dit que. Tu parles à sa place.' },
+    { t: 'Technique : reformuler', texte: 'Remplace une **liste** par un **hyperonyme**, supprime les **exemples**, fusionne les phrases.',
+      schema: exemples(['« Les livres, les films, les chansons et les jeux nous façonnent. »', '→ **La culture** nous construit.']),
+      dit: 'Comment gagner des mots ? Remplace une liste par un mot général. Les livres, les films, les chansons et les jeux deviennent la culture. Supprime les exemples, sauf s’ils portent l’idée. Et fais une phrase avec deux.' },
+    { t: 'L’essai', texte: 'Une **introduction** qui pose la question, deux ou trois **parties**, des **exemples** du texte, de tes lectures, de ta vie culturelle, une **conclusion** nette.\n\nTon avis doit être **argumenté** et **nuancé**.',
+      dit: 'L’essai répond à une question liée au texte. Tu prends position, mais tu la justifies. Utilise l’œuvre étudiée en classe, tes lectures, des films, l’actualité. Montre aussi que tu as entendu l’avis contraire. À toi !' },
+  ],
+  retenir: ['**Contraction** : le quart, à 10 % près, sans avis.', 'Même **ordre**, même **« je »**, mots **nouveaux**.', 'Une liste → un **hyperonyme**.', '**Essai** : un avis argumenté, avec des exemples.'],
+  exos: [
+    { type: 'saisie', q: 'Un texte compte 1 000 mots. Combien de mots viser pour la contraction ?', bon: 250, unite: 'mots', aide: 'Le quart.', explique: '1 000 ÷ 4 = **250**, avec une marge de 25 mots.' },
+    { type: 'choix', q: 'Le texte dit « Je refuse cette idée ». Dans la contraction, on écrit :', choix: ['Je rejette cette idée', 'L’auteur refuse cette idée', 'Il ne veut pas', 'Je suis d’accord avec l’auteur'], bon: 0, aide: 'Garde le système d’énonciation.', explique: 'On parle **à la place** de l’auteur, avec d’autres mots.' },
+    { type: 'trous', q: 'Contraction ou essai ?', texte: 'Donner son avis : {essai|contraction}. Rester fidèle au texte : {contraction|essai}.', aide: 'Où es-tu libre ?', explique: 'Deux postures opposées, à ne pas mélanger.' },
+    { type: 'saisie', clavier: 'texte', q: 'Un seul mot pour : « le train, le bus, le tramway, le vélo »', bon: ['transports', 'les transports | transport | moyens de transport | les moyens de transport'], aide: 'Cherche l’hyperonyme.', explique: 'Une liste devient un seul mot : on **généralise**.' },
+    { type: 'choix', q: 'Réduis : « À cause de la pluie qui tombait sans arrêt, le match n’a pas pu avoir lieu. »', choix: ['La pluie a empêché le match.', 'Le match n’a pas eu lieu.', 'Il pleuvait sans arrêt, sans arrêt.', 'L’auteur parle de pluie.'], bon: 0, aide: 'Garde la cause et la conséquence.', explique: 'Six mots au lieu de dix-sept, et le **lien logique** reste.' },
+    { type: 'saisie', q: 'Une contraction doit faire 200 mots, à 10 % près. Quel est le maximum ?', bon: 220, unite: 'mots', aide: '10 % de 200, c’est 20.', explique: 'De 180 à **220** mots.' },
+    { type: 'ordre', q: 'Dans quel ordre travailler la contraction ?', bon: ['Lire le texte en entier', 'Repérer la thèse et les étapes', 'Reformuler chaque étape', 'Compter les mots'], aide: 'On compte à la fin.', explique: 'Comprendre d’abord, couper ensuite.' },
+    { type: 'choix', q: 'Quel exemple peut nourrir un essai sur la vitesse ?', choix: ['Un roman où le héros choisit de ralentir', 'Une définition de la contraction', 'Le nombre de mots du texte', 'Le nom du correcteur'], bon: 0, aide: 'Il faut un exemple culturel.', explique: 'L’essai s’appuie sur des **lectures** et des œuvres.' },
+    { type: 'choix', q: 'Vrai ou faux : Dans un essai, il est inutile d’évoquer l’avis contraire.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Que gagne-t-on à y répondre ?', explique: 'Le **concéder** puis y répondre rend ton avis plus solide.' },
+  ],
+};

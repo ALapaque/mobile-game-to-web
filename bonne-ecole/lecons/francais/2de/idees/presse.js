@@ -1,0 +1,31 @@
+import { frise, tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Lire un article avec méthode et garder l’esprit critique.',
+  tuto: [
+    { t: 'Un siècle de journaux', texte: 'Écrivains et journaux grandissent **ensemble** : beaucoup de romans paraissent en **feuilleton**.',
+      schema: frise([['1836', '*La Presse* de Girardin : un journal moins cher, grâce à la publicité'], ['1881', 'Loi sur la **liberté de la presse**', 1], ['1898', 'Zola publie « J’accuse…! »'], ['Aujourd’hui', 'Sites, vidéos, réseaux']]),
+      dit: 'Au dix-neuvième siècle, le journal devient populaire. La publicité fait baisser son prix, et les romans paraissent en feuilleton, un morceau par jour. En dix-huit cent quatre-vingt-un, une grande loi garantit la liberté de la presse. Elle est toujours en vigueur.' },
+    { t: 'J’accuse…!', texte: 'Le capitaine **Dreyfus** est condamné pour trahison, alors qu’il est innocent. Le 13 janvier 1898, **Zola** écrit au président dans *L’Aurore*.\n\nL’**anaphore** « J’accuse » martèle les noms des responsables. Zola sera condamné, puis Dreyfus réhabilité en **1906**.',
+      dit: 'L’affaire Dreyfus déchire la France. Un innocent est condamné, et l’antisémitisme se déchaîne. Zola publie une lettre ouverte au président. À la fin, chaque phrase commence par j’accuse. Cette répétition s’appelle une anaphore. C’est l’image même de l’écrivain engagé.' },
+    { t: 'Informer ou donner son avis', texte: 'Avant de lire, repère le **genre** de l’article.',
+      schema: tableau([['Genre', 'But'], ['dépêche, brève', 'informer vite'], ['reportage', 'raconter depuis le **terrain**'], ['interview', 'faire parler'], ['éditorial', 'dire l’**opinion** du journal'], ['critique', 'juger une œuvre']]),
+      dit: 'Tous les articles n’ont pas le même but. La brève informe. Le reportage emmène sur le terrain. L’interview donne la parole. L’éditorial, lui, prend position au nom du journal. Savoir le genre, c’est savoir ce qu’on a le droit d’attendre.' },
+    { t: 'L’anatomie d’un article', texte: 'Le **titre** accroche, le **chapeau** résume, l’**attaque** lance la lecture, la **chute** la referme.\n\nUn bon début répond aux questions : **qui, quoi, où, quand, pourquoi, comment** ?',
+      dit: 'Un article a son anatomie. Le titre accroche. Le chapeau, ce petit texte en gras, résume l’essentiel. La première phrase s’appelle l’attaque, la dernière, la chute. Et très vite, on doit savoir qui, quoi, où, quand, pourquoi et comment.' },
+    { t: 'Lire sans se faire avoir', texte: 'Distingue un **fait** (vérifiable) d’une **opinion** (discutable). Un simple mot peut glisser un jugement :\nAvant de partager : qui parle ? quelle **source** ? quelle **date** ? qui d’autre le dit ?',
+      schema: exemples(['Le ministre **déclare**… / Le ministre **prétend**…']),
+      dit: 'Un fait se vérifie, une opinion se discute. Attention aux mots. Dire que le ministre prétend, c’est déjà douter de lui. Avant de partager, quatre questions. Qui parle ? D’où vient l’information ? De quand date-t-elle ? Et qui d’autre la confirme ? À toi !' },
+  ],
+  retenir: ['Loi de **1881** : liberté de la presse.', '« J’accuse…! » : Zola, *L’Aurore*, **1898**.', 'L’**éditorial** donne une opinion, la **brève** informe.', 'Source, date, recoupement : **avant** de partager.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque genre à son but.', paires: [['reportage', 'raconter sur le terrain'], ['éditorial', 'donner l’avis du journal'], ['brève', 'informer en peu de mots'], ['critique', 'juger une œuvre']], aide: 'Lequel porte une opinion au nom de tous ?', explique: 'Le genre annonce ce que tu vas lire.' },
+    { type: 'choix', q: 'Qui écrit « J’accuse…! » ?', choix: ['Émile Zola', 'Victor Hugo', 'Albert Londres', 'Honoré de Balzac'], bon: 0, aide: 'Il est aussi l’auteur de *Germinal*.', explique: 'Zola met sa gloire de romancier au service d’un innocent.' },
+    { type: 'saisie', clavier: 'texte', q: 'Quelle figure répète les mêmes mots au début de chaque phrase ?', bon: ['anaphore', 'une anaphore'], aide: '« J’accuse… J’accuse… »', explique: 'L’**anaphore** martèle et donne du souffle.' },
+    { type: 'trous', q: 'Fait ou opinion ?', texte: '« Le film dure deux heures » : {fait|opinion}. « Le film est trop long » : {opinion|fait}.', aide: 'Lequel peut-on vérifier avec une montre ?', explique: 'On vérifie un fait, on discute une opinion.' },
+    { type: 'choix', q: 'Comment s’appelle le court texte en gras qui résume l’article ?', choix: ['Le chapeau', 'La chute', 'La brève', 'L’attaque'], bon: 0, aide: 'Il coiffe l’article.', explique: 'Le lecteur pressé lit le titre et le **chapeau**.' },
+    { type: 'choix', q: 'Quel titre est le plus neutre ?', choix: ['Le maire annonce la fermeture du stade', 'Le maire sacrifie le stade', 'Scandale : plus de stade !', 'Enfin, ce vieux stade ferme'], bon: 0, aide: 'Cherche celui qui ne juge pas.', explique: '*Sacrifie*, *scandale*, *enfin* portent tous un **jugement**.' },
+    { type: 'choix', q: '« Le témoin prétend avoir vu un loup. » Que suggère « prétend » ?', choix: ['Le journaliste en doute', 'Le témoin en est sûr', 'Le loup est dangereux', 'C’est prouvé'], bon: 0, aide: 'Remplace par « affirme ».', explique: 'Le verbe de parole **colore** l’information.' },
+    { type: 'ordre', q: 'Dans quel ordre faire avant de partager une image choc ?', bon: ['Je me retiens de cliquer', 'Je cherche qui l’a publiée', 'Je vérifie ailleurs', 'Je décide de partager ou non'], aide: 'On partage en dernier.', explique: 'Une image vraie peut aussi être sortie de son **contexte**.' },
+    { type: 'choix', q: 'Vrai ou faux : Un éditorial doit être neutre comme une dépêche.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Quel est son but ?', explique: 'Il est fait pour prendre **position**, et cela doit être clair pour le lecteur.' },
+  ],
+};

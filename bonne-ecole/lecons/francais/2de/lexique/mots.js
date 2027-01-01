@@ -1,0 +1,32 @@
+import { tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser la formation d’un mot et ses relations avec les autres.',
+  tuto: [
+    { t: 'D’où viennent les mots ?', texte: 'Un même mot latin donne parfois deux mots : *hôpital* et *hôtel*. Ce sont des **doublets**.',
+      schema: tableau([['Origine', 'Exemple'], ['**latin** (héritage)', '*eau, frère*'], ['latin et grec **savants**', '*aquatique, fraternel*'], ['**emprunts**', '*opéra* (italien), *algèbre* (arabe)']]),
+      dit: 'La plupart de nos mots viennent du latin. Certains se sont usés au fil des siècles, comme eau. D’autres ont été repris plus tard par les savants, comme aquatique. Et nous avons emprunté partout : opéra à l’italien, algèbre à l’arabe.' },
+    { t: 'Dériver, composer', texte: 'Un mot tout neuf est un **néologisme**.',
+      schema: tableau([['Procédé', 'Exemple'], ['**dérivation**', '*in-croy-able*'], ['**composition**', '*chou-fleur*'], ['composition **savante**', '*biblio-thèque*'], ['**abréviation**', '*ciné, SNCF*']]),
+      dit: 'On fabrique un mot en ajoutant un préfixe ou un suffixe : c’est la dérivation. En collant deux mots : c’est la composition. En raccourcissant : cinéma devient ciné. Et quand un mot vient de naître, on parle de néologisme.' },
+    { t: 'Racines utiles', texte: 'Une racine connue, **dix mots** devinés.',
+      schema: tableau([['Racine', 'Sens'], ['*phil-*', 'aimer'], ['*-phobe*', 'qui craint'], ['*chrono-*', 'temps'], ['*-graphie*', 'écriture'], ['*poly-*', 'plusieurs']]),
+      dit: 'Apprends quelques racines, et tu devineras des dizaines de mots. Phil, aimer. Phobe, qui craint. Chrono, le temps. Graphie, l’écriture. Poly, plusieurs. Un francophile ? Quelqu’un qui aime la France.' },
+    { t: 'Les relations de sens', texte: 'L’**hyperonyme** est le mot-étiquette, le plus général.',
+      schema: tableau([['Relation', 'Exemple'], ['**synonymes**', '*peur, effroi*'], ['**antonymes**', '*ombre, clarté*'], ['**hyperonyme**', '*fleur* pour *rose*'], ['**polysémie**', '*feuille* : arbre, papier']]),
+      dit: 'Les mots vivent en famille de sens. Synonymes, presque pareils. Antonymes, contraires. L’hyperonyme, c’est le mot général : fleur, pour rose et tulipe. Et un mot qui a plusieurs sens est polysémique : la feuille de l’arbre, la feuille de papier.' },
+    { t: 'Dénotation et connotation', texte: '*Nuit* **dénote** le temps sans soleil. Il **connote** la peur, le rêve, le secret.\n\nUn **champ lexical** rassemble les mots d’un même thème : *naufrage, vague, mât*.',
+      dit: 'La dénotation, c’est le sens du dictionnaire. La connotation, c’est tout ce que le mot évoque en plus. La nuit, c’est aussi la peur et le rêve. Dans une analyse, c’est la connotation qui rapporte. À toi !' },
+  ],
+  retenir: ['**Dérivation** : affixes. **Composition** : mots assemblés.', '**Hyperonyme** : le mot général.', '**Polysémie** : un mot, plusieurs sens.', '**Connotation** : ce que le mot évoque en plus.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa formation.', paires: [['malheureux', 'dérivation'], ['arc-en-ciel', 'composition'], ['photo', 'abréviation'], ['géologie', 'composition savante']], aide: 'Cherche un suffixe, un trait d’union…', explique: '*Mal-heur-eux*, *arc-en-ciel*, *photo(graphie)*, *géo-logie*.' },
+    { type: 'choix', q: 'Que veut dire « chronophage » ?', choix: ['Qui dévore le temps', 'Qui aime le temps', 'Qui mesure le temps', 'Qui craint le temps'], bon: 0, aide: '*-phage* : manger.', explique: '*Chrono-* temps, *-phage* manger : une activité **très longue**.' },
+    { type: 'saisie', clavier: 'texte', q: 'Quel est l’hyperonyme de « violon, piano, flûte » ?', bon: ['instrument', 'instruments | instrument de musique | instruments de musique | un instrument'], aide: 'Le mot général.', explique: '**Instrument** les englobe tous.' },
+    { type: 'trous', q: 'Choisis.', texte: '*Opéra* vient de l’{italien|arabe}. *Algèbre* vient de l’{arabe|italien}.', aide: 'L’algèbre naît chez un savant de Bagdad.', explique: 'Les emprunts racontent l’histoire des échanges.' },
+    { type: 'choix', q: '« Le poète écrit ses vers sur une feuille d’automne. » Sur quel mot joue-t-on ?', choix: ['Feuille', 'Poète', 'Vers', 'Automne'], bon: 0, aide: 'L’arbre ou le papier ?', explique: '**Feuille** est polysémique : les deux sens se superposent.' },
+    { type: 'choix', q: 'Quel mot connote la tendresse ?', choix: ['Maman', 'Mère', 'Génitrice', 'Parent'], bon: 0, aide: 'Lequel dit-on dans ses bras ?', explique: 'Même personne désignée, **connotations** différentes.' },
+    { type: 'choix', q: '*Orage, grondement, éclair, averse* : qu’est-ce que c’est ?', choix: ['Un champ lexical', 'Des synonymes', 'Une famille de mots', 'Des antonymes'], bon: 0, aide: 'Ont-ils le même radical ?', explique: 'Même **thème**, pas même radical : champ lexical.' },
+    { type: 'choix', q: 'Quel groupe est une famille de mots ?', choix: ['Terre, terrain, enterrer', 'Terre, sol, champ', 'Terre, mer, ciel', 'Terre, guerre, pierre'], bon: 0, aide: 'Cherche le même radical.', explique: 'Radical **terr-** dans les trois mots.' },
+    { type: 'choix', q: 'Vrai ou faux : « Bibliophile » désigne quelqu’un qui a peur des livres.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: '*Phil* ou *phobe* ?', explique: '*Biblio-* livre, *-phile* qui aime : il **adore** les livres.' },
+  ],
+};

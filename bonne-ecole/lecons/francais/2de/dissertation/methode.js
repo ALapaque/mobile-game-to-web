@@ -1,0 +1,33 @@
+import { exemples, tableau, frise } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser un sujet et organiser une réflexion littéraire.',
+  tuto: [
+    { t: 'Une question, pas une récitation', texte: 'La **dissertation** répond à une question **sur la littérature** en s’appuyant sur des œuvres **lues**.\nOn ne raconte pas le roman : on s’en **sert**.',
+      schema: exemples(['Un héros de roman doit-il être admirable ?']),
+      dit: 'Une dissertation, c’est une discussion organisée. On te pose une question sur la littérature. Un héros de roman doit-il être admirable ? Tu réfléchis, avec des exemples tirés de tes lectures. Attention, tu ne racontes pas le livre. Tu t’en sers.' },
+    { t: 'Analyser le sujet', texte: 'Interroge **chaque mot** :\nLe hors-sujet naît d’un mot **oublié**.',
+      schema: tableau([['Mot', 'Question'], ['héros', 'personnage principal ? modèle ?'], ['admirable', 'courageux ? bon ? fascinant ?'], ['doit-il', 'obligation ? intérêt ?']]),
+      dit: 'Prends cinq minutes pour le sujet. Entoure chaque mot, et interroge-le. Héros : le personnage principal, ou un modèle ? Admirable : bon, ou fascinant ? Et doit-il : est-ce une obligation ? Un mot oublié, et c’est le hors-sujet.' },
+    { t: 'La problématique', texte: 'Elle fait apparaître la **tension** du sujet.\nSans tension, rien à **discuter**.',
+      schema: exemples(['Si le héros sert de modèle, pourquoi les personnages faibles ou mauvais nous passionnent-ils ?']),
+      dit: 'La problématique n’est pas le sujet recopié. C’est le problème caché dedans. Si le héros doit être un modèle, pourquoi aimons-nous autant les menteurs et les perdants ? Là, il y a une vraie tension. On a envie de la réponse.' },
+    { t: 'Le plan', texte: 'C’est le plan **dialectique**. La partie III **change le regard**.',
+      schema: tableau([['Partie', 'Rôle'], ['I', '**Oui** : le héros fait rêver'], ['II', '**Mais** : les imparfaits nous touchent'], ['III', '**Dépasser** : ce qui compte, c’est la vérité humaine']]),
+      dit: 'Le plan le plus courant a trois temps. Oui, le héros admirable fait rêver. Mais les personnages imparfaits nous ressemblent. Alors, l’important est ailleurs : dans la vérité humaine du personnage. La troisième partie n’est pas un compromis mou. Elle change le regard.' },
+    { t: 'Le paragraphe', texte: 'Un exemple **analysé** vaut mieux que cinq titres cités.',
+      schema: frise([['1', '**Argument** en une phrase'], ['2', '**Explication**'], ['3', '**Exemple précis** : œuvre, scène, personnage', 1], ['4', '**Lien** avec le sujet']]),
+      dit: 'Chaque paragraphe suit le même chemin. Un argument. Une explication. Un exemple précis, avec une scène. Et un retour au sujet. Un seul exemple bien analysé vaut mieux que cinq titres jetés en vrac. À toi !' },
+  ],
+  retenir: ['Interroge **chaque mot** du sujet.', '**Problématique** : la tension cachée dans la question.', 'I **Oui** ; II **Mais** ; III **Dépasser**.', 'Argument, explication, **exemple précis**, lien.'],
+  exos: [
+    { type: 'choix', q: 'Quel est le premier travail ?', choix: ['Analyser les mots du sujet', 'Rédiger la conclusion', 'Chercher des citations', 'Résumer un roman'], bon: 0, aide: 'Que risque-t-on sinon ?', explique: 'C’est la protection contre le **hors-sujet**.' },
+    { type: 'ordre', q: 'Remets un paragraphe en ordre.', bon: ['Argument', 'Explication', 'Exemple analysé', 'Retour au sujet'], aide: 'L’idée d’abord.', explique: 'L’exemple **prouve**, il ne remplace pas l’idée.' },
+    { type: 'paires', q: 'Relie chaque partie à son rôle.', paires: [['Partie I', 'soutenir la thèse'], ['Partie II', 'la nuancer'], ['Partie III', 'dépasser l’opposition']], aide: 'Oui, mais, en fait…', explique: 'C’est le mouvement d’une **pensée**, pas un catalogue.' },
+    { type: 'choix', q: 'Sujet : « Le théâtre sert-il seulement à divertir ? » Quel mot ne faut-il surtout pas oublier ?', choix: ['Seulement', 'Le', 'Sert', 'À'], bon: 0, aide: 'Lequel ouvre la discussion ?', explique: '« Seulement » invite à chercher les **autres** fonctions.' },
+    { type: 'choix', q: 'Pour ce même sujet, quelle partie II convient ?', choix: ['Il fait aussi réfléchir et critique la société', 'Il fait rire grâce au comique de gestes', 'Il existe depuis l’Antiquité', 'Les places sont chères'], bon: 0, aide: 'Il faut aller au-delà du divertissement.', explique: 'I : il divertit. II : **mais** il instruit.' },
+    { type: 'trous', q: 'Complète.', texte: 'La problématique montre une {tension|date}. Le plan y {répond|échappe}.', aide: 'Une question, une réponse.', explique: 'Sans problème à résoudre, le plan n’est qu’une **liste**.' },
+    { type: 'choix', q: 'Quel exemple est le plus utile ?', choix: ['Dans *L’Avare*, Harpagon crie au vol et soupçonne même le public', 'Molière a écrit beaucoup de comédies', '*L’Avare* est une pièce très connue', 'J’ai vu *L’Avare* en cinquième'], bon: 0, aide: 'Cherche une scène précise.', explique: 'Une **scène** analysée fait avancer le raisonnement.' },
+    { type: 'choix', q: 'Quelle phrase est un bon argument ?', choix: ['Un personnage imparfait permet au lecteur de s’identifier', 'J’aime les personnages imparfaits', 'Dans *Bel-Ami*, Duroy séduit des femmes', 'Le roman est un genre littéraire'], bon: 0, aide: 'Une idée générale, qui répond au sujet.', explique: 'L’exemple illustre, le goût personnel ne prouve rien : l’argument, c’est l’**idée**.' },
+    { type: 'choix', q: 'Vrai ou faux : La troisième partie doit dire « un peu oui, un peu non ».', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Que doit-elle changer ?', explique: 'Elle **déplace** la question pour la résoudre autrement.' },
+  ],
+};

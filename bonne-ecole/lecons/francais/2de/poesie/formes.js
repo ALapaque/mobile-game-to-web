@@ -1,0 +1,31 @@
+import { frise, exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître les grandes formes, du Moyen Âge au XVIIIe siècle.',
+  tuto: [
+    { t: 'Pourquoi des règles ?', texte: 'Une **forme fixe** impose un nombre de vers, des rimes, parfois un refrain. La contrainte **aide à inventer**.',
+      schema: frise([['XVe siècle', 'Ballade et rondeau : Villon, Charles d’Orléans'], ['XVIe siècle', 'Sonnet et ode : Labé, Du Bellay, Ronsard', 1], ['XVIIe siècle', 'Malherbe, La Fontaine'], ['XVIIIe siècle', 'Chénier']]),
+      dit: 'Pendant des siècles, les poètes ont joué avec des moules : les formes fixes. Nombre de vers, rimes, refrain, tout est prévu. Loin d’étouffer, cette contrainte pousse à inventer. Chaque époque a ses formes préférées.' },
+    { t: 'La ballade', texte: 'Trois strophes, puis un **envoi** plus court. Le même vers revient à la fin : le **refrain**.\nLe refrain donne ici un ton de **mélancolie** : tout passe.',
+      schema: exemples(['Mais où sont les neiges d’antan ? (Villon)']),
+      dit: 'La ballade du Moyen Âge a trois strophes et un envoi, une demi-strophe souvent adressée à un prince. Un refrain revient à chaque fois. Chez François Villon, mais où sont les neiges d’antan. Antan, c’est autrefois. La question revient, et personne ne répond.' },
+    { t: 'Le sonnet', texte: 'Venu d’**Italie** avec **Pétrarque**, il compte **14 vers** : deux quatrains, deux tercets.\n\nEntre les deux, un tournant : la **volta**. Le dernier vers, la **chute** ou la pointe, surprend.',
+      dit: 'Au seizième siècle, le sonnet arrive d’Italie, où Pétrarque l’a rendu célèbre. Quatorze vers. Deux quatrains, deux tercets. Après les quatrains, le poème tourne souvent : une réponse, une opposition. Et le dernier vers se garde pour l’effet final.' },
+    { t: 'La Pléiade', texte: 'En **1549**, Du Bellay publie la *Défense et illustration de la langue française*. Avec **Ronsard**, il veut une poésie en **français** aussi belle que celle des Anciens.\n\nL’**ode** célèbre, l’**élégie** pleure, le **blason** décrit un corps ou un objet.',
+      dit: 'La Pléiade est un groupe de poètes de la Renaissance. Du Bellay et Ronsard veulent prouver que le français vaut le latin et le grec. Ils imitent les Anciens pour mieux inventer. L’ode célèbre. L’élégie exprime la plainte. Le blason fait l’éloge d’une partie du corps ou d’un objet.' },
+    { t: 'Le lyrisme et ses thèmes', texte: 'Le **registre lyrique** exprime des sentiments personnels : « je », exclamations, images.',
+      schema: tableau([['Thème', 'Idée'], ['la fuite du temps', '*carpe diem* : profite du jour'], ['l’amour', 'joie et souffrance mêlées'], ['l’exil', 'regret du pays natal']]),
+      dit: 'De quoi parlent ces poèmes ? Du temps qui fuit, et donc de l’urgence d’aimer. De l’amour qui brûle et qui glace. De l’exil, comme Du Bellay à Rome. Le je du poète devient celui du lecteur : c’est toute la force du lyrisme. À toi !' },
+  ],
+  retenir: ['**Ballade** : trois strophes, un envoi, un refrain.', '**Sonnet** : 2 quatrains + 2 tercets = 14 vers.', '**Pléiade** : défendre la langue française en imitant les Anciens.', '**Lyrisme** : dire ses sentiments pour toucher tout le monde.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque forme à sa marque.', paires: [['ballade', 'refrain et envoi'], ['sonnet', 'deux quatrains, deux tercets'], ['ode', 'poème de célébration'], ['élégie', 'poème de plainte']], aide: 'Laquelle a quatorze vers ?', explique: 'Reconnaître la forme, c’est déjà savoir où regarder.' },
+    { type: 'saisie', q: 'Combien de vers compte un sonnet ?', bon: 14, unite: 'vers', aide: 'Deux fois quatre, plus deux fois trois.', explique: '4 + 4 + 3 + 3 = **14**.' },
+    { type: 'ordre', q: 'Remets ces poètes dans l’ordre du temps.', bon: ['Villon', 'Ronsard', 'La Fontaine', 'Chénier'], aide: 'Un par siècle, à partir du XVe.', explique: 'Moyen Âge, Renaissance, siècle classique, puis siècle des Lumières.' },
+    { type: 'choix', q: 'Que défend Du Bellay en 1549 ?', choix: ['La langue française', 'Le latin', 'La rime italienne', 'Le théâtre'], bon: 0, aide: 'Relis le titre de son livre.', explique: 'Il veut que les poètes écrivent en **français**, et l’enrichissent.' },
+    { type: 'trous', q: 'Complète.', texte: 'Le tournant du sonnet s’appelle la {volta|ballade}. Il se place après les {quatrains|tercets}.', aide: 'En italien, *volta* veut dire « tournant ».', explique: 'Les quatrains posent une situation, les tercets la font basculer.' },
+    { type: 'choix', q: '« Cueillez, cueillez votre jeunesse » (Ronsard). Quel thème ?', choix: ['Le *carpe diem*', 'L’exil', 'La guerre', 'La nature sauvage'], bon: 0, aide: 'Que faut-il faire avant qu’elle ne fane ?', explique: 'Comme la rose, la jeunesse passe : il faut en **profiter**.' },
+    { type: 'choix', q: '« Je vis, je meurs ; je me brûle et me noie. » Que montrent ces mots opposés ?', choix: ['L’amour mêle joie et douleur', 'Une maladie', 'Un voyage en mer', 'Une dispute'], bon: 0, aide: 'Quelle passion contredit tout ?', explique: 'Ces **antithèses** disent le désordre amoureux.' },
+    { type: 'choix', q: 'Dans la ballade de Villon, à quoi sert le retour du refrain ?', choix: ['À faire sentir que tout disparaît', 'À donner une réponse', 'À faire rire', 'À changer de sujet'], bon: 0, aide: 'La question reçoit-elle une réponse ?', explique: 'Plus la question revient, plus le silence pèse.' },
+    { type: 'choix', q: 'Vrai ou faux : Dans un poème lyrique, le « je » est toujours exactement l’auteur réel.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Pense au mot « registre ».', explique: 'On parle du **poète** ou du « je lyrique » : c’est une voix, que chacun peut faire sienne.' },
+  ],
+};

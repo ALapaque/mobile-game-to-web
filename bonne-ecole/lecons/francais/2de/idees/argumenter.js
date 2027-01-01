@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Distinguer les stratégies d’un texte argumentatif.',
+  tuto: [
+    { t: 'La charpente', texte: 'Un texte d’idées défend une **thèse** sur un **thème**.',
+      schema: tableau([['Élément', 'Question'], ['thème', 'De quoi parle-t-on ?'], ['thèse', 'Qu’en pense l’auteur ?'], ['argument', 'Pourquoi ?'], ['exemple', 'Par exemple ?']]),
+      dit: 'Devant un texte d’idées, pose quatre questions. De quoi parle-t-on ? C’est le thème. Qu’en pense l’auteur ? C’est la thèse. Pourquoi ? Voilà les arguments. Et par exemple ? Voilà les exemples. La thèse n’est pas toujours écrite : il faut parfois la déduire.' },
+    { t: 'Convaincre ou persuader', texte: 'Les grands textes font **les deux**.',
+      schema: tableau([['Convaincre', 'Persuader'], ['vise la **raison**', 'vise les **émotions**'], ['faits, chiffres, logique', 'images, rythme, apostrophe'], ['*car, donc, or*', '*Songez à ces enfants !*']]),
+      dit: 'Convaincre, c’est parler à la raison, avec des faits et des liens logiques. Persuader, c’est toucher le cœur, avec des images et des exclamations. Un bon orateur mêle les deux. Quant à délibérer, c’est peser le pour et le contre avant de choisir.' },
+    { t: 'Un exemple : Hugo, 1849', texte: 'Discours à l’Assemblée sur la misère :\nLe « je » **s’engage**, deux verbes **insistent**, et le mot *détruire* fait de la misère un **ennemi**.',
+      schema: exemples(['Je suis de ceux qui pensent et qui affirment qu’on peut détruire la misère.']),
+      dit: 'En dix-huit cent quarante-neuf, Victor Hugo parle aux députés. Je suis de ceux qui pensent et qui affirment qu’on peut détruire la misère. Il dit je. Il redouble les verbes. Et détruire est un mot de combat. Une seule phrase, et déjà toute une stratégie.' },
+    { t: 'Parler des autres opinions', texte: 'On peut **réfuter** une thèse, ou lui **concéder** un point pour mieux répondre.\n*Certes… mais* est la marque de la **concession**.',
+      schema: exemples(['**Certes**, le progrès coûte cher, **mais** l’ignorance coûte davantage.']),
+      dit: 'Argumenter, c’est dialoguer. Réfuter, c’est démontrer que l’autre a tort. Concéder, c’est lui accorder un point, puis reprendre la main. Repère le couple certes et mais : la vraie thèse est presque toujours après le mais.' },
+    { t: 'Dire sans dire : l’ironie', texte: 'L’**argumentation directe** affiche la thèse : discours, essai, article. L’**argumentation indirecte** passe par une histoire : fable, conte, roman.\n\nL’**ironie** dit le contraire de ce qu’elle pense, et fait du lecteur un **complice**.',
+      dit: 'Il y a deux chemins. Le direct : j’annonce ce que je pense. L’indirect : je raconte une histoire, et tu tires la leçon. L’ironie, elle, fait semblant d’approuver pour mieux critiquer. Si l’éloge est trop beau, méfie-toi. À toi !' },
+  ],
+  retenir: ['**Thème** : le sujet. **Thèse** : l’opinion défendue.', '**Convaincre** : raison. **Persuader** : émotions.', 'Après *certes… mais*, lis bien ce qui suit le **mais**.', 'L’**ironie** feint d’approuver ce qu’elle attaque.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque élément à un exemple.', paires: [['thème', 'les écrans à l’école'], ['thèse', 'il faut les limiter'], ['argument', 'car ils dispersent l’attention'], ['exemple', 'mon cousin lit moins depuis un an']], aide: 'L’argument commence souvent par « car ».', explique: 'Du plus général au plus concret.' },
+    { type: 'trous', q: 'Choisis.', texte: 'Des chiffres visent à {convaincre|persuader}. Une image bouleversante vise à {persuader|convaincre}.', aide: 'Raison ou émotion ?', explique: 'La raison pèse, l’émotion emporte.' },
+    { type: 'choix', q: '« Certes, le train est lent, mais il pollue peu. » Quelle est la thèse ?', choix: ['Il faut préférer le train', 'Le train est trop lent', 'Il faut supprimer le train'], bon: 0, aide: 'Regarde après « mais ».', explique: '« Certes » **concède**, « mais » introduit l’argument décisif.' },
+    { type: 'saisie', clavier: 'texte', q: 'Quel verbe signifie « démontrer qu’une thèse est fausse » ?', bon: ['réfuter', 'réfuter une thèse'], aide: 'Il commence par r.', explique: '**Réfuter** : détruire l’argument adverse.' },
+    { type: 'choix', q: 'Que fait « qui pensent et qui affirment » dans la phrase de Hugo ?', choix: ['Il renforce l’engagement', 'Il montre un doute', 'Il fait une comparaison', 'Il se moque'], bon: 0, aide: '« Affirmer » est-il plus fort que « penser » ?', explique: 'C’est une **gradation** : de l’idée intime à la parole publique.' },
+    { type: 'choix', q: '« Quelle merveille que cette guerre : dix mille morts avant midi ! » Quel procédé ?', choix: ['L’ironie', 'La concession', 'La comparaison', 'La définition'], bon: 0, aide: 'L’auteur admire-t-il vraiment ?', explique: 'L’éloge est impossible à croire : c’est une **condamnation**.' },
+    { type: 'choix', q: 'Lequel est une argumentation indirecte ?', choix: ['Une fable', 'Un discours politique', 'Un éditorial', 'Un essai'], bon: 0, aide: 'Où raconte-t-on une histoire ?', explique: 'La fable fait passer l’idée par un **récit**.' },
+    { type: 'ordre', q: 'Remets cette argumentation dans l’ordre.', bon: ['Lire rend libre.', 'En effet, on y découvre d’autres vies.', 'Ainsi, *L’Étranger* m’a fait changer d’avis.', 'Ouvrons donc des bibliothèques !'], aide: 'Thèse, argument, exemple, conclusion.', explique: '*En effet*, *ainsi*, *donc* balisent le raisonnement.' },
+    { type: 'choix', q: 'Un auteur écrit : « Nous savons tous que la mer meurt. » Pourquoi « nous » ?', choix: ['Pour inclure le lecteur', 'Par politesse', 'Pour parler au pluriel de lui-même', 'Par erreur'], bon: 0, aide: 'Qui est compris dans ce « nous » ?', explique: 'Ce « nous » crée une communauté : il est difficile d’en sortir.' },
+  ],
+};
