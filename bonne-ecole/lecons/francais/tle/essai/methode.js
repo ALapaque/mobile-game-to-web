@@ -1,0 +1,33 @@
+import { exemples, tableau, frise } from '../../../../js/schemas.js';
+export default {
+  but: 'Construire un essai personnel, clair et nourri.',
+  tuto: [
+    { t: 'De l’interprétation à l’essai', texte: 'L’**essai** part du même texte, mais s’en **libère**.\nIci, **ta** réflexion compte, appuyée sur tes **lectures**.',
+      schema: exemples(['Interprétation : *que dit l’auteur de l’enfance ?*', 'Essai : *l’éducation rend-elle libre ?*']),
+      dit: 'Après l’interprétation, l’essai. Le thème est le même, mais la question s’élargit. On ne te demande plus ce que dit l’auteur. On te demande ce que l’on peut penser. Ta réflexion est attendue, à condition de la nourrir avec des œuvres et des idées.' },
+    { t: 'Trouver le problème', texte: 'Un bon problème rend la réponse **incertaine**.',
+      schema: tableau([['Étape', 'Exemple'], ['**définir**', 'libre : sans contrainte, ou autonome ?'], ['**opposer**', 'l’école oblige… et libère'], ['**formuler**', 'peut-on libérer en contraignant ?']]),
+      dit: 'Commence par les mots. Libre, cela veut dire sans contrainte, ou capable de choisir ? Déjà, deux sens, et deux réponses possibles. Fais se heurter les idées : l’école oblige, l’école libère. Et voici ton problème. Si la réponse est évidente, tu n’as pas encore trouvé la question.' },
+    { t: 'Croiser les disciplines', texte: '**Deux ou trois** références bien expliquées suffisent.',
+      schema: tableau([['Source', 'Exemple'], ['philosophie', 'Kant : oser penser'], ['littérature', 'Vallès : l’école qui blesse'], ['arts, histoire', 'un film, une loi, un tableau']]),
+      dit: 'La force de la spécialité, c’est le croisement. Un philosophe donne un concept. Un roman donne une expérience. Un film, une loi, un tableau donnent un écho. Ne fais pas un défilé de noms. Deux ou trois références, vraiment expliquées, et tu as un essai.' },
+    { t: 'Un plan qui avance', texte: 'Chaque partie **répond** à la précédente.',
+      schema: frise([['I', 'L’éducation **contraint**'], ['II', 'Cette contrainte donne des **moyens**'], ['III', 'Elle ne libère que si elle apprend à la **critiquer**', 1]]),
+      dit: 'Regarde ce plan. L’éducation contraint : horaires, règles, notes. Mais cette contrainte donne des outils : lire, compter, raisonner. Alors, elle ne libère vraiment que si elle apprend aussi à la critiquer. Chaque partie corrige la précédente. On avance, on ne tourne pas en rond.' },
+    { t: 'Le ton de l’essai', texte: '**Personnel**, mais rigoureux.',
+      schema: tableau([['À éviter', 'À préférer'], ['« Moi, je trouve que… »', '« On peut soutenir que… »'], ['« Depuis la nuit des temps… »', 'un **exemple** précis'], ['« Chacun son avis. »', 'une **position** nuancée']]),
+      dit: 'L’essai est personnel, mais pas relâché. Évite depuis la nuit des temps, qui ne veut rien dire. Évite chacun son avis, qui arrête la pensée. Ouvre plutôt avec un exemple précis. Et à la fin, prends position, avec tes nuances. À toi !' },
+  ],
+  retenir: ['Interpréter **explique**, l’essai **réfléchit**.', '**Définir, opposer, formuler** le problème.', 'Deux ou trois **références** vraiment expliquées.', 'Conclure par une **position** nuancée.'],
+  exos: [
+    { type: 'trous', q: 'Interprétation ou essai ?', texte: '« Comment l’auteur critique-t-il l’école ? » : {interprétation|essai}. « L’école peut-elle tout apprendre ? » : {essai|interprétation}.', aide: 'Laquelle parle du texte ?', explique: 'L’essai **élargit** la question.' },
+    { type: 'ordre', q: 'Remets la recherche en ordre.', bon: ['Définir les mots', 'Faire apparaître une tension', 'Formuler le problème', 'Bâtir le plan'], aide: 'Les mots d’abord.', explique: 'Un plan sans **problème** n’est qu’une liste.' },
+    { type: 'choix', q: 'Sujet : « Faut-il tout montrer de la violence ? » Quel problème ?', choix: ['Montrer peut témoigner, mais aussi blesser ou fasciner', 'La violence existe', 'Les images sont en couleur', 'Le cinéma est un art'], bon: 0, aide: 'Cherche deux exigences qui s’opposent.', explique: 'Le devoir de **vérité** heurte le respect des victimes.' },
+    { type: 'paires', q: 'Relie chaque référence à un thème d’essai.', paires: [['Kant', 'éducation et liberté'], ['Primo Levi', 'témoigner de la violence'], ['Orwell', 'langage et pouvoir'], ['Frankenstein', 'limites de la science']], aide: 'La novlangue, c’est Orwell.', explique: 'Une même œuvre peut servir **plusieurs** sujets.' },
+    { type: 'choix', q: 'Quelle première phrase est la meilleure ?', choix: ['Dans *L’Enfant*, Vallès se souvient d’un collège où l’on meurt d’ennui.', 'Depuis la nuit des temps, l’homme éduque.', 'Je vais parler de l’éducation.', 'L’éducation est un vaste sujet.'], bon: 0, aide: 'Laquelle est précise ?', explique: 'Un exemple concret **ouvre** la question.' },
+    { type: 'choix', q: 'Quel usage d’une référence est le bon ?', choix: ['Expliquer l’idée, puis montrer ce qu’elle apporte au sujet', 'Citer dix noms', 'Raconter tout le roman', 'Donner la date de naissance de l’auteur'], bon: 0, aide: 'Nommer ne prouve rien.', explique: 'La référence doit **travailler** pour toi.' },
+    { type: 'choix', q: 'Pourquoi éviter « chacun son avis » en conclusion ?', choix: ['Cela renonce à répondre', 'C’est trop long', 'C’est impoli', 'C’est une citation'], bon: 0, aide: 'Que devient la question ?', explique: 'On peut être nuancé **et** prendre position.' },
+    { type: 'choix', q: 'Quelle troisième partie dépasse « la technique libère / la technique asservit » ?', choix: ['Tout dépend des règles communes que nous choisissons', 'Elle libère un peu et asservit un peu', 'La technique est vieille', 'Il faut revenir à la première partie'], bon: 0, aide: 'Cherche une condition nouvelle.', explique: 'On passe de l’outil à la **décision politique**.' },
+    { type: 'choix', q: 'Vrai ou faux : Dans l’essai, une œuvre littéraire peut servir de véritable argument.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 0, aide: 'Que peut faire un roman qu’un concept ne fait pas ?', explique: 'Il donne une **expérience** à penser.' },
+  ],
+};

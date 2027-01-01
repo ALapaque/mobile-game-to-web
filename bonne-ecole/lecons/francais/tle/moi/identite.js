@@ -1,0 +1,32 @@
+import { tableau, exemples, frise } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre les grandes questions sur l’identité personnelle.',
+  tuto: [
+    { t: 'Une question piégée', texte: 'Mon corps change, mes idées aussi. Qu’est-ce qui reste **le même** ?',
+      schema: tableau([['Penseur', 'Le moi, c’est…'], ['**Descartes**', 'ce qui pense'], ['**Locke**', 'la conscience et la **mémoire**'], ['**Hume**', 'un **faisceau** d’impressions']]),
+      dit: 'Regarde une photo de toi à trois ans. C’est toi ? Tout a changé. Descartes répond : tu es ce qui pense. Locke dit : tu es ce dont tu te souviens. Hume, plus troublant, cherche son moi et ne le trouve pas. Il ne trouve que des sensations qui passent.' },
+    { t: 'Rousseau : tout montrer', texte: 'Dans *Les Confessions*, il veut se montrer **tout entier**. Il croit à un moi **vrai**, caché sous le **masque** social.\n\nMais se raconter, c’est déjà **choisir**, donc se **composer**.',
+      dit: 'Rousseau croit que le vrai moi existe, sous les masques de la société. Il suffirait de tout dire. Mais écrire sa vie, c’est trier, ordonner, donner un sens. Le moi raconté est-il encore le moi vécu ? Peut-être que l’on se crée en se racontant.' },
+    { t: 'Je est un autre', texte: '**Rimbaud**, lettre de mai **1871** :\nLa faute d’accord est **voulue**. Ce n’est pas *je suis*, mais *je **est*** : une voix **étrangère** parle en moi.',
+      schema: exemples(['Je est un autre.']),
+      dit: 'Je est un autre. Pas je suis. Je est. Rimbaud casse la grammaire pour casser le moi. Quand le poète crée, il ne commande pas. Il assiste, dit-il, à l’éclosion de sa pensée. Quelque chose parle en lui, qu’il ne connaît pas.' },
+    { t: 'Le double', texte: 'Dans *Le Horla*, le narrateur ne se voit plus dans son **miroir**. Le monstre est-il **dehors** ou **dedans** ?',
+      schema: frise([['1886', '**Stevenson**, *Docteur Jekyll et Mister Hyde*'], ['1887', '**Maupassant**, *Le Horla*', 1], ['1890', '**Wilde**, *Le Portrait de Dorian Gray*']]),
+      dit: 'La fin du siècle aime les doubles. Jekyll porte Hyde en lui. Chez Maupassant, le narrateur se place devant son miroir, et le miroir est vide. Un être invisible, ou la folie ? Le fantastique pose une vraie question philosophique : suis-je seul, chez moi ?' },
+    { t: 'Le regard des autres', texte: '**Sartre** : j’ai honte parce qu’**on me voit**. Autrui me révèle, et me **fige**.\nIl ne dit pas que les autres sont méchants, mais que je **dépends** de leur regard.',
+      schema: exemples(['L’enfer, c’est les autres. (*Huis clos*, 1944)']),
+      dit: 'Je regarde par une serrure. J’entends un pas. Soudain, j’ai honte. Autrui me fait exister comme un objet qu’on juge. L’enfer, c’est les autres ne veut pas dire que les gens sont insupportables. Cela veut dire que je ne peux pas me connaître sans passer par leur regard. À toi !' },
+  ],
+  retenir: ['**Locke** : mémoire. **Hume** : un faisceau sans centre.', '**Rimbaud** : *Je **est** un autre*.', 'Le **double** : l’étranger est en moi.', '**Sartre** : autrui me révèle et me fige.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque penseur à sa réponse.', paires: [['Descartes', 'je suis ce qui pense'], ['Locke', 'je suis ma mémoire'], ['Hume', 'je ne trouve aucun moi'], ['Sartre', 'autrui me révèle à moi']], aide: 'Qui cherche et ne trouve rien ?', explique: 'Quatre réponses que tu peux **confronter** dans un essai.' },
+    { type: 'choix', q: 'Pourquoi Rimbaud écrit-il « est » et non « suis » ?', choix: ['Pour montrer un moi étranger à lui-même', 'Par faute', 'Pour la rime', 'Pour imiter un enfant'], bon: 0, aide: 'Quelle personne est « est » ?', explique: '« Je » devient une **troisième** personne.' },
+    { type: 'choix', q: 'Si le moi est la mémoire, quel problème se pose ?', choix: ['Que devient celui qui oublie ?', 'Le corps est trop lourd', 'On se souvient trop bien', 'Les livres disparaissent'], bon: 0, aide: 'Pense à l’amnésie.', explique: 'Serait-il **quelqu’un d’autre** ? L’objection est classique.' },
+    { type: 'trous', q: 'Complète.', texte: 'Se raconter, c’est {choisir|copier} : le moi du récit est en partie {construit|naturel}.', aide: 'Peut-on tout dire ?', explique: 'Raconter **ordonne** une vie.' },
+    { type: 'choix', q: 'Que symbolise le miroir vide du *Horla* ?', choix: ['La perte de soi', 'La mort du monstre', 'Un miroir cassé', 'La vanité'], bon: 0, aide: 'Que cherche-t-on dans un miroir ?', explique: 'Ne plus se voir, c’est ne plus se **reconnaître**.' },
+    { type: 'choix', q: '« L’enfer, c’est les autres » signifie surtout :', choix: ['Je dépends du jugement d’autrui', 'Les gens sont méchants', 'Il faut vivre seul', 'L’enfer existe'], bon: 0, aide: 'Sartre lui-même a corrigé le contresens.', explique: 'Le regard d’autrui entre dans ma **connaissance** de moi.' },
+    { type: 'ordre', q: 'Construis un raisonnement.', bon: ['Je crois me connaître.', 'Pourtant, une part de moi m’échappe.', 'Me chercher, c’est donc me construire.'], aide: 'Thèse, objection, dépassement.', explique: 'Le moi n’est peut-être pas un **trésor** caché, mais un **chantier**.' },
+    { type: 'choix', q: 'Quel exemple illustre le thème du double ?', choix: ['Jekyll et Hyde', 'Figaro et le comte', 'Ulysse et Pénélope', 'Zilia et Aza'], bon: 0, aide: 'Deux noms, un seul corps.', explique: 'Le mal n’est pas l’**autre** : il habite le même corps.' },
+    { type: 'choix', q: 'Vrai ou faux : Pour Hume, on trouve facilement en soi un moi stable.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Que trouve-t-il ?', explique: 'Des impressions qui se **succèdent**, sans centre.' },
+  ],
+};

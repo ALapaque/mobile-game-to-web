@@ -1,0 +1,33 @@
+import { tableau, exemples, frise } from '../../../../js/schemas.js';
+export default {
+  but: 'Répondre à une question d’interprétation en HLP.',
+  tuto: [
+    { t: 'L’épreuve de HLP', texte: '**4 heures**, un seul **texte**, deux questions.\nL’une est **littéraire**, l’autre **philosophique**. Elles se rédigent sur des copies **séparées**.',
+      schema: tableau([['Question', 'Points'], ['**interprétation**', '10'], ['**essai**', '10']]),
+      dit: 'L’épreuve dure quatre heures. Un texte, deux questions, dix points chacune. L’une est littéraire, l’autre philosophique, et l’ordre peut changer. Tu les écris sur deux copies séparées. Partage ton temps : environ deux heures pour chacune.' },
+    { t: 'Ce qu’on te demande', texte: 'La question porte sur le **sens du texte**.\nTu **expliques** le texte. Tu ne donnes **pas** encore ton avis.',
+      schema: exemples(['Comment l’auteur montre-t-il que l’enfant n’est pas libre ?']),
+      dit: 'La question d’interprétation te demande ce que dit le texte, et comment il le dit. Toute ta réponse vient de lui. Ton opinion attendra l’essai. C’est l’erreur la plus fréquente : discuter le texte avant de l’avoir compris.' },
+    { t: 'Selon le type de question', texte: 'Mais les deux regards se **complètent**.',
+      schema: tableau([['Littéraire', 'Philosophique'], ['images, rythme, voix', 'concepts, arguments'], ['effet sur le lecteur', 'étapes du raisonnement'], ['*comment* il dit', '*pourquoi* il soutient cela']]),
+      dit: 'Si la question est littéraire, sois attentif à la langue : images, rythme, point de vue. Si elle est philosophique, suis le raisonnement : quelles notions, quels arguments, quelles étapes ? Un bon candidat sait que l’image aussi pense, et que l’argument aussi a un style.' },
+    { t: 'Construire la réponse', texte: 'Chaque partie franchit un **degré** : ce qui se voit, ce que cela suppose, ce que cela révèle.',
+      schema: frise([['1', 'Brève **introduction** : texte, question, annonce'], ['2', 'Deux ou trois **parties**, citations analysées', 1], ['3', '**Conclusion** qui répond']]),
+      dit: 'Pas de grande introduction. Présente, pose la question, annonce. Puis deux ou trois parties. Monte d’un degré chaque fois : ce que le texte montre, ce qu’il suppose, ce qu’il révèle. Cite, et analyse chaque citation. Termine par une réponse nette.' },
+    { t: 'Lire l’implicite', texte: 'Une phrase se lit à **trois niveaux**.',
+      schema: tableau([['Niveau', 'Lecture'], ['dit', 'il aime son maître'], ['suggéré', 'cet amour est un **attachement** forcé'], ['enjeu', 'peut-on aimer sa **servitude** ?']]),
+      dit: 'Voyons une phrase inventée. Il aimait son maître comme le chien aime la laisse. En surface, il l’aime. Mais la comparaison grince. Un chien n’aime pas la laisse, il y est habitué. Et voilà l’enjeu : peut-on aimer ce qui nous attache ? Interpréter, c’est descendre ces trois marches. À toi !' },
+  ],
+  retenir: ['**4 h**, deux questions sur **10**.', 'Interpréter : **expliquer**, pas donner son avis.', '**Dit, suggéré, enjeu** : trois degrés.', 'Chaque **citation** est analysée.'],
+  exos: [
+    { type: 'saisie', q: 'Sur combien de points est notée la question d’interprétation ?', bon: 10, unite: 'points', aide: 'Deux questions se partagent 20 points.', explique: '**10** pour l’interprétation, 10 pour l’essai.' },
+    { type: 'choix', q: 'Que ne faut-il pas faire dans l’interprétation ?', choix: ['Donner son avis personnel', 'Citer le texte', 'Analyser les images', 'Répondre à la question'], bon: 0, aide: 'C’est le rôle de l’essai.', explique: 'On **éclaire** le texte avant de le discuter.' },
+    { type: 'paires', q: 'Relie chaque regard à sa question.', paires: [['littéraire', 'Quel effet produit cette image ?'], ['philosophique', 'Quel argument soutient la thèse ?'], ['essai', 'Qu’en penser ?']], aide: 'Lequel donne l’avis ?', explique: 'Trois **postures** à ne pas mélanger.' },
+    { type: 'ordre', q: 'Remets les degrés en ordre.', bon: ['Ce que le texte dit', 'Ce qu’il suggère', 'Ce qui est en jeu'], aide: 'De la surface vers le fond.', explique: 'Ce mouvement peut donner ton **plan**.' },
+    { type: 'choix', q: '« L’école était une gare où personne ne prenait le train. » Que suggère l’image ?', choix: ['Un lieu qui promet un départ et n’en donne pas', 'Une école bien située', 'Un retard habituel', 'Un voyage heureux'], bon: 0, aide: 'À quoi sert une gare ?', explique: 'La **métaphore** critique une promesse non tenue.' },
+    { type: 'trous', q: 'Complète.', texte: 'La question littéraire observe la {langue|date}. La question philosophique suit le {raisonnement|décor}.', aide: 'Comment ? Pourquoi ?', explique: 'Mais **forme** et **pensée** restent liées.' },
+    { type: 'choix', q: 'Quelle réponse est la meilleure ?', choix: ['« La laisse » transforme l’amour en dépendance', 'Le personnage a un chien', 'Je n’aime pas les chiens', 'L’auteur utilise une comparaison'], bon: 0, aide: 'Procédé **et** sens.', explique: 'La citation est **interprétée**, pas seulement relevée.' },
+    { type: 'choix', q: 'Comment partager quatre heures ?', choix: ['Environ deux heures par question', 'Trois heures et demie pour la première', 'Une heure en tout', 'L’essai en dix minutes'], bon: 0, aide: 'Elles valent autant.', explique: 'Même nombre de points, même **temps**.' },
+    { type: 'choix', q: 'Vrai ou faux : On peut répondre aux deux questions sur la même copie, à la suite.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Combien de copies ?', explique: 'Deux copies **distinctes**, car deux correcteurs peuvent les lire.' },
+  ],
+};

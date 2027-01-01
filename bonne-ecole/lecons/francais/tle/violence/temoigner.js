@@ -1,0 +1,31 @@
+import { frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre le rôle de la littérature face à la violence.',
+  tuto: [
+    { t: 'Écrire depuis la tranchée', texte: 'L’**épopée** est finie : la guerre est boue, peur, absurdité.',
+      schema: frise([['1916', '**Barbusse**, *Le Feu* : le langage des soldats'], ['1929', '**Remarque**, *À l’Ouest, rien de nouveau*', 1], ['1932', '**Céline**, *Voyage au bout de la nuit* : la guerre sans héros']]),
+      dit: 'Comment raconter la guerre quand on l’a faite ? Plus d’épopée. Barbusse laisse parler les soldats, avec leurs mots. Remarque, un Allemand, raconte une jeunesse détruite. Chez Céline, le héros a peur et le dit. Le lecteur ne rêve plus de gloire.' },
+    { t: 'Écrire après les camps', texte: '**Primo Levi** et **Robert Antelme** publient en **1947**. *Si c’est un homme*, *L’Espèce humaine* : les **titres** disent déjà la question.\n\nLe camp veut **nier** l’humain. Le récit le **rétablit**.',
+      dit: 'Primo Levi revient d’Auschwitz. Robert Antelme revient d’un autre camp. La même année, ils publient leur récit. Relis les titres. Si c’est un homme. L’Espèce humaine. Le bourreau voulait leur enlever jusqu’à leur humanité. Écrire, c’est la reprendre.' },
+    { t: 'Comment dire ?', texte: 'La **sobriété** frappe plus que les cris.',
+      schema: tableau([['Difficulté', 'Réponse'], ['les mots sont trop **faibles**', 'une langue **sobre**'], ['on ne vous **croit** pas', 'des faits **précis**'], ['les morts ne parlent plus', 'parler **pour** eux']]),
+      dit: 'Le témoin se heurte à un mur. Les mots faim, froid, peur ont-ils le même sens ici et là-bas ? Primo Levi choisit la précision, presque celle du chimiste qu’il était. Pas de cris. Le lecteur a d’autant plus mal. Et il sait qu’il parle pour ceux qui ne sont pas revenus.' },
+    { t: 'La force change en chose', texte: '**Simone Weil**, lisant l’*Iliade* : la **force** fait de quiconque lui est soumis une **chose**.\n\nLa littérature fait le chemin **inverse** : elle rend un **nom** et un **visage**.',
+      dit: 'La philosophe Simone Weil relit l’Iliade à l’aube de la guerre. La force, dit-elle, transforme l’homme en chose. Le cadavre, bien sûr, mais aussi l’esclave vivant. Le récit fait l’inverse. Là où la violence compte des numéros, il raconte des personnes.' },
+    { t: 'Fiction ou témoignage ?', texte: 'Les petits-enfants des témoins écrivent à leur tour : c’est une **mémoire** transmise.',
+      schema: tableau([['Témoignage', 'Fiction'], ['**j’y étais**', '**j’imagine**'], ['force de la vérité', 'force de l’**identification**'], ['limité à un regard', 'plusieurs points de vue']]),
+      dit: 'A-t-on le droit d’inventer, sur un sujet pareil ? Certains disent non. D’autres répondent que les témoins disparaissent, et qu’il faut bien que quelqu’un continue. La fiction fait entrer dans une conscience. Mais elle a un devoir : ne pas trahir, ne pas embellir. À toi !' },
+  ],
+  retenir: ['Après 1914 : la fin de l’**épopée**.', '**Levi, Antelme** (1947) : rétablir l’humain.', '**Sobriété** et précision plutôt que cris.', '**Weil** : la force change l’homme en chose.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque auteur à son livre.', paires: [['Primo Levi', 'Si c’est un homme'], ['Robert Antelme', 'L’Espèce humaine'], ['Barbusse', 'Le Feu'], ['Remarque', 'À l’Ouest, rien de nouveau']], aide: 'Deux guerres, quatre livres.', explique: 'Leurs auteurs ont **vécu** ce dont ils parlent.' },
+    { type: 'choix', q: 'Que disent les titres de Levi et d’Antelme ?', choix: ['Ils interrogent l’humanité des victimes et des bourreaux', 'Ils racontent la nature', 'Ils annoncent une comédie', 'Ils parlent de science'], bon: 0, aide: 'Cherche le mot commun.', explique: 'Le camp s’attaque à l’idée même d’**homme**.' },
+    { type: 'trous', q: 'Complète.', texte: 'Selon Weil, la force transforme l’homme en {chose|héros}. Le récit lui rend un {visage|numéro}.', aide: 'Que fait la violence aux noms ?', explique: 'Raconter, c’est **résister** à l’effacement.' },
+    { type: 'choix', q: 'Pourquoi un style sobre est-il si puissant ?', choix: ['Il laisse le lecteur mesurer seul l’horreur', 'Il est plus rapide à lire', 'Il cache la vérité', 'Il amuse'], bon: 0, aide: 'Que se passe-t-il quand on crie tout le temps ?', explique: 'La **retenue** fait confiance au lecteur.' },
+    { type: 'choix', q: 'Qu’est-ce qui disparaît avec les romans de 14-18 ?', choix: ['L’image héroïque de la guerre', 'Les soldats', 'Le roman', 'La peur'], bon: 0, aide: 'Compare avec *La Chanson de Roland*.', explique: 'Le soldat est une **victime** autant qu’un combattant.' },
+    { type: 'choix', q: 'Quel est l’avantage de la fiction sur le témoignage ?', choix: ['Elle peut croiser plusieurs points de vue', 'Elle est toujours plus vraie', 'Elle évite de se documenter', 'Elle efface le passé'], bon: 0, aide: 'Combien de regards a un témoin ?', explique: 'Elle **complète** le témoignage, elle ne le remplace pas.' },
+    { type: 'choix', q: 'Quel danger guette une fiction sur les camps ?', choix: ['Embellir ou trahir les faits', 'Être trop sobre', 'Citer des dates', 'Être lue'], bon: 0, aide: 'Quel est son devoir ?', explique: 'Inventer oblige à une **exigence** plus grande.' },
+    { type: 'ordre', q: 'Construis le raisonnement.', bon: ['L’horreur semble impossible à dire.', 'Se taire serait pourtant l’effacer.', 'Il faut donc inventer une langue pour témoigner.'], aide: 'Thèse, objection, dépassement.', explique: 'L’**indicible** devient un travail d’écriture.' },
+    { type: 'choix', q: 'Vrai ou faux : Un témoignage n’est jamais de la littérature.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Primo Levi choisit-il ses mots ?', explique: 'Le travail de la **forme** fait partie de la vérité.' },
+  ],
+};

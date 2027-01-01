@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Distinguer les formes de violence et la question du progrès.',
+  tuto: [
+    { t: 'Le choc de 1914', texte: '**Paul Valéry**, 1919 :\nLa science devait apporter le **progrès**. Elle a aussi fabriqué les **obus** et les **gaz**.',
+      schema: exemples(['Nous autres, civilisations, nous savons maintenant que nous sommes mortelles.']),
+      dit: 'Après la Première Guerre mondiale, Valéry écrit une phrase terrible : nous autres, civilisations, nous savons maintenant que nous sommes mortelles. Le dix-neuvième siècle croyait au progrès. Et voilà que les savants et les usines ont servi au massacre. Le progrès technique n’est donc pas un progrès moral.' },
+    { t: 'L’Histoire a-t-elle un sens ?', texte: 'Peut-on **justifier** les morts par l’avenir ?',
+      schema: tableau([['Penseur', 'Idée'], ['**Kant**', 'les conflits poussent au **droit**'], ['**Hegel**', 'la raison avance à travers les **passions**'], ['**Benjamin**', 'le progrès entasse des **ruines**']]),
+      dit: 'Kant espère que les conflits obligeront les peuples à inventer le droit. Hegel pense que la raison avance, à travers les passions des hommes. Mais au vingtième siècle, Benjamin voit dans le progrès une tempête qui entasse des ruines. Peut-on dire aux victimes que c’était pour la bonne cause ?' },
+    { t: 'L’État et la violence', texte: '**Max Weber** (1919) : l’État revendique le **monopole de la violence légitime**.\nMais un État peut devenir **criminel** : d’où le droit **international**.',
+      schema: tableau([['Force', 'Caractère'], ['**légitime**', 'encadrée par le **droit**'], ['**arbitraire**', 'sans règle ni juge']]),
+      dit: 'Qui a le droit d’user de la force ? L’État, répond Weber, et lui seul : il réclame le monopole de la violence légitime. Encore faut-il que le droit l’encadre. Car l’État peut devenir lui-même un bourreau. Le mot génocide est créé en mille neuf cent quarante-quatre par le juriste Lemkin. En mille neuf cent quarante-huit, une convention en fait un crime.' },
+    { t: 'La banalité du mal', texte: '**Hannah Arendt** suit le procès d’**Eichmann**, organisateur des déportations. Elle attend un monstre, elle voit un homme **ordinaire** qui refuse de **penser**.\n\n*Banal* ne veut pas dire **excusable**.',
+      dit: 'En mille neuf cent soixante et un, Arendt assiste au procès d’Eichmann. Elle s’attend à un démon. Elle découvre un fonctionnaire qui récite des formules toutes faites. Elle parle de la banalité du mal. Cela n’excuse rien. Cela nous avertit : cesser de penser, c’est déjà dangereux.' },
+    { t: 'Violences visibles et invisibles', texte: '**Césaire**, *Discours sur le colonialisme* (1950) : la colonisation **déshumanise** aussi le colonisateur.',
+      schema: tableau([['Forme', 'Exemple'], ['**directe**', 'un coup, une guerre'], ['**institutionnelle**', 'une loi qui exclut'], ['**symbolique**', 'un mépris appris']]),
+      dit: 'La violence ne fait pas toujours du bruit. Une loi peut exclure. Un regard peut humilier, et la victime finit parfois par croire qu’elle le mérite. Césaire ajoute une idée forte : en traitant l’autre comme une bête, le colonisateur se transforme lui-même en bête. À toi !' },
+  ],
+  retenir: ['**Valéry** : les civilisations sont mortelles.', '**Weber** : monopole de la violence **légitime**.', '**Arendt** : le mal naît aussi de l’absence de pensée.', 'Violence **directe, institutionnelle, symbolique**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque auteur à son idée.', paires: [['Valéry', 'les civilisations meurent'], ['Weber', 'le monopole de l’État'], ['Arendt', 'la banalité du mal'], ['Césaire', 'la colonisation déshumanise']], aide: 'Le procès, c’est Arendt.', explique: 'Quatre outils pour **penser** l’événement.' },
+    { type: 'choix', q: 'Que montre la guerre de 1914 sur le progrès ?', choix: ['Le progrès technique n’est pas toujours moral', 'La science est inutile', 'L’Histoire est finie', 'Le progrès est certain'], bon: 0, aide: 'Qui a fabriqué les obus ?', explique: 'Deux progrès à **distinguer** absolument.' },
+    { type: 'choix', q: 'Que veut dire « banalité du mal » ?', choix: ['Des gens ordinaires peuvent commettre le pire', 'Le mal est sans importance', 'Le mal est partout le même', 'Le mal amuse'], bon: 0, aide: 'Banal n’est pas excusable.', explique: 'Le danger vient d’une **pensée** qui s’éteint.' },
+    { type: 'trous', q: 'Complète.', texte: 'Selon Weber, l’État revendique le monopole de la violence {légitime|secrète}. Elle doit être encadrée par le {droit|hasard}.', aide: 'Qu’est-ce qui distingue un policier d’un bandit ?', explique: 'Sans droit, la force n’est qu’une **force**.' },
+    { type: 'choix', q: 'Un règlement interdit une école à certains enfants selon leur origine. Quelle violence ?', choix: ['Institutionnelle', 'Directe', 'Naturelle', 'Aucune'], bon: 0, aide: 'Qui agit : une personne ou une règle ?', explique: 'Personne ne frappe, et pourtant on **exclut**.' },
+    { type: 'choix', q: 'Quelle objection faire à l’idée que l’Histoire progresse « grâce » aux guerres ?', choix: ['Elle justifie les victimes trop facilement', 'Elle est trop récente', 'Elle est trop longue', 'Elle vient d’un romancier'], bon: 0, aide: 'Que diraient les morts ?', explique: 'Donner un **sens** au malheur peut le rendre acceptable.' },
+    { type: 'ordre', q: 'Remets dans l’ordre.', bon: ['La phrase de Valéry', 'La convention sur le génocide', 'Le procès Eichmann'], aide: '1919, 1948, 1961.', explique: 'Après chaque désastre, on cherche des **mots** et des **lois**.' },
+    { type: 'choix', q: 'Selon Césaire, qu’arrive-t-il au colonisateur ?', choix: ['Il se déshumanise aussi', 'Il devient plus civilisé', 'Il apprend une langue', 'Rien'], bon: 0, aide: 'Que devient-on en traitant l’autre en bête ?', explique: 'La violence **atteint** aussi celui qui l’exerce.' },
+    { type: 'choix', q: 'Vrai ou faux : Comprendre un crime, c’est l’excuser.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Pourquoi étudie-t-on l’Histoire ?', explique: 'Comprendre permet de **prévenir** et de juger.' },
+  ],
+};

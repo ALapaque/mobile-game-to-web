@@ -1,0 +1,31 @@
+import { tableau, frise } from '../../../../js/schemas.js';
+export default {
+  but: 'Voir comment la fiction interroge la frontière de l’humain.',
+  tuto: [
+    { t: 'La dystopie', texte: 'L’**utopie** rêve, la **dystopie** avertit.',
+      schema: tableau([['Roman', 'Menace'], ['**Huxley**, *Le Meilleur des mondes* (1932)', 'le bonheur **obligatoire**'], ['**Orwell**, *1984* (1949)', 'la **surveillance**'], ['**Barjavel**, *Ravage* (1943)', 'dépendre des **machines**']]),
+      dit: 'L’utopie imagine un monde parfait. La dystopie pousse le nôtre jusqu’au cauchemar. Chez Huxley, tout le monde est heureux, par obligation. Chez Orwell, tout le monde est surveillé. Chez Barjavel, l’électricité disparaît, et tout s’effondre. Ces livres parlent moins du futur que du présent.' },
+    { t: 'Changer la langue, changer la pensée', texte: 'Dans *1984*, la **novlangue** supprime des mots. Sans le mot *liberté*, peut-on encore la **penser** ?\n\nAppauvrir la langue, c’est **rétrécir** le monde.',
+      dit: 'L’idée la plus terrible d’Orwell n’est pas la caméra. C’est le dictionnaire. Chaque année, on y enlève des mots. Le but ? Qu’un jour, une pensée rebelle ne puisse même plus se formuler. Voilà pourquoi la littérature compte : elle garde les mots en vie.' },
+    { t: 'Le robot, notre miroir', texte: 'Une machine qui nous **ressemble** : que nous reste-t-il en propre ?',
+      schema: frise([['1920', '**Čapek** invente le mot **robot**, du tchèque *robota*, corvée'], ['1942', '**Asimov** imagine ses **trois lois** de la robotique', 1], ['1950', '**Turing** : une machine peut-elle passer pour humaine ?'], ['1968', '**Philip K. Dick** : des androïdes et un test d’**empathie**']]),
+      dit: 'Le mot robot vient du tchèque et veut dire corvée. Asimov invente des lois pour protéger les hommes. Turing propose un test : si tu discutes avec une machine sans t’en apercevoir, que faut-il en conclure ? Et chez Philip K. Dick, ce qui fait l’humain n’est plus l’intelligence. C’est l’empathie.' },
+    { t: 'L’homme et l’animal', texte: 'La science **rapproche** aujourd’hui l’homme des autres animaux.',
+      schema: tableau([['Penseur', 'Le propre de l’homme'], ['**Aristote**', 'la parole, la raison'], ['**Descartes**', 'la pensée, prouvée par le langage'], ['**Pascal**', 'savoir qu’il est **mortel**']]),
+      dit: 'Qu’est-ce qui nous distingue des animaux ? Aristote répond : la parole. Descartes : la pensée. Pascal : savoir que l’on meurt. Un roseau, mais un roseau pensant. Aujourd’hui, on découvre des cultures chez les singes et des outils chez les corbeaux. La frontière bouge. Et avec elle, nos devoirs.' },
+    { t: 'À quoi sert la fiction ?', texte: 'Elle est un **laboratoire** : *et si… ?*\n\nElle fait **éprouver** une idée, sans danger, et pose la question avant que la science n’y **réponde**.',
+      dit: 'La fiction est un laboratoire. Et si l’on pouvait choisir son enfant ? Et si une machine souffrait ? Elle nous fait vivre l’hypothèse, à travers un personnage. Le philosophe raisonne, le romancier fait sentir. En HLP, tu as besoin des deux. À toi !' },
+  ],
+  retenir: ['**Dystopie** : avertir en poussant le présent à l’extrême.', '**Novlangue** : moins de mots, moins de pensée.', 'Le **robot** interroge ce qui nous rend humains.', 'La fiction : un **laboratoire** d’hypothèses.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque œuvre à sa menace.', paires: [['Le Meilleur des mondes', 'un bonheur imposé'], ['1984', 'une surveillance totale'], ['Ravage', 'une panne de la civilisation']], aide: 'Big Brother te regarde.', explique: 'Trois **peurs** du XXe siècle, toujours actuelles.' },
+    { type: 'choix', q: 'Quel est le but de la novlangue ?', choix: ['Rendre la révolte impensable', 'Aider les voyageurs', 'Simplifier l’école', 'Traduire les livres'], bon: 0, aide: 'Que fait-on sans le mot « liberté » ?', explique: 'Contrôler les **mots**, c’est contrôler la pensée.' },
+    { type: 'trous', q: 'Complète.', texte: 'L’{utopie|dystopie} imagine un monde idéal. La {dystopie|utopie} imagine un cauchemar.', aide: '*Dys-* : mauvais.', explique: 'La frontière est mince : le rêve des uns peut **opprimer** les autres.' },
+    { type: 'saisie', clavier: 'texte', q: 'Dans le roman de Philip K. Dick, le test mesure non pas l’intelligence, mais l’…', bon: ['empathie', 'l’empathie'], aide: 'Sentir avec l’autre.', explique: '**Empathie** : peut-être ce qui nous rend humains.' },
+    { type: 'choix', q: 'Pourquoi Pascal compare-t-il l’homme à un roseau « pensant » ?', choix: ['Il est faible, mais il le sait', 'Il est souple', 'Il vit près de l’eau', 'Il est plus fort que la nature'], bon: 0, aide: 'Où est sa dignité ?', explique: 'La **conscience** de sa faiblesse fait sa grandeur.' },
+    { type: 'choix', q: 'Que signifiait d’abord le mot « robot » ?', choix: ['Corvée', 'Métal', 'Ami', 'Cerveau'], bon: 0, aide: 'Il vient du tchèque *robota*.', explique: 'Dès l’origine, il pose la question du **travail** et de l’esclavage.' },
+    { type: 'ordre', q: 'Remets dans l’ordre.', bon: ['Le mot « robot »', 'Les lois d’Asimov', 'Le test de Turing', 'Les androïdes de Philip K. Dick'], aide: '1920, 1942, 1950, 1968.', explique: 'De la machine qui **travaille** à la machine qui **ressent**.' },
+    { type: 'choix', q: 'Pourquoi dire que la dystopie parle du présent ?', choix: ['Elle grossit des dangers déjà là', 'Elle se passe hier', 'Elle est écrite au présent', 'Elle est vraie'], bon: 0, aide: 'D’où l’auteur tire-t-il ses idées ?', explique: 'C’est une **loupe**, plus qu’une prophétie.' },
+    { type: 'choix', q: 'Vrai ou faux : La découverte d’outils chez certains animaux n’a aucune conséquence morale.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Nos devoirs changent-ils ?', explique: 'Si la frontière bouge, notre **responsabilité** envers eux aussi.' },
+  ],
+};

@@ -1,0 +1,33 @@
+import { tableau, frise } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler debout, convaincre et dialoguer avec le jury.',
+  tuto: [
+    { t: 'Le corps parle aussi', texte: 'Le corps **rassure**, d’abord toi-même.',
+      schema: tableau([['À soigner', 'Comment'], ['l’**ancrage**', 'deux pieds au sol'], ['le **regard**', 'd’un juré à l’autre'], ['les **mains**', 'libres, visibles']]),
+      dit: 'Avant même ton premier mot, ton corps parle. Pose tes deux pieds au sol. Relâche les épaules. Regarde les jurés, l’un après l’autre. Laisse tes mains libres. Ce n’est pas du théâtre. C’est une façon de dire : je suis là, et j’ai quelque chose à partager.' },
+    { t: 'La voix', texte: 'Le trac accélère : **ralentis** exprès.',
+      schema: tableau([['Outil', 'Effet'], ['le **silence**', 'met en valeur'], ['le **débit** lent', 'on comprend'], ['une **variation** de ton', 'on écoute']]),
+      dit: 'Ta voix est un instrument. Le plus bel outil, c’est le silence. Une pause, avant l’idée importante, et tout le monde écoute. Avec le trac, on va trop vite. Ralentis, plus que tu ne le crois nécessaire. Et finis tes phrases : ne laisse pas tomber la voix.' },
+    { t: 'Convaincre', texte: 'Les Anciens disaient : *logos, pathos, ethos*.',
+      schema: tableau([['Ressort', 'Exemple'], ['la **raison**', 'deux arguments, des faits'], ['l’**émotion**', 'une scène, une image'], ['la **confiance**', 'je sais de quoi je parle']]),
+      dit: 'Depuis Aristote, on connaît trois ressorts. Logos, la raison : des faits, des liens clairs. Pathos, l’émotion : une scène qui touche. Ethos, la confiance : l’image que tu donnes de toi. Un bon discours joue des trois. Si l’un manque, l’auditeur le sent.' },
+    { t: 'L’échange', texte: 'Une question n’est pas une **attaque** : c’est une perche.',
+      schema: tableau([['Le jury…', 'Toi'], ['demande une précision', 'un **exemple** de plus'], ['te contredit', 'tu **nuances**, calmement'], ['sort du sujet', 'tu fais le **lien**']]),
+      dit: 'Pendant dix minutes, le jury discute avec toi. Écoute la question jusqu’au bout. Prends une seconde. Réponds par une idée, puis un exemple. On te contredit ? Remercie, et nuance. Tu ne sais pas ? Dis-le, et propose une piste. Ils évaluent ta façon de penser, pas une récitation.' },
+    { t: 'S’entraîner', texte: 'Cinq essais courts valent mieux qu’une longue relecture.',
+      schema: frise([['1', '**Seul**, à voix haute, avec un chronomètre'], ['2', '**Filmé** : on corrige un défaut à la fois'], ['3', 'Devant **quelqu’un** qui pose des questions', 1], ['4', 'Et on **recommence**']]),
+      dit: 'L’oral, ça s’apprend avec la bouche, pas avec les yeux. Parle à voix haute, chronomètre en main. Filme-toi, et corrige un seul défaut à la fois. Puis demande à quelqu’un de t’interroger, même s’il n’y connaît rien : ses questions seront les meilleures. À toi, et bon courage !' },
+  ],
+  retenir: ['Deux pieds au sol, regard **partagé**.', 'Le **silence** met une idée en valeur.', '**Logos, pathos, ethos** : raison, émotion, confiance.', 'Répondre : une **idée**, puis un **exemple**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot grec à son ressort.', paires: [['logos', 'la raison'], ['pathos', 'l’émotion'], ['ethos', 'la confiance qu’on inspire']], aide: '*Logos* a donné « logique ».', explique: 'Trois leviers à **équilibrer**.' },
+    { type: 'choix', q: 'Le trac te fait parler trop vite. Que faire ?', choix: ['Ralentir et marquer des pauses', 'Parler encore plus vite', 'Lire ses notes', 'Regarder le sol'], bon: 0, aide: 'Que faut-il à l’auditeur pour comprendre ?', explique: 'La **pause** te redonne aussi du souffle.' },
+    { type: 'trous', q: 'Complète.', texte: 'Juste avant une idée forte, on fait un {silence|geste brusque}. On regarde {tous les jurés|ses pieds}.', aide: 'Comment créer l’attente ?', explique: 'Le silence **souligne**, comme un trait de stylo.' },
+    { type: 'choix', q: 'Un juré dit : « Votre exemple contredit votre thèse. » Que réponds-tu ?', choix: ['« En partie, oui ; il montre justement la limite de ma thèse. »', '« Non. »', '« Vous avez mal écouté. »', '« Alors j’abandonne ma thèse. »'], bon: 0, aide: 'Accueillir, puis nuancer.', explique: 'Tu montres une pensée **souple** et solide.' },
+    { type: 'ordre', q: 'Remets une bonne réponse en ordre.', bon: ['Écouter jusqu’au bout', 'Prendre une seconde', 'Donner une idée', 'Ajouter un exemple'], aide: 'On ne répond pas avant la fin de la question.', explique: 'La seconde de silence n’est pas une **faiblesse**.' },
+    { type: 'choix', q: 'Quel exercice est le plus utile la veille ?', choix: ['Dire sa présentation à voix haute, chronométrée', 'Relire dix fois en silence', 'Ajouter une nouvelle partie', 'Apprendre un nouveau livre'], bon: 0, aide: 'L’oral s’apprend…', explique: '…en **parlant**.' },
+    { type: 'choix', q: '« Cet enfant n’a pas dormi depuis trois jours. » Quel ressort ?', choix: ['L’émotion', 'La logique', 'L’autorité d’un savant', 'L’humour'], bon: 0, aide: 'Que ressens-tu ?', explique: 'C’est le **pathos** : efficace s’il sert un argument.' },
+    { type: 'choix', q: 'Tu ne connais pas la réponse. Quelle est la meilleure réaction ?', choix: ['« Je ne sais pas, mais je peux proposer une piste… »', 'Inventer une date', 'Se taire', 'Changer de sujet sans prévenir'], bon: 0, aide: 'Honnêteté et réflexion.', explique: 'Une erreur **inventée** coûte plus cher qu’un aveu.' },
+    { type: 'choix', q: 'Vrai ou faux : Le jury évalue seulement ce que tu sais, pas ta façon de dialoguer.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Combien de temps dure l’échange ?', explique: 'Dix minutes sur vingt : le **dialogue** compte pour de bon.' },
+  ],
+};

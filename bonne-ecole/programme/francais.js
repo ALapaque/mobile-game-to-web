@@ -134,4 +134,13 @@ export const LECONS = {
   '1re/commentaire': [['bac', 'Réussir le commentaire du bac', 10]],
   '1re/dissertation': [['bac', 'La dissertation sur œuvre', 10]],
   '1re/oral': [['explication', 'L’oral : lecture, explication, grammaire', 10], ['entretien', 'L’entretien : défendre une œuvre', 8]],
+  'tle/education': [['emanciper', 'Éduquer, est-ce libérer ?', 9], ['transmettre', 'Transmettre : héritage ou prison ?', 9]],
+  'tle/sensibilite': [['romantisme', 'Sentir : la révolution romantique', 9], ['perceptions', 'Dire ce que l’on sent vraiment', 9]],
+  'tle/moi': [['identite', 'Qui suis-je ? L’unité du moi', 9], ['inconscient', 'L’inconscient et l’écriture de soi', 9]],
+  'tle/creation': [['avant-gardes', 'Les avant-gardes : tout recommencer', 9], ['heritage', 'Rompre ou continuer ?', 9]],
+  'tle/violence': [['penser', 'Penser la violence de l’Histoire', 9], ['temoigner', 'Témoigner : dire l’indicible', 9]],
+  'tle/limites': [['technique', 'L’humain augmenté, l’humain menacé', 9], ['fictions', 'Robots, animaux, mondes futurs', 9]],
+  'tle/interpretation': [['methode', 'La question d’interprétation', 9]],
+  'tle/essai': [['methode', 'L’essai : penser avec des œuvres', 9]],
+  'tle/grand-oral': [['question', 'Grand oral : trouver sa question', 9], ['parole', 'Grand oral : la voix et l’échange', 8]],
 };

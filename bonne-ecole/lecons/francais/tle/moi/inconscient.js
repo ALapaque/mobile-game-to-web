@@ -1,0 +1,32 @@
+import { tableau, frise } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre ce que l’inconscient change au récit de soi.',
+  tuto: [
+    { t: 'Une blessure', texte: '**Freud** : le moi',
+      schema: tableau([['Blessure', 'Découverte'], ['Copernic', 'la Terre n’est pas au **centre**'], ['Darwin', 'l’homme est un **animal**'], ['Freud', 'le moi ne se **commande** pas']]),
+      dit: 'Freud raconte l’histoire de trois vexations. Copernic : nous ne sommes pas au centre de l’univers. Darwin : nous sommes des animaux parmi les autres. Et la psychanalyse : nous ne sommes même pas maîtres chez nous. Une part de nous décide sans nous prévenir.' },
+    { t: 'Trois forces en moi', texte: 'Ce qui est refusé est **refoulé**. Il revient : **rêves, lapsus, symptômes**.',
+      schema: tableau([['Instance', 'Rôle'], ['le **ça**', 'les pulsions, tout de suite'], ['le **surmoi**', 'les interdits intériorisés'], ['le **moi**', 'négocie avec la réalité']]),
+      dit: 'Imagine une maison agitée. En bas, le ça veut tout, tout de suite. En haut, le surmoi interdit. Entre les deux, le pauvre moi négocie. Ce qu’on chasse ne disparaît pas. Cela revient déguisé, dans un rêve, dans un lapsus, dans un geste manqué.' },
+    { t: 'L’objection', texte: '**Sartre** refuse l’inconscient : dire « c’est plus fort que moi », c’est de la **mauvaise foi**. Nous nous **cachons** notre liberté.\n\n**Alain** craint qu’on en fasse un **autre moi**, qui excuserait tout.',
+      dit: 'Tout le monde n’est pas d’accord. Pour Sartre, si je dis : c’est mon inconscient, je fuis ma responsabilité. C’est de la mauvaise foi, un mensonge à soi-même. Alain se méfie aussi : n’inventons pas un second personnage caché en nous. Dans un essai, cette discussion vaut de l’or.' },
+    { t: 'Écrire autrement', texte: 'L’écriture épouse un moi **mobile**.',
+      schema: frise([['1913-1927', '**Proust** : un moi fait de moi successifs'], ['1925-1931', '**Woolf** : le **flux de conscience**'], ['1977', 'Doubrovsky invente le mot **autofiction**', 1], ['Aujourd’hui', '**Ernaux** : une vie dans la société']]),
+      dit: 'Si le moi est morcelé, il faut une écriture nouvelle. Virginia Woolf suit le flux de la conscience, pensée après pensée. Proust montre des moi successifs. En mille neuf cent soixante-dix-sept, Doubrovsky invente le mot autofiction : je suis le héros d’une histoire en partie inventée. Annie Ernaux cherche, dans sa vie, celle de toute une génération.' },
+    { t: 'Se connaître, ou se faire ?', texte: 'Peut-être que **raconter** fait les deux.',
+      schema: tableau([['Se découvrir', 'Se construire'], ['un moi **caché** à trouver', 'un moi **à faire**'], ['Rousseau, Freud', 'Sartre']]),
+      dit: 'Alors, se connaître, est-ce découvrir un trésor enfoui, ou se fabriquer soi-même ? Rousseau et Freud cherchent ce qui est caché. Sartre répond : tu n’es rien d’autre que ce que tu fais. Et l’écriture ? Elle découvre et elle construit, du même geste. À toi !' },
+  ],
+  retenir: ['**Ça, moi, surmoi** : un moi sous tension.', 'Le **refoulé** revient : rêves, lapsus.', '**Sartre** : invoquer l’inconscient peut être **mauvaise foi**.', '**Autofiction** : soi comme héros d’une fiction.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque instance à sa phrase.', paires: [['le ça', '« Je veux, maintenant ! »'], ['le surmoi', '« C’est interdit ! »'], ['le moi', '« Attendons un peu. »']], aide: 'Lequel négocie ?', explique: 'Le moi est un **médiateur** fatigué.' },
+    { type: 'choix', q: 'Selon Freud, qu’est-ce qu’un lapsus ?', choix: ['Un mot qui laisse passer un désir caché', 'Une simple faute d’orthographe', 'Un mensonge', 'Un souvenir exact'], bon: 0, aide: 'Que devient ce qu’on refoule ?', explique: 'Il revient **déguisé**.' },
+    { type: 'ordre', q: 'Remets les trois blessures en ordre.', bon: ['Copernic', 'Darwin', 'Freud'], aide: 'XVIe, XIXe, XXe siècle.', explique: 'L’homme perd trois fois sa **place centrale**.' },
+    { type: 'trous', q: 'Complète.', texte: 'Dire « c’est mon inconscient » serait, pour Sartre, de la {mauvaise foi|folie} : on fuit sa {liberté|mémoire}.', aide: 'Que se cache-t-on à soi-même ?', explique: 'Nous restons **responsables** de ce que nous faisons de nous.' },
+    { type: 'choix', q: 'Qu’est-ce que le flux de conscience ?', choix: ['Un récit qui suit les pensées comme elles viennent', 'Un résumé d’action', 'Un dialogue de théâtre', 'Un rêve raconté au médecin'], bon: 0, aide: 'Pense à Woolf.', explique: 'La phrase **épouse** le mouvement de l’esprit.' },
+    { type: 'choix', q: 'Quelle est la particularité de l’autofiction ?', choix: ['Elle mêle vie réelle et invention', 'Elle est toujours fausse', 'Elle raconte la vie d’un autre', 'Elle interdit le « je »'], bon: 0, aide: '*Auto* + *fiction*.', explique: 'Elle brouille le **pacte** de l’autobiographie.' },
+    { type: 'choix', q: 'Que cherche Annie Ernaux en racontant sa vie ?', choix: ['Une expérience partagée par toute une société', 'Un secret d’espion', 'Une gloire personnelle', 'Un conte merveilleux'], bon: 0, aide: 'Le « je » y ouvre sur…', explique: 'L’**intime** devient un document sur une époque.' },
+    { type: 'choix', q: 'Comment nuancer : « Me connaître est impossible » ?', choix: ['Je me connais en partie, en me racontant et par autrui', 'Je me connais parfaitement', 'Il faut renoncer', 'Le moi n’est qu’un mot, rien de plus'], bon: 0, aide: 'Cherche le juste milieu.', explique: 'Une connaissance **partielle** reste une connaissance.' },
+    { type: 'choix', q: 'Vrai ou faux : Pour Freud, le moi décide librement de tout.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Est-il maître dans sa maison ?', explique: 'Il négocie avec des forces qu’il **ignore**.' },
+  ],
+};
