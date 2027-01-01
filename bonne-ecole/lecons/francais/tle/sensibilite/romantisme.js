@@ -1,11 +1,11 @@
-import { exemples, tableau } from '../../../../js/schemas.js';
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
 export default {
   but: 'Comprendre comment la sensibilité devient un sujet majeur.',
   tuto: [
     { t: 'Sentir, c’est exister', texte: 'Au XVIIIe siècle, la **raison** règne. Mais Rousseau écoute aussi son **cœur** : au bord d’un lac, il goûte le simple **sentiment d’exister** (*Rêveries du promeneur solitaire*).\n\nLa sensibilité n’est plus une **faiblesse**.',
       dit: 'Au siècle de la raison, Rousseau ose dire : je sens, donc je suis. Au bord d’un lac, bercé par l’eau, il ne pense à rien. Il éprouve juste la douceur d’exister. Cette petite rêverie annonce une révolution : ce que je ressens mérite d’être écrit.' },
     { t: 'Le mal du siècle', texte: 'Un **vague des passions** : désirer sans savoir **quoi**.',
-      schema: exemples(['Levez-vous vite, orages désirés… (*René*)']),
+      schema: frise([['1774', 'Goethe, *Werther*'], ['1802', '**Chateaubriand**, *René*', 1], ['1820', 'Lamartine, *Méditations poétiques*'], ['1836', 'Musset, *La Confession d’un enfant du siècle*']]) + exemples(['Levez-vous vite, orages désirés… (*René*)']),
       dit: 'Une génération entière souffre sans savoir pourquoi. Chateaubriand appelle cela le vague des passions. René crie : levez-vous vite, orages désirés. Il veut tout, et rien ne lui suffit. Musset parlera d’un enfant du siècle, né trop tard, après les rêves de Napoléon.' },
     { t: 'Le paysage, état d’âme', texte: 'Le lac, la montagne, l’automne **répondent** au « je ». En peinture, **Friedrich** place un homme de dos face aux nuages.',
       schema: exemples(['Un seul être vous manque, et tout est dépeuplé. (Lamartine)']),

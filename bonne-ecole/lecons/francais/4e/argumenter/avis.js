@@ -3,7 +3,7 @@ export default {
   but: 'Construire un paragraphe argumenté solide.',
   tuto: [
     { t: 'Thèse, argument, exemple', texte: 'Trois mots à ne pas confondre.',
-      schema: tableau([['Mot', 'Définition'], ['thèse', 'l’opinion défendue'], ['argument', 'une **raison** générale'], ['exemple', 'un **cas** précis qui illustre']]),
+      schema: tableau([['Mot', 'Définition'], ['thèse', 'l’opinion défendue'], ['argument', 'une **raison** générale'], ['exemple', 'un **cas** précis qui illustre']]) + exemples(['Il faut lire (thèse), car la lecture enrichit le vocabulaire (argument) : j’ai appris « ambivalent » dans un roman (exemple).']),
       dit: 'Défendre un avis, c’est ranger trois choses. La thèse : ce que je pense. L’argument : pourquoi je le pense. L’exemple : un cas précis qui le montre. Il faut lire, car la lecture enrichit le vocabulaire. Ainsi, j’ai appris tel mot dans tel roman.' },
     { t: 'Le paragraphe argumenté', texte: 'Un paragraphe = **un seul** argument.',
       schema: exemples(['==D’abord==, … (argument)', '==En effet==, … (explication)', '==Par exemple==, … (exemple)', '==Donc==, … (bilan)']),

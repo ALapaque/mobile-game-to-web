@@ -15,7 +15,7 @@ export default {
       schema: exemples(['==C’est== dommage. → *c’était dommage*', '==C’est== mon voisin.']),
       dit: 'C’est, avec un c et une apostrophe, veut dire : cela est. Essaie avec c’était. C’était dommage : ça marche. C’est présente ou commente quelque chose.' },
     { t: 's’est : toujours avec un verbe', texte: '**S’est** est suivi d’un **participe passé**. On peut dire **je me suis**.',
-      schema: tableau([['Mot', 'Test'], ['ces', 'cette'], ['ses', 'son, sa'], ['c’est', 'c’était, cela est'], ['s’est', 'je me suis']]),
+      schema: exemples(['Il ==s’est== trompé. → *je me suis trompé*']) + tableau([['Mot', 'Test'], ['ces', 'cette'], ['ses', 'son, sa'], ['c’est', 'c’était, cela est'], ['s’est', 'je me suis']]),
       dit: 'Enfin, s’est, avec un s et une apostrophe, accompagne un verbe comme se tromper. Il s’est trompé. Change de personne : je me suis trompé. Ça marche ! Voilà tes quatre tests. À toi !' },
   ],
   retenir: ['**ces** : on montre (*cette*). **ses** : on possède (*son, sa*).', '**c’est** : *cela est, c’était*.', '**s’est** + participe passé : *je me suis*.'],

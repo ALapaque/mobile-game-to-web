@@ -8,7 +8,7 @@ export default {
       schema: exemples(['Je pense ==que tu as raison==. → *Je le pense.*', 'Je veux ==qu’il vienne==. → *Je le veux.*']),
       dit: 'Première sorte, la complétive. Elle commence par que, et elle complète un verbe. Je pense que tu as raison. Je pense quoi ? Que tu as raison. On peut remplacer par le : je le pense. C’est donc un complément d’objet direct, et on ne peut pas le supprimer.' },
     { t: 'Le verbe décide du mode', texte: 'Le mode dépend du sens du verbe principal.',
-      schema: tableau([['Verbe principal', 'Mode'], ['dire, penser, savoir, voir', 'indicatif'], ['vouloir, douter, craindre, falloir', 'subjonctif']]),
+      schema: tableau([['Verbe principal', 'Mode'], ['dire, penser, savoir, voir', 'indicatif'], ['vouloir, douter, craindre, falloir', 'subjonctif']]) + exemples(['Je sais qu’il ==est== là. Je veux qu’il ==soit== là.']),
       dit: 'Quel mode employer ? Cela dépend du verbe principal. Je sais, je dis, je vois : c’est certain, indicatif. Je veux, je doute, je crains, il faut : subjonctif. Je sais qu’il est là. Je veux qu’il soit là.' },
     { t: 'La circonstancielle', texte: 'Elle indique une **circonstance** et peut souvent se **déplacer**.',
       schema: exemples(['==Quand la nuit tombe==, les rues se vident. → temps', '==Puisque tu insistes==, j’accepte. → cause', 'Il parle fort ==pour qu’on l’entende==. → but']),

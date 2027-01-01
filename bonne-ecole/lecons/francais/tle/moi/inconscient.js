@@ -1,9 +1,9 @@
-import { tableau, frise } from '../../../../js/schemas.js';
+import { tableau, exemples, frise } from '../../../../js/schemas.js';
 export default {
   but: 'Comprendre ce que l’inconscient change au récit de soi.',
   tuto: [
     { t: 'Une blessure', texte: '**Freud** : le moi',
-      schema: tableau([['Blessure', 'Découverte'], ['Copernic', 'la Terre n’est pas au **centre**'], ['Darwin', 'l’homme est un **animal**'], ['Freud', 'le moi ne se **commande** pas']]),
+      schema: exemples(['n’est pas maître dans sa propre maison.']) + tableau([['Blessure', 'Découverte'], ['Copernic', 'la Terre n’est pas au **centre**'], ['Darwin', 'l’homme est un **animal**'], ['Freud', 'le moi ne se **commande** pas']]),
       dit: 'Freud raconte l’histoire de trois vexations. Copernic : nous ne sommes pas au centre de l’univers. Darwin : nous sommes des animaux parmi les autres. Et la psychanalyse : nous ne sommes même pas maîtres chez nous. Une part de nous décide sans nous prévenir.' },
     { t: 'Trois forces en moi', texte: 'Ce qui est refusé est **refoulé**. Il revient : **rêves, lapsus, symptômes**.',
       schema: tableau([['Instance', 'Rôle'], ['le **ça**', 'les pulsions, tout de suite'], ['le **surmoi**', 'les interdits intériorisés'], ['le **moi**', 'négocie avec la réalité']]),

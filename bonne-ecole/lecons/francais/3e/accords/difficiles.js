@@ -5,7 +5,7 @@ export default {
     { t: 'Relire avec un plan', texte: 'À la dictée, relis **trois fois**, avec un seul objectif chaque fois :\n\n1. les **verbes** et leurs sujets ;\n2. les **noms** et leurs adjectifs ;\n3. les **participes** en *-é, -i, -u* et les infinitifs en *-er*.',
       dit: 'Une dictée se gagne à la relecture. Trois passages, trois objectifs. D’abord, chaque verbe : où est son sujet ? Ensuite, chaque nom : quels adjectifs l’accompagnent ? Enfin, les participes et les infinitifs. Une seule chose à la fois, sinon on ne voit rien.' },
     { t: '-é, -er, -ez, -ait', texte: 'Remplace par un verbe du 3e groupe : **vendre**.',
-      schema: tableau([['On peut dire', 'On écrit'], ['vendre', '-er'], ['vendu', '-é (et accord)'], ['vendez', '-ez'], ['vendait', '-ait']]),
+      schema: tableau([['On peut dire', 'On écrit'], ['vendre', '-er'], ['vendu', '-é (et accord)'], ['vendez', '-ez'], ['vendait', '-ait']]) + exemples(['Il faut march==er==. → *il faut vendre*']),
       dit: 'La confusion la plus fréquente : é, e r, e z, a i t. Remplace par vendre. Il faut vendre : il faut marcher, e r. J’ai vendu : j’ai marché, é. Il vendait : il marchait, a i t. Ce test règle la plupart des fautes de dictée.' },
     { t: 'Le sujet qui trompe', texte: 'Cherche toujours **qui fait** l’action.',
       schema: exemples(['La **foule** des voyageurs ==attend==.', 'C’est **moi** qui ==suis== en retard.', '**Peu** de gens le ==savent==.', 'Les fleurs, il **les** ==arrose==.']),

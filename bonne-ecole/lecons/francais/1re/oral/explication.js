@@ -3,7 +3,7 @@ export default {
   but: 'Réussir les douze premières minutes de l’oral.',
   tuto: [
     { t: 'Le déroulement', texte: 'Note sur **20**, coefficient **5**.',
-      schema: tableau([['Partie', 'Points'], ['lecture', '2'], ['explication linéaire', '8'], ['grammaire', '2'], ['œuvre et entretien', '8']]),
+      schema: frise([['30 min', '**Préparation**'], ['12 min', 'Lecture, explication, grammaire', 1], ['8 min', 'Présentation d’une œuvre et **entretien**']]) + tableau([['Partie', 'Points'], ['lecture', '2'], ['explication linéaire', '8'], ['grammaire', '2'], ['œuvre et entretien', '8']]),
       dit: 'L’oral dure vingt minutes, après trente minutes de préparation. D’abord, douze minutes sur un texte de ta liste : tu le lis, tu l’expliques, tu réponds à une question de grammaire. Ensuite, huit minutes sur une œuvre que tu as choisie.' },
     { t: 'Lire à voix haute', texte: '**Deux points** faciles, si l’on s’entraîne.\nJuste avant : **présente** et **situe** le texte.',
       schema: tableau([['À soigner', 'Pourquoi'], ['le **souffle**, les pauses', 'le sens'], ['les **liaisons**, le e des vers', 'le rythme'], ['le **ton**', 'l’émotion']]),

@@ -9,7 +9,7 @@ export default {
       schema: tableau([['Sujet', 'Accord'], ['*la plupart (des gens)*', '**pluriel**'], ['*chacun, aucun, personne*', '**singulier**'], ['*c’est moi qui…*', '1re personne : *qui **ai***'], ['*tout le monde*', '**singulier**']]),
       dit: 'Certains sujets trompent l’oreille. La plupart demande le pluriel : la plupart pensent. Chacun et tout le monde demandent le singulier. Et avec qui, regarde le mot d’avant : c’est moi qui ai raison, c’est toi qui as tort.' },
     { t: 'Le participe passé', texte: 'Une seule question : quel **auxiliaire** ?',
-      schema: tableau([['Avec', 'Accord avec'], ['**être**', 'le **sujet**'], ['**avoir**', 'le **COD**, s’il est **avant**']]),
+      schema: tableau([['Avec', 'Accord avec'], ['**être**', 'le **sujet**'], ['**avoir**', 'le **COD**, s’il est **avant**']]) + exemples(['Elle est **partie**. Les lettres qu’il a **écrites**. Il a **écrit** des lettres.']),
       dit: 'Le participe passé, en deux règles. Avec être, il s’accorde avec le sujet. Avec avoir, il s’accorde avec le complément d’objet direct, seulement si ce complément est placé avant. Les lettres qu’il a écrites. Il a écrit des lettres.' },
     { t: 'Les verbes pronominaux', texte: 'Cherche toujours le **COD**.',
       schema: exemples(['Elles se sont **lavées**. (se = COD)', 'Elles se sont **lavé** les mains. (COD = les mains, après)', 'Elles se sont **parlé**. (parler **à** : pas de COD)']),

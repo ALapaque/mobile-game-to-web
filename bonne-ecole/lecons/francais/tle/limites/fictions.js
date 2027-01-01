@@ -1,4 +1,4 @@
-import { tableau, frise } from '../../../../js/schemas.js';
+import { tableau, frise, exemples } from '../../../../js/schemas.js';
 export default {
   but: 'Voir comment la fiction interroge la frontière de l’humain.',
   tuto: [
@@ -11,7 +11,7 @@ export default {
       schema: frise([['1920', '**Čapek** invente le mot **robot**, du tchèque *robota*, corvée'], ['1942', '**Asimov** imagine ses **trois lois** de la robotique', 1], ['1950', '**Turing** : une machine peut-elle passer pour humaine ?'], ['1968', '**Philip K. Dick** : des androïdes et un test d’**empathie**']]),
       dit: 'Le mot robot vient du tchèque et veut dire corvée. Asimov invente des lois pour protéger les hommes. Turing propose un test : si tu discutes avec une machine sans t’en apercevoir, que faut-il en conclure ? Et chez Philip K. Dick, ce qui fait l’humain n’est plus l’intelligence. C’est l’empathie.' },
     { t: 'L’homme et l’animal', texte: 'La science **rapproche** aujourd’hui l’homme des autres animaux.',
-      schema: tableau([['Penseur', 'Le propre de l’homme'], ['**Aristote**', 'la parole, la raison'], ['**Descartes**', 'la pensée, prouvée par le langage'], ['**Pascal**', 'savoir qu’il est **mortel**']]),
+      schema: tableau([['Penseur', 'Le propre de l’homme'], ['**Aristote**', 'la parole, la raison'], ['**Descartes**', 'la pensée, prouvée par le langage'], ['**Pascal**', 'savoir qu’il est **mortel**']]) + exemples(['L’homme n’est qu’un roseau, le plus faible de la nature, mais c’est un roseau pensant.']),
       dit: 'Qu’est-ce qui nous distingue des animaux ? Aristote répond : la parole. Descartes : la pensée. Pascal : savoir que l’on meurt. Un roseau, mais un roseau pensant. Aujourd’hui, on découvre des cultures chez les singes et des outils chez les corbeaux. La frontière bouge. Et avec elle, nos devoirs.' },
     { t: 'À quoi sert la fiction ?', texte: 'Elle est un **laboratoire** : *et si… ?*\n\nElle fait **éprouver** une idée, sans danger, et pose la question avant que la science n’y **réponde**.',
       dit: 'La fiction est un laboratoire. Et si l’on pouvait choisir son enfant ? Et si une machine souffrait ? Elle nous fait vivre l’hypothèse, à travers un personnage. Le philosophe raisonne, le romancier fait sentir. En HLP, tu as besoin des deux. À toi !' },

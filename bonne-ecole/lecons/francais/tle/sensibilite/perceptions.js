@@ -1,4 +1,4 @@
-import { exemples, tableau } from '../../../../js/schemas.js';
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
 export default {
   but: 'Explorer la perception chez Baudelaire, Proust et Bergson.',
   tuto: [
@@ -6,7 +6,7 @@ export default {
       schema: exemples(['Les parfums, les couleurs et les sons se répondent. (**Baudelaire**)']),
       dit: 'Un parfum peut-il être vert ? Une voix peut-elle être chaude ? Oui, pour Baudelaire. Les parfums, les couleurs et les sons se répondent. Ce mélange des sens s’appelle la synesthésie. Le poète n’embellit pas le monde, il sent des liens que l’habitude nous cache.' },
     { t: 'Peindre l’impression', texte: 'On ne dit plus **la chose**, mais **l’effet** qu’elle produit.',
-      schema: exemples(['Il pleure dans mon cœur', 'Comme il pleut sur la ville. (Verlaine)']),
+      schema: frise([['1857', 'Baudelaire, *Les Fleurs du mal*'], ['1874', 'Monet expose *Impression, soleil levant*', 1], ['1874', 'Verlaine, *Romances sans paroles*']]) + exemples(['Il pleure dans mon cœur', 'Comme il pleut sur la ville. (Verlaine)']),
       dit: 'En mille huit cent soixante-quatorze, Monet expose un port dans la brume. On ne voit presque rien, et tout y est. On se moque : impressionnisme ! La même année, Verlaine écrit : il pleure dans mon cœur comme il pleut sur la ville. Il pleure, comme il pleut. Personne ne pleure, c’est le temps qu’il fait en moi.' },
     { t: 'Proust et la madeleine', texte: 'Un gâteau trempé dans le thé, et toute l’**enfance** remonte.\n\nC’est la **mémoire involontaire** : elle ne se commande pas, elle passe par le **corps**.',
       dit: 'Le narrateur de Proust goûte un morceau de madeleine trempé dans le thé. Une joie immense l’envahit. Pourquoi ? Il cherche, et soudain tout Combray, le village de son enfance, sort de la tasse. L’intelligence ne pouvait pas le retrouver. Une saveur l’a fait.' },

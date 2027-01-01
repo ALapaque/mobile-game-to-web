@@ -9,7 +9,7 @@ export default {
       schema: exemples(['j’==aurais== chanté', 'elle ==serait== partie', 'ils ==auraient== pu']),
       dit: 'Le conditionnel passé est un temps composé. L’auxiliaire au conditionnel, plus le participe : j’aurais chanté, elle serait partie. Il exprime ce qui aurait pu arriver, mais n’est pas arrivé. Un regret, un reproche : tu aurais pu m’aider !' },
     { t: 'Trois hypothèses', texte: 'Le verbe après *si* détermine l’autre.',
-      schema: tableau([['Après *si*', 'Principale', 'Sens'], ['présent', 'futur', 'possible'], ['imparfait', 'conditionnel présent', 'imaginé'], ['plus-que-parfait', 'conditionnel passé', 'trop tard']]),
+      schema: tableau([['Après *si*', 'Principale', 'Sens'], ['présent', 'futur', 'possible'], ['imparfait', 'conditionnel présent', 'imaginé'], ['plus-que-parfait', 'conditionnel passé', 'trop tard']]) + exemples(['Si tu ==avais appelé==, je ==serais venu==.']),
       dit: 'Le système avec si comporte trois marches. Si tu appelles, je viendrai : c’est possible. Si tu appelais, je viendrais : j’imagine. Si tu avais appelé, je serais venu : trop tard ! Présent et futur. Imparfait et conditionnel présent. Plus-que-parfait et conditionnel passé.' },
     { t: 'Le futur dans le passé', texte: 'Dans un récit au passé, le conditionnel remplace le **futur**.\nIci, aucune condition : c’est un **temps**, pas une hypothèse.',
       schema: exemples(['Il dit qu’il ==viendra==.', 'Il disait qu’il ==viendrait==.']),

@@ -15,7 +15,7 @@ export default {
       schema: exemples(['Le panier de fruits ==est== lourd.', 'Mon frère ==les== range==.==']),
       dit: 'Méfie-toi des intrus. Le panier de fruits est lourd : c’est le panier qui est lourd, pas les fruits. Mon frère les range : les est un complément, il ne commande pas le verbe. C’est mon frère qui range.' },
     { t: 'Des sujets particuliers', texte: 'Certains mots cachent leur nombre.',
-      schema: tableau([['Sujet', 'Verbe'], ['on, chacun, tout le monde', 'singulier'], ['beaucoup de gens', 'pluriel'], ['qui', 'comme le mot remplacé']]),
+      schema: tableau([['Sujet', 'Verbe'], ['on, chacun, tout le monde', 'singulier'], ['beaucoup de gens', 'pluriel'], ['qui', 'comme le mot remplacé']]) + exemples(['C’est moi qui ==ai== gagné.']),
       dit: 'Quelques cas à connaître. On, chacun, tout le monde : singulier. Tout le monde rit. Beaucoup de gens rient : pluriel. Et avec qui, regarde le mot remplacé : c’est moi qui ai gagné, comme j’ai gagné. À toi !' },
   ],
   retenir: ['Trouve le **verbe**, puis le **sujet**, puis accorde.', 'Plusieurs sujets : **pluriel**.', 'Ignore les **intrus** : compléments du nom et pronoms *le, la, les*.', '*Tout le monde* et *on* : **singulier**.'],
