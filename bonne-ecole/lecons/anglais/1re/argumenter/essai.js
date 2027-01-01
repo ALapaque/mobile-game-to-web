@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Construire un essai court : une thèse, des exemples, une concession.',
+  tuto: [
+    { t: 'Une thèse en une phrase', texte: 'Avant d’écrire, réponds à la question en ==une seule phrase==. C’est ta thèse.',
+      schema: tableau([['Question', 'Thèse'], ['[[Should zoos be closed?]]', '[[Zoos should be replaced by wildlife reserves.]]'], ['[[Is space travel worth it?]]', '[[Exploring space is worth the cost because…]]']]),
+      dit: 'On te demande : [[Should zoos be closed?]] Ne réponds pas : ça dépend, il y a du pour et du contre. Décide. [[Zoos should be replaced by wildlife reserves.]] Une seule phrase, claire, discutable. Si personne ne peut être en désaccord avec toi, ce n’est pas une thèse, c’est une banalité.' },
+    { t: 'Une introduction sans bla-bla', texte: 'Trois phrases : une **accroche**, la **question**, ta **réponse**.',
+      schema: exemples(['[[Every year, millions of people visit zoos.]]', '[[But should wild animals live behind glass?]]', '[[I will argue that reserves are a better solution.]]']),
+      dit: 'Accroche : un chiffre, une scène, une surprise. Question. Réponse. Trois phrases et on y va. Oublie [[Nowadays, in our modern society]], que les correcteurs ont lu cent fois ce matin. Et [[I will argue that]], je vais défendre l’idée que, annonce la couleur.' },
+    { t: 'Des exemples qui pèsent', texte: 'Un bon exemple est **précis** et **relié** à l’idée.',
+      schema: tableau([['Faible', 'Fort'], ['[[Art can be political.]]', '[[In 1939, Strange Fruit denounced lynching.]]'], ['[[Some people suffered.]]', '[[Banks refused loans to Black families.]]']]),
+      dit: 'Un exemple flou ne pèse rien. Un nom, une date, un lieu, et la balance penche. Tu as vu en classe la génération Windrush, Brown contre Board of Education, Dorothea Lange ? Ce sont des cartes dans ta main. Joue-les. Et finis toujours par [[This shows that]], ce qui montre que.' },
+    { t: 'Concéder pour mieux convaincre', texte: 'Reconnais un argument adverse, puis réponds.',
+      schema: tableau([['Étape', 'On dit'], ['concéder', '[[Admittedly, zoos protect some species.]]'], ['répondre', '[[Nevertheless, most animals there are not endangered.]]']]),
+      dit: '[[Admittedly]], certes. [[Nevertheless]], néanmoins. Tu tends la main à l’adversaire, et tu reprends la parole. Étrangement, avouer que l’autre a un peu raison te rend plus crédible. Un essai sans concession ressemble à une publicité.' },
+    { t: 'Conclure et relire', texte: 'Réponds à la question **autrement**, sans argument nouveau. Puis relis : ==s, temps, articles, accords==.',
+      schema: exemples(['[[To conclude, …]]', '[[All things considered, …]]', '[[It is high time we changed our habits.]]']),
+      dit: 'La conclusion n’est pas un copier-coller de l’introduction. Redis ta réponse, plus forte de tout ce que tu as prouvé. [[All things considered]], tout bien considéré. Et pour finir en beauté, [[It is high time we changed]] : il est grand temps que nous changions, avec un prétérit. Puis cinq minutes de relecture, toujours.' },
+  ],
+  retenir: ['Une **thèse** : une phrase qu’on peut contester.', 'Introduction : **accroche, question, réponse**.', '[[Admittedly…, nevertheless…]] : certes…, néanmoins…', '[[It is high time]] + prétérit.'],
+  exos: [
+    { type: 'choix', q: 'Laquelle est une vraie thèse ?', choix: ['[[School should start at ten for teenagers.]]', '[[There are pros and cons about school hours.]]', '[[School starts in the morning.]]', '[[What time does school start?]]'], bon: 0, aide: 'On doit pouvoir la contester.', explique: 'Une thèse prend position. *Il y a du pour et du contre* n’en prend pas.' },
+    { type: 'ordre', q: 'Remets cette introduction dans l’ordre.', bon: ['Every day, teenagers receive dozens of notifications.', 'But are phones really making them unhappy?', 'I will argue that habits matter more than phones.'], aide: 'Accroche, question, réponse.', explique: 'Une scène, une question, puis [[I will argue that]].' },
+    { type: 'paires', q: 'À quoi sert chaque expression ?', paires: [['[[Admittedly,]]', 'concéder'], ['[[Nevertheless,]]', 'répliquer'], ['[[For instance,]]', 'illustrer'], ['[[All things considered,]]', 'conclure']], aide: 'Certes, néanmoins…', explique: 'On concède avec [[admittedly]], on réplique avec [[nevertheless]].' },
+    { type: 'choix', q: 'Quel exemple est le plus convaincant ?', choix: ['[[In 1954, the Supreme Court banned segregation in schools.]]', '[[Many things changed in America.]]', '[[A long time ago, a law was important.]]', '[[Everybody knows that justice matters.]]'], bon: 0, aide: 'Cherche une date et un fait.', explique: 'Un fait daté et précis prouve. Les autres phrases restent vagues.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il est grand temps que nous agissions. »', bon: ['It', 'is', 'high', 'time', 'we', 'acted.'], pieges: ['act, big'], aide: 'Le verbe final est au prétérit.', explique: '[[It is high time]] + sujet + prétérit : un irréel, comme après [[wish]].' },
+    { type: 'choix', q: 'Écoute. Que pense cette personne ?', ecoute: 'Admittedly, it is expensive. Nevertheless, it is necessary.', choix: ['C’est cher, mais il faut le faire.', 'C’est trop cher pour le faire.', 'C’est bon marché et inutile.', 'C’est cher et inutile.'], bon: 0, aide: 'Le second adverbe annonce son vrai avis.', explique: '[[Admittedly]] concède, [[nevertheless]] donne la position finale.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec un verbe : [[In this essay, I will]] … [[that zoos should change.]] (*défendre l’idée*)', bon: 'argue', aide: 'Attention, ici on ne se dispute pas.', explique: '[[argue that]] : soutenir que. [[argue with]] : se disputer avec.' },
+    { type: 'choix', q: 'Que ne faut-il **pas** mettre dans une conclusion ?', choix: ['Un nouvel argument', 'Une réponse claire', 'Une ouverture brève', 'Un rappel de l’idée principale'], bon: 0, aide: 'La conclusion ferme le débat.', explique: 'Un argument nouveau mérite un paragraphe entier, pas une dernière ligne.' },
+    { type: 'trous', q: 'Un paragraphe d’essai.', texte: '{Admittedly|Despite}[[, tourists bring money to national parks.]] {Nevertheless|Therefore}[[, too many visitors]] {damage|damages} [[the paths. In some parks, people must book in advance, which]] {shows|show} [[that limits are possible.]]', aide: 'Certes, néanmoins, puis deux accords.', explique: '[[Admittedly]] + virgule + phrase. [[Nevertheless]] oppose. [[visitors]] : pluriel. [[which]] reprend l’idée : singulier.' },
+  ],
+};

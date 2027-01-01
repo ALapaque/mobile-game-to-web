@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Nuancer une comparaison : the more… the more, far, twice as.',
+  tuto: [
+    { t: 'Régler le volume', texte: 'Un comparatif seul est un peu plat. Place un mot **devant** pour doser la différence.',
+      schema: tableau([['En anglais', 'En français'], ['[[much, far bigger]]', 'bien plus grand'], ['[[slightly bigger]]', 'légèrement plus grand'], ['[[even bigger]]', 'encore plus grand'], ['[[no bigger than]]', 'pas plus grand que']]),
+      dit: 'Imagine un bouton de volume. Tout bas : [[slightly bigger]], légèrement plus grand. À fond : [[much bigger]], ou [[far bigger]], bien plus grand. Et pour surenchérir, [[even bigger]], encore plus grand. Une erreur à éviter : [[very bigger]] n’existe pas. [[Very]] ne va jamais avec un comparatif.' },
+    { t: 'De plus en plus', texte: 'On répète le comparatif avec [[and]] : ==comparatif + and + comparatif==.',
+      schema: tableau([['En anglais', 'En français'], ['[[It’s getting colder and colder.]]', 'Il fait de plus en plus froid.'], ['[[It’s more and more difficult.]]', 'C’est de plus en plus difficile.'], ['[[fewer and fewer bees]]', 'de moins en moins d’abeilles']]),
+      dit: 'De plus en plus froid : [[colder and colder]]. On dit le mot deux fois, tout simplement, comme un pas puis un autre. Avec un adjectif long, on répète seulement [[more]] : [[more and more difficult.]] Et pour de moins en moins, devant un pluriel : [[fewer and fewer bees]].' },
+    { t: 'Plus… plus…', texte: '==The + comparatif, the + comparatif== : deux choses évoluent ensemble.',
+      schema: exemples(['[[The more I learn, the less I know.]]', '[[The sooner, the better.]]', '[[The older he gets, the kinder he is.]]']),
+      dit: '[[The more I learn, the less I know.]] Plus j’apprends, moins je sais. Regarde le français : aucun article. En anglais, deux [[the]], un devant chaque moitié. Et derrière, l’ordre normal, sujet puis verbe. La version de poche, c’est [[The sooner, the better]] : le plus tôt sera le mieux.' },
+    { t: 'Deux fois plus, dix fois moins', texte: '==twice as… as==, ==three times as… as== : on multiplie, puis on compare.',
+      schema: exemples(['[[This phone is twice as expensive as mine.]]', '[[Their garden is three times as big as ours.]]', '[[half as long as]]']),
+      dit: 'Deux fois plus cher que le mien : [[twice as expensive as mine.]] Deux fois aussi cher que, mot à mot. Trois fois : [[three times as]]. Et moitié moins long : [[half as long as]]. Le schéma ne bouge pas : le nombre, puis [[as]], l’adjectif, [[as]].' },
+    { t: 'Les superlatifs nuancés', texte: 'Un superlatif aussi se nuance.',
+      schema: tableau([['En anglais', 'En français'], ['[[by far the best]]', 'de loin le meilleur'], ['[[one of the oldest cities]]', 'l’une des plus anciennes villes'], ['[[the second largest country]]', 'le deuxième plus grand pays']]),
+      dit: '[[By far the best]], de loin le meilleur. [[One of the oldest cities]] : après [[one of]], le nom se met au pluriel, logique, on en choisit une parmi plusieurs. Et [[the second largest country]], le deuxième plus grand pays : c’est le Canada, derrière la Russie.' },
+  ],
+  retenir: ['[[much / far / slightly / even]] + comparatif. Jamais *very*.', '[[colder and colder]], [[more and more difficult]].', '[[The more…, the more…]] : deux fois [[the]].', '[[twice as… as]], [[three times as… as]].'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque expression à sa traduction.', paires: [['[[slightly better]]', 'légèrement mieux'], ['[[far better]]', 'bien mieux'], ['[[even better]]', 'encore mieux'], ['[[no better]]', 'pas mieux']], aide: 'Un bouton de volume.', explique: '[[slightly]], un peu. [[far]], beaucoup. [[even]], encore plus. [[no better]], pas mieux.' },
+    { type: 'choix', q: 'Traduis : « C’est beaucoup plus cher. »', choix: ['[[It’s far more expensive.]]', '[[It’s very more expensive.]]', '[[It’s much expensive.]]', '[[It’s more expensiver.]]'], bon: 0, aide: 'very ne va pas avec un comparatif.', explique: '[[far]] ou [[much]] + comparatif.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Plus on attend, plus on a faim. »', bon: ['The', 'longer', 'we', 'wait,', 'the', 'hungrier', 'we', 'get.'], pieges: ['more, very'], aide: 'Deux moitiés qui commencent par le même mot.', explique: '[[The longer we wait, the hungrier we get.]] Chaque moitié : [[the]] + comparatif + sujet + verbe.' },
+    { type: 'trous', q: 'De plus en plus…', texte: '[[Days are getting]] {shorter and shorter|more and more short}[[. Homework is]] {more and more|most and most} [[difficult. There are]] {fewer and fewer|less and less} [[birds in the garden.]]', aide: 'Adjectif court, adjectif long, nom au pluriel.', explique: 'Court : on double le comparatif. Long : on double [[more]]. Pluriel : [[fewer]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète en un mot : [[My bag is heavy. Yours is light. Mine is]] … [[as heavy as yours.]] (*deux fois*)', bon: 'twice', aide: 'Un mot unique, pas two times.', explique: '[[twice as heavy as]] : deux fois plus lourd que.' },
+    { type: 'choix', q: 'Écoute. Que veut cette personne ?', ecoute: 'The sooner we leave, the better.', choix: ['Partir le plus vite possible', 'Partir plus tard', 'Rester encore un peu', 'Aller mieux avant de partir'], bon: 0, aide: 'sooner est le comparatif de soon.', explique: '[[The sooner, the better]] : le plus tôt sera le mieux.' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[It’s one of the best film I’ve seen.]]', '[[It’s one of the best films I’ve seen.]]', '[[It’s by far the best film I’ve seen.]]', '[[It’s even better than the book.]]'], bon: 0, aide: 'On en choisit un parmi plusieurs.', explique: 'Après [[one of the best]], le nom est au pluriel : [[films]].' },
+    { type: 'choix', q: 'Comment dire « Plus il vieillit, plus il est gentil » ?', choix: ['[[The older he gets, the kinder he is.]]', '[[More old he gets, more kind he is.]]', '[[The older gets he, the kinder is he.]]', '[[He gets older, he is kind.]]'], bon: 0, aide: 'The deux fois, sujet avant le verbe.', explique: 'Pas d’inversion, pas d’oubli de [[the]] : [[The older he gets, the kinder he is.]]' },
+    { type: 'trous', q: 'Deux pays.', texte: '[[Canada is]] {far larger|very larger} [[than France: it is more than ten]] {times as|time as} [[large. It is]] {the second largest|the two largest} [[country in the world,]] {yet|so} [[it has fewer people than France.]]', aide: 'Le dernier trou marque une surprise.', explique: '[[far]] + comparatif. [[ten times as large]]. [[the second largest]]. [[yet]], et pourtant.' },
+  ],
+};

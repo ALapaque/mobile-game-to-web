@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Utiliser le gérondif et construire des noms composés.',
+  tuto: [
+    { t: 'Un verbe en costume de nom', texte: 'Avec **-ing**, un verbe peut devenir **sujet** ou **complément** : c’est le ==gérondif==.',
+      schema: exemples(['[[Swimming is good for your back.]]', '[[I love reading at night.]]']),
+      dit: '[[Swimming is good for your back.]] Nager fait du bien au dos. Regarde la place du mot : il est sujet, comme un nom. Le verbe a enfilé un costume de nom. En français, on met l’infinitif. En anglais, c’est le i, n, g. Et il est singulier : [[swimming is]].' },
+    { t: 'Après une préposition, toujours', texte: 'Après [[of]], [[in]], [[at]], [[without]], [[before]], [[by]]… le verbe est en ==-ing==.',
+      schema: tableau([['En anglais', 'En français'], ['[[without saying a word]]', 'sans dire un mot'], ['[[before leaving]]', 'avant de partir'], ['[[good at drawing]]', 'doué en dessin'], ['[[interested in learning]]', 'intéressé par le fait d’apprendre']]),
+      dit: 'Règle en or, sans exception : préposition, puis i, n, g. [[Without saying a word]], sans dire un mot. [[She’s good at drawing]], elle dessine bien. Même après [[to]], quand [[to]] est une vraie préposition : [[I look forward to seeing you]], j’ai hâte de te voir. Celle-là, c’est la phrase qui termine tous les mails.' },
+    { t: '-ing ou to ? Le verbe décide', texte: 'Certains verbes appellent **-ing**, d’autres **to**.',
+      schema: tableau([['Suivi de…', 'Verbes'], ['-ing', '[[enjoy, avoid, finish, keep, mind, suggest, risk]]'], ['to + verbe', '[[want, hope, decide, refuse, manage, promise]]'], ['les deux, sens différent', '[[stop, remember, try]]']]),
+      dit: 'Chaque verbe a ses habitudes. [[Enjoy, avoid, finish]] : i, n, g. [[Want, hope, decide]] : [[to]]. Et puis les joueurs, qui acceptent les deux en changeant de sens. [[I stopped smoking]], j’ai arrêté de fumer. [[I stopped to smoke]], je me suis arrêté pour fumer. Exactement le contraire.' },
+    { t: 'Les noms composés', texte: 'En anglais, on empile les noms. ==Le dernier est le chef==, les autres le décrivent.',
+      schema: tableau([['En anglais', 'En français'], ['[[a racehorse]]', 'un cheval de course'], ['[[a horse race]]', 'une course de chevaux'], ['[[a swimming pool]]', 'une piscine'], ['[[a teapot]]', 'une théière']]),
+      dit: '[[A horse race]] ou [[a racehorse]] ? Le chef est toujours à droite. [[A horse race]], c’est une course, une course de chevaux. [[A race horse]], c’est un cheval, un cheval de course. Lis à l’envers, et tu as le français. L’accent, lui, tombe souvent sur le premier mot : [[teapot, swimming pool]].' },
+    { t: 'Le singulier caché', texte: 'Le premier nom, celui qui décrit, reste d’ordinaire au **singulier**, même avec un nombre.',
+      schema: exemples(['[[a five-minute break]]', '[[a ten-year-old girl]]', '[[a shoe shop]]']),
+      dit: 'Une pause de cinq minutes : [[a five-minute break.]] Où est passé le s ? Il n’y en a pas, parce que [[minute]] joue ici le rôle d’un adjectif, et un adjectif anglais ne s’accorde jamais. Pareil pour [[a shoe shop]] : on y vend pourtant plus d’une chaussure, enfin on l’espère.' },
+  ],
+  retenir: ['Verbe **sujet** ou après une **préposition** : [[-ing]].', '[[look forward to]] + [[-ing]].', '[[stop doing]] : cesser. [[stop to do]] : s’arrêter pour.', 'Nom composé : le **dernier** mot est le chef.'],
+  exos: [
+    { type: 'choix', q: 'Comment dit-on « Cuisiner me détend » ?', choix: ['[[Cooking relaxes me.]]', '[[Cook relaxes me.]]', '[[To cooking relaxes me.]]', '[[Cooking relax me.]]'], bon: 0, aide: 'Le verbe devient sujet, et il est singulier.', explique: 'Gérondif sujet : [[Cooking]] + verbe au singulier, [[relaxes]].' },
+    { type: 'trous', q: 'Après la préposition.', texte: '[[She left without]] {saying|say} [[goodbye. He is good at]] {drawing|draw}[[. I look forward to]] {meeting|meet} [[you.]]', aide: 'La même forme trois fois.', explique: 'Après une préposition, toujours [[-ing]]. Dans [[look forward to]], [[to]] est une préposition.' },
+    { type: 'paires', q: 'Relie chaque nom composé à son sens.', paires: [['[[a horse race]]', 'une course de chevaux'], ['[[a racehorse]]', 'un cheval de course'], ['[[a houseboat]]', 'un bateau habitable'], ['[[a boathouse]]', 'un abri à bateaux']], aide: 'Le chef est à droite.', explique: 'On lit de droite à gauche : [[race]] à la fin, c’est une course. [[horse]] à la fin, c’est un cheval.' },
+    { type: 'trous', q: 'Ing ou to ?', texte: '[[I enjoy]] {cooking|to cook}[[. I hope]] {to open|opening} [[a restaurant one day. I avoid]] {using|to use} [[plastic.]]', aide: 'Le deuxième verbe se tourne vers l’avenir.', explique: '[[enjoy]] et [[avoid]] + *-ing*. [[hope]] + [[to]].' },
+    { type: 'choix', q: 'Écoute. Que s’est-il passé ?', ecoute: 'He stopped to talk to his neighbour.', choix: ['Il s’est arrêté pour parler au voisin.', 'Il a cessé de parler au voisin.', 'Il a refusé de parler au voisin.', 'Le voisin l’a arrêté.'], bon: 0, aide: 'to indique le but.', explique: '[[stop to do]] : s’arrêter pour faire. [[stop doing]] : cesser de faire.' },
+    { type: 'saisie', clavier: 'texte', q: 'Transforme : *une pause de dix minutes*. [[a ten-]]… [[break]]', bon: 'minute', aide: 'Ce mot joue le rôle d’un adjectif.', explique: '[[a ten-minute break]], sans *s* : un adjectif anglais ne s’accorde pas.' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[I’m looking forward to see you.]]', '[[I’m looking forward to seeing you.]]', '[[I can’t wait to see you.]]', '[[I hope to see you soon.]]'], bon: 0, aide: 'Dans l’une d’elles, to est une préposition.', explique: '[[look forward to]] + *-ing*. En revanche, [[can’t wait to]] + verbe.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Apprendre à conduire prend du temps. »', bon: ['Learning', 'to', 'drive', 'takes', 'time.'], pieges: ['take, driving'], aide: 'Le sujet est un gérondif, donc singulier.', explique: '[[Learning to drive]] est le sujet : [[takes]].' },
+    { type: 'trous', q: 'Une bonne résolution.', texte: '[[I’ve decided]] {to stop|stopping} {eating|to eat} [[sweets.]] {Giving up|Give up} [[sugar is hard, but I’m interested in]] {feeling|to feel} [[better.]]', aide: 'Quatre verbes, un seul to.', explique: '[[decide to]], [[stop]] + *-ing* (cesser). Sujet : [[Giving up]]. Préposition [[in]] : [[feeling]].' },
+  ],
+};

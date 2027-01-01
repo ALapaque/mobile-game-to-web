@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Traduire « faire faire quelque chose » avec make, have, get et let.',
+  tuto: [
+    { t: 'Un verbe français, plusieurs verbes anglais', texte: '« Il m’a fait rire », « j’ai fait réparer mon vélo » : en français, toujours **faire**. En anglais, il faut choisir.',
+      schema: exemples(['[[He made me laugh.]]', '[[I had my bike repaired.]]']),
+      dit: 'Il m’a fait rire. J’ai fait réparer mon vélo. Pour nous, le même verbe. Pour un Anglais, rien à voir. Dans la première phrase, quelqu’un agit : moi, je ris. Dans la deuxième, le vélo ne fait rien du tout, il subit. Cette question, qui agit, va tout décider.' },
+    { t: 'Make + quelqu’un + verbe', texte: '==make + personne + verbe sans to== : provoquer, ou **forcer**.',
+      schema: tableau([['En anglais', 'En français'], ['[[This film makes me cry.]]', 'Ce film me fait pleurer.'], ['[[She made him apologise.]]', 'Elle l’a obligé à s’excuser.']]),
+      dit: '[[Make]], puis la personne, puis le verbe tout nu, sans [[to]]. [[This film makes me cry.]] Parfois c’est doux, parfois c’est une contrainte : [[She made him apologise]], elle l’a obligé à s’excuser. Curiosité : au passif, le [[to]] revient. [[He was made to apologise.]]' },
+    { t: 'Have + chose + participe passé', texte: 'On confie le travail à quelqu’un d’autre : ==have + objet + participe passé==.',
+      schema: tableau([['En anglais', 'En français'], ['[[I had my hair cut.]]', 'Je me suis fait couper les cheveux.'], ['[[We’re having the roof repaired.]]', 'Nous faisons réparer le toit.']]),
+      dit: '[[I cut my hair]] : je me suis coupé les cheveux tout seul, et ça se voit. [[I had my hair cut]] : je suis allé chez le coiffeur. L’ordre change tout. [[Have]], la chose, puis le participe passé. [[Get]] marche aussi, en plus familier : [[I got my hair cut.]]' },
+    { t: 'Get somebody to do, have somebody do', texte: 'Avec une **personne** qui agit :',
+      schema: tableau([['Structure', 'Sens'], ['[[get + personne + to + verbe]]', 'convaincre, réussir à faire faire'], ['[[have + personne + verbe]]', 'demander à, charger de']]) + exemples(['[[I got my dad **to drive** me.]]', '[[The teacher had us **read** the poem.]]']),
+      dit: 'Avec [[get]], il a fallu négocier : [[I got my dad to drive me]], j’ai réussi à me faire conduire par mon père. Il y a un [[to]]. Avec [[have]], c’est plus neutre, on confie une tâche : [[The teacher had us read the poem]]. Pas de [[to]]. Les Américains l’emploient souvent.' },
+    { t: 'Let, laisser faire', texte: '==let + personne + verbe sans to== : **permettre**. C’est l’opposé de [[make]].',
+      schema: exemples(['[[My parents let me go out.]]', '[[Let me explain.]]']),
+      dit: '[[Make]] oblige, [[let]] permet. [[My parents let me go out]] : mes parents me laissent sortir. Encore un verbe tout nu derrière. Et [[let]] ne change jamais : [[let, let, let]]. Seule exception de la famille, [[allow]], son cousin chic, qui demande [[to]] : [[They allow me to go out.]]' },
+  ],
+  retenir: ['[[make]] + personne + **verbe** : faire, obliger.', '[[have]] + chose + **participe passé** : faire faire.', '[[get]] + personne + **to** + verbe : convaincre.', '[[let]] + personne + **verbe** : laisser.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque phrase à son sens.', paires: [['[[She made me sing.]]', 'elle m’a obligé'], ['[[She let me sing.]]', 'elle m’a permis'], ['[[She got me to sing.]]', 'elle m’a convaincu'], ['[[She heard me sing.]]', 'elle m’a entendu']], aide: 'Obliger, permettre, convaincre.', explique: '[[make]] force, [[let]] permet, [[get… to]] persuade.' },
+    { type: 'trous', q: 'Avec ou sans to ?', texte: '[[Onions make me]] {cry|to cry}[[. My sister got me]] {to try|try} [[sushi. Dad won’t let me]] {drive|to drive}.', aide: 'Un seul des trois demande to.', explique: '[[make]] et [[let]] + verbe seul. [[get]] + [[to]] + verbe.' },
+    { type: 'choix', q: 'Traduis : « Je me suis fait couper les cheveux. »', choix: ['[[I had my hair cut.]]', '[[I made cut my hair.]]', '[[I have cut my hair.]]', '[[I had cut my hair.]]'], bon: 0, aide: 'Un coiffeur s’en est chargé.', explique: '[[have]] + objet + participe passé. [[I had cut my hair]] veut dire que je les avais coupés moi-même.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Nous faisons réparer la voiture. »', bon: ['We', 'are', 'having', 'the car', 'repaired.'], pieges: ['repair, making'], aide: 'La voiture se place avant le participe.', explique: '[[have the car repaired]], ici au présent en *be + -ing*.' },
+    { type: 'choix', q: 'Écoute. Qui a réparé le téléphone ?', ecoute: 'He had his phone repaired yesterday.', choix: ['Quelqu’un d’autre', 'Lui-même', 'Personne', 'On le remercie de l’avoir réparé'], bon: 0, aide: 'Écoute l’ordre des mots.', explique: '[[had his phone repaired]] : il l’a fait réparer. S’il l’avait fait seul : [[he repaired his phone]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le verbe à la bonne forme : [[I must have my eyes]] … (*test*, « faire contrôler »)', bon: 'tested', aide: 'Les yeux subissent l’action.', explique: '[[have]] + objet + participe passé : [[have my eyes tested]].' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[The teacher made us to rewrite it.]]', '[[The teacher made us rewrite it.]]', '[[We were made to rewrite it.]]', '[[The teacher got us to rewrite it.]]'], bon: 0, aide: 'Cherche le to en trop.', explique: 'Après [[make]] à l’actif, pas de [[to]]. Il revient seulement au passif : [[we were made to]].' },
+    { type: 'choix', q: 'I got my brother to do the dishes. Que comprends-tu ?', choix: ['J’ai réussi à le convaincre de faire la vaisselle.', 'J’ai fait la vaisselle pour mon frère.', 'Mon frère m’a fait faire la vaisselle.', 'Je lui ai interdit de faire la vaisselle.'], bon: 0, aide: 'Qui lave, finalement ?', explique: '[[get somebody to do]] : amener quelqu’un à faire, par la ruse ou la persuasion.' },
+    { type: 'trous', q: 'La maison hantée.', texte: '[[We had the house]] {painted|paint} [[in May. The painter heard noises, which made him]] {run|to run} [[away. We got a neighbour]] {to finish|finish} [[the job. She let us]] {help|helping} [[her.]]', aide: 'La maison subit, les personnes agissent.', explique: 'Chose + participe passé. [[make]] et [[let]] + verbe seul. [[get]] + personne + [[to]].' },
+  ],
+};

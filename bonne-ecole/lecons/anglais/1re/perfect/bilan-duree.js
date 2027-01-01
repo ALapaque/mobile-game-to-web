@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir entre have done et have been doing.',
+  tuto: [
+    { t: 'Deux regards sur le même temps', texte: 'Le **present perfect** relie le passé au présent. Il existe en deux versions : **simple** et **en be + -ing**.',
+      schema: tableau([['Forme', 'Exemple'], ['have + participe passé', '[[I have painted the door.]]'], ['have been + -ing', '[[I have been painting.]]']]),
+      dit: 'Regarde deux personnes. La première te montre une porte bleue, toute neuve : [[I have painted the door.]] La deuxième a du bleu sur le nez, et la porte n’est pas finie : [[I have been painting.]] Même travail, mais l’une parle du résultat, l’autre de l’activité.' },
+    { t: 'Le bilan : have done', texte: 'La forme simple fait le **bilan** : un résultat, une **quantité**, un nombre de fois.',
+      schema: exemples(['[[She has written **three** novels.]]', '[[I’ve read this book **twice**.]]', '[[They have **already** left.]]']),
+      dit: 'La forme simple compte. [[She has written three novels]], elle a écrit trois romans. [[I’ve read this book twice]], je l’ai lu deux fois. Dès que tu vois un chiffre, une quantité, un résultat terminé, c’est elle qu’il te faut.' },
+    { t: 'Le film : have been doing', texte: 'La forme en **-ing** insiste sur la **durée** ou sur une activité dont on **voit encore les traces**.',
+      schema: exemples(['[[I’ve been learning English **for six years**.]]', '[[Your eyes are red. Have you been crying?]]', '[[It has been raining **since** Monday.]]']),
+      dit: 'La forme en i, n, g déroule le film. [[It has been raining since Monday]], il pleut depuis lundi, et on n’en peut plus. [[Your eyes are red. Have you been crying?]] Tu as les yeux rouges, tu as pleuré ? On ne compte pas les larmes, on voit les traces.' },
+    { t: 'For, since et le présent français', texte: 'Le français dit « j’habite ici **depuis** » au présent. L’anglais met le **perfect**.',
+      schema: tableau([['Mot', 'Ce qui suit'], ['for', 'une durée : [[for ten years]]'], ['since', 'un point de départ : [[since 2019, since I was born]]'], ['how long', 'une question : [[How long have you been waiting?]]']]),
+      dit: '[[For]], une longueur de temps. [[Since]], un point de départ. J’attends depuis une heure : [[I’ve been waiting for an hour.]] J’attends depuis midi : [[I’ve been waiting since noon.]] En français, présent. En anglais, jamais : [[I wait since noon]] n’existe pas.' },
+    { t: 'Les verbes qui refusent -ing', texte: '[[Know]], [[be]], [[have]] (posséder), [[like]], [[believe]] décrivent un **état** : forme simple, même avec une durée.',
+      schema: exemples(['[[I have known Sam **for ten years**.]]', '[[She has had this car since May.]]']),
+      dit: 'Certains verbes ne se filment pas. Connaître quelqu’un, ce n’est pas une activité, c’est un état. On dit [[I have known Sam for ten years]], jamais [[I have been knowing]]. Pareil pour [[be]], [[like]], [[believe]], et pour [[have]] quand il veut dire posséder.' },
+  ],
+  retenir: ['**Bilan**, quantité, nombre de fois : [[have + participe passé]].', '**Durée**, activité, traces : [[have been + -ing]].', '[[for]] + durée, [[since]] + point de départ.', '[[know]], [[be]], [[like]], [[believe]] : jamais *-ing* ici.'],
+  exos: [
+    { type: 'paires', q: 'Bilan ou durée ?', paires: [['[[I’ve sent ten emails.]]', 'bilan'], ['[[I’ve been writing emails all day.]]', 'durée'], ['[[She has won twice.]]', 'bilan'], ['[[We’ve been walking for hours.]]', 'durée']], aide: 'Un chiffre annonce souvent un bilan.', explique: 'On compte avec la forme simple, on déroule le temps avec [[have been + -ing]].' },
+    { type: 'trous', q: 'For ou since ?', texte: '[[I’ve been playing the drums]] {for|since} [[six years. My neighbours have been complaining]] {since|for} [[2020. They have slept badly]] {since|for} [[I bought them.]]', aide: 'Durée, ou point de départ ?', explique: '[[for six years]] : une durée. [[since 2020]], [[since I bought them]] : des points de départ.' },
+    { type: 'choix', q: 'Traduis : « J’attends depuis midi. »', choix: ['[[I’ve been waiting since noon.]]', '[[I wait since noon.]]', '[[I’m waiting since noon.]]', '[[I’ve been waiting for noon.]]'], bon: 0, aide: 'Le présent français est un piège.', explique: 'L’action a commencé dans le passé et continue : perfect. Midi est un point de départ : [[since]].' },
+    { type: 'choix', q: 'Tom a de la farine jusque dans les cheveux. Que lui dis-tu ?', choix: ['[[Have you been baking?]]', '[[Will you be baking?]]', '[[Do you bake since noon?]]', '[[Had you bake?]]'], bon: 0, aide: 'Tu vois des traces d’activité.', explique: 'La farine trahit une activité récente : [[Have you been baking?]]' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète en deux mots avec *know* au present perfect : [[I]] … [[her for ten years.]]', bon: ['have known', '’ve known'], aide: 'Ce verbe d’état refuse -ing.', explique: '[[I have known her for ten years]] : je la connais depuis dix ans.' },
+    { type: 'choix', q: 'Écoute. A-t-il fini le livre ?', ecoute: 'I’ve been reading your book. I love it so far!', choix: ['Non, il est en train de le lire.', 'Oui, hier soir.', 'Oui, deux fois.', 'Il ne l’a pas commencé.'], bon: 0, aide: 'so far : jusqu’ici.', explique: '[[have been reading]] n’annonce pas la fin. Pour dire *fini* : [[I’ve read your book]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Depuis combien de temps apprends-tu l’espagnol ? »', bon: ['How', 'long', 'have', 'you', 'been', 'learning', 'Spanish?'], pieges: ['are, since'], aide: 'Comme How long have you been waiting?', explique: '[[How long]] + have + sujet + been + -ing.' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[She has been writing three letters this morning.]]', '[[She has written three letters this morning.]]', '[[She has been writing letters all morning.]]', '[[She hasn’t written any letters.]]'], bon: 0, aide: 'Laquelle compte tout en utilisant -ing ?', explique: 'Avec un nombre de choses terminées, forme simple : [[She has written three letters.]]' },
+    { type: 'trous', q: 'Un entretien.', texte: '[["How long]] {have you been|are you} [[working here?" "]]{Since|For} [[2018. I]] {have had|have been having} [[three jobs in this company, and I]] {have been managing|am managing} [[the team for two years."]]', aide: 'Trois emplois, c’est un compte.', explique: '[[how long]] et [[for]] demandent le perfect. [[three jobs]] : bilan, forme simple. [[for two years]] : durée, forme en *-ing*.' },
+  ],
+};
