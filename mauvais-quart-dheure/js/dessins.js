@@ -1,4 +1,4 @@
-// Tous les dessins, en papier découpé : une forme, et son ombre décalée juste derrière. Le manoir est vu en coupe, comme une maison de poupée.
+// Tous les dessins à plat : une forme, et son ombre décalée juste derrière. Le manoir est vu en coupe, et `nuit` en retire presque toute la couleur.
 import { ECHELLES, PASSAGES } from './regles.js';
 const P = (d, c, o, dx = 2, dy = 2) => `${o ? `<path d="${d}" fill="${o}" transform="translate(${dx} ${dy})"/>` : ''}<path d="${d}" fill="${c}"/>`;
 const C = (x, y, r, c, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${e}/>`, E = (x, y, a, b, c, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${e}/>`;
@@ -33,8 +33,13 @@ const OBJETS = {
 };
 export const objet = (nom, k) => `<svg class="objet" viewBox="0 0 40 40" aria-hidden="true">${OBJETS[nom](...COULEURS[k])}</svg>`;
 
-/* ---------- Barnabé, chien empaillé, sur ses roulettes ---------- */
-export const barnabe = `<svg class="barnabe" viewBox="0 0 64 56" aria-hidden="true">${T('M8 25Q0 18 4 11', '#8a5a34', 4)}${P('M8 24Q24 18 40 24V40H34V33H15V40H8Z', '#b9793f', '#7b4a27', 1.500, 1)}${P('M36 28L37 11 43 5 46 10H53L61 17V23L49 26 45 32Z', '#b9793f', '#7b4a27', 1, 1)}${P('M40 9L34 8 33 19 38 20Z', '#7b4a27')}${C(48, 14, 3.600, '#fff6e2')}${C(48.600, 14, 1.700, NUIT)}${C(60, 18, 2.200, NUIT)}${T('M52 23l7 -1.500', NUIT, 1.400)}${T('M18 22v9M23 21v3M28 22v7', '#fbeed3', 1.300)}${T('M16 25h4M16 28h4M26 25h4', '#fbeed3', 1)}${R(3, 41, 46, 4, '#8e2236')}${C(10, 49, 5, NUIT)}${C(42, 49, 5, NUIT)}${C(10, 49, 1.800, '#f0b23c')}${C(42, 49, 1.800, '#f0b23c')}</svg>`;
+/* ---------- la Rampante : un corps de cire trop long, trop de bras, pas de visage ---------- */
+const OS = '#cfc4ab', OMBRE = '#6d6353';
+export const rampante = `<svg class="rampante" viewBox="0 0 64 40" aria-hidden="true">${[[50, 17, 61, 9, 63, 39], [43, 16, 50, 2, 54, 39], [32, 15, 33, 1, 41, 39], [22, 17, 15, 3, 17, 39], [14, 20, 5, 9, 3, 39]].map(([a, b, c, d, e, f], i) => `<g class="bras" style="--i:${i}">${T(`M${a} ${b}L${c} ${d}L${e} ${f}`, i % 2 ? OMBRE : OS, 2.400)}${T(`M${e - 3} ${f}h6`, i % 2 ? OMBRE : OS, 1.600)}</g>`).join('')}${P('M8 23Q20 11 34 15 46 11 53 19 47 26 34 22 20 20 8 23Z', OS, OMBRE, 0, 1.500)}${fois(6, i => T(`M${18 + i * 5} ${16.500 - (i % 2)}v4`, OMBRE, 1))}<g class="crane">${P('M50 14Q60 10 62 20 62 30 55 31 48 27 50 14Z', '#e6dcc4', OMBRE, 0, 1)}${T('M53 26q3 -3 6 -.5', '#1a0c0c', 1.400)}${T('M52 15q-5 8 -8 17M55 13q-9 5 -14 13', '#0d0a0b', 1.300)}</g></svg>`;
+/** Une silhouette debout dans une pièce vide : lui, de loin. */
+export const silhouette = `<svg viewBox="0 0 40 90" aria-hidden="true">${P('M20 18C26 18 29 24 29 32L33 90H7L11 32C11 24 14 18 20 18Z', '#050304')}${E(20, 15, 7, 10, '#050304')}${fois(3, i => R(15 + i * 4, 1 + Math.abs(i - 1) * 2, 2, 8, '#050304'))}${C(17, 14, 1.300, '#ffe9c0')}</svg>`;
+/** L'horloge : ses sept bougies. La dernière est la plus haute. */
+export const cierges = `<svg class="cierges" viewBox="0 0 140 64" aria-hidden="true">${[30, 24, 34, 44, 32, 26, 29].map((h, i) => { const x = 11 + i * 19.700; return `<g class="cierge" data-c="${i}">${P(`M${x - 6} 62V${62 - h}q6 -4 12 0V62Z`, '#b9ab8c', '#5f5341', 1.500, 0)}${P(`M${x - 6} ${62 - h}v${9 + i * 5 % 11}q2 3 3.500 0v-6h3v${4 + i * 7 % 13}q1.500 3 3 0V${62 - h}Z`, '#ddd0b2')}${T(`M${x} ${61 - h}v-5`, '#120a08', 1.400)}<g class="flamme">${P(`M${x} ${42 - h}q5.500 8 0 14 -5.500 -6 0 -14Z`, '#ffb340')}${P(`M${x} ${47 - h}q2.500 5 0 8.500 -2.500 -3.500 0 -8.500Z`, '#fff1c4')}</g></g>`; }).join('')}${R(0, 61, 140, 3, '#3a2f26')}</svg>`;
 
 /* ---------- les douze pièces, 120 sur 100 chacune ---------- */
 const bande = (c, l, w = 14) => fois(Math.ceil(120 / w), i => i % 2 ? '' : R(i * w, 0, Math.min(w, 120 - i * w), 88, c)), pois = (c, r = 2) => fois(24, i => C(8 + (i % 6) * 21 + (Math.floor(i / 6) % 2) * 10, 10 + Math.floor(i / 6) * 21, r, c));
@@ -59,34 +64,13 @@ export const boite = i => ({ x: X0 + (i % 3) * LG, y: Y0 + Math.floor(i / 3) * H
 export const TAILLE = [X0 * 2 + 3 * LG - 4, Y0 + 4 * HT + 6];
 const piece = i => { const [mur, sol, d] = CHAMBRES[i], b = boite(i); return `<g class="piece" data-p="${i}" transform="translate(${b.x} ${b.y})"><g clip-path="url(#coupe)">${R(0, 0, 120, 100, mur)}${d}</g>${R(0, 88, 120, 12, sol)}<g class="planches" hidden></g><path class="ombre" d="M0 0H120V100H0Z"/></g>`; };
 /** Le manoir vu en coupe. Les pions et le reste se posent par-dessus. */
+const nuit = s => s.replace(/#([0-9a-f]{6})(?=[0-9a-f]{2}\b|\b)/gi, (_, h) => { const [r, v, b] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)), g = r * .3 + v * .59 + b * .11, chaud = r > 200 && v > 140 && b < 110 ? .8 : .42, m = (x, t) => Math.round((g + (x - g) * .38) * chaud * t).toString(16).padStart(2, '0'); return '#' + m(r, 1.080) + m(v, .96) + m(b, .9); });
 export function manoir() {
   const [W, H] = TAILLE, mur = '#3b2438', b = i => boite(i);
   const portes = PASSAGES.map(([a]) => { const { x, y } = b(a); return R(x + 119, y + 48, 6, 52, '#1a1626') + T(`M${x + 118} ${y + 100}V${y + 50}Q${x + 122} ${y + 41} ${x + 126} ${y + 50}V${y + 100}`, '#f0b23c', 2); }).join('');
   // Chaque échelle a sa place dans la pièce, pour ne pas cacher les meubles
   const ou = { 0: 42, 2: 80, 3: 62, 4: 2, 5: 45, 6: 102, 7: 8, 8: 58 };
   const echelles = ECHELLES.map(([h]) => { const { x, y } = b(h), g = x + ou[h]; return R(g - 2, y + 98, 18, 8, '#1a1626') + T(`M${g} ${y + 84}V${y + HT + 99}M${g + 14} ${y + 84}V${y + HT + 99}`, '#7a4a2f', 3) + fois(11, k => T(`M${g} ${y + 92 + k * 10.500}h14`, '#c98a4b', 2.600)); }).join('');
-  return `<svg id="manoir" viewBox="0 0 ${W} ${H}" aria-hidden="true"><clipPath id="coupe"><path d="M0 0H120V100H0Z"/></clipPath>${P(`M40 12V-8H62V20ZM${W - 78} 12V-4H${W - 56}V24Z`, '#7f3a44', '#59222f')}${P(`M2 44L30 10H${W - 30}L${W - 2} 44Z`, '#454067', '#2a2645', 0, 3)}${fois(16, i => T(`M${34 + i * 20.500} 14q4 6 8 0M${24 + i * 22} 26q4 6 8 0`, '#5b5684', 2))}${P(`M${W / 2 - 22} 42V22Q${W / 2} -4 ${W / 2 + 22} 22V42Z`, '#7f3a44', '#59222f', 0, 0)}${C(W / 2, 23, 11, '#ffe9a8')}${T(`M${W / 2} 23V15M${W / 2} 23L${W / 2 + 5} 26`, NUIT, 2)}
-${R(2, 40, W - 4, H - 42, mur)}${Array.from({ length: 12 }, (_, i) => piece(i)).join('')}${portes}${echelles}${R(0, H - 5, W, 5, '#2a1a28')}</svg>`;
+  return nuit(`<svg id="manoir" viewBox="0 0 ${W} ${H}" aria-hidden="true"><clipPath id="coupe"><path d="M0 0H120V100H0Z"/></clipPath>${P(`M40 12V-8H62V20ZM${W - 78} 12V-4H${W - 56}V24Z`, '#7f3a44', '#59222f')}${P(`M2 44L30 10H${W - 30}L${W - 2} 44Z`, '#454067', '#2a2645', 0, 3)}${fois(16, i => T(`M${34 + i * 20.500} 14q4 6 8 0M${24 + i * 22} 26q4 6 8 0`, '#5b5684', 2))}${P(`M${W / 2 - 22} 42V22Q${W / 2} -4 ${W / 2 + 22} 22V42Z`, '#7f3a44', '#59222f', 0, 0)}${C(W / 2, 23, 11, '#ffe9a8')}${T(`M${W / 2} 23V15M${W / 2} 23L${W / 2 + 5} 26`, NUIT, 2)}
+${R(2, 40, W - 4, H - 42, mur)}${Array.from({ length: 12 }, (_, i) => piece(i)).join('')}${portes}${echelles}${R(0, H - 5, W, 5, '#2a1a28')}</svg>`);
 }
-
-/* ---------- Tante Hortense ---------- */
-// Le portrait se gâte avec l'heure : body[data-heure] de 0 à 3 montre ou cache les groupes .h0 à .h3. La bouche suit la voix (--b, de 0 à 1), les pupilles --rx et --ry.
-const oeil = x => `<g transform="translate(${x} 122)"><ellipse class="fard" cx="0" cy="-6" rx="18" ry="14"/><ellipse class="blanc" rx="13.500" ry="10"/><g class="pupille">${C(0, 0, 6.500, '#4d8f8a', 'class="iris"')}${C(0, 0, 3.400, NUIT, 'class="noir"')}${C(-2, -2.500, 1.600, '#fff')}</g><g class="creux">${E(0, 1, 15, 13, '#0c0a12')}${C(0, 1, 3, '#ffd75e', 'class="lueur"')}</g><path class="paupiere" d="M-15 -12H15V1Q0 5 -15 1Z"/>${T('M-14 -2Q0 -14 14 -2', NUIT, 2.200)}${T(x < 100 ? 'M-13 -4l-6 -4M-9 -8l-4 -5' : 'M13 -4l6 -4M9 -8l4 -5', NUIT, 1.800)}</g>`;
-const dents = (n, w, h, y = 0) => fois(n, i => `<path d="M${-w / 2 + i * w / n} ${y}h${w / n - .8}v${h * (.75 + (i * 7 % 5) / 12)}q${-(w / n - .8) / 2} 3 ${-(w / n - .8)} 0Z" fill="#fff3d6"/>`);
-export const tante = () => `<svg class="tante" viewBox="0 0 200 250" aria-hidden="true">
-<g class="corps">${P('M8 252Q12 204 62 194H138Q188 204 192 252Z', '#e88fa6', '#b05a78', 0, 0)}${P('M84 156H116V204Q100 216 84 204Z', '#e8c5ad', '', 0, 0)}${T('M88 164Q86 184 88 200M112 164Q114 184 112 200', '#cfa38c', 1.600)}
-${fois(9, i => { const a = Math.PI * (.08 + i * .105); return C(100 - Math.cos(a) * 47, 196 + Math.sin(a) * 15, 9, '#fff6e2') + C(100 - Math.cos(a) * 47, 196 + Math.sin(a) * 15, 3, '#e88fa6'); })}${fois(9, i => { const a = Math.PI * (.05 + i * .1125); return C(100 - Math.cos(a) * 20, 186 + Math.sin(a) * 11, 3.900, '#fffdf4') + C(101 - Math.cos(a) * 20, 187 + Math.sin(a) * 11, 1.600, '#d9cdb6'); })}<g>${E(100, 212, 10, 12, '#d79a26')}${E(100, 212, 7, 9, NUIT)}${P('M96 218Q95 208 100 206 105 208 104 218Z', '#fff6e2')}${C(100, 206, 2.600, '#fff6e2')}</g></g>
-<g class="tete">
-<g class="cheveux">${T('M66 20L128 66M134 20L72 66', '#c9d3d8', 5)}${P('M126 12l12 4 -2 10 -8 6Z', '#c9d3d8')}${T('M62 12l8 12M56 17l9 12M66 9l8 12', '#c9d3d8', 3)}
-${P('M100 26C62 22 34 52 38 92 26 104 32 132 46 140H154C168 132 174 104 162 92 166 52 138 22 100 26Z', '#d9c9e8', '#a78fc2', 0, 3)}${C(100, 34, 24, '#d9c9e8')}${T('M84 34a16 16 0 1 1 16 14 9 9 0 1 1 6 -13', '#a78fc2', 3)}${T('M50 92Q50 58 84 54M150 92Q150 58 116 54M62 92Q66 68 92 62M138 92Q134 68 108 62', '#b7a2d0', 3)}
-${[[42, 112], [40, 130], [158, 112], [160, 130]].map(([x, y]) => C(x, y, 11, '#d9c9e8') + T(`M${x - 5} ${y}a5 5 0 1 1 5 5`, '#a78fc2', 2.500)).join('')}</g>
-<path class="peau" d="M100 74C68 72 52 94 54 124 55 150 76 174 100 176 124 174 145 150 146 124 148 94 132 72 100 74Z"/>
-<g class="rides">${T('M80 90q20 -5 40 0M86 97q14 -3 28 0M64 138q4 6 3 12M136 138q-4 6 -3 12', '#00000022', 1.600)}</g>
-${E(68, 145, 10, 7, '#f08a9a', 'class="rouge"')}${E(132, 145, 10, 7, '#f08a9a', 'class="rouge"')}
-<g class="yeux">${oeil(78)}${oeil(122)}</g><g class="sourcils">${T('M62 104Q74 92 92 101', '#6d4a7a', 2.600)}${T('M138 104Q126 92 108 101', '#6d4a7a', 2.600)}</g>
-${T('M100 118Q97 136 93 141 97 146 104 144', '#c78f78', 2.600)}${C(124, 153, 1.800, '#5a3524')}
-<g transform="translate(100 156)"><g class="bouche b0"><path d="M-13 1Q0 -3 13 1Q8 12 0 12T-13 1Z" fill="#5d0f1f" class="ouvre"/>${P('M-14 1Q-7 -7 0 -3 7 -7 14 1 7 1 0 2 -7 1 -14 1Z', '#c51f38')}<path class="levre" d="M-13 1Q0 5 13 1Q7 9 0 9T-13 1Z" fill="#c51f38"/></g>
-<g class="bouche b2"><path class="ouvre" d="M-26 -5Q0 5 26 -5Q18 14 0 14T-26 -5Z" fill="#2b0610"/><g class="ouvre">${dents(9, 38, 5, 0)}</g>${T('M-27 -6Q0 5 27 -6', '#a5142c', 4)}<path class="levre" d="M-26 -5Q0 9 26 -5Q18 13 0 13T-26 -5Z" fill="#a5142c"/></g>
-<g class="bouche b3"><path class="gueule" d="M-40 -16Q0 2 40 -16Q34 18 0 18T-40 -16Z" fill="#14040a"/><g>${fois(13, i => `<path d="M${-34 + i * 5.300} ${-11 + 7.500 * (1 - ((i - 6) / 6) ** 2)}l2.500 ${8 + i % 3 * 2}l2.500 ${-8 - i % 3 * 2}Z" fill="#fff3d6"/>`)}</g><g class="bas">${fois(11, i => `<path d="M${-28 + i * 5.200} ${17 - 9 * ((i - 5) / 5) ** 2}l2.500 ${-7 - i % 2 * 3}l2.500 ${7 + i % 2 * 3}Z" fill="#fff3d6"/>`)}</g>${T('M-41 -17Q0 2 41 -17', '#7d0f22', 4)}</g></g>
-<g class="fissures f1">${T('M70 78l8 14 -6 9 9 12', '#5a4a52', 1.500)}</g><g class="fissures f2">${T('M138 100l-10 12 6 12 -8 18M60 128l10 8 -2 14', '#4a3a46', 1.700)}${T('M46 90q-14 20 -6 60M156 90q14 26 4 66M52 86q-20 30 -14 80', '#b7a2d0', 2)}</g><g class="fissures f3">${T('M100 76l-6 18 8 10 -4 10M84 172l4 -14M118 172l-6 -12 4 -8', '#2a1f2a', 2)}${T('M44 120q-20 40 -8 90M160 120q18 44 2 92M150 130q14 40 4 80', '#8f7aa8', 2.500)}</g>
-</g></svg>`;

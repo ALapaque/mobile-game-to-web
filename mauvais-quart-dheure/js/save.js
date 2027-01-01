@@ -3,7 +3,7 @@ import { AFFAIRES, DUREES, ENTREE, MAX, MIN, PIECES, combien } from './regles.js
 import { CONFIDENCES, MANIERES } from './textes.js';
 const KEY = 'mauvais-quart-dheure.v1';
 const ent = (v, a, b) => Number.isInteger(v) && v >= a && v <= b, nb = (v, a, b) => Number.isFinite(v) && v >= a && v <= b;
-export const save = { joueurs: Array.from({ length: 4 }, (_, k) => ({ nom: '', k, v: 0 })), minutes: 15, son: true, elle: 0, partie: null };
+export const save = { joueurs: Array.from({ length: 4 }, (_, k) => ({ nom: '', k, v: 0 })), minutes: 15, son: true, sursauts: true, elle: 0, partie: null };
 function valide(p, n) {
   if (!p || p.phase !== 'jeu' && p.phase !== 'fin' || p.n !== n || !DUREES.includes(p.minutes) || !nb(p.reste, -60, p.minutes * 60) || !ent(p.tour, 0, n - 1) || ![1, -1].includes(p.sens)) return false;
   if (![p.pions, p.coin, p.coup, p.objets, p.dits, p.manieres, p.vus, p.jalons].every(Array.isArray) || p.pions.length !== n || !p.pions.every(r => ent(r, 0, 11)) || p.coin.length !== n || p.coup.length !== n) return false;
@@ -17,7 +17,7 @@ try {
   if (d) {
     const js = Array.isArray(d.joueurs) ? d.joueurs.filter(j => j && typeof j.nom === 'string').slice(0, MAX) : [], pris = new Set();
     if (js.length >= MIN) save.joueurs = js.map(j => { let k = ent(j.k, 0, MAX - 1) && !pris.has(j.k) ? j.k : 0; while (pris.has(k)) k++; pris.add(k); return { nom: j.nom.slice(0, 12), k, v: ent(j.v, 0, 1e6) ? j.v : 0 }; });
-    save.minutes = DUREES.includes(d.minutes) ? d.minutes : 15; save.son = d.son !== false; save.elle = ent(d.elle, 0, 1e6) ? d.elle : 0;
+    save.minutes = DUREES.includes(d.minutes) ? d.minutes : 15; save.son = d.son !== false; save.sursauts = d.sursauts !== false; save.elle = ent(d.elle, 0, 1e6) ? d.elle : 0;
     if (valide(d.partie, save.joueurs.length)) save.partie = d.partie;
   }
 } catch { /* stockage indisponible ou abîmé : nouvelle table */ }
