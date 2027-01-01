@@ -1,0 +1,31 @@
+import { exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Lire à voix haute et placer l’accent.',
+  tuto: [
+    { t: 'On dit tout ce qu’on écrit', texte: 'Presque chaque lettre se prononce, toujours de la même façon. **u** se dit *ou*, **e** se dit *é*.\n\nPas de son « on » ni « an » : on entend le **n**.',
+      schema: exemples(['[[once]] onze', '[[nunca]] jamais'], 'es'),
+      dit: 'L’espagnol se lit comme il s’écrit. Le u se dit ou : [[luna.]] Le e se dit é : [[mesa.]] Et on n’a pas les sons du nez : [[antes, once.]] On entend bien le n.' },
+    { t: 'La jota et le g', texte: '**j** partout, et **g** devant e ou i : un son qui gratte au fond de la gorge.\n\n**gue, gui** se disent *gué, gui* : [[guitarra]].',
+      schema: exemples(['[[el juego]] le jeu', '[[la gente]] les gens', '[[la guitarra]] la guitare'], 'es'),
+      dit: 'La jota gratte au fond de la gorge : [[jugar, rojo, gente.]] Mais si tu vois g, u, e ou g, u, i, c’est un g normal : [[guitarra, guerra.]]' },
+    { t: 'll, ñ, r et rr', texte: '**ll** : *y* de yaourt. **ñ** : *gn*. **r** : un coup de langue. **rr**, ou r au début d’un mot : il roule.',
+      schema: exemples(['[[caro]] cher', '[[carro]] voiture, en Amérique'], 'es'),
+      dit: '[[Calle, llave]] : comme yaourt. [[Niño, España]] : gn. [[Caro]], cher, un petit coup de langue. [[Carro]], voiture en Amérique, ça roule ! Compare encore : [[caro, carro.]]' },
+    { t: 'c et z', texte: 'Devant e et i, le **c** se dit comme le **z** : en Espagne, langue entre les dents, en Amérique, *s*.\n\n**ch** se dit *tch*. **h** est muet.',
+      dit: '[[Cinco, zapato, gracias.]] En Espagne, la langue passe entre les dents. En Amérique, on dit s. C, h, c’est tch : [[mucho.]] Et le h ne se dit jamais : [[hola, huevo.]]' },
+    { t: 'Où appuyer ?', texte: 'Fin en voyelle, -n, -s : **avant-dernière** syllabe.\n\nAutre consonne : **dernière**.\n\nSinon, un **accent écrit** montre la syllabe.',
+      schema: exemples(['[[mesa]] **me**-sa', '[[ciudad]] ciu-**dad**', '[[árbol]] **ár**-bol'], 'es'),
+      dit: 'Une syllabe est plus forte. Mot en voyelle, n ou s : l’avant-dernière. [[Mesa, hablan.]] Autre consonne : la dernière. [[Hotel, ciudad.]] Et si un accent est écrit, suis-le : [[árbol, canción.]]' },
+  ],
+  retenir: ['**j**, et **g** devant e, i : ça gratte. **gue, gui** : non.', '**ll** *y*, **ñ** *gn*, **ch** *tch*, **h** muet.', 'Voyelle, -n, -s : avant-dernière syllabe. Autre consonne : la dernière.', 'L’accent écrit gagne toujours.'],
+  exos: [
+    { type: 'choix', q: 'Écoute. Quel mot as-tu entendu ?', choix: ['[[carro]]', '[[caro]]'], bon: 0, ecoute: 'carro', aide: 'Est-ce que ça roule ?', explique: 'Le r roule longtemps : [[carro]].' },
+    { type: 'choix', q: 'Dans quel mot le g se prononce-t-il comme dans « gare » ?', choix: ['[[guitarra]]', '[[gente]]', '[[gigante]]'], bon: 0, aide: 'Regarde ce qui suit le g.', explique: 'Dans [[gui]], le g se dit comme dans « gare ». Devant e et i, il gratte.' },
+    { type: 'paires', q: 'Relie chaque mot à sa syllabe forte.', paires: [['[[hotel]]', 'tel'], ['[[mesa]]', 'me'], ['[[canción]]', 'ción'], ['[[árbol]]', 'ár']], aide: 'Cherche d’abord un accent écrit.', explique: '[[hotel]] finit par l : la dernière. [[mesa]] : l’avant-dernière. Les deux autres portent un accent écrit.' },
+    { type: 'choix', q: 'Écoute. Quel mot as-tu entendu ?', choix: ['[[ojo]]', '[[oso]]', '[[oro]]'], bon: 0, ecoute: 'ojo', aide: 'Entends-tu la jota ?', explique: '[[ojo]], l’œil, avec une jota. [[oso]] : ours, [[oro]] : or.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écoute et écris le mot.', bon: 'niño', ecoute: 'niño', aide: 'Il y a un son gn.', explique: 'Le son gn s’écrit ñ : [[niño]].' },
+    { type: 'choix', q: 'Pourquoi écrit-on [[árbol]] avec un accent ?', choix: ['Il finit par l, mais on appuie sur le début.', 'Il commence par une voyelle.', 'Il finit par l, et on appuie sur la fin.'], bon: 0, aide: 'Relis la règle des mots qui finissent par une consonne.', explique: 'Un mot en -l s’appuie normalement sur la fin. [[árbol]] s’appuie sur **ár** : il désobéit, donc on écrit l’accent.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écoute et écris le mot.', bon: 'huevo', ecoute: 'huevo', aide: 'Il commence par une lettre muette, et se finit par -vo.', explique: '[[huevo]], l’œuf : le h est muet.' },
+    { type: 'trous', q: 'Choisis le mot qui convient.', texte: '[[Este coche es muy]] {caro|carro}[[. Cuesta mucho.]]', aide: 'Il coûte beaucoup.', explique: '[[caro]] : cher, avec un seul r.' },
+  ],
+};

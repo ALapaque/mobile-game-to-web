@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de ses matières et de son emploi du temps.',
+  tuto: [
+    { t: 'Les matières', texte: 'Beaucoup ressemblent au français.',
+      schema: tableau([['Espagnol', 'Français'], ['[[las matemáticas]]', 'les maths'], ['[[el francés]]', 'le français'], ['[[las ciencias]]', 'les sciences'], ['[[la educación física]]', 'le sport']], 'es'),
+      dit: 'Voici les matières. [[Las matemáticas]], les maths. [[La lengua]], le cours d’espagnol pour les Espagnols. [[La historia]], [[las ciencias]], [[la música.]] Et [[la educación física]], le sport.' },
+    { t: 'Les jours', texte: '[[lunes, martes, miércoles, jueves, viernes, sábado, domingo]]\n\nPour dire « le lundi » : [[los lunes]].',
+      schema: exemples(['[[Los lunes tengo música.]] Le lundi, j’ai musique.', '[[El martes no hay clase.]] Mardi, il n’y a pas cours.'], 'es'),
+      dit: 'Les jours de la semaine : [[lunes, martes, miércoles, jueves, viernes, sábado, domingo.]] Pour une habitude, on met [[los]] devant. [[Los lunes tengo música.]] Le lundi, j’ai musique.' },
+    { t: 'Dans le collège', texte: '[[el instituto]] : le collège et le lycée. [[el profesor, la profesora]]. [[el alumno, la alumna]]. [[el recreo]] : la récréation. [[la asignatura]] : la matière.',
+      dit: 'En Espagne, on va à l’[[instituto]] à partir de douze ans. C’est à la fois le collège et le lycée. [[El recreo]], c’est la récréation, et [[la asignatura]], la matière.' },
+    { t: 'Comparer les écoles', texte: 'En Espagne, le collège s’appelle la **ESO**. Il dure **quatre ans**, de 12 à 16 ans. Les notes vont de **0 à 10** : on a la moyenne avec 5.',
+      schema: tableau([['', 'France', 'Espagne'], ['notes', 'sur 20', 'sur 10'], ['moyenne', '10', '5']], 'es'),
+      dit: 'Là-bas, le collège dure quatre ans, de douze à seize ans. On l’appelle la ESO. Et les notes sont sur dix ! Si tu as cinq, tu as la moyenne. [[He sacado un ocho]] : j’ai eu huit, bravo !' },
+    { t: 'Donner son avis', texte: '[[Mi asignatura favorita es…]] : ma matière préférée est…\n\n[[fácil]] : facile. [[difícil]] : difficile. [[interesante, aburrido]] : intéressant, ennuyeux.',
+      schema: exemples(['[[Mi asignatura favorita es el inglés.]]', '[[Las ciencias son interesantes.]]'], 'es'),
+      dit: 'Et ta matière préférée ? [[Mi asignatura favorita es el inglés porque es fácil.]] Parce que c’est facile. [[Las ciencias son interesantes.]] À toi de donner ton avis !' },
+  ],
+  retenir: ['[[lunes, martes, miércoles, jueves, viernes, sábado, domingo]]', '[[los lunes]] : le lundi, tous les lundis.', '[[la asignatura]] : la matière. [[el instituto]] : le collège ou le lycée.'],
+  exos: [
+    { type: 'ordre', q: 'Range les jours dans l’ordre.', bon: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes'], aide: 'Mercredi se dit miércoles.', explique: 'Lundi, mardi, mercredi, jeudi, vendredi.' },
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[la asignatura]]', 'la matière'], ['[[el recreo]]', 'la récréation'], ['[[el alumno]]', 'l’élève'], ['[[el instituto]]', 'le collège']], aide: 'recreo ressemble à récréation.', explique: '[[asignatura]] matière, [[recreo]] récréation, [[alumno]] élève, [[instituto]] collège ou lycée.' },
+    { type: 'trous', q: 'Le lundi, j’ai maths.', texte: '{Los|El} [[lunes tengo]] {matemáticas|matemática}.', aide: 'C’est une habitude, tous les lundis.', explique: '[[los lunes]] : tous les lundis. [[matemáticas]] est au pluriel, comme en français.' },
+    { type: 'choix', q: 'Écoute. Quand a-t-elle musique ?', choix: ['Le jeudi', 'Le mardi', 'Le vendredi'], bon: 0, ecoute: 'Los jueves tengo música.', aide: 'jueves ressemble à jeudi.', explique: '[[los jueves]] : le jeudi.' },
+    { type: 'choix', q: 'En Espagne, Pablo a eu 9 à son contrôle. Qu’en penses-tu ?', choix: ['C’est une excellente note.', 'Il n’a pas la moyenne.', 'C’est une note moyenne.'], bon: 0, aide: 'Les notes vont de 0 à 10.', explique: 'Les notes sont sur 10 : 9 est excellent.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[Hoy es lunes. Mañana es]] …', bon: 'martes', aide: 'Le jour après lundi.', explique: '[[mañana]] : demain. Après [[lunes]] vient [[martes]].' },
+    { type: 'trous', q: 'Un avis.', texte: '[[Las ciencias]] {son|es} {interesantes|interesante} [[y el inglés es]] {fácil|fáciles}.', aide: 'Las ciencias, au pluriel. El inglés, au singulier.', explique: 'Le verbe et l’adjectif s’accordent : [[son interesantes]], [[es fácil]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ma matière préférée est l’histoire. »', bon: ['Mi', 'asignatura', 'favorita', 'es', 'la historia.'], pieges: ['favorito'], aide: 'asignatura est féminin.', explique: '[[Mi asignatura favorita es la historia.]]' },
+  ],
+};

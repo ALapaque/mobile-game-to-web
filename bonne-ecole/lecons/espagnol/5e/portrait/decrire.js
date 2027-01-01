@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Décrire le physique et le caractère d’une personne.',
+  tuto: [
+    { t: 'La silhouette', texte: 'Avec [[ser]] : [[Es alto]] (il est grand), [[es baja]] (elle est petite), [[es delgado]] (il est mince), [[es fuerte]] (il est fort).',
+      schema: exemples(['[[Mi hermano es alto.]] Mon frère est grand.', '[[Mi prima es baja.]] Ma cousine est petite.'], 'es'),
+      dit: 'Pour décrire une silhouette, on utilise [[ser.]] [[Mi hermano es alto y delgado.]] Mon frère est grand et mince. [[Mi prima es baja.]] Ma cousine est petite.' },
+    { t: 'Le visage', texte: 'Avec [[tener]] : on **a** les cheveux bruns, les yeux verts.\n\n[[el pelo]] : les cheveux, toujours au singulier. [[los ojos]] : les yeux.',
+      schema: exemples(['[[Tiene el pelo largo.]] Elle a les cheveux longs.', '[[Tiene los ojos verdes.]] Elle a les yeux verts.'], 'es'),
+      dit: 'Pour le visage, on utilise [[tener.]] [[Tiene el pelo largo.]] Elle a les cheveux longs. Attention, [[el pelo]] est au singulier ! [[Tiene los ojos verdes.]] Elle a les yeux verts.' },
+    { t: 'Ce que l’on porte', texte: 'Avec [[llevar]] : [[Lleva gafas]] (il porte des lunettes), [[lleva una camiseta roja]] (il porte un t-shirt rouge).',
+      schema: tableau([['Espagnol', 'Français'], ['[[las gafas]]', 'les lunettes'], ['[[la camiseta]]', 'le t-shirt'], ['[[los vaqueros]]', 'le jean'], ['[[las zapatillas]]', 'les baskets']], 'es'),
+      dit: 'Et pour les vêtements et les lunettes : [[llevar]], porter. [[Lleva gafas.]] Elle porte des lunettes. [[Lleva una camiseta roja y unos vaqueros.]] Elle porte un t-shirt rouge et un jean.' },
+    { t: 'Le caractère', texte: '[[simpático]] : sympathique. [[tímido]] : timide. [[gracioso]] : drôle. [[trabajador]] : travailleur. [[alegre]] : joyeux.\n\nPour nuancer : [[muy]] (très), [[un poco]] (un peu).',
+      schema: tableau([['Lui', 'Elle'], ['[[simpático]]', '[[simpática]]'], ['[[trabajador]]', '[[trabajadora]]'], ['[[alegre]]', '[[alegre]]']], 'es'),
+      dit: 'Le caractère, c’est encore avec [[ser.]] [[Es muy simpática y un poco tímida.]] Elle est très sympa et un peu timide. Retiens [[gracioso]] : ce n’est pas gracieux, c’est drôle !' },
+    { t: 'Un portrait complet', texte: 'Trois verbes, trois rôles : [[ser]], [[tener]], [[llevar]].',
+      schema: exemples(['[[Es alta y muy graciosa.]]', '[[Tiene el pelo negro.]]', '[[Lleva gafas.]]'], 'es'),
+      dit: 'Mettons tout ensemble. [[Se llama Carla. Es alta y muy graciosa. Tiene el pelo negro. Lleva gafas.]] À ton tour, fais ton autoportrait !' },
+  ],
+  retenir: ['[[ser]] : silhouette et caractère.', '[[tener]] : [[el pelo]], [[los ojos]].', '[[llevar]] : vêtements et lunettes.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque verbe à une suite possible.', paires: [['[[Es]]', '[[muy simpática]]'], ['[[Tiene]]', '[[los ojos azules]]'], ['[[Lleva]]', '[[una camiseta]]']], aide: 'ser, avoir, porter.', explique: '[[ser]] pour le caractère, [[tener]] pour les yeux, [[llevar]] pour les vêtements.' },
+    { type: 'trous', q: 'Elle a les cheveux longs.', texte: '[[Tiene]] {el pelo|los pelos} {largo|larga}.', aide: 'Les cheveux sont au singulier.', explique: '[[el pelo]] est masculin singulier : [[largo]].' },
+    { type: 'choix', q: 'Écoute. De qui s’agit-il ?', choix: ['Une fille aux yeux verts', 'Un garçon aux yeux verts', 'Une fille aux cheveux verts'], bon: 0, ecoute: 'Es alta y tiene los ojos verdes.', aide: 'Écoute alta, puis ojos.', explique: '[[alta]] : c’est une fille. [[los ojos verdes]] : les yeux verts.' },
+    { type: 'trous', q: 'Trois verbes pour un portrait.', texte: '[[Leo]] {es|tiene} [[alto,]] {tiene|es} [[el pelo corto y]] {lleva|es} [[gafas.]]', aide: 'Silhouette, visage, lunettes.', explique: '[[es alto]], [[tiene el pelo corto]], [[lleva gafas]].' },
+    { type: 'choix', q: '[[Mi tío es muy gracioso.]] Que dit-on de cet oncle ?', choix: ['Il est très drôle.', 'Il est très gracieux.', 'Il est très gros.'], bon: 0, aide: 'C’est un faux ami.', explique: '[[gracioso]] veut dire drôle.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au féminin : [[Luis es trabajador. Ana es]] …', bon: 'trabajadora', aide: 'Après -or, on ajoute une lettre.', explique: '[[trabajador]] devient [[trabajadora]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ma tante porte une jupe bleue. »', bon: ['Mi', 'tía', 'lleva', 'una falda', 'azul.'], pieges: ['tiene'], aide: 'Porter, c’est llevar.', explique: '[[Mi tía lleva una falda azul.]] La couleur se place après le nom.' },
+    { type: 'choix', q: 'Lis : [[Soy baja, tengo el pelo rubio y soy un poco tímida.]] Quelle phrase est vraie ?', choix: ['Elle est blonde et un peu timide.', 'Elle est grande et blonde.', 'Il est petit et blond.'], bon: 0, aide: 'baja, tímida : au féminin.', explique: '[[baja]] : petite. [[rubio]] : blond. [[un poco tímida]] : un peu timide.' },
+  ],
+};

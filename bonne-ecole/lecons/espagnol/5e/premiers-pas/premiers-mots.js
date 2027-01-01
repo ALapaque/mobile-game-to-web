@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Se présenter : prénom, origine, âge.',
+  tuto: [
+    { t: '¡Hola!', texte: '[[Hola]] : salut. [[Buenos días]] : bonjour. [[¿Qué tal?]] : ça va ?\n\nL’espagnol ouvre ses questions par **¿** et ses exclamations par **¡**.',
+      schema: exemples(['[[¡Hola! ¿Qué tal?]] Salut ! Ça va ?', '[[Muy bien, gracias.]] Très bien, merci.'], 'es'),
+      dit: '[[¡Hola!]] Bienvenue en espagnol ! Pour saluer, dis [[hola]], ou [[buenos días.]] Et pour demander si ça va : [[¿Qué tal?]] Regarde les drôles de signes à l’envers : ils annoncent la question.' },
+    { t: 'Je m’appelle, je suis', texte: '[[Me llamo…]] : je m’appelle. [[Soy…]] : je suis.',
+      schema: exemples(['[[Me llamo Lina.]] Je m’appelle Lina.', '[[Soy francesa.]] Je suis française.'], 'es'),
+      dit: 'Présente-toi. [[Me llamo Lina. Soy francesa. Soy de Marsella.]] Je m’appelle Lina. Je suis française. Je suis de Marseille.' },
+    { t: 'Trois verbes à connaître', texte: 'La terminaison dit qui parle : pas besoin de « je » ni de « tu ».',
+      schema: tableau([['', 'ser', 'tener', 'llamarse'], ['je', '[[soy]]', '[[tengo]]', '[[me llamo]]'], ['tu', '[[eres]]', '[[tienes]]', '[[te llamas]]'], ['il, elle', '[[es]]', '[[tiene]]', '[[se llama]]']], 'es'),
+      dit: 'Voici les trois premières personnes. [[Soy, eres, es.]] [[Tengo, tienes, tiene.]] [[Me llamo, te llamas, se llama.]] On ne dit pas je ni tu, sauf pour insister.' },
+    { t: 'L’âge', texte: '[[¿Cuántos años tienes?]] On répond avec [[tener]], comme en français : [[Tengo doce años.]]\n\n[[diez]] 10, [[once]] 11, [[doce]] 12, [[trece]] 13, [[catorce]] 14, [[quince]] 15.',
+      schema: exemples(['[[Tengo doce años.]] J’ai douze ans.'], 'es'),
+      dit: '[[¿Cuántos años tienes?]] Quel âge as-tu ? [[Tengo doce años.]] J’ai douze ans. Compte avec moi de dix à quinze : [[diez, once, doce, trece, catorce, quince.]]' },
+    { t: 'Tu ou vous ?', texte: 'À un ami : [[tú]]. [[¿Cómo te llamas?]]\n\nÀ un adulte que l’on vouvoie : [[usted]], avec le verbe à la **3e personne**. [[¿Cómo se llama?]]',
+      schema: tableau([['À un ami', 'À un adulte'], ['[[¿Cómo te llamas?]]', '[[¿Cómo se llama?]]'], ['[[¿De dónde eres?]]', '[[¿De dónde es?]]']], 'es'),
+      dit: 'En Espagne, on tutoie facilement. Mais pour vouvoyer, on dit [[usted]], avec le verbe comme pour il ou elle. À un ami : [[¿Cómo te llamas?]] À une dame âgée : [[¿Cómo se llama usted?]]' },
+  ],
+  retenir: ['[[Me llamo…, soy…, tengo… años.]]', '[[soy, eres, es]] et [[tengo, tienes, tiene]]', '[[usted]] : vous de politesse, verbe à la 3e personne.'],
+  exos: [
+    { type: 'trous', q: 'J’ai douze ans.', texte: '{Tengo|Soy} [[doce años.]]', aide: 'On a un âge.', explique: 'L’âge se dit avec [[tener]].' },
+    { type: 'paires', q: 'Relie chaque question à sa réponse.', paires: [['[[¿Cómo te llamas?]]', '[[Me llamo Iván.]]'], ['[[¿Qué tal?]]', '[[Muy bien.]]'], ['[[¿De dónde eres?]]', '[[Soy de Lille.]]'], ['[[¿Cuántos años tienes?]]', '[[Tengo trece.]]']], aide: 'dónde : où. cuántos : combien.', explique: 'Le prénom, comment ça va, l’origine, l’âge.' },
+    { type: 'choix', q: 'Écoute. Quel âge a-t-elle ?', choix: ['14 ans', '4 ans', '15 ans'], bon: 0, ecoute: 'Tengo catorce años.', aide: 'catorce ressemble à quatorze.', explique: '[[catorce]] : 14. Le nombre 4 se dit [[cuatro]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec [[ser]] : [[Yo]] … [[de Burdeos.]]', bon: 'soy', aide: 'Je suis.', explique: '[[Soy de Burdeos]] : je suis de Bordeaux.' },
+    { type: 'trous', q: 'Parle à une dame âgée.', texte: '[[¿Cómo]] {se llama|te llamas} {usted|tú}?', aide: 'On la vouvoie.', explique: 'Avec [[usted]], le verbe est à la 3e personne : [[se llama]].' },
+    { type: 'saisie', q: 'Écris en chiffres : [[quince]].', bon: 15, aide: 'Il vient après catorce.', explique: '[[trece]] 13, [[catorce]] 14, [[quince]] 15.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il s’appelle Omar et il a treize ans. »', bon: ['Se', 'llama', 'Omar', 'y', 'tiene', 'trece años.'], pieges: ['es'], aide: 'Il s’appelle, il a.', explique: '[[Se llama Omar y tiene trece años.]] L’âge va avec [[tener]], pas avec [[ser]].' },
+    { type: 'trous', q: 'Présente ton amie.', texte: '{Se|Me} [[llama Zoé,]] {es|tiene} [[belga y]] {tiene|es} [[doce años.]]', aide: 'On parle d’elle. Nationalité, puis âge.', explique: '[[se llama]], [[es belga]], [[tiene doce años]].' },
+  ],
+};
