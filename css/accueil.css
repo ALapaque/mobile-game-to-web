@@ -105,16 +105,17 @@ b{display:inline-block;margin-top:5px;padding:12px 20px 11px;border-radius:14px;
 @media (min-width:760px){#croute{padding-bottom:30px!important}}
 @font-face{font-family:Gotisch;font-weight:100 900;src:url(../entre-chien-et-loup/fonts/grenze-gotisch.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Grenze;font-weight:100 900;src:url(../entre-chien-et-loup/fonts/grenze.woff2) format("woff2");font-display:swap}
-#hameau{--mur:#f2dfb4;--mur2:#cfa47c;--toit:#b32f3a;--toit2:#7c1f35;--bois:#3f2135;--feuille:#5a3f63;--feuille2:#412a4e;--lampe:#ffd66b;background:linear-gradient(#f0894f 50%,#74325c 50%);color:#f7ecd4;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Grenze,Georgia,serif;font-weight:600}
-#hameau:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
-#crepuscule{position:absolute;inset:0 0 49%;z-index:-1}
-#crepuscule>svg{position:absolute;inset:auto 0 0;width:100%;height:78%}
-#crepuscule>i{position:absolute;left:62%;top:24%;height:30%;aspect-ratio:1;border-radius:50%;background:#ffe1a0;z-index:-1}
-#crepuscule .lever{inset:14% 0 0;z-index:auto}#crepuscule .lever svg{display:block;height:100%;overflow:visible}#crepuscule .vitre{fill:#ffd66b}
-#hameau h2{font-family:Gotisch,Georgia,serif;font-weight:800;font-size:clamp(28px,10.800vw,58px);line-height:.92}
-#hameau p{font-size:21px}
-#hameau b{background:#c93527;color:#fff;font-weight:700}
-@media (min-width:760px){#hameau{padding-bottom:30px!important}}
+#hameau,#meute{--mur:#f2dfb4;--mur2:#cfa47c;--toit:#b32f3a;--toit2:#7c1f35;--bois:#3f2135;--feuille:#5a3f63;--feuille2:#412a4e;--lampe:#ffd66b;background:linear-gradient(#f0894f 50%,#74325c 50%);color:#f7ecd4;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Grenze,Georgia,serif;font-weight:600}
+#hameau:not(:last-child),#meute:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
+#crepuscule,#minuit{position:absolute;inset:0 0 49%;z-index:-1}
+#crepuscule>svg,#minuit>svg{position:absolute;inset:auto 0 0;width:100%;height:78%}
+#crepuscule>i,#minuit>i{position:absolute;left:62%;top:24%;height:30%;aspect-ratio:1;border-radius:50%;background:#ffe1a0;z-index:-1}
+#crepuscule .lever,#minuit .lever{inset:14% 0 0;z-index:auto}#crepuscule .lever svg,#minuit .lever svg{display:block;height:100%;overflow:visible}#crepuscule .vitre,#minuit .vitre{fill:#ffd66b}
+#hameau h2,#meute h2{font-family:Gotisch,Georgia,serif;font-weight:800;font-size:clamp(28px,10.800vw,58px);line-height:.92}
+#hameau p,#meute p{font-size:21px}
+#hameau b,#meute b{background:#c93527;color:#fff;font-weight:700}
+@media (min-width:760px){#hameau,#meute{padding-bottom:30px!important}}
+#meute{--mur:#6f93a0;--mur2:#4d7080;--toit:#284a63;--toit2:#1a3449;--bois:#0b1e29;--feuille:#17505a;--feuille2:#0f3b45;background:linear-gradient(#0c2c37 50%,#07222b 50%)}#minuit>i{left:13%;top:12%;background:#f7ecd4}
 @font-face{font-family:Fell;src:url(../mauvais-quart-dheure/fonts/fell.woff2) format("woff2");font-display:swap}
 #diner{background:#030203;color:#d8ccb1;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Fell,Georgia,serif;font-synthesis:none}
 #diner:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}

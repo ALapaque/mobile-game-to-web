@@ -1,6 +1,6 @@
 // La sauvegarde à emporter : toute la progression dans un fichier, et ce fichier remis en place.
 // Chaque jeu garde la sienne sous « dossier.v1 » : un nouveau jeu est donc compris sans rien changer ici.
-const CLE = /^[a-z0-9-]+\.v\d+$/, RECENTS = 'salle-de-jeux.recents', REMIS = 'salle-de-jeux.remis', TAPIS = 'tapis-volant.v1', FORMAT = 'salle-de-jeux';
+const CLE = /^[a-z0-9-]+\.v\d+$/, RECENTS = 'salle-de-jeux.recents', REMIS = 'salle-de-jeux.remis', EN_LIGNE = ['tapis-volant.v1', 'loup-y-es-tu.v1'], FORMAT = 'salle-de-jeux';
 const button = document.getElementById('garder'), box = document.createElement('dialog'), UA = navigator.userAgent;
 const ios = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const installed = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone;
@@ -11,7 +11,7 @@ const jeux = n => `${n} jeu${n > 1 ? 'x' : ''}`;
 function lit() {
   const out = {};
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (CLE.test(k) && objet(parse(localStorage.getItem(k)))) out[k] = parse(localStorage.getItem(k)); }
-  if (out[TAPIS]) { delete out[TAPIS].id; delete out[TAPIS].code; }
+  for (const k of EN_LIGNE) if (out[k]) { delete out[k].id; delete out[k].code; }
   return out;
 }
 /** Le contenu d'un fichier, ou null si ce n'est pas une sauvegarde. */
@@ -29,7 +29,7 @@ function ecrit(paires) {
   return avant;
 }
 function remet(s) {
-  const paires = Object.entries(s.jeux).map(([k, v]) => { if (k === TAPIS) { const { id, code, ...reste } = v, ici = parse(localStorage.getItem(k)); v = { ...reste, ...(ici?.id && { id: ici.id, code: ici.code }) }; } return [k, JSON.stringify(v)]; });
+  const paires = Object.entries(s.jeux).map(([k, v]) => { if (EN_LIGNE.includes(k)) { const { id, code, ...reste } = v, ici = parse(localStorage.getItem(k)); v = { ...reste, ...(ici?.id && { id: ici.id, code: ici.code }) }; } return [k, JSON.stringify(v)]; });
   if (s.recents.length) paires.push([RECENTS, JSON.stringify(s.recents)]);
   return ecrit(paires);
 }

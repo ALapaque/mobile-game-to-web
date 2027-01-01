@@ -1,6 +1,7 @@
 // node tapis-volant/tools/salon.mjs   Fait jouer des parties à code sur deux instances du serveur qui ne partagent que le cache, puis en coupe une.
 import assert from 'node:assert/strict';
 import { Salon } from '../../api/_salon.js';
+import * as table from '../js/table.js';
 const memoire = new Map(), pause = ms => new Promise(ok => setTimeout(ok, ms)); let panne = false;
 const cache = { async get(k) { await pause(4); if (panne) throw new Error('quota'); const v = memoire.get(k); return v ? JSON.parse(v) : null; }, async set(k, v) { const s = JSON.stringify(v); await pause(6); if (panne) throw new Error('quota'); memoire.set(k, s); } };
 const jusqua = async (f, ms = 20000, quoi = '') => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw new Error('trop long : ' + quoi + f); await pause(20); } };
@@ -10,7 +11,7 @@ class Joueur {
   dit(m) { this.c.message(JSON.stringify(m)); } entre(code) { this.dit(code ? { t: 'entrer', code, id: this.id, nom: this.id[0], av: 'taupe' } : { t: 'creer', jeu: this.jeu || 'poker', id: this.id, nom: this.id[0], av: 'lievre' }); } fait(m) { this.dit({ t: 'agir', m }); }
   auto() { let k = -1; this.joue = () => { if (this.v.droit && this.v.k !== k) { k = this.v.k; setTimeout(() => this.fait(this.v.jeu === 'poker' ? { a: 'suit' } : this.v.droit?.mise ? { a: 'mise', x: 20 } : { a: 'reste' }), 60); } }; this.joue(); }
 }
-const V = 5, t0 = Date.now(), reglage = { cache, vitesse: V, now: () => t0 + (Date.now() - t0) * V }, A = new Salon({ ...reglage, moi: 'a' }), B = new Salon({ ...reglage, moi: 'b' });
+const V = 5, t0 = Date.now(), reglage = { table, cache, vitesse: V, now: () => t0 + (Date.now() - t0) * V }, A = new Salon({ ...reglage, moi: 'a' }), B = new Salon({ ...reglage, moi: 'b' });
 async function scenario(jeu) {
   const a = new Joueur('anna', A); a.jeu = jeu; a.entre(); await jusqua(() => a.v); const code = a.v.code; assert.match(code, /^[A-Z]{4}$/);
   const n = new Joueur('nul', B); n.entre('AAAA'); await jusqua(() => n.err); assert.equal(n.err.k, 'inconnue');

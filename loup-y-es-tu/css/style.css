@@ -1,0 +1,17 @@
+/* Ce qui s'ajoute à la feuille d'Entre Chien et Loup, dont ce jeu reprend les planches, le papier et le village. */
+#titre{margin-top:max(60px,8vh)}#titre span{padding-left:.35em}
+.moi{display:flex;align-items:center;gap:6px;background:var(--papier);border-radius:5px;padding:4px 8px}.moi .toit{min-width:50px;min-height:54px}
+.moi input{flex:1;height:52px;background:none;font-size:25px;font-weight:600;padding:0 6px;user-select:text;-webkit-user-select:text}.moi input::placeholder,#lettres::placeholder{color:#7a6b73;opacity:1}
+button.toit{cursor:pointer}.bas button.toit:disabled{opacity:1}
+.inviter{display:flex;align-items:center;gap:14px;padding:12px;margin-bottom:10px}.inviter .qr{width:132px;height:132px;flex:none;border-radius:4px}.inviter div{flex:1;display:grid;gap:2px;justify-items:center}.inviter small{font-size:17px;color:#5d4c58}.inviter .gros{width:100%;min-height:54px;margin-top:4px}
+.code{font:800 clamp(46px,14vw,62px)/.95 Gotisch,Georgia,serif;letter-spacing:.06em;user-select:text;-webkit-user-select:text}
+#gens b{flex:1;font-size:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gens small{font-size:17px;color:#5d4c58;padding-right:6px}#gens .absent .toit,#gens .absent b{opacity:.5}
+.compte{color:var(--dessus);text-align:center;font-size:19px;font-weight:600;min-height:25px;font-variant-numeric:tabular-nums}.compte[hidden]{display:none}body:not(.d3) .compte{color:#fff}
+.foyer .voix{display:inline-block;background:var(--rouge);color:#fff;border-radius:3px;padding:0 6px;margin-left:2px}
+/* La question de la nuit : sombre et pareille pour tous, rien ne se lit de loin */
+.nuit .haut{min-height:112px}.nuit #quoi{font-size:20px;min-height:72px}.nuit .foyer[data-non]{opacity:.5}
+#macarte{position:fixed;inset:0;z-index:8;background:#0c1a24e6;display:grid;grid-template-rows:minmax(0,min(46vh,340px)) auto;place-content:center;justify-items:center;pointer-events:none}#macarte .portrait{height:100%;background:#ffd98a;border:7px solid #4a2c2a;border-bottom:0;border-radius:8px 8px 0 0}#macarte .nomrole{width:min(84vw,330px);border:7px solid #4a2c2a;border-radius:8px}
+#toast{position:fixed;z-index:10;left:50%;top:max(66px,calc(env(safe-area-inset-top) + 58px));transform:translateX(-50%);width:max-content;max-width:88vw;background:var(--encre);color:#fff;border-radius:5px;padding:9px 16px 11px;text-align:center}
+#lettres{height:76px;text-align:center;text-transform:uppercase;font:800 54px/1 Gotisch,Georgia,serif;letter-spacing:.14em;background:#fff8e6;border-radius:5px;box-shadow:inset 0 0 0 2px #bba880;user-select:text;-webkit-user-select:text}#err{color:#a3261b;font-weight:700;min-height:25px}#d-code .lien{text-align:center}
+#partie{display:grid;gap:8px;border-bottom:2px solid #dcc9a2;padding-bottom:10px}#absents:empty{display:none}#absents li{display:flex;justify-content:space-between;align-items:center;font-size:20px}
+@media (max-height:700px){.nuit .haut{min-height:96px}.nuit #quoi{font-size:18px;min-height:64px}.inviter .qr{width:104px;height:104px}.compte{font-size:17px;min-height:22px}}

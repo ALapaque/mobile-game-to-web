@@ -1,13 +1,4 @@
-// La porte d'entrée des parties à code (Tapis Volant) : une connexion WebSocket par joueur, sur /api/table/.
-import http from 'node:http';
-import { WebSocketServer } from 'ws';
-import { getCache } from '@vercel/functions';
-import { Salon } from './_salon.js';
-
-const cache = () => getCache(), salon = new Salon({ cache: { get: k => cache().get(k), set: (k, v, ttl) => cache().set(k, v, { ttl }) } });
-const server = http.createServer((_, res) => { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end('{"ok":true}'); });
-const chezNous = req => { try { return [req.headers.host, req.headers['x-forwarded-host']].includes(new URL(req.headers.origin).host); } catch { return false; } };
-const wss = new WebSocketServer({ server, maxPayload: 4096, verifyClient: ({ req }) => chezNous(req) });
-wss.on('connection', ws => { const c = salon.accueillir(ws); ws.on('message', d => c.message(String(d))); ws.on('close', c.ferme); ws.on('error', () => { }); });
-process.once('SIGTERM', () => { salon.fermer().finally(() => process.exit(0)); });
-export default server;
+// Les parties à code de Tapis Volant, sur /api/table/.
+import * as table from '../tapis-volant/js/table.js';
+import { porte } from './_porte.js';
+export default porte(table, 'tv:');
