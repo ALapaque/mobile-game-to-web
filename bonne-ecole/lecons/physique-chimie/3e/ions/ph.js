@@ -1,0 +1,29 @@
+import { tableau } from '../../../../js/schemas.js';
+import { n } from '../../_outils.js';
+export default {
+  but: 'Expliquer le pH avec les ions hydrogène et hydroxyde.',
+  tuto: [
+    { t: 'Ce qui rend acide', texte: 'Tu sais mesurer un pH. Mais **pourquoi** le citron est-il acide ?\n\nÀ cause des ions **hydrogène** $\\ch{H^+}$. Plus il y en a, plus la solution est acide.',
+      dit: 'Tu sais déjà que le citron a un pH de deux. Mais qu’est-ce qui le rend acide ? Ce sont des ions : les ions hydrogène, notés H plus. Plus une solution en contient, plus elle est acide, et plus son pH est petit.' },
+    { t: 'Ce qui rend basique', texte: 'Les ions **hydroxyde** $\\ch{HO^-}$ rendent une solution **basique**.\n\nToute solution aqueuse contient ==les deux ions à la fois==. C’est le plus nombreux qui l’emporte.',
+      schema: tableau([['pH', 'Qui est le plus nombreux ?', 'Solution'], ['< 7', '$\\ch{H^+}$', 'acide'], ['= 7', 'autant des deux', 'neutre'], ['> 7', '$\\ch{HO^-}$', 'basique']]),
+      dit: 'Dans une solution basique, d’autres ions l’emportent : les ions hydroxyde, notés H O moins. En fait, toute solution dans l’eau contient les deux. Si les H plus sont les plus nombreux, elle est acide. Si ce sont les H O moins, elle est basique. S’il y en a autant, elle est neutre.' },
+    { t: 'Un pH de moins, dix fois plus', texte: 'Quand le pH baisse de **1**, il y a **10 fois plus** d’ions $\\ch{H^+}$ par litre.\n\nDe pH 5 à pH 3 : $10 \\times 10 = 100$ fois plus !',
+      dit: 'L’échelle du pH est surprenante. Quand le pH baisse d’une unité, il y a dix fois plus d’ions H plus. De cinq à trois, deux unités : cent fois plus ! Une petite différence de pH cache donc une énorme différence d’acidité.' },
+    { t: 'Diluer', texte: 'Si on ajoute de l’eau à une solution acide, les ions $\\ch{H^+}$ sont **dispersés** dans un plus grand volume : le pH **augmente** et se rapproche de 7.\n\nPour une solution basique, le pH **diminue** vers 7.',
+      dit: 'Que se passe-t-il quand on ajoute de l’eau ? Les ions H plus se dispersent dans un plus grand volume. La solution devient moins acide, et son pH augmente, vers sept. Pour une solution basique, c’est l’inverse : son pH diminue, vers sept aussi.' },
+    { t: 'Acide + base', texte: 'Quand on mélange un acide et une base, les ions se rencontrent et forment de l’**eau** :\n\n$\\ch{H^+} + \\ch{HO^-} \\to \\ch{H2O}$\n\nCette réaction **dégage de la chaleur** : elle peut être dangereuse si les solutions sont concentrées.',
+      dit: 'Et si l’on mélange un acide et une base ? Les ions H plus et H O moins se rencontrent, et forment tout simplement de l’eau. Mais cette réaction dégage de la chaleur. Avec des solutions concentrées, le mélange peut bouillir et gicler. On ne le fait jamais à la maison. À toi !' },
+  ],
+  retenir: ['Solution **acide** : plus de $\\ch{H^+}$ que de $\\ch{HO^-}$. **Basique** : l’inverse.', 'pH qui baisse de 1 : **10 fois plus** d’ions $\\ch{H^+}$ par litre.', '$\\ch{H^+} + \\ch{HO^-} \\to \\ch{H2O}$, avec dégagement de chaleur.'],
+  exos: [
+    { type: 'paires', q: 'Relie.', paires: [['solution acide', 'plus de H⁺'], ['solution basique', 'plus de HO⁻'], ['solution neutre', 'autant des deux']], aide: 'H⁺ : ion hydrogène, responsable de l’acidité.', explique: 'L’ion le plus nombreux décide du caractère de la solution.' },
+    h => { const p = h.un([2, 4, 5, 9, 11, 13]), a = p < 7; return { type: 'choix', q: `Une solution a un pH de ${p}. Quel ion est le plus nombreux ?`, choix: ['$\\ch{H^+}$', '$\\ch{HO^-}$', 'Autant des deux'], bon: a ? 0 : 1, fixe: 1, aide: 'Compare le pH à 7.', explique: `${p} est ${a ? 'plus petit que 7 : solution acide, les ions $\\ch{H^+}$ dominent.' : 'plus grand que 7 : solution basique, les ions $\\ch{HO^-}$ dominent.'}` }; },
+    { type: 'choix', q: 'Une solution de pH 12 contient-elle des ions $\\ch{H^+}$ ?', choix: ['Oui, mais bien moins que d’ions $\\ch{HO^-}$', 'Non, aucun', 'Oui, autant que d’ions $\\ch{HO^-}$', 'Oui, elle en contient plus'], bon: 0, aide: 'Toute solution aqueuse contient les deux.', explique: 'Les deux ions sont toujours là. Ici, les ions hydroxyde sont les plus nombreux.' },
+    { type: 'trous', q: 'On ajoute de l’eau à un acide.', texte: 'Le pH {augmente|diminue}. La solution devient {moins|plus} acide.', aide: 'Le pH se rapproche de 7.', explique: 'Les ions H⁺ sont dispersés : le pH monte vers 7.' },
+    h => { const a = h.un([2, 3, 4]), d = h.un([1, 2, 3]); return { type: 'saisie', q: `Une solution A a un pH de ${a}, une solution B un pH de ${a + d}. Combien de fois plus d’ions $\\ch{H^+}$ par litre dans A ?`, bon: 10 ** d, aide: 'Fois 10 pour chaque unité de pH.', explique: `${d} unité${d > 1 ? 's' : ''} d’écart : $${Array(d).fill(10).join(' \\times ')}${d > 1 ? ' = ' + n(10 ** d) : ''}$ fois plus.` }; },
+    { type: 'choix', q: 'Que forment les ions $\\ch{H^+}$ et $\\ch{HO^-}$ quand ils se rencontrent ?', choix: ['De l’eau', 'Du dihydrogène', 'Du sel', 'Du dioxygène'], bon: 0, aide: 'Compte les atomes : 2 H et 1 O.', explique: '$\\ch{H^+} + \\ch{HO^-} \\to \\ch{H2O}$ : deux H et un O, c’est l’eau.' },
+    { type: 'choix', q: 'L’estomac a un pH d’environ 2. Un médicament contre les brûlures d’estomac contient :', choix: ['une base, pour consommer des ions $\\ch{H^+}$', 'un acide, pour renforcer l’estomac', 'du sel, pour saler', 'un acide, pour former de l’eau'], bon: 0, aide: 'Il faut diminuer l’acidité.', explique: 'La base du médicament réagit avec une partie des ions H⁺ : le pH remonte.' },
+    { type: 'choix', q: 'On verse peu à peu une solution basique dans un acide de pH 2. Le pH du mélange :', choix: ['augmente', 'diminue', 'reste à 2', 'devient négatif'], bon: 0, aide: 'Les ions H⁺ sont consommés.', explique: 'Les ions HO⁻ consomment les ions H⁺ : le pH augmente, et peut même dépasser 7.' },
+  ],
+};

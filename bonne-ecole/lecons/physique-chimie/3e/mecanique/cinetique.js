@@ -1,0 +1,30 @@
+import { tableau } from '../../../../js/schemas.js';
+import { n } from '../../_outils.js';
+export default {
+  but: 'Calculer une énergie cinétique et comprendre les dangers de la vitesse.',
+  tuto: [
+    { t: 'L’énergie du mouvement', texte: 'Tout objet qui bouge possède de l’**énergie cinétique**. Elle dépend de sa **masse** et de sa **vitesse**.\n\nUn camion à 50 km/h en a plus qu’un vélo à 50 km/h.',
+      dit: 'Tout objet en mouvement possède de l’énergie cinétique. Elle dépend de deux choses : sa masse, et sa vitesse. À la même vitesse, un camion en possède bien plus qu’un vélo.' },
+    { t: 'La relation', texte: '$E_c = \\frac{1}{2} \\times m \\times v^2$\n\n$E_c$ en **joules** (J), $m$ en **kg**, $v$ en ==m/s==.\n\nSeule la vitesse est **au carré**.',
+      dit: 'L’énergie cinétique est égale à un demi, fois la masse, fois la vitesse au carré. L’énergie est en joules. La masse doit être en kilogrammes, et la vitesse en mètres par seconde. Attention : seule la vitesse est au carré.' },
+    { t: 'Un exemple', texte: 'Une moto de 200 kg roule à 72 km/h.\n\n$v = \\frac{72}{3,6} = 20 \\text{ m/s}$\n\n$E_c = \\frac{1}{2} \\times 200 \\times 20^2$\n\n$E_c = 100 \\times 400 = 40 000 \\text{ J}$',
+      dit: 'Une moto de deux cents kilogrammes roule à soixante-douze kilomètres par heure. D’abord, je convertis : vingt mètres par seconde. Ensuite, un demi fois deux cents, cela fait cent. Vingt au carré, quatre cents. Cent fois quatre cents : quarante mille joules.' },
+    { t: 'Vitesse doublée, énergie × 4', texte: 'À cause du carré :\n\nvitesse × 2 : énergie ==× 4==\n\nvitesse × 3 : énergie × 9\n\nC’est pourquoi la vitesse est si dangereuse.',
+      schema: tableau([['Voiture de 1 000 kg', 'Énergie cinétique'], ['10 m/s (36 km/h)', '50 kJ'], ['20 m/s (72 km/h)', '200 kJ'], ['30 m/s (108 km/h)', '450 kJ']]),
+      dit: 'Voici le plus important. Si la vitesse double, l’énergie n’est pas doublée : elle est multipliée par quatre ! Si la vitesse triple, l’énergie est multipliée par neuf. C’est à cause du carré. Un choc à cent kilomètres par heure est donc quatre fois plus violent qu’à cinquante.' },
+    { t: 'Freiner', texte: 'Freiner, c’est convertir toute cette énergie en **chaleur** dans les freins. Vitesse doublée : distance de **freinage × 4**.\n\nLa **ceinture**, l’**airbag** et le **casque** absorbent l’énergie plus lentement pendant un choc.',
+      dit: 'Pour s’arrêter, la voiture doit se débarrasser de son énergie cinétique. Les freins la convertissent en chaleur. Si la vitesse double, il faut quatre fois plus de distance pour freiner. Et sur route mouillée, encore environ deux fois plus. En cas de choc, la ceinture, l’airbag et le casque sauvent des vies, car ils étalent l’arrêt. À toi !' },
+  ],
+  retenir: ['$E_c = \\frac{1}{2} \\times m \\times v^2$, avec $m$ en kg, $v$ en **m/s** et $E_c$ en joules.', 'Vitesse **doublée** : énergie cinétique et distance de freinage **× 4**.', 'Freiner convertit l’énergie cinétique en énergie **thermique**.'],
+  exos: [
+    { type: 'choix', q: 'De quoi dépend l’énergie cinétique ?', choix: ['De la masse et de la vitesse', 'De la masse et de la hauteur', 'De la vitesse seulement', 'De la couleur et de la forme'], bon: 0, aide: 'Relis la relation.', explique: '$E_c = \\frac{1}{2} \\times m \\times v^2$ : la masse et la vitesse.' },
+    h => { const m = h.un([2, 4, 10, 60]), v = h.un([2, 3, 5, 10]); return { type: 'saisie', q: `Calcule l’énergie cinétique d’un objet de ${m} kg qui avance à ${v} m/s.`, unite: 'J', bon: m * v * v / 2, aide: `Commence par le carré : $${v}^2 = ${v * v}$.`, explique: `$E_c = \\frac{1}{2} \\times ${m} \\times ${v}^2 = ${n(m / 2)} \\times ${v * v} = ${n(m * v * v / 2)}$ J.` }; },
+    { type: 'trous', q: 'Complète.', texte: 'Dans la formule, m est en {kg|g}, v est en {m/s|km/h} et l’énergie en {J|N}.', aide: 'Les unités du Système international.', explique: 'Kilogrammes, mètres par seconde, joules.' },
+    { type: 'choix', q: 'Une voiture passe de 50 à 100 km/h. Son énergie cinétique est :', choix: ['multipliée par 4', 'multipliée par 2', 'augmentée de 50 J', 'inchangée'], bon: 0, aide: 'La vitesse est au carré.', explique: 'Vitesse × 2, donc énergie × $2^2 = 4$.' },
+    { type: 'choix', q: 'Deux véhicules roulent à la même vitesse. Le camion est 20 fois plus lourd que la voiture. Son énergie cinétique est :', choix: ['20 fois plus grande', '400 fois plus grande', 'la même', '10 fois plus grande'], bon: 0, aide: 'La masse n’est pas au carré.', explique: 'L’énergie cinétique est proportionnelle à la masse : × 20.' },
+    h => { const k = h.un([36, 54, 72, 90]), m = h.un([1000, 1200, 800]), v = k / 3.6, e = m * v * v / 2; return { type: 'saisie', q: `Une voiture de ${n(m)} kg roule à ${k} km/h. Calcule son énergie cinétique.`, unite: 'J', bon: Math.round(e), aide: 'Convertis d’abord la vitesse en m/s.', explique: `$v = \\frac{${k}}{3,6} = ${n(v)}$ m/s, puis $E_c = \\frac{1}{2} \\times ${n(m)} \\times ${n(v)}^2 = ${n(e)}$ J.` }; },
+    h => { const d = h.un([8, 10, 12, 14]), k = h.un([2, 3]); return { type: 'saisie', q: `À une certaine vitesse, une voiture freine sur ${d} m. Quelle est sa distance de freinage si la vitesse est ${k === 2 ? 'doublée' : 'triplée'} ?`, unite: 'm', bon: d * k * k, aide: `La distance est multipliée par $${k}^2$.`, explique: `$${d} \\times ${k * k} = ${d * k * k}$ m.` }; },
+    { type: 'choix', q: 'Pendant un freinage, l’énergie cinétique est convertie surtout en :', choix: ['énergie thermique', 'énergie chimique', 'énergie nucléaire', 'énergie potentielle'], bon: 0, aide: 'Les disques de frein deviennent rouges sur un circuit.', explique: 'Les frottements des freins dégagent de la chaleur.' },
+    h => { const v = h.un([4, 10, 6]), m = h.un([2, 10, 50]); return { type: 'saisie', q: `Un objet de ${m} kg a une énergie cinétique de ${n(m * v * v / 2)} J. Quelle est sa vitesse ?`, unite: 'm/s', bon: v, aide: '$v^2 = \\frac{2 \\times E_c}{m}$, puis prends la racine carrée.', explique: `$v^2 = \\frac{2 \\times ${n(m * v * v / 2)}}{${m}} = ${v * v}$, donc $v = \\sqrt{${v * v}} = ${v}$ m/s.` }; },
+  ],
+};
