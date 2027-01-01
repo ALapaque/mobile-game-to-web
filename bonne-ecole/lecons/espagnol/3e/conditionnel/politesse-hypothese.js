@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Être poli, donner un conseil et imaginer.',
+  tuto: [
+    { t: 'Formation', texte: 'Comme au futur : l’**infinitif entier**, plus **-ía, -ías, -ía, -íamos, -íais, -ían**.',
+      schema: tableau([['', 'hablar'], ['je', '[[hablaría]]'], ['tu', '[[hablarías]]'], ['il, elle', '[[hablaría]]'], ['nous', '[[hablaríamos]]'], ['vous', '[[hablaríais]]'], ['ils, elles', '[[hablarían]]']], 'es'),
+      dit: 'Le conditionnel prend l’infinitif entier, comme le futur, et les terminaisons de [[comía.]] [[Hablaría, hablarías, hablaría, hablaríamos, hablaríais, hablarían.]]' },
+    { t: 'Les mêmes irréguliers', texte: 'Exactement les radicaux du futur : [[tendría, saldría, pondría, vendría, haría, diría, podría, querría, sabría, habría]].',
+      schema: tableau([['Futur', 'Conditionnel'], ['[[tendré]]', '[[tendría]]'], ['[[haré]]', '[[haría]]'], ['[[podré]]', '[[podría]]'], ['[[diré]]', '[[diría]]']], 'es'),
+      dit: 'Si tu connais le futur, tu connais le conditionnel. [[Tendré, tendría. Haré, haría. Podré, podría.]] Mêmes radicaux, autres fins.' },
+    { t: 'La politesse', texte: '[[¿Podrías ayudarme?]] : pourrais-tu m’aider ?\n\n[[Me gustaría…]] : j’aimerais…\n\n[[Quisiera…]] : je voudrais… (une forme à part)',
+      schema: exemples(['[[¿Podrías ayudarme?]] Pourrais-tu m’aider ?', '[[Quisiera un helado.]] Je voudrais une glace.'], 'es'),
+      dit: 'Pour demander gentiment : [[¿Podrías ayudarme?]] Pourrais-tu m’aider ? Pour un souhait : [[me gustaría ir a Chile.]] Et dans un magasin, on dit [[quisiera]], je voudrais. C’est une forme à part, à retenir telle quelle.' },
+    { t: 'Le conseil', texte: '[[Deberías]] + infinitif : tu devrais…\n\n[[Yo que tú]] + conditionnel : à ta place, je…',
+      schema: exemples(['[[Deberías dormir más.]] Tu devrais dormir plus.', '[[Yo que tú, hablaría con ella.]] À ta place, je lui parlerais.'], 'es'),
+      dit: 'Pour conseiller un ami : [[Deberías dormir más.]] Tu devrais dormir plus. Ou : [[Yo que tú, hablaría con ella.]] À ta place, je parlerais avec elle.' },
+    { t: 'Imaginer', texte: '[[En un mundo ideal, no habría guerras.]] : dans un monde idéal, il n’y aurait pas de guerres.',
+      dit: 'Et pour rêver : [[En un mundo ideal, no habría guerras y todos tendríamos una casa.]] Dans un monde idéal, il n’y aurait pas de guerres et nous aurions tous une maison. Et ton monde idéal ?' },
+  ],
+  retenir: ['Infinitif + **-ía, -ías, -ía, -íamos, -íais, -ían**', 'Mêmes radicaux qu’au futur : [[tendría, haría, podría]]', '[[¿Podrías…?]], [[me gustaría]], [[deberías]], [[yo que tú]]'],
+  exos: [
+    { type: 'saisie', clavier: 'texte', q: 'Mets au conditionnel : [[Yo]] … ([[comprar]]) [[una casa.]]', bon: 'compraría', aide: 'Infinitif entier, plus -ía.', explique: '[[comprar]] + -ía.' },
+    { type: 'paires', q: 'Relie chaque infinitif à son conditionnel.', paires: [['[[hacer]]', '[[haría]]'], ['[[tener]]', '[[tendría]]'], ['[[poder]]', '[[podría]]'], ['[[decir]]', '[[diría]]']], aide: 'Pense au futur.', explique: 'Les radicaux sont ceux du futur.' },
+    { type: 'trous', q: 'Une demande très polie, au conditionnel.', texte: '{¿Podrías|¿Puedes} [[cerrar la ventana? Me]] {gustaría|gustó} [[leer tranquilo.]]', aide: 'Le ton le plus poli, avec deux conditionnels.', explique: '[[podrías]] et [[gustaría]] : le conditionnel de politesse.' },
+    { type: 'choix', q: 'Écoute. Que fait cette personne ?', choix: ['Elle donne un conseil.', 'Elle donne un ordre.', 'Elle raconte un souvenir.'], bon: 0, ecoute: 'Deberías hablar con tus padres.', aide: 'deberías.', explique: '[[deberías]] : tu devrais. C’est un conseil.' },
+    { type: 'trous', q: 'Futur ou conditionnel ?', texte: '[[Mañana]] {iré|iría} [[al médico. En tu lugar, yo también]] {iría|iré}.', aide: 'Un projet sûr, puis « à ta place ».', explique: '[[iré]] : projet. [[iría]] : à ta place, j’irais.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « il y aurait » : [[En un mundo ideal no]] … [[pobreza.]]', bon: 'habría', aide: 'hay au conditionnel.', explique: '[[hay]] : [[habría]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « À ta place, je dirais la vérité. »', bon: ['Yo', 'que tú,', 'diría', 'la verdad.'], pieges: ['diré'], aide: 'yo que tú + conditionnel.', explique: '[[Yo que tú, diría la verdad.]]' },
+    { type: 'choix', q: 'Un ami te dit : [[Estoy siempre cansado.]] Quel conseil lui donner ?', choix: ['[[Deberías acostarte antes.]]', '[[Quisiera un café.]]', '[[Me acostaría tarde.]]'], bon: 0, aide: 'acostarse antes : se coucher plus tôt.', explique: '[[Deberías acostarte antes]] : tu devrais te coucher plus tôt.' },
+  ],
+};

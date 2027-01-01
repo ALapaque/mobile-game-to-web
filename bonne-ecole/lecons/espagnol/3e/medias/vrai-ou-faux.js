@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler des médias et des réseaux, et repérer une fausse information.',
+  tuto: [
+    { t: 'Les médias', texte: '[[el periódico]] : le journal. [[la tele]] : la télé. [[la radio]]. [[las redes sociales]] : les réseaux sociaux. [[la noticia]] : la nouvelle.',
+      schema: tableau([['Espagnol', 'Français'], ['[[el periódico]]', 'le journal'], ['[[la noticia]]', 'la nouvelle'], ['[[el titular]]', 'le gros titre'], ['[[las redes sociales]]', 'les réseaux sociaux']], 'es'),
+      dit: 'Comment t’informes-tu ? [[Con el periódico]], avec le journal. [[Con la tele]], la télé. [[Con las redes sociales]], les réseaux sociaux. [[Una noticia]], c’est une nouvelle, une information.' },
+    { t: 'En ligne', texte: '[[subir una foto]] : publier une photo. [[compartir]] : partager. [[seguir a alguien]] : suivre quelqu’un. [[el móvil]] : le téléphone portable. [[la contraseña]] : le mot de passe.',
+      schema: exemples(['[[No compartas tu contraseña.]] Ne partage pas ton mot de passe.'], 'es'),
+      dit: 'Sur les réseaux : [[subir una foto]], publier une photo. [[Compartir]], partager. [[Seguir]], suivre. Et garde bien ton mot de passe, [[la contraseña]], pour toi !' },
+    { t: 'Une fausse nouvelle', texte: 'En espagnol, [[un bulo]] : une fausse nouvelle.\n\n[[verdadero, falso]] : vrai, faux. [[mentir]] : mentir. [[engañar]] : tromper.',
+      schema: exemples(['[[Es un bulo.]] C’est une fausse nouvelle.', '[[No es verdad.]] Ce n’est pas vrai.'], 'es'),
+      dit: 'Attention aux fausses nouvelles ! En espagnol, on dit [[un bulo.]] [[Es falso]], c’est faux. [[Es verdad]], c’est vrai. Certains sites cherchent à tromper, [[engañar.]]' },
+    { t: 'Quatre réflexes', texte: '[[¿Quién lo dice?]] Qui le dit ?\n\n[[¿Cuándo?]] De quand cela date-t-il ?\n\n[[¿Hay pruebas?]] Y a-t-il des preuves ?\n\n[[¿Lo dicen otros medios?]] D’autres médias en parlent-ils ?',
+      dit: 'Avant de partager, pose quatre questions. [[¿Quién lo dice?]] Qui le dit ? [[¿Cuándo?]] Quand ? [[¿Hay pruebas?]] Y a-t-il des preuves ? [[¿Lo dicen otros medios?]] Les autres médias le disent-ils ?' },
+    { t: 'Argumenter', texte: '[[Por un lado… por otro lado…]] : d’un côté… de l’autre…\n\n[[una ventaja, un inconveniente]] : un avantage, un inconvénient.\n\n[[Sin embargo]] : cependant.',
+      dit: 'Donne un avis nuancé. [[Por un lado, las redes permiten hablar con amigos. Por otro lado, pueden ser peligrosas.]] D’un côté, de l’autre : ton opinion devient solide.' },
+  ],
+  retenir: ['[[un bulo]] : une fausse nouvelle.', '[[compartir, seguir, subir una foto, la contraseña]]', '[[por un lado… por otro lado…]], [[sin embargo]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[el periódico]]', 'le journal'], ['[[la contraseña]]', 'le mot de passe'], ['[[compartir]]', 'partager'], ['[[la noticia]]', 'la nouvelle']], aide: 'contraseña commence comme contre.', explique: '[[periódico]] journal, [[contraseña]] mot de passe, [[compartir]] partager, [[noticia]] nouvelle.' },
+    { type: 'choix', q: 'Que signifie [[un bulo]] ?', choix: ['Une fausse nouvelle', 'Un gros titre', 'Un réseau social'], bon: 0, aide: 'Il ne faut pas le partager !', explique: '[[un bulo]] : une fausse information qui circule.' },
+    { type: 'trous', q: 'Sur les réseaux.', texte: '[[No]] {compartas|compartes} [[una noticia sin]] {verificar|verificas}.', aide: 'Une défense, puis un infinitif après sin.', explique: 'La défense demande le subjonctif : [[no compartas]]. Après [[sin]], l’infinitif.' },
+    { type: 'choix', q: 'Écoute. Que conseille-t-on ?', choix: ['De ne pas donner son mot de passe', 'De changer de téléphone', 'De publier des photos'], bon: 0, ecoute: 'No des tu contraseña a nadie.', aide: 'contraseña.', explique: '[[No des tu contraseña a nadie]] : ne donne ton mot de passe à personne.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « cependant » : [[Es útil. Sin]] …', bon: 'embargo', aide: 'Le même mot qu’en français, avec un autre sens.', explique: '[[sin embargo]] : cependant.' },
+    { type: 'choix', q: 'Tu lis : « ¡Los científicos confirman que el chocolate hace volar! » Quelle est la meilleure question à poser ?', choix: ['[[¿Hay pruebas?]]', '[[¿Dónde compro chocolate?]]', '[[¿Te gusta volar?]]'], bon: 0, aide: 'On vérifie avant de croire.', explique: '[[¿Hay pruebas?]] : y a-t-il des preuves ? Une nouvelle étonnante demande des preuves.' },
+    { type: 'trous', q: 'Un avis nuancé.', texte: '[[Por un]] {lado|parte}[[, es práctico. Por]] {otro|otra} [[lado, puede ser peligroso.]]', aide: 'lado est masculin.', explique: '[[por un lado… por otro lado…]]' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Les réseaux ont des avantages et des inconvénients. »', bon: ['Las redes', 'tienen', 'ventajas', 'e', 'inconvenientes.'], pieges: ['y'], aide: 'Devant un mot qui commence par i, le « et » change.', explique: 'Devant le son i, [[y]] devient [[e]] : [[ventajas e inconvenientes]].' },
+  ],
+};

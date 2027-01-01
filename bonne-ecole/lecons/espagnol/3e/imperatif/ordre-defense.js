@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Employer l’impératif pour ordonner, et le subjonctif pour interdire.',
+  tuto: [
+    { t: 'Un ordre à un ami', texte: 'Pour [[tú]] : le présent de « tu » **sans le -s**.\n\n[[hablas]] → [[¡Habla!]] [[comes]] → [[¡Come!]]',
+      schema: exemples(['[[¡Escucha!]] Écoute !', '[[¡Cierra la puerta!]] Ferme la porte !'], 'es'),
+      dit: 'Pour donner un ordre à un ami, prends la forme de tu et enlève le s. [[Hablas : ¡habla! Comes : ¡come! Cierras : ¡cierra!]] C’est tout !' },
+    { t: 'Huit courts irréguliers', texte: '[[di, haz, ve, pon, sal, sé, ten, ven]]',
+      schema: tableau([['Infinitif', 'Ordre'], ['[[decir]]', '[[di]]'], ['[[hacer]]', '[[haz]]'], ['[[ir]]', '[[ve]]'], ['[[poner]]', '[[pon]]'], ['[[salir]]', '[[sal]]'], ['[[venir]]', '[[ven]]']], 'es'),
+      dit: 'Huit verbes sont irréguliers, et très courts. [[Di]], dis. [[Haz]], fais. [[Ve]], va. [[Pon]], mets. [[Sal]], sors. [[Sé]], sois. [[Ten]], tiens. [[Ven]], viens.' },
+    { t: 'À plusieurs amis', texte: 'Pour [[vosotros]] : l’infinitif, avec un **-d** à la place du **-r**.\n\n[[hablar]] → [[¡Hablad!]]',
+      schema: exemples(['[[¡Venid aquí!]] Venez ici !', '[[¡Escuchad!]] Écoutez !'], 'es'),
+      dit: 'À plusieurs amis : on remplace le r de l’infinitif par un d. [[¡Hablad! ¡Comed! ¡Venid!]] Aucune exception !' },
+    { t: 'À un adulte : le subjonctif', texte: 'Pour [[usted]] et [[ustedes]] : formes du **subjonctif**.\n\n[[¡Hable! ¡Hablen!]]',
+      schema: exemples(['[[¡Pase, señora!]] Entrez, madame !'], 'es'),
+      dit: 'Pour vouvoyer, on emprunte les formes du subjonctif. [[¡Hable más alto, por favor!]] Parlez plus fort, s’il vous plaît. [[¡Pase!]] Entrez !' },
+    { t: 'Interdire', texte: '[[no]] + **subjonctif**, pour **tout le monde**.\n\nEt le pronom repasse **devant** : [[¡Hazlo!]], mais [[¡No lo hagas!]]',
+      schema: tableau([['Ordre', 'Défense'], ['[[¡Habla!]]', '[[¡No hables!]]'], ['[[¡Ven!]]', '[[¡No vengas!]]'], ['[[¡Hazlo!]]', '[[¡No lo hagas!]]']], 'es'),
+      dit: 'Pour interdire, c’est toujours [[no]] et le subjonctif. [[¡No hables! ¡No corras!]] Ne cours pas ! Et le pronom change de place. [[¡Hazlo!]] Fais-le ! [[¡No lo hagas!]] Ne le fais pas !' },
+  ],
+  retenir: ['[[tú]] : présent sans -s. [[¡Habla!]]', '[[di, haz, ve, pon, sal, sé, ten, ven]]', '[[vosotros]] : -d à la place du -r. [[¡Hablad!]]', 'Défense : [[no]] + subjonctif. [[¡No hables!]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque infinitif à l’ordre donné à un ami.', paires: [['[[hacer]]', '[[haz]]'], ['[[decir]]', '[[di]]'], ['[[venir]]', '[[ven]]'], ['[[hablar]]', '[[habla]]'], ['[[salir]]', '[[sal]]']], aide: 'Quatre sont très courts.', explique: '[[haz, di, ven, sal]] irréguliers, [[habla]] régulier.' },
+    { type: 'saisie', clavier: 'texte', q: 'Donne un ordre à un ami : [[¡]] … ([[comer]]) [[más despacio!]]', bon: 'come', aide: 'Tu comes, sans le s.', explique: '[[comes]] sans -s : [[come]].' },
+    { type: 'trous', q: 'À plusieurs amis.', texte: '{¡Venid|¡Venís} [[aquí y]] {escuchad|escucháis}!', aide: 'Le r devient d.', explique: '[[venir]] : [[venid]]. [[escuchar]] : [[escuchad]].' },
+    { type: 'trous', q: 'Une interdiction.', texte: '[[¡No]] {corras|corres} [[en el pasillo!]]', aide: 'no + subjonctif.', explique: '[[correr]] : [[no corras]].' },
+    { type: 'choix', q: 'Écoute. À qui parle cette personne ?', choix: ['À un adulte qu’elle vouvoie', 'À un ami', 'À plusieurs amis'], bon: 0, ecoute: 'Siéntese, por favor.', aide: 'siéntese, avec se.', explique: '[[Siéntese]] : asseyez-vous, forme de [[usted]]. À un ami : [[siéntate]].' },
+    { type: 'choix', q: 'Quel est le contraire de [[¡Hazlo!]] ?', choix: ['[[¡No lo hagas!]]', '[[¡No hazlo!]]', '[[¡No lo haces!]]'], bon: 0, aide: 'Subjonctif, et pronom devant.', explique: 'Défense : [[no]] + pronom + subjonctif.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ne me dis pas de mensonges. »', bon: ['No', 'me', 'digas', 'mentiras.'], pieges: ['di'], aide: 'Défense : subjonctif.', explique: '[[No me digas mentiras.]]' },
+    { type: 'trous', q: 'Les règles de la classe, à un ami.', texte: '{Pon|Pones} [[el móvil en la mochila,]] {sé|eres} [[amable y no]] {llegues|llegas} [[tarde.]]', aide: 'Deux ordres, puis une défense.', explique: '[[pon]] et [[sé]] sont des ordres, [[no llegues]] une défense au subjonctif.' },
+  ],
+};

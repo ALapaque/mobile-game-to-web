@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Former le subjonctif présent.',
+  tuto: [
+    { t: 'Le même mode qu’en français', texte: 'Il existe chez nous : « il faut que je **fasse** ». Il dit ce que l’on **souhaite**, ce que l’on **demande**, pas ce qui est sûr.',
+      schema: exemples(['[[Quiero que vengas.]] Je veux que tu viennes.'], 'es'),
+      dit: 'Le subjonctif existe en français : il faut que tu viennes. En espagnol, on l’emploie encore plus. Il parle de ce qu’on souhaite ou de ce qu’on demande. [[Quiero que vengas.]] Je veux que tu viennes.' },
+    { t: 'Les voyelles s’échangent', texte: 'Partir de « **je** » au présent, enlever **-o**, et échanger les voyelles :\n\n**-ar** prend **e**. **-er, -ir** prennent **a**.',
+      schema: tableau([['', 'hablar', 'comer'], ['je', '[[hable]]', '[[coma]]'], ['tu', '[[hables]]', '[[comas]]'], ['il, elle', '[[hable]]', '[[coma]]'], ['nous', '[[hablemos]]', '[[comamos]]'], ['vous', '[[habléis]]', '[[comáis]]'], ['ils', '[[hablen]]', '[[coman]]']], 'es'),
+      dit: 'L’astuce, c’est l’échange. Les verbes en a prennent un e. [[Hablo : hable.]] Les verbes en e, r et i, r prennent un a. [[Como : coma. Vivo : viva.]]' },
+    { t: 'Partir de « je »', texte: 'Si « je » est irrégulier, **tout** le subjonctif l’est : [[tengo]] donne [[tenga, tengas, tenga…]]',
+      schema: tableau([['Présent (je)', 'Subjonctif (je)'], ['[[tengo]]', '[[tenga]]'], ['[[hago]]', '[[haga]]'], ['[[digo]]', '[[diga]]'], ['[[salgo]]', '[[salga]]']], 'es'),
+      dit: 'Voilà pourquoi il faut partir de je. [[Tengo : tenga. Hago : haga. Digo : diga. Salgo : salga. Conozco : conozca.]] Et on garde ce radical partout : [[tengamos, tengáis.]]' },
+    { t: 'Six vrais irréguliers', texte: '[[ser]] : [[sea]]. [[ir]] : [[vaya]]. [[estar]] : [[esté]]. [[dar]] : [[dé]]. [[saber]] : [[sepa]]. [[haber]] : [[haya]].',
+      schema: tableau([['Infinitif', 'Subjonctif'], ['[[ser]]', '[[sea]]'], ['[[ir]]', '[[vaya]]'], ['[[estar]]', '[[esté]]'], ['[[saber]]', '[[sepa]]'], ['[[haber]]', '[[haya]]']], 'es'),
+      dit: 'Six verbes ne suivent pas l’astuce. [[Ser, sea. Ir, vaya. Estar, esté. Dar, dé. Saber, sepa. Haber, haya.]] Apprends-les comme une comptine.' },
+    { t: 'La diphtongue', texte: 'Elle suit la même botte qu’au présent : [[pueda, puedas, pueda, podamos, podáis, puedan]].',
+      dit: 'Et les verbes à diphtongue ? Comme au présent : elle apparaît partout, sauf à nous et vous. [[Pueda, puedas, pueda, podamos, podáis, puedan.]] À toi !' },
+  ],
+  retenir: ['On part de « je », on enlève **-o**, on échange : -ar prend **e**, -er et -ir prennent **a**.', '[[tengo]] → [[tenga]], [[hago]] → [[haga]], [[digo]] → [[diga]]', 'Irréguliers : [[sea, vaya, esté, dé, sepa, haya]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque infinitif à son subjonctif.', paires: [['[[hablar]]', '[[hable]]'], ['[[comer]]', '[[coma]]'], ['[[hacer]]', '[[haga]]'], ['[[ser]]', '[[sea]]'], ['[[ir]]', '[[vaya]]']], aide: 'Les voyelles s’échangent.', explique: '[[hable, coma]] réguliers, [[haga]] sur [[hago]], [[sea]] et [[vaya]] irréguliers.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le subjonctif de [[vivir]], avec [[tú]] : [[Quiero que tú]] … [[aquí.]]', bon: 'vivas', aide: '-ir prend a.', explique: '[[viv-]] + -as.' },
+    { type: 'trous', q: 'Trouve le subjonctif.', texte: '[[Quiero que]] {estudies|estudias} [[más.]]', aide: 'Le verbe est en -ar.', explique: '-ar prend e : [[estudies]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le subjonctif de [[tener]] : [[Espero que ellos]] … [[suerte.]]', bon: 'tengan', aide: 'Pars de tengo.', explique: '[[teng-]] + -an.' },
+    { type: 'choix', q: 'Écoute. Quel verbe as-tu entendu ?', choix: ['[[salir]]', '[[saber]]', '[[ser]]'], bon: 0, ecoute: 'No quiero que salgas.', aide: 'salgas vient de salgo.', explique: '[[salgas]] : subjonctif de [[salir]].' },
+    { type: 'trous', q: 'Nous et eux.', texte: '[[Espera que nosotros]] {podamos|puedamos} [[venir y que ellos]] {puedan|podan} [[también.]]', aide: 'La diphtongue évite nous.', explique: '[[podamos]] sans diphtongue, [[puedan]] avec.' },
+    { type: 'choix', q: 'Laquelle de ces formes est au subjonctif ?', choix: ['[[digas]]', '[[dices]]', '[[dirás]]'], bon: 0, aide: 'Pars de digo.', explique: '[[digo]] donne [[diga, digas]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le subjonctif de [[ir]] : [[Mi madre quiere que yo]] … [[a comprar pan.]]', bon: 'vaya', aide: 'Il est tout à fait irrégulier.', explique: '[[ir]] : [[vaya]].' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir entre « por » et « para ».',
+  tuto: [
+    { t: 'Deux mots pour « pour »', texte: '[[para]] regarde **devant** : le but.\n\n[[por]] regarde **derrière** : la cause.',
+      schema: exemples(['[[Estudio para aprobar.]] J’étudie pour réussir.', '[[Gracias por tu ayuda.]] Merci pour ton aide.'], 'es'),
+      dit: 'Pour peut se dire de deux façons. [[Para]] regarde devant, vers le but. [[Por]] regarde derrière, vers la cause. Garde cette image en tête, elle règle presque tous les cas.' },
+    { t: 'Para : le but', texte: 'But : [[para aprender]]. Destinataire : [[para ti]]. Destination : [[para Madrid]]. Date limite : [[para el lunes]].',
+      schema: tableau([['Emploi', 'Exemple'], ['but', '[[para aprender]]'], ['destinataire', '[[para ti]]'], ['destination', '[[para Madrid]]'], ['date limite', '[[para el lunes]]']], 'es'),
+      dit: '[[Para]], quatre emplois. Le but : [[trabajo para vivir.]] Le destinataire : [[este regalo es para ti.]] La destination : [[salgo para Madrid.]] La date limite : [[los deberes son para el lunes.]]' },
+    { t: 'Por : la cause', texte: 'Cause : [[por el frío]] (à cause du froid). Lieu traversé : [[por el parque]]. Échange : [[por diez euros]]. Moyen : [[por teléfono]]. Moment : [[por la mañana]].',
+      schema: tableau([['Emploi', 'Exemple'], ['cause', '[[por el frío]]'], ['passage', '[[por el parque]]'], ['échange', '[[por diez euros]]'], ['moyen', '[[por teléfono]]']], 'es'),
+      dit: '[[Por]], d’abord la cause : [[No salgo por el frío.]] Puis le passage : [[paseo por el parque.]] L’échange : [[lo compré por diez euros.]] Le moyen : [[hablamos por teléfono.]] Et [[por la mañana]], le matin.' },
+    { t: 'Par quelqu’un', texte: 'Dans une phrase passive, « par » se dit [[por]] : [[escrito por Cervantes]].',
+      schema: exemples(['[[un libro escrito por Cervantes]]'], 'es'),
+      dit: 'Et par, pour l’auteur : [[por.]] [[Un libro escrito por Cervantes]], un livre écrit par Cervantes. [[Un cuadro pintado por Dalí]], un tableau peint par Dalí.' },
+    { t: 'Les expressions toutes faites', texte: '[[por favor]] : s’il te plaît. [[por supuesto]] : bien sûr. [[por ejemplo]] : par exemple. [[por fin]] : enfin. [[por eso]] : c’est pourquoi.',
+      dit: 'Certaines expressions s’apprennent d’un bloc, et presque toutes ont [[por. Por favor, por supuesto, por ejemplo, por fin, por eso.]] À toi de choisir !' },
+  ],
+  retenir: ['[[para]] : but, destinataire, destination, date limite.', '[[por]] : cause, passage, échange, moyen, « par ».', '[[por favor, por ejemplo, por fin, por eso, por supuesto]]'],
+  exos: [
+    { type: 'trous', q: 'Ce cadeau est pour toi.', texte: '[[Este regalo es]] {para|por} [[ti.]]', aide: 'Le destinataire.', explique: 'Destinataire : [[para]].' },
+    { type: 'trous', q: 'Merci pour tout.', texte: '[[Gracias]] {por|para} [[todo.]]', aide: 'On remercie à cause de quelque chose.', explique: '[[gracias por]] : la cause du merci.' },
+    { type: 'paires', q: 'Relie chaque groupe à son emploi.', paires: [['[[por el frío]]', 'la cause'], ['[[para ganar]]', 'le but'], ['[[por el parque]]', 'le passage'], ['[[para el lunes]]', 'la date limite']], aide: 'para regarde devant.', explique: '[[por]] : cause, passage. [[para]] : but, date limite.' },
+    { type: 'choix', q: 'Écoute. Pourquoi n’est-elle pas venue ?', choix: ['À cause de la pluie', 'Pour voir la pluie', 'À cause du travail'], bon: 0, ecoute: 'No vino por la lluvia.', aide: 'por la lluvia.', explique: '[[por la lluvia]] : à cause de la pluie.' },
+    { type: 'trous', q: 'Trois choix.', texte: '[[Lo compré]] {por|para} [[veinte euros]] {para|por} [[mi hermana. Hablamos]] {por|para} [[teléfono.]]', aide: 'Échange, destinataire, moyen.', explique: '[[por veinte euros]], [[para mi hermana]], [[por teléfono]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[un poema escrito]] … [[Federico García Lorca]]', bon: 'por', aide: 'L’auteur : par.', explique: 'Écrit **par** : [[por]].' },
+    { type: 'choix', q: '[[Lo hago por ti.]] Que veut dire cette phrase ?', choix: ['Je le fais parce que je tiens à toi.', 'Je te le donne en cadeau.', 'Je le ferai lundi.'], bon: 0, aide: 'por : la cause, la raison.', explique: '[[por ti]] : à cause de toi, pour l’amour de toi. [[para ti]] désignerait le destinataire.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Le matin, je cours pour être en forme. »', bon: ['Por', 'la mañana', 'corro', 'para', 'estar en forma.'], pieges: ['de'], aide: 'Un moment, puis un but.', explique: '[[Por la mañana corro para estar en forma.]]' },
+  ],
+};

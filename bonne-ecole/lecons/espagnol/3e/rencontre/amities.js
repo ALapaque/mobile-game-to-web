@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de l’amitié, des différences et réagir à une opinion.',
+  tuto: [
+    { t: 'Bien s’entendre', texte: '[[llevarse bien con]] : bien s’entendre avec. [[llevarse mal con]] : mal s’entendre avec.\n\n[[Me llevo bien con ella.]]',
+      schema: exemples(['[[Me llevo bien con Iris.]] Je m’entends bien avec Iris.'], 'es'),
+      dit: 'Pour dire que tu t’entends bien avec quelqu’un : [[me llevo bien con él.]] Je m’entends bien avec lui. Et le contraire : [[me llevo mal con él.]]' },
+    { t: 'Parecerse, être différent', texte: '[[parecerse a]] : ressembler à. [[Nos parecemos]] : nous nous ressemblons.\n\n[[ser diferente de]] : être différent de.',
+      schema: exemples(['[[Me parezco a mi madre.]] Je ressemble à ma mère.', '[[Somos diferentes.]] Nous sommes différents.'], 'es'),
+      dit: '[[Me parezco a mi madre.]] Je ressemble à ma mère. [[Somos muy diferentes, pero somos amigos.]] Nous sommes très différents, mais nous sommes amis.' },
+    { t: 'Les qualités d’un ami', texte: '[[fiel]] : fidèle. [[sincero]] : sincère. [[generoso]] : généreux. [[abierto]] : ouvert. [[confiar en]] : faire confiance à.',
+      schema: tableau([['Qualité', 'Défaut'], ['[[sincero]]', '[[mentiroso]]'], ['[[generoso]]', '[[egoísta]]'], ['[[abierto]]', '[[cerrado]]']], 'es'),
+      dit: 'Un bon ami est [[fiel]], fidèle. [[Sincero]], sincère. [[Generoso]], généreux. Et surtout, [[confío en él]] : j’ai confiance en lui.' },
+    { t: 'Donner son avis', texte: '[[Creo que…]] : je crois que… [[Me parece que…]] : il me semble que… [[Estoy de acuerdo]] : je suis d’accord. [[No estoy de acuerdo]] : je ne suis pas d’accord.',
+      schema: exemples(['[[Estoy de acuerdo contigo.]] Je suis d’accord avec toi.', '[[¿Vienes conmigo?]] Tu viens avec moi ?'], 'es'),
+      dit: 'Pour discuter sans se disputer : [[Creo que tienes razón.]] Je crois que tu as raison. [[No estoy de acuerdo contigo.]] Je ne suis pas d’accord avec toi. Retiens [[contigo]], avec toi, et [[conmigo]], avec moi.' },
+    { t: 'Contre les préjugés', texte: '[[un prejuicio]] : un préjugé. [[juzgar]] : juger. [[conocer a alguien]] : connaître quelqu’un. [[acoger]] : accueillir.',
+      schema: exemples(['[[Antes de juzgar, hay que conocer.]]'], 'es'),
+      dit: 'Avant de juger, apprends à connaître. [[Antes de juzgar, hay que conocer.]] Un nouvel élève arrive ? On peut l’accueillir, [[acogerlo]], et lui parler. À toi !' },
+  ],
+  retenir: ['[[llevarse bien con]] : bien s’entendre avec.', '[[parecerse a]] : ressembler à.', '[[conmigo]] : avec moi. [[contigo]] : avec toi.', '[[Estoy de acuerdo]] : je suis d’accord.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque qualité au défaut contraire.', paires: [['[[sincero]]', '[[mentiroso]]'], ['[[generoso]]', '[[egoísta]]'], ['[[abierto]]', '[[cerrado]]']], aide: 'mentiroso vient de mentir.', explique: 'Sincère et menteur, généreux et égoïste, ouvert et fermé.' },
+    { type: 'trous', q: 'Je m’entends bien avec lui.', texte: '[[Me]] {llevo|llamo} [[bien]] {con|a} [[él.]]', aide: 'llevarse bien…', explique: '[[llevarse bien con]] : bien s’entendre avec.' },
+    { type: 'choix', q: 'Écoute. Que dit cette personne ?', choix: ['Elle n’est pas d’accord.', 'Elle est d’accord.', 'Elle ne sait pas.'], bon: 0, ecoute: 'No estoy de acuerdo contigo.', aide: 'Écoute le premier mot.', explique: '[[No estoy de acuerdo]] : je ne suis pas d’accord.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « avec moi » : [[¿Quieres venir]] … [[al cine?]]', bon: 'conmigo', aide: 'Un seul mot.', explique: '[[conmigo]] : avec moi. [[contigo]] : avec toi.' },
+    { type: 'trous', q: 'Une famille.', texte: '[[Ana]] {se parece|parece} {a|de} [[su padre.]]', aide: 'Ressembler à : verbe pronominal.', explique: '[[parecerse a]] : ressembler à. [[parecer]] tout seul veut dire sembler.' },
+    { type: 'choix', q: 'Que signifie [[confío en ti]] ?', choix: ['J’ai confiance en toi.', 'Je me confie à lui.', 'Tu me fais peur.'], bon: 0, aide: 'confiar en.', explique: '[[confiar en]] : avoir confiance en.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Avant de juger, il faut connaître. »', bon: ['Antes de', 'juzgar,', 'hay que', 'conocer.'], pieges: ['conozco'], aide: 'Après hay que, un infinitif.', explique: '[[Antes de juzgar, hay que conocer.]]' },
+    { type: 'choix', q: 'Lis : [[Al principio no hablábamos. Ahora nos llevamos muy bien, aunque somos muy distintos.]] Que comprend-on ?', choix: ['Ils sont devenus amis malgré leurs différences.', 'Ils se sont disputés.', 'Ils se ressemblent beaucoup.'], bon: 0, aide: 'Al principio : au début. Ahora : maintenant.', explique: 'Au début ils ne se parlaient pas, maintenant ils s’entendent bien, même s’ils sont très différents.' },
+  ],
+};
