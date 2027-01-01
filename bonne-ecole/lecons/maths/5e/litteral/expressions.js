@@ -1,0 +1,29 @@
+import { tableau } from '../../../../js/schemas.js';
+import { fig, poly2, blocs } from '../../_outils.js';
+export default {
+  but: 'Utiliser une lettre pour écrire une formule, et calculer sa valeur.',
+  tuto: [
+    { t: 'Une lettre pour un nombre', texte: 'Un carré de côté $c$ a pour périmètre $4 \\times c$. La lettre $c$ remplace **n’importe quel nombre** : la formule marche pour tous les carrés à la fois !', schema: fig(300, 150, poly2([[95, 20], [205, 20], [205, 130], [95, 130]], { cotes: ['', 'c'] }), 'Un carré de côté c'),
+      dit: 'Le périmètre d’un carré, c’est quatre fois son côté. Plutôt que de donner mille exemples, on appelle le côté c, et on écrit quatre fois c. La lettre tient la place d’un nombre qu’on ne connaît pas encore. Une seule formule, et tous les carrés du monde !' },
+    { t: 'Écrire plus court', texte: 'Le signe × disparaît devant une lettre ou une parenthèse.', schema: tableau([['On pense', 'On écrit'], ['$4 \\times c$', '$4c$'], ['$a \\times b$', '$ab$'], ['$1 \\times x$', '$x$'], ['$x \\times x$', '$x^2$'], ['$3 \\times (x + 2)$', '$3(x + 2)$']]),
+      dit: 'En maths, on aime écrire court. Le signe fois disparaît devant une lettre ou une parenthèse. Quatre fois c devient quatre c. Et x fois x devient x au carré. Attention : le nombre se place toujours devant la lettre.' },
+    { t: 'Traduire une phrase', texte: 'Soit $x$ un nombre.', schema: tableau([['En français', 'En maths'], ['le double de $x$', '$2x$'], ['le triple de $x$, plus 5', '$3x + 5$'], ['le triple de la **somme** de $x$ et 5', '$3(x + 5)$'], ['le nombre entier suivant', '$x + 1$']]),
+      dit: 'Apprends à traduire, comme dans une langue étrangère. Le double de x, c’est deux x. Le triple de x, plus cinq : trois x plus cinq. Mais le triple de la somme de x et cinq, là, il faut des parenthèses ! On ajoute d’abord, on multiplie ensuite.' },
+    { t: 'Calculer la valeur', texte: 'Pour $x = 4$, combien vaut $3x + 5$ ? On remplace la lettre, et on **remet le signe ×** :\n\n$3 \\times 4 + 5 = 12 + 5 = 17$\n\nSurtout pas $34 + 5$ !',
+      dit: 'Combien vaut trois x plus cinq, quand x vaut quatre ? On remplace x par quatre, et on remet le signe fois. Trois fois quatre, douze, plus cinq, dix-sept. Le piège, c’est de coller les chiffres et d’écrire trente-quatre !' },
+    { t: 'Tester une égalité', texte: 'L’égalité $5x - 2 = 3x + 6$ est-elle vraie pour $x = 4$ ? On calcule **chaque côté séparément** :\n\nÀ gauche : $5 \\times 4 - 2 = 18$. À droite : $3 \\times 4 + 6 = 18$.\n\nLes deux sont égaux : elle est **vraie** pour $x = 4$.',
+      dit: 'Pour tester une égalité, calcule chaque côté séparément. À gauche, cinq fois quatre, moins deux : dix-huit. À droite, trois fois quatre, plus six : dix-huit. C’est pareil, donc l’égalité est vraie pour quatre. Mais pour un autre nombre, elle peut être fausse.' },
+  ],
+  retenir: ['Une **lettre** remplace un nombre quelconque.', '$3x$ veut dire $3 \\times x$, et $x^2$ veut dire $x \\times x$.', 'Pour calculer, on remplace la lettre par sa valeur **et on remet les signes ×**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque expression à son écriture simplifiée.', paires: [['$5 \\times x$', '$5x$'], ['$x \\times x$', '$x^2$'], ['$x + x$', '$2x$'], ['$x \\times 1$', '$x$']], aide: 'Attention à ne pas confondre $x + x$ et $x \\times x$.', explique: 'Deux fois $x$ quand on ajoute, $x$ au carré quand on multiplie.' },
+    h => { const a = h.entier(2, 9), b = h.entier(1, 9), x = h.entier(2, 9); return { type: 'saisie', q: `Calcule $${a}x + ${b}$ pour $x = ${x}$.`, bon: a * x + b, aide: 'Remets le signe × entre le nombre et la lettre.', explique: `${a} × ${x} + ${b} = ${a * x} + ${b} = ${a * x + b}.` }; },
+    { type: 'choix', q: 'Comment traduire « je prends un nombre $x$, j’ajoute 7, puis je double le résultat » ?', choix: ['$2(x + 7)$', '$2x + 7$', '$x + 14$', '$x^2 + 7$'], bon: 0, aide: 'On double **tout** le résultat.', explique: 'On ajoute d’abord, donc on met des parenthèses avant de multiplier par 2.' },
+    { type: 'choix', q: 'Un carnet coûte 3 € et un stylo 2 €. Que coûtent $c$ carnets et $s$ stylos ?', choix: ['$3c + 2s$', '$5cs$', '$3c \\times 2s$', '$5(c + s)$'], bon: 0, aide: 'Calcule séparément les carnets et les stylos.', explique: '$3 \\times c$ euros de carnets, plus $2 \\times s$ euros de stylos.' },
+    h => { const a = h.entier(2, 5), b = h.entier(1, 6), x = h.entier(2, 7); return { type: 'saisie', q: `Calcule $${a}(x + ${b})$ pour $x = ${x}$.`, bon: a * (x + b), aide: 'Les parenthèses d’abord.', explique: `${a} × (${x} + ${b}) = ${a} × ${x + b} = ${a * (x + b)}.` }; },
+    h => { const x = h.entier(2, 6), c = h.entier(1, 9); return { type: 'saisie', q: `Calcule $x^2 + ${c}$ pour $x = ${x}$.`, bon: x * x + c, aide: '$x^2$, c’est $x \\times x$.', explique: `${x} × ${x} + ${c} = ${x * x + c}.` }; },
+    { type: 'trous', q: 'L’égalité 4x − 3 = 2x + 5 est-elle vraie ?', texte: 'Pour x = 2 : {non|oui}\n\nPour x = 4 : {oui|non}\n\nPour x = 5 : {non|oui}', aide: 'Calcule chaque côté séparément.', explique: 'Pour 2 : 5 et 9. Pour 4 : 13 et 13. Pour 5 : 17 et 15.' },
+    { type: 'choix', q: 'Quelle expression donne le résultat de ce programme ?', schema: blocs([['e', 'Choisir un nombre x'], ['v', 'Multiplier par 5'], ['v', 'Soustraire 2'], ['v', 'Multiplier par 3']]), choix: ['$3(5x - 2)$', '$15x - 2$', '$5x - 6$', '$5(x - 2) \\times 3$'], bon: 0, aide: 'À la fin, on multiplie tout ce qu’on a déjà.', explique: '$5x$, puis $5x - 2$, puis 3 fois le tout.' },
+    { type: 'choix', q: 'Zoé affirme : « pour tout nombre $x$, $2x + 3 = 5x$ ». Est-ce vrai ?', choix: ['Non : pour $x = 2$, on trouve 7 et 10', 'Oui, 2 + 3 = 5', 'Oui, on l’a vérifié avec $x = 1$'], bon: 0, aide: 'Teste avec plusieurs nombres.', explique: 'C’est vrai pour $x = 1$, mais un seul contre-exemple suffit à montrer que ce n’est pas vrai pour tous.' },
+  ],
+};

@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Distinguer les subordonnées introduites par une conjonction.',
+  tuto: [
+    { t: 'Une conjonction, pas un pronom', texte: 'Une **subordonnée conjonctive** commence par une **conjonction de subordination** : *que, quand, parce que, si, pour que…*\n\nLa conjonction **relie** seulement : elle ne remplace rien et n’a pas de fonction.',
+      dit: 'Après la relative, voici la conjonctive. Elle commence par une conjonction de subordination : que, quand, parce que, si. La conjonction relie les deux propositions, et c’est tout. Elle ne remplace aucun mot, elle n’a pas d’antécédent.' },
+    { t: 'La complétive', texte: 'Introduite par **que**, elle est le plus souvent **COD** du verbe.\nOn ne peut pas la supprimer.',
+      schema: exemples(['Je pense ==que tu as raison==. → *Je le pense.*', 'Je veux ==qu’il vienne==. → *Je le veux.*']),
+      dit: 'Première sorte, la complétive. Elle commence par que, et elle complète un verbe. Je pense que tu as raison. Je pense quoi ? Que tu as raison. On peut remplacer par le : je le pense. C’est donc un complément d’objet direct, et on ne peut pas le supprimer.' },
+    { t: 'Le verbe décide du mode', texte: 'Le mode dépend du sens du verbe principal.',
+      schema: tableau([['Verbe principal', 'Mode'], ['dire, penser, savoir, voir', 'indicatif'], ['vouloir, douter, craindre, falloir', 'subjonctif']]),
+      dit: 'Quel mode employer ? Cela dépend du verbe principal. Je sais, je dis, je vois : c’est certain, indicatif. Je veux, je doute, je crains, il faut : subjonctif. Je sais qu’il est là. Je veux qu’il soit là.' },
+    { t: 'La circonstancielle', texte: 'Elle indique une **circonstance** et peut souvent se **déplacer**.',
+      schema: exemples(['==Quand la nuit tombe==, les rues se vident. → temps', '==Puisque tu insistes==, j’accepte. → cause', 'Il parle fort ==pour qu’on l’entende==. → but']),
+      dit: 'Deuxième sorte, la circonstancielle. Elle répond à quand, pourquoi, dans quel but. Quand la nuit tombe, les rues se vident. On peut la déplacer : les rues se vident quand la nuit tombe. C’est un complément circonstanciel qui contient un verbe.' },
+    { t: 'Le bon diagnostic', texte: 'Regarde le mot complété.',
+      schema: exemples(['Le livre ==que== je lis → **relative** (complète un nom)', 'Je vois ==que== tu lis → **complétive** (complète un verbe)', 'Il rougit ==quand== il lit → **circonstancielle**']),
+      dit: 'Pour ne plus te tromper, regarde ce que la subordonnée complète. Un nom : c’est une relative. Un verbe, avec que : une complétive. Une circonstance : une circonstancielle. Trois questions, trois réponses. À toi !' },
+  ],
+  retenir: ['**Complétive** : *que…*, complète un verbe, remplaçable par *le*.', '**Circonstancielle** : temps, cause, but… souvent déplaçable.', '**Relative** : complète un nom.', '*Je sais qu’il **est*** / *je veux qu’il **soit***.'],
+  exos: [
+    { type: 'choix', q: '« J’espère que tu viendras. » Quelle est la fonction de la subordonnée ?', choix: ['COD de « espère »', 'Sujet', 'CC de temps', 'Complément du nom'], bon: 0, aide: 'J’espère quoi ?', explique: '*Je l’espère* : la complétive est COD.' },
+    { type: 'paires', q: 'Relie chaque subordonnée à sa sorte.', paires: [['la clé *que je cherche*', 'relative'], ['Je sais *que tu mens*.', 'complétive'], ['*Quand il pleut*, je lis.', 'circonstancielle']], aide: 'Nom, verbe, ou circonstance ?', explique: 'Le mot complété donne la réponse.' },
+    { type: 'trous', q: 'Choisis le mode.', texte: 'Je crois qu’il {dort|dorme}. Il faut que tu {dormes|dors}. Je doute qu’elle {vienne|vient}.', aide: 'Certitude, obligation, doute.', explique: '*croire* : indicatif. *falloir* et *douter* : subjonctif.' },
+    { type: 'choix', q: 'Quelle subordonnée peut-on déplacer ?', choix: ['Je ferme la fenêtre *parce qu’il fait froid*.', 'Je vois *qu’il fait froid*.', 'La pièce *où il fait froid* est vide.'], bon: 0, aide: 'Cherche la circonstancielle.', explique: '« Parce qu’il fait froid, je ferme la fenêtre » : la cause se déplace.' },
+    { type: 'paires', q: 'Relie chaque conjonction à la circonstance.', paires: [['dès que', 'temps'], ['puisque', 'cause'], ['afin que', 'but'], ['de sorte que', 'conséquence']], aide: 'Moment, raison, objectif, résultat.', explique: 'La conjonction annonce le lien logique.' },
+    { type: 'ordre', q: 'Construis une phrase avec une complétive.', bon: ['Le médecin', 'souhaite', 'que', 'tu', 'te reposes.'], pieges: ['reposes-tu', 'quand'], aide: 'Souhaiter que + subjonctif.', explique: '« que tu te reposes » est COD de « souhaite ».' },
+    { type: 'choix', q: 'Dans « Je me demande si tu m’écoutes », la subordonnée « si tu m’écoutes » est…', choix: ['une interrogative indirecte, COD', 'une circonstancielle de condition', 'une relative', 'une principale'], bon: 0, aide: 'Quelle question directe se cache derrière ?', explique: '*M’écoutes-tu ?* devient *si tu m’écoutes* : ce « si » n’exprime pas une condition.' },
+    { type: 'saisie', q: 'Combien de subordonnées dans : « Quand le rideau se lève, je sens que le public, qui attendait, retient son souffle. » ?', bon: 3, aide: 'Quand… que… qui…', explique: 'Une circonstancielle (quand), une complétive (que), une relative (qui).' },
+    { type: 'choix', q: 'Quelle analyse de « que » est juste dans « Je vois que la pluie cesse » ?', choix: ['Conjonction, sans fonction', 'Pronom relatif, COD', 'Pronom interrogatif', 'Adverbe'], bon: 0, aide: 'Y a-t-il un antécédent ?', explique: '« vois » est un verbe : pas d’antécédent, donc une conjonction.' },
+  ],
+};

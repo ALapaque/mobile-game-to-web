@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître les procédés du réalisme et du naturalisme.',
+  tuto: [
+    { t: 'Peindre la vie telle qu’elle est', texte: 'Au XIXe siècle, des romanciers veulent représenter la **société de leur temps**, même dans ses aspects les plus durs : c’est le **réalisme**.\n\n**Balzac, Flaubert, Maupassant**.',
+      dit: 'Au dix-neuvième siècle, finis les chevaliers et les princesses ! Des romanciers racontent la vie des employés, des paysans, des ouvriers. Ils veulent montrer la société telle qu’elle est. C’est le réalisme, avec Balzac, Flaubert, Maupassant.' },
+    { t: 'Créer l’effet de réel', texte: 'L’auteur **invente**, mais on y croit grâce à des détails précis.',
+      schema: tableau([['Procédé', 'Exemple'], ['lieux et dates vrais', 'rue des Martyrs, en 1880'], ['objets, prix', 'un châle de quatre cents francs'], ['métiers, chiffres', 'commis au ministère'], ['parler des personnages', 'mots du peuple']]),
+      dit: 'Attention, réaliste ne veut pas dire vrai. L’histoire est inventée. Mais on y croit, grâce à des détails : une vraie rue, une date, un prix, un métier, la façon de parler. C’est ce qu’on appelle l’effet de réel.' },
+    { t: 'Maupassant, La Parure', texte: 'Mathilde rêve de luxe. Elle perd un collier emprunté, et passe **dix ans** à le rembourser. Puis elle apprend qu’il était **faux**.',
+      schema: exemples(['C’était une de ces jolies et charmantes filles, nées, comme par une erreur du destin, dans une famille d’employés.']),
+      dit: 'Dans La Parure, Maupassant raconte Mathilde, qui rêve de luxe mais vit modestement. Pour un bal, elle emprunte un collier. Elle le perd. Avec son mari, elle s’endette dix ans pour le remplacer. Et à la dernière ligne, elle apprend que le collier était faux. C’est une nouvelle à chute.' },
+    { t: 'Le naturalisme de Zola', texte: '**Émile Zola** va plus loin : il observe ses personnages comme un **savant**. Selon lui, l’**hérédité** et le **milieu** expliquent leur vie.\n\nIl enquête avant d’écrire : pour *Germinal* (1885), il descend dans une **mine**.',
+      dit: 'Émile Zola pousse l’idée plus loin. Il veut étudier ses personnages comme un savant. Leur famille et leur milieu pèsent sur eux. Avant d’écrire Germinal, il descend dans une mine et prend des notes. Ce réalisme presque scientifique s’appelle le naturalisme.' },
+    { t: 'Le point de vue', texte: 'Par qui voit-on la scène ?',
+      schema: tableau([['Point de vue', 'Ce qu’on sait'], ['interne', 'ce que **perçoit** un personnage'], ['externe', 'seulement ce qu’on voit de **l’extérieur**'], ['omniscient', '**tout** : pensées, passé, avenir']]),
+      dit: 'Dernier outil : le point de vue. Interne : on voit par les yeux d’un personnage. Externe : on reste dehors, comme une caméra. Omniscient : le narrateur sait tout, même les pensées. Omni veut dire tout, tu te souviens ? À toi d’observer !' },
+  ],
+  retenir: ['**Réalisme** : représenter la société du temps. **Naturalisme** (Zola) : l’étudier comme un savant.', '**Effet de réel** : lieux, dates, objets, chiffres, parler.', 'Point de vue **interne, externe, omniscient**.', '*Réaliste* ne veut pas dire *vrai*.'],
+  exos: [
+    { type: 'choix', q: 'Quel est le but d’un écrivain réaliste ?', choix: ['Représenter la société de son temps', 'Faire rêver avec des fées', 'Célébrer des dieux', 'Écrire en vers'], bon: 0, aide: 'Pense à Balzac et Maupassant.', explique: 'Le réalisme s’intéresse à toutes les classes sociales.' },
+    { type: 'choix', q: 'Quel détail crée le plus fort effet de réel ?', choix: ['« Au 12 de la rue Blanche, un loyer de trente francs »', '« Dans un pays lointain »', '« Il était une fois »', '« Quelque part, un jour »'], bon: 0, aide: 'Une adresse, un chiffre.', explique: 'La précision donne l’illusion de la réalité.' },
+    { type: 'paires', q: 'Relie chaque auteur à son œuvre.', paires: [['Maupassant', '*La Parure*'], ['Zola', '*Germinal*'], ['Flaubert', '*Madame Bovary*'], ['Balzac', '*Le Père Goriot*']], aide: 'La mine, c’est Zola.', explique: 'Quatre grands romanciers du XIXe siècle.' },
+    { type: 'trous', q: 'Nomme le point de vue.', texte: '« Il ne savait pas que sa sœur le trahirait dix ans plus tard » : {omniscient|interne}. « Par la fente, elle aperçut une botte » : {interne|omniscient}.', aide: 'Qui peut connaître l’avenir ?', explique: 'Seul un narrateur omniscient connaît l’avenir. La fente limite ce que voit le personnage.' },
+    { type: 'choix', q: 'Comment Zola prépare-t-il *Germinal* ?', choix: ['Il visite une mine et prend des notes', 'Il consulte les dieux', 'Il recopie un conte', 'Il interroge un roi'], bon: 0, aide: 'Il travaille comme un enquêteur.', explique: 'La documentation est au cœur de la méthode naturaliste.' },
+    { type: 'choix', q: 'Vrai ou faux : Un récit réaliste raconte forcément une histoire vraie.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'L’effet de réel est une…', explique: 'C’est une fiction qui donne l’illusion du réel.' },
+    { type: 'choix', q: 'Qu’est-ce que la chute de *La Parure* ?', choix: ['Le collier perdu était faux', 'Mathilde devient riche', 'Le collier est retrouvé', 'Le mari s’enfuit'], bon: 0, aide: 'Elle se trouve dans la dernière réplique.', explique: 'Dix ans de misère pour un bijou sans valeur : la fin éclaire tout le récit.' },
+    { type: 'choix', q: '« L’homme entra, jeta son chapeau, s’assit. On ne vit pas son visage. » Quel point de vue ?', choix: ['Externe', 'Interne', 'Omniscient'], bon: 0, aide: 'Connaît-on ses pensées ?', explique: 'Seuls des gestes visibles : la caméra reste à l’extérieur.' },
+    { type: 'ordre', q: 'Remets l’histoire de *La Parure* dans l’ordre.', bon: ['Mathilde est invitée à un bal', 'Elle emprunte un collier', 'Elle le perd', 'Le couple s’endette dix ans', 'Elle apprend que le collier était faux'], aide: 'La révélation arrive à la fin.', explique: 'Une nouvelle à chute garde l’information la plus importante pour la dernière ligne.' },
+  ],
+};

@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Exprimer une condition réalisable avec if.',
+  tuto: [
+    { t: 'Une condition, un résultat', texte: '==[[if]] + présent==, puis ==[[will]] + verbe==.',
+      schema: exemples(['[[If it rains, we will stay at home.]]', '[[If you run, you’ll catch the bus.]]']),
+      dit: 'Quand une condition est possible, on la met avec [[if]], au présent. Et le résultat, avec [[will]]. [[If it rains, we will stay at home.]] S’il pleut, nous resterons à la maison. Tu remarques ? C’est exactement comme en français : présent, futur.' },
+    { t: 'Jamais will après if', texte: 'Comme en français, où l’on ne dit pas « s’il pleuvra ».',
+      schema: tableau([['Juste', 'Faux'], ['[[If it rains, I’ll stay.]]', 'If it will rain, I’ll stay'], ['[[If she comes, I’ll go.]]', 'If she will come, I’ll go']]),
+      dit: 'Attention : jamais [[will]] juste après [[if]]. En français, les si n’aiment pas les rais. En anglais, les if n’aiment pas les will. Le mot [[will]] va dans l’autre moitié de la phrase.' },
+    { t: 'On peut inverser', texte: 'Si **if** vient en second, la **virgule** disparaît.',
+      schema: exemples(['[[If you help me, I’ll finish early.]]', '[[I’ll finish early if you help me.]]']),
+      dit: 'Les deux moitiés peuvent changer de place. [[If you help me, I’ll finish early.]] Ou bien : [[I’ll finish early if you help me.]] Dans ce cas, plus besoin de virgule. Le sens ne bouge pas.' },
+    { t: 'Toujours vrai', texte: 'Pour une **vérité générale** : présent des deux côtés.',
+      schema: exemples(['[[If you heat ice, it melts.]]', '[[If I eat nuts, I get ill.]]']),
+      dit: 'Et si c’est toujours vrai ? Alors, présent partout. [[If you heat ice, it melts]] : si on chauffe de la glace, elle fond. Ce n’est pas une prédiction, c’est une loi. [[If I eat nuts, I get ill]] : je suis allergique, ça arrive à chaque fois.' },
+    { t: 'Unless et when', texte: '==[[unless]]== : à moins que, sauf si. ==[[when]]== + présent, même pour le **futur** !',
+      schema: tableau([['En français', 'En anglais'], ['Je viendrai sauf s’il pleut.', '[[I’ll come unless it rains.]]'], ['Je t’appellerai quand j’**arriverai**.', '[[I’ll call you when I arrive.]]']]),
+      dit: 'Deux prolongements. [[Unless]], sauf si : [[I’ll come unless it rains.]] Et surtout [[when]]. En français, on dit : quand j’arriverai, au futur. En anglais, après [[when]], c’est le présent : [[I’ll call you when I arrive.]] Ce piège-là, même les adultes y tombent.' },
+  ],
+  retenir: ['**If + présent, will + verbe** : condition possible.', 'Jamais **will** juste après **if** ni après [[when]] (« lorsque »).', '[[unless]] : sauf si.'],
+  exos: [
+    { type: 'trous', q: 'Complète.', texte: '[[If you]] {eat|will eat} [[all that cake, you]] {will be|are being} [[sick.]]', aide: 'Le will va dans une seule moitié.', explique: '*if* + présent, puis *will* + verbe.' },
+    { type: 'choix', q: 'Traduis : « S’il fait beau, nous irons à la plage. »', choix: ['[[If the weather is nice, we’ll go to the beach.]]', '[[If the weather will be nice, we’ll go to the beach.]]', '[[If the weather is nice, we went to the beach.]]', '[[If the weather was nice, we go to the beach.]]'], bon: 0, aide: 'Comme en français : présent, puis futur.', explique: '*if* + présent, *will* dans l’autre moitié.' },
+    { type: 'paires', q: 'Relie chaque condition à sa conséquence.', paires: [['[[If you don’t water it,]]', '[[the plant will die.]]'], ['[[If you press this button,]]', '[[the door opens.]]'], ['[[If you are late again,]]', '[[the teacher will be angry.]]'], ['[[If you need help,]]', '[[call me.]]']], aide: 'Une seule est une consigne, une seule décrit une machine.', explique: 'Une conséquence peut être une prédiction, un mécanisme toujours vrai ou un ordre.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je t’aiderai si tu m’aides. »', bon: ['I', 'will', 'help you', 'if', 'you', 'help me.'], pieges: ['would'], aide: 'if arrive en second.', explique: 'Pas de virgule quand *if* vient en second, et présent après *if*.' },
+    { type: 'choix', q: 'Écoute. Quand cette personne ne viendra-t-elle pas ?', ecoute: 'I’ll come unless I have to work.', choix: ['Si elle doit travailler', 'Si elle ne travaille pas', 'Jamais', 'Si tu dois travailler'], bon: 0, aide: 'unless : sauf si.', explique: '[[unless I have to work]] : sauf si je dois travailler.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le verbe au bon temps : [[I’ll phone you when I]] … [[home.]] (*get*)', bon: 'get', aide: 'Pas de will après when.', explique: '« Quand je rentrerai » : présent en anglais, [[when I get home]].' },
+    { type: 'choix', q: 'Quelle phrase exprime une vérité générale ?', choix: ['[[If you mix blue and yellow, you get green.]]', '[[If you mix them, I’ll be angry.]]', '[[If it’s green, I’ll buy it.]]', '[[If you come, we’ll paint.]]'], bon: 0, aide: 'Présent des deux côtés.', explique: 'Bleu et jaune donnent du vert à chaque fois : présent, présent.' },
+    { type: 'trous', q: 'Les négociations.', texte: '[[If you]] {lend|will lend} [[me your bike, I]] {will do|do} [[your washing-up. And if I]] {don’t|won’t} [[get it back?]] {Unless|If} [[there is a disaster, you]] {will have|have} [[it tonight!]]', aide: 'Conditions au présent, promesses avec will.', explique: 'Après *if* et *unless* : présent. Les promesses : *will*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Quand il sera grand, il sera pilote. »', bon: ['When', 'he grows up,', 'he', 'will', 'be', 'a pilot.'], pieges: ['will grow up'], aide: 'Le français met deux futurs, pas l’anglais.', explique: '*when* + présent, puis *will*. Et l’article devant le métier.' },
+  ],
+};

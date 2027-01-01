@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Accentuer les mots importants et avaler les autres.',
+  tuto: [
+    { t: 'Une langue à battements', texte: 'L’anglais bat la mesure sur les ==mots importants==. Le reste passe très vite entre deux temps.',
+      schema: exemples(['[[**DOGS** **CHASE** **CATS**.]]', '[[The **DOGS** have **CHASED** the **CATS**.]]']),
+      dit: 'Le français avance comme une machine à coudre, syllabe après syllabe. L’anglais avance comme un tambour. [[Dogs chase cats.]] Trois coups. [[The dogs have chased the cats.]] Toujours trois coups ! On a ajouté des mots, mais la phrase dure presque le même temps.' },
+    { t: 'Qui est fort, qui est faible ?', texte: 'Les mots **pleins** portent le message. Les mots **outils** se font petits.',
+      schema: tableau([['Mots forts (le sens)', 'Mots faibles (la grammaire)'], ['noms, verbes', 'articles, prépositions'], ['adjectifs, adverbes', 'pronoms, auxiliaires'], ['mots interrogatifs, négations', 'and, but, than']]),
+      dit: 'Les mots forts portent le sens : les noms, les verbes, les adjectifs, et les négations. Les mots faibles portent la grammaire : les articles, les prépositions, les auxiliaires, les pronoms. Imagine que tu payes chaque mot d’un message : ceux que tu gardes sont les mots forts.' },
+    { t: 'Les formes faibles', texte: 'Beaucoup de petits mots ont deux prononciations. La faible contient souvent le **schwa** /ə/.',
+      schema: tableau([['Le mot', 'Forme faible', 'Dans une phrase'], ['[[can]]', '/kən/', '[[I can **SWIM**.]]'], ['[[to]]', '/tə/', '[[I want to **GO**.]]'], ['[[of]]', '/əv/', '[[a **CUP** of **TEA**]]'], ['[[and]]', '/ən/', '[[**FISH** and **CHIPS**]]']]),
+      dit: 'Ces petits mots changent de visage dans la phrase. [[A cup of tea]] : le [[of]] disparaît presque. [[Fish and chips]] : il ne reste qu’un n. Voilà pourquoi tu connais tous les mots d’une chanson à l’écrit, et que tu ne les reconnais pas à l’oreille. Ce n’est pas toi, c’est eux.' },
+    { t: 'Les mots se collent', texte: 'Consonne finale + voyelle : on ==enchaîne==.',
+      schema: exemples(['[[an apple : a-na-pple]]', '[[turn it off : tur-ni-toff]]', '[[Not at all. : no-ta-tall]]']),
+      dit: 'En plus, les mots se tiennent par la main. Une consonne en fin de mot glisse sur la voyelle suivante. [[An apple.]] [[Turn it off.]] [[Not at all.]] Écoute, et répète d’un seul souffle. Pour une fois, le français fait pareil avec ses liaisons.' },
+    { t: 'Insister, c’est changer le sens', texte: 'En déplaçant l’accent fort, on change le message.',
+      schema: tableau([['L’accent', 'Ce qu’on veut dire'], ['[[**I** didn’t take it.]]', 'C’est quelqu’un d’autre.'], ['[[I didn’t **TAKE** it.]]', 'Je l’ai seulement emprunté.'], ['[[I didn’t take **IT**.]]', 'J’ai pris autre chose.']]),
+      dit: 'Et quand on insiste sur un mot inattendu, tout change. [[I didn’t take it]], en insistant sur moi : c’est quelqu’un d’autre ! En insistant sur [[take]] : je l’ai seulement emprunté. Le français ajoute des mots, c’est moi qui. L’anglais, lui, joue avec la voix.' },
+  ],
+  retenir: ['Mots **forts** : noms, verbes, adjectifs, négations.', 'Mots **faibles** : articles, prépositions, auxiliaires, pronoms.', 'Les petits mots ont une forme faible, avec /ə/, et les mots s’enchaînent.'],
+  exos: [
+    { type: 'paires', q: 'Mot fort ou mot faible ?', paires: [['[[water]]', 'fort'], ['[[the]]', 'faible'], ['[[beautiful]]', 'fort'], ['[[of]]', 'faible'], ['[[never]]', 'fort']], aide: 'Lesquels garderais-tu dans un télégramme ?', explique: 'Nom, adjectif, négation : forts. Article, préposition : faibles.' },
+    { type: 'choix', q: 'Combien de temps forts dans [[The **CAT** is on the **TABLE**]] ?', choix: ['Deux', 'Six', 'Un', 'Quatre'], bon: 0, aide: 'Compte les mots qui portent le sens.', explique: '*cat* et *table*. Les quatre petits mots passent très vite.' },
+    { type: 'choix', q: 'Écoute. Comment est prononcé [[of]] ?', ecoute: 'a cup of tea', choix: ['Très faible, presque avalé', 'Fort et long', 'Comme le mot « off »'], bon: 0, aide: 'C’est un mot outil.', explique: 'Forme faible : /əv/, ou seulement /ə/.' },
+    { type: 'choix', q: 'Laquelle de ces phrases a **trois** temps forts ?', choix: ['[[The children are playing in the garden.]]', '[[I know.]]', '[[She’s tired.]]', '[[It was in the box.]]'], bon: 0, aide: 'Noms et verbes : compte-les.', explique: '*children*, *playing*, *garden*. Les petits mots ne comptent pas.' },
+    { type: 'ordre', q: 'Écoute, puis remets la phrase dans l’ordre.', ecoute: 'I want to go to the beach.', bon: ['I', 'want', 'to', 'go', 'to', 'the', 'beach.'], pieges: ['too'], aide: 'Deux petits mots passent très vite.', explique: 'Les deux *to* sont faibles, /tə/. Les temps forts : *want*, *go*, *beach*.' },
+    { type: 'choix', q: 'Quelqu’un dit : [[I asked for **TEA**.]] Pourquoi insiste-t-il sur le dernier mot ?', choix: ['On lui a apporté autre chose.', 'Quelqu’un d’autre a commandé.', 'Il a crié sa commande.', 'Il n’a rien demandé.'], bon: 0, aide: 'Le mot fort corrige une erreur.', explique: 'L’accent souligne ce qui s’oppose : du thé, et pas du café.' },
+    { type: 'choix', q: 'Et s’il dit : [[**I** asked for tea]] ?', choix: ['C’est lui qui avait commandé, pas un autre.', 'Il voulait du café.', 'Il n’a pas encore commandé.'], bon: 0, aide: 'Cette fois, l’accent est sur la personne.', explique: 'En français, on dirait « c’est moi qui ai demandé du thé ».' },
+    { type: 'saisie', clavier: 'texte', q: 'Écoute et écris les deux mots qui suivent [[turn]].', ecoute: 'Turn it off.', bon: 'it off', aide: 'Les mots sont collés : tur-ni-toff.', explique: '[[Turn it off]] : éteins-le. À l’oral, tout s’enchaîne.' },
+    { type: 'choix', q: 'Dans une chanson, tu entends « wanna ». Quels mots se cachent derrière ?', choix: ['[[want to]]', '[[want a lot]]', '[[went to]]', '[[won’t]]'], bon: 0, aide: 'Le t a été avalé.', explique: '[[wanna]] : [[want to]] prononcé très vite. À l’écrit soigné, on garde les deux mots.' },
+  ],
+};

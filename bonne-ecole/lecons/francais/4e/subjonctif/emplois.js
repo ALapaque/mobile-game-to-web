@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir entre indicatif et subjonctif.',
+  tuto: [
+    { t: 'Deux façons de voir', texte: '**Indicatif** : le fait est présenté comme **réel**.\n\n**Subjonctif** : il est **souhaité, craint, possible, jugé**, mais pas affirmé.',
+      schema: exemples(['Je vois qu’il ==vient==. / Je souhaite qu’il ==vienne==.']),
+      dit: 'L’indicatif affirme : je vois qu’il vient, c’est un fait. Le subjonctif, lui, passe par les sentiments ou la volonté : je souhaite qu’il vienne. Viendra-t-il ? On n’en sait rien. Le premier montre la réalité, le second la regarde à travers une émotion.' },
+    { t: 'Après certains verbes', texte: 'Volonté, sentiment, doute, obligation.',
+      schema: tableau([['Idée', 'Exemple'], ['volonté', 'je veux qu’il parte'], ['sentiment', 'je suis content qu’il parte'], ['doute', 'je doute qu’il parte'], ['obligation', 'il faut qu’il parte']]),
+      dit: 'Quatre grandes familles de verbes appellent le subjonctif. La volonté : je veux qu’il parte. Le sentiment : je suis content qu’il parte. Le doute : je doute qu’il parte. L’obligation : il faut qu’il parte.' },
+    { t: 'Après certaines conjonctions', texte: '*Pour que, afin que, avant que, bien que, quoique, jusqu’à ce que, à condition que*.\nMais ==après que== + **indicatif** : *après qu’il est parti*.',
+      schema: exemples(['Je reste ==jusqu’à ce que== tu ==dormes==.', '==Bien qu’==il ==soit== tard, il travaille.']),
+      dit: 'Certaines conjonctions le demandent aussi. Pour que, avant que, bien que, jusqu’à ce que. Bien qu’il soit tard, il travaille. Attention à une exception célèbre : après que se construit avec l’indicatif, parce que l’action a déjà eu lieu. Après qu’il est parti.' },
+    { t: 'La négation fait basculer', texte: '*Penser, croire, trouver* à la forme **négative** expriment un doute.',
+      schema: exemples(['Je crois qu’il ==a== raison.', 'Je ==ne== crois ==pas== qu’il ==ait== raison.']),
+      dit: 'Un cas subtil. Je crois qu’il a raison : indicatif. Je ne crois pas qu’il ait raison : subjonctif. Pourquoi ? Parce qu’avec la négation, le doute s’installe. Même chose avec penser et trouver. Espérer, lui, garde l’indicatif : j’espère qu’il viendra.' },
+    { t: 'Tout seul, dans une indépendante', texte: 'Il exprime un **ordre** ou un **souhait**.',
+      schema: exemples(['==Qu’il entre== !', '==Vive== la liberté !', '==Pourvu qu’==il ==réussisse== !']),
+      dit: 'Enfin, le subjonctif peut vivre tout seul. Qu’il entre ! C’est un ordre à la troisième personne, là où l’impératif n’existe pas. Vive la liberté ! Pourvu qu’il réussisse ! C’est un souhait. À toi !' },
+  ],
+  retenir: ['**Subjonctif** : volonté, sentiment, doute, obligation.', '*Avant que, bien que, pour que* + subjonctif. ***Après que*** + **indicatif**.', '*Je crois qu’il **a*** / *je ne crois pas qu’il **ait***.', '*Espérer que* + **indicatif**.'],
+  exos: [
+    { type: 'trous', q: 'Fait ou souhait ?', texte: 'Je sais qu’elle {est|soit} là. Je voudrais qu’elle {soit|est} là.', aide: 'L’un affirme, l’autre désire.', explique: '*savoir* : indicatif. *vouloir* : subjonctif.' },
+    { type: 'paires', q: 'Relie chaque phrase à l’idée exprimée.', paires: [['Je crains qu’il tombe.', 'sentiment'], ['J’exige qu’il vienne.', 'volonté'], ['Il faut qu’il dorme.', 'obligation'], ['Je doute qu’il sache.', 'doute']], aide: 'Regarde le verbe principal.', explique: 'Dans les quatre cas, le subjonctif est obligatoire.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['J’espère qu’il viendra.', 'J’espère qu’il vienne.', 'J’espère qu’il soit venu demain.', 'Je veux qu’il viendra.'], bon: 0, aide: 'Un verbe de souhait fait exception.', explique: '*espérer* se construit avec l’indicatif.' },
+    { type: 'trous', q: 'Attention à la conjonction.', texte: 'Rentre avant qu’il {fasse|fait} nuit. Après qu’il {a mangé|ait mangé}, il dort.', aide: 'L’action a-t-elle déjà eu lieu ?', explique: '*avant que* : subjonctif. *après que* : indicatif.' },
+    { type: 'choix', q: 'Mets à la forme négative : « Je pense qu’il dit la vérité. »', choix: ['Je ne pense pas qu’il dise la vérité.', 'Je ne pense pas qu’il dis la vérité.', 'Je ne pense pas qu’il disait la vérité.', 'Je pense pas qu’il dit la vérité.'], bon: 0, aide: 'Le doute s’installe.', explique: '*ne pas penser que* + subjonctif : qu’il **dise**.' },
+    { type: 'saisie', clavier: 'texte', q: '« Bien qu’il (pleuvoir), nous sortons. » Écris seulement le verbe.', bon: 'pleuve', aide: 'Il faut qu’il…', explique: '*bien que* + subjonctif : **pleuve**.' },
+    { type: 'choix', q: '« Que personne ne sorte ! » Qu’exprime ce subjonctif ?', choix: ['Un ordre', 'Un doute', 'Une certitude', 'Une cause'], bon: 0, aide: 'Qui parle ainsi ?', explique: 'Le subjonctif remplace l’impératif, qui n’existe pas à la 3e personne.' },
+    { type: 'ordre', q: 'Construis une phrase de regret.', bon: ['Je suis', 'désolé', 'que', 'vous', 'partiez', 'si tôt.'], pieges: ['partez'], aide: 'Un sentiment.', explique: '*être désolé que* + subjonctif : *que vous partiez*.' },
+  ],
+};

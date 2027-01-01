@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Former les deux temps et maîtriser les hypothèses.',
+  tuto: [
+    { t: 'Conditionnel présent', texte: 'Radical du **futur** + terminaisons de l’**imparfait**.',
+      schema: exemples(['je finir==ais==, tu ser==ais==, il pourr==ait==', 'nous aur==ions==, vous ir==iez==, ils voudr==aient==']),
+      dit: 'Rappel rapide. Le conditionnel présent prend le radical du futur et les terminaisons de l’imparfait. Je finirais, tu serais, il pourrait, nous aurions, vous iriez, ils voudraient. Si tu connais le futur, tu connais déjà les radicaux.' },
+    { t: 'Conditionnel passé', texte: 'Auxiliaire au **conditionnel présent** + participe passé.\nIl exprime souvent un **regret** ou un **reproche** : *Tu aurais pu m’aider !*',
+      schema: exemples(['j’==aurais== chanté', 'elle ==serait== partie', 'ils ==auraient== pu']),
+      dit: 'Le conditionnel passé est un temps composé. L’auxiliaire au conditionnel, plus le participe : j’aurais chanté, elle serait partie. Il exprime ce qui aurait pu arriver, mais n’est pas arrivé. Un regret, un reproche : tu aurais pu m’aider !' },
+    { t: 'Trois hypothèses', texte: 'Le verbe après *si* détermine l’autre.',
+      schema: tableau([['Après *si*', 'Principale', 'Sens'], ['présent', 'futur', 'possible'], ['imparfait', 'conditionnel présent', 'imaginé'], ['plus-que-parfait', 'conditionnel passé', 'trop tard']]),
+      dit: 'Le système avec si comporte trois marches. Si tu appelles, je viendrai : c’est possible. Si tu appelais, je viendrais : j’imagine. Si tu avais appelé, je serais venu : trop tard ! Présent et futur. Imparfait et conditionnel présent. Plus-que-parfait et conditionnel passé.' },
+    { t: 'Le futur dans le passé', texte: 'Dans un récit au passé, le conditionnel remplace le **futur**.\nIci, aucune condition : c’est un **temps**, pas une hypothèse.',
+      schema: exemples(['Il dit qu’il ==viendra==.', 'Il disait qu’il ==viendrait==.']),
+      dit: 'Un emploi particulier. Il dit qu’il viendra. Si je mets au passé : il disait qu’il viendrait. Aucune condition, ici. C’est simplement le futur, vu depuis le passé. On l’appelle le futur dans le passé.' },
+    { t: 'Toutes ses valeurs', texte: 'Le contexte décide.',
+      schema: tableau([['Valeur', 'Exemple'], ['hypothèse', 'S’il neigeait, on resterait.'], ['politesse', 'Je voudrais un renseignement.'], ['information incertaine', 'L’avion aurait disparu.'], ['souhait', 'J’aimerais être pilote.'], ['futur dans le passé', 'Je savais qu’il gagnerait.']]),
+      dit: 'Résumons ses valeurs. L’hypothèse. La politesse. L’information incertaine, celle des journaux. Le souhait. Et le futur dans le passé. Demande-toi toujours : est-ce imaginé, adouci, incertain, ou seulement à venir ? À toi !' },
+  ],
+  retenir: ['*Si* + **présent** → futur. *Si* + **imparfait** → conditionnel présent. *Si* + **plus-que-parfait** → conditionnel passé.', 'Conditionnel passé : **aurais / serais + participe**.', '**Futur dans le passé** : *il disait qu’il viendrait*.'],
+  exos: [
+    { type: 'trous', q: 'Accorde les temps.', texte: 'Si j’avais su, je {serais venu|serai venu}. S’il faisait beau, nous {sortirions|sortirons}.', aide: 'Plus-que-parfait, puis imparfait.', explique: 'Plus-que-parfait : conditionnel passé. Imparfait : conditionnel présent.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au conditionnel passé : « nous (comprendre) » → « nous … compris ». Écris l’auxiliaire.', bon: 'aurions', aide: 'Avoir au conditionnel.', explique: 'nous **aurions** compris.' },
+    { type: 'paires', q: 'Relie chaque phrase à la valeur du conditionnel.', paires: [['Pourriez-vous répéter ?', 'politesse'], ['Le roi serait malade.', 'information incertaine'], ['Je rêvais qu’un jour je volerais.', 'futur dans le passé'], ['Si j’osais, je parlerais.', 'hypothèse']], aide: 'Cherche « si », ou un verbe au passé.', explique: 'La forme est la même, le contexte fait la valeur.' },
+    { type: 'choix', q: '« Tu aurais dû me prévenir. » Qu’exprime cette phrase ?', choix: ['Un reproche', 'Une politesse', 'Un ordre', 'Une certitude future'], bon: 0, aide: 'L’a-t-il prévenu ?', explique: 'L’action n’a pas eu lieu, et celui qui parle le regrette.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['Si tu m’avais écouté, tu aurais réussi.', 'Si tu m’aurais écouté, tu aurais réussi.', 'Si tu m’avais écouté, tu avais réussi.', 'Si tu m’écouterais, tu réussirais.'], bon: 0, aide: 'Jamais de conditionnel juste après « si ».', explique: 'Plus-que-parfait, puis conditionnel passé.' },
+    { type: 'choix', q: 'Mets au passé : « Il affirme qu’elle reviendra. »', choix: ['Il affirmait qu’elle reviendrait.', 'Il affirmait qu’elle reviendra.', 'Il affirmait qu’elle revenait.', 'Il affirmerait qu’elle revient.'], bon: 0, aide: 'Le futur devient…', explique: 'Le futur vu depuis le passé se met au conditionnel présent.' },
+    { type: 'trous', q: 'Hypothèse ou futur ?', texte: '« S’il venait, je rirais » : {hypothèse|futur dans le passé}. « Il pensait qu’on rirait » : {futur dans le passé|hypothèse}.', aide: 'Y a-t-il une condition ?', explique: 'Seule la première phrase contient une condition.' },
+    { type: 'ordre', q: 'Construis une hypothèse sur le passé.', bon: ['S’il', 'avait plu,', 'la fête', 'aurait été', 'annulée.'], pieges: ['aurait plu'], aide: 'Après « si », pas de conditionnel.', explique: '*avait plu* (plus-que-parfait), *aurait été annulée* (conditionnel passé, voix passive).' },
+  ],
+};

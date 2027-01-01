@@ -1,0 +1,30 @@
+import { frise, tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Construire un récit où le doute s’installe peu à peu.',
+  tuto: [
+    { t: 'Partir du quotidien', texte: 'Choisis un **lieu banal** (une cave, un bus de nuit) et un **objet** (un miroir, une montre).\n\nUn narrateur **seul**, à la **première personne**, c’est idéal.',
+      dit: 'Pour faire peur, pars du banal. Une cave, un bus de nuit, une chambre d’hôtel. Ajoute un objet : un miroir, une montre, un portrait. Et un narrateur seul, qui dit je. Plus le début est normal, plus la suite sera inquiétante.' },
+    { t: 'Le plan qui monte', texte: 'Cinq étapes, et la peur grimpe.',
+      schema: frise([['1', 'Un cadre **rassurant**, précis'], ['2', 'Un **détail** étrange, qu’on explique vite'], ['3', 'Il **revient**, plus fort : le doute'], ['4', 'L’**événement** inexplicable', 1], ['5', 'Une **fin ouverte**, avec un indice']]),
+      dit: 'Voici ton plan. Un : un cadre rassurant. Deux : un détail étrange, que le narrateur explique aussitôt. Ce n’était que le vent. Trois : cela revient, plus fort. Quatre : l’événement inexplicable. Cinq : une fin ouverte, avec un petit indice qui empêche de dormir.' },
+    { t: 'Les mots de la peur et du doute', texte: 'Deux boîtes à outils.\nMontre la peur par le **corps**, au lieu d’écrire « j’avais peur ».',
+      schema: tableau([['Peur', 'Doute'], ['un frisson, une sueur froide', 'il me sembla'], ['mon sang se glaça', 'on aurait dit'], ['je restai pétrifié', 'peut-être, sans doute']]),
+      dit: 'Remplis deux boîtes à mots. La peur : un frisson, le sang qui se glace, pétrifié. Le doute : il me sembla, on aurait dit, peut-être. Un conseil : n’écris pas j’avais peur. Écris : mes doigts ne trouvaient plus l’interrupteur. Le lecteur comprendra.' },
+    { t: 'Le rythme', texte: 'Phrases **longues** pour l’attente, **courtes** pour le choc.',
+      schema: exemples(['Je descendis lentement, une main sur le mur humide, en comptant les marches pour me rassurer. Treize. ==Hier, il y en avait douze.==']),
+      dit: 'Joue avec le rythme. Une longue phrase pour l’attente : je descendis lentement, une main sur le mur humide, en comptant les marches pour me rassurer. Et puis, court : treize. Hier, il y en avait douze. Le lecteur a froid dans le dos.' },
+    { t: 'La fin : ne pas trop en dire', texte: 'À éviter : *« Et je me réveillai, ce n’était qu’un rêve. »*\n\nPréfère un **indice** : une trace de doigt **à l’intérieur** de la vitre, une montre qui tourne à l’envers.',
+      dit: 'Et la fin ? Surtout pas : ce n’était qu’un rêve. Tu effacerais tout. Laisse plutôt un indice. Une trace de doigt, à l’intérieur de la vitre. Une montre qui tourne à l’envers. Le lecteur ferme ton texte, et il y pense encore. À toi d’écrire !' },
+  ],
+  retenir: ['Un cadre **banal**, un **je** isolé, un objet.', 'La peur monte par **degrés** ; le doute reste.', '**Montre** la peur par le corps, ne la nomme pas.', 'Fin **ouverte** avec un **indice**, jamais « ce n’était qu’un rêve ».'],
+  exos: [
+    { type: 'ordre', q: 'Remets le plan dans l’ordre.', bon: ['Un cadre rassurant', 'Un détail étrange vite expliqué', 'Le phénomène revient', 'L’événement inexplicable', 'Une fin ouverte'], aide: 'Ça monte.', explique: 'La progression par degrés fait naître l’angoisse.' },
+    { type: 'choix', q: 'Quelle phrase montre la peur sans la nommer ?', choix: ['Mes jambes refusèrent d’avancer.', 'J’avais très peur.', 'C’était effrayant.', 'Je ressentis de la peur.'], bon: 0, aide: 'Regarde le corps.', explique: 'Le lecteur ressent la peur au lieu de la lire.' },
+    { type: 'trous', q: 'Installe le doute.', texte: 'Il me {sembla|suffit} que le portrait avait changé. C’était {sans doute|certainement pas} la fatigue.', aide: 'Le narrateur cherche encore une explication.', explique: 'Il propose une explication rationnelle, mais le « sans doute » reste fragile.' },
+    { type: 'choix', q: 'Quelle fin est la plus fantastique ?', choix: ['Au matin, tout était normal. Mais mes chaussures étaient mouillées.', 'Ce n’était qu’un rêve.', 'C’était mon frère, déguisé.', 'La police arrêta le fantôme.'], bon: 0, aide: 'Cherche l’indice.', explique: 'Le détail des chaussures empêche de conclure.' },
+    { type: 'paires', q: 'Relie chaque procédé à son effet.', paires: [['phrase très courte', 'choc'], ['longue phrase', 'attente'], ['« peut-être »', 'doute'], ['détail banal', 'vraisemblance']], aide: 'Relis « Treize. »', explique: 'Le style fabrique l’émotion autant que l’histoire.' },
+    { type: 'choix', q: 'Quel début convient le mieux ?', choix: ['J’avais loué cette chambre pour son calme, au fond d’une cour.', 'Le fantôme ouvrit la porte.', 'Il était une fois un château hanté.', 'Cette histoire fait très peur.'], bon: 0, aide: 'Le quotidien d’abord.', explique: 'Un cadre ordinaire rend la suite plus troublante.' },
+    { type: 'ordre', q: 'Range ces phrases pour que la tension monte.', bon: ['La pendule s’arrêta à minuit.', 'Je la remontai, agacé.', 'Elle s’arrêta de nouveau, à la même heure.', 'Alors je remarquai qu’elle n’avait pas d’aiguilles.'], aide: 'Le plus impossible à la fin.', explique: 'Un détail, une explication, une répétition, puis l’impossible.' },
+    { type: 'choix', q: 'Pourquoi éviter « et je me réveillai » ?', choix: ['Cela supprime le doute', 'C’est trop long', 'C’est mal orthographié', 'C’est réservé au théâtre'], bon: 0, aide: 'Que devient l’hésitation ?', explique: 'Le rêve explique tout : le fantastique disparaît.' },
+  ],
+};

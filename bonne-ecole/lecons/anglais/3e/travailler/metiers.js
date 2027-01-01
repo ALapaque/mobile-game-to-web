@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de métiers, d’un stage et de ses projets.',
+  tuto: [
+    { t: 'Work ou job ?', texte: '==[[work]]== ne se compte pas. ==[[a job]]== se compte. Et un stage se dit [[work experience]].',
+      schema: tableau([['En anglais', 'En français'], ['[[I’m looking for a job.]]', 'Je cherche un emploi.'], ['[[I’ve got a lot of work.]]', 'J’ai beaucoup de travail.'], ['[[I did my work experience in a bakery.]]', 'J’ai fait mon stage dans une boulangerie.']]),
+      dit: '[[Work]] ou [[job]] ? [[Work]], c’est le travail en général, et ça ne se compte pas : [[a lot of work]]. [[A job]], c’est un emploi, et on peut en avoir deux. Quant à ton stage de troisième, c’est [[work experience]] : [[I did my work experience in a bakery.]] Surtout pas [[a stage]], qui veut dire une scène de théâtre !' },
+    { t: 'Dire ce qu’on fait', texte: 'Les terminaisons de métiers : **-er**, **-or**, **-ist**, **-ian**. Et toujours l’article.',
+      schema: exemples(['[[She is a plumber.]]', '[[He is an electrician.]]', '[[I want to become a journalist.]]']),
+      dit: 'Beaucoup de métiers se terminent par e, r, comme [[a plumber]], un plombier, dont le b est muet. Ou par o, r : [[an actor]]. Ou par i, s, t : [[a journalist]]. Et souviens-toi : toujours un article. [[I want to become a journalist.]]' },
+    { t: 'Quand les enfants travaillaient', texte: '[[In the 19th century, British factories employed children because they were small and cheap. Some worked in coal mines when they were only six. In 1842, a new law banned boys under ten, and all women and girls, from working underground.]]',
+      schema: tableau([['Le mot', 'Le sens'], ['[[a factory]]', 'une usine'], ['[[a coal mine]]', 'une mine de charbon'], ['[[to ban]]', 'interdire'], ['[[underground]]', 'sous terre']]),
+      dit: 'Au dix-neuvième siècle, les usines britanniques employaient des enfants. Pourquoi ? [[They were small and cheap.]] Petits et pas chers. Certains descendaient dans les mines à six ans. En mille huit cent quarante-deux, une loi interdit la mine aux garçons de moins de dix ans, et à toutes les femmes. L’école obligatoire viendra plus tard.' },
+    { t: 'Qualités et conditions', texte: 'Ce qu’on demande, ce qu’on espère.',
+      schema: tableau([['Une qualité', 'Une condition'], ['[[reliable (fiable)]]', '[[well paid (bien payé)]]'], ['[[patient]]', '[[part-time (à temps partiel)]]'], ['[[creative]]', '[[flexible hours]]'], ['[[organised]]', '[[to work from home (télétravail)]]']]),
+      dit: 'Pour un entretien, prépare tes qualités. [[I’m reliable]] : on peut compter sur moi. [[I’m organised.]] Et renseigne-toi sur les conditions. [[Part-time]], à temps partiel. [[Well paid]], bien payé. [[To work from home]], travailler de chez soi.' },
+    { t: 'Et plus tard ?', texte: '[[I’d like to]]… [[I hope to]]… [[I’m interested in]] + -ing.',
+      schema: exemples(['[[I’d like to work abroad.]]', '[[I’m interested in helping people.]]', '[[Robots may replace some jobs.]]']),
+      dit: 'Et toi, plus tard ? [[I’d like to work abroad]] : j’aimerais travailler à l’étranger. [[I’m interested in helping people]] : aider les gens m’intéresse. Et comme personne ne connaît l’avenir, utilise [[may]] : [[Robots may replace some jobs]], des robots remplaceront peut-être certains emplois. Le tien n’existe peut-être pas encore.' },
+  ],
+  retenir: ['**work** ne se compte pas, **a job** se compte.', 'Un stage : [[work experience]]. [[a stage]] est une scène !', '[[I’d like to]] + verbe, [[interested in]] + -ing.'],
+  exos: [
+    { type: 'choix', q: 'Comment dit-on « J’ai fait mon stage dans un garage » ?', choix: ['[[I did my work experience in a garage.]]', '[[I did my stage in a garage.]]', '[[I made my stage in a garage.]]', '[[I passed my stage in a garage.]]'], bon: 0, aide: 'stage est un faux ami.', explique: '[[a stage]] est une scène de théâtre. Le stage de 3ème : [[work experience]].' },
+    { type: 'trous', q: 'Work ou job ?', texte: '[[My sister has found a]] {job|work}[[. She is happy but she has got a lot of]] {work|job}.', aide: 'Lequel se compte ?', explique: '*a* + [[job]]. [[work]] ne se compte pas.' },
+    { type: 'paires', q: 'Relie chaque métier à sa définition.', paires: [['[[a plumber]]', '[[repairs water pipes]]'], ['[[a journalist]]', '[[writes articles]]'], ['[[a surgeon]]', '[[operates on patients]]'], ['[[a farmer]]', '[[grows food]]']], aide: 'pipes : des tuyaux.', explique: '[[a surgeon]], un chirurgien. Le b de [[plumber]] est muet.' },
+    { type: 'choix', q: 'D’après le texte, pourquoi employait-on des enfants ?', choix: ['Ils étaient petits et coûtaient peu.', 'Ils étaient plus forts que les adultes.', 'La loi l’obligeait.', 'Ils savaient lire.'], bon: 0, aide: '[[small and cheap]]', explique: 'Ils se glissaient sous les machines et dans les galeries étroites, pour un salaire minuscule.' },
+    { type: 'choix', q: 'Écoute. Que souhaite cette personne ?', ecoute: 'I’d like to work part-time and from home.', choix: ['Travailler à temps partiel, chez elle', 'Travailler à plein temps, chez elle', 'Travailler à temps partiel, à l’étranger', 'Ne pas travailler'], bon: 0, aide: 'part-time, puis from home.', explique: '[[part-time]], à temps partiel. [[from home]], depuis chez soi.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Aider les gens m’intéresse. »', bon: ['I', 'am', 'interested', 'in', 'helping', 'people.'], pieges: ['for', 'help'], aide: 'Après une préposition, quelle forme ?', explique: '[[interested in]] + verbe en -ing.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris l’adjectif : « On peut compter sur elle, elle est **fiable**. » [[She is]] …', bon: 'reliable', aide: 'Il vient du verbe to rely on, compter sur.', explique: '[[reliable]] : une qualité très appréciée en entretien.' },
+    { type: 'choix', q: 'Une recruteuse demande : [[What are your strengths?]] Que veut-elle savoir ?', choix: ['Tes points forts', 'Ton salaire', 'Ta force physique', 'Ton adresse'], bon: 0, aide: 'strong a donné ce nom.', explique: '[[strengths]], points forts. [[weaknesses]], points faibles.' },
+    { type: 'trous', q: 'Une lettre de motivation.', texte: '[[I am writing]] {to|for} [[apply for a summer job. I]] {have|am} [[worked in a shop before. I am reliable]] {and|but} [[organised. I]] {would like to|would like} [[learn more about cooking. I look forward]] {to hearing|to hear} [[from you.]]', aide: 'Le dernier est une formule toute faite, avec un piège.', explique: '*to* + verbe pour le but. [[would like to]] + verbe : le *to* est obligatoire. Et [[look forward to]] demande *-ing*.' },
+  ],
+};

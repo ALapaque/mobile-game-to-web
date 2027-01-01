@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître un poème lyrique et ses procédés.',
+  tuto: [
+    { t: 'La poésie du cœur', texte: 'Le **lyrisme** est l’expression des **sentiments personnels** : amour, joie, regret, peur de la mort.\n\nLe mot vient de la **lyre**, l’instrument d’**Orphée** : au départ, ces poèmes étaient chantés.',
+      dit: 'Aimer, perdre, espérer : depuis toujours, les poètes disent leurs émotions. On appelle cela le lyrisme. Le mot vient de la lyre, l’instrument d’Orphée, le poète qui charmait même les pierres. Au départ, ces poèmes étaient chantés. Il leur reste une musique.' },
+    { t: 'Les indices du lyrisme', texte: 'Cherche-les dans le texte.',
+      schema: tableau([['Indice', 'Exemple'], ['la première personne', 'je, mon, me'], ['le vocabulaire des sentiments', 'triste, aimer, cœur'], ['l’apostrophe', 'Ô mon amour !'], ['la ponctuation expressive', '! … ?']]),
+      dit: 'Comment le reconnaître ? D’abord, le je. Ensuite, le vocabulaire des émotions. Puis l’apostrophe : on s’adresse à quelqu’un, ou même à une chose. Ô temps, suspends ton vol, écrit Lamartine. Enfin, les points d’exclamation et de suspension.' },
+    { t: 'Cueillir le jour', texte: '**Ronsard**, 1553. *Déclose* = ouverte. Le soir, la rose est fanée : il faut **profiter de sa jeunesse**. C’est le *carpe diem*.',
+      schema: exemples(['Mignonne, allons voir si la rose', 'Qui ce matin avait déclose', 'Sa robe de pourpre au Soleil…']),
+      dit: 'Au seizième siècle, Ronsard invite une jeune fille à regarder une rose. Le matin, elle était éclatante. Le soir, elle est déjà fanée. La rose, c’est la jeunesse. La leçon : profite du jour présent. Les Romains disaient carpe diem, cueille le jour.' },
+    { t: 'La douleur de l’absence', texte: '**Marceline Desbordes-Valmore**, XIXe siècle. *N’écris pas* revient à chaque strophe : c’est une **anaphore**, la répétition d’un mot en **début** de vers ou de phrase.',
+      schema: exemples(['N’écris pas. Je suis triste, et je voudrais m’éteindre.']),
+      dit: 'Au dix-neuvième siècle, Marceline Desbordes-Valmore écrit à celui qu’elle aime et qui est loin : n’écris pas. Je suis triste, et je voudrais m’éteindre. Cet ordre revient à chaque strophe. Quand une répétition se trouve au début, on l’appelle une anaphore. Ici, elle fait entendre la douleur qui insiste.' },
+    { t: 'Le « je » est-il le poète ?', texte: 'Pas forcément ! On parle du **poète** (la personne) et du **« je » lyrique** (la voix du poème).\n\nChacun peut s’y reconnaître : c’est un « je » **universel**.',
+      dit: 'Une précaution. Quand le poème dit je, est-ce la vie de l’auteur ? Parfois, mais pas toujours. On parle du je lyrique, la voix du poème. Et si ces vers nous touchent, des siècles plus tard, c’est que ce je peut devenir le nôtre. À toi !' },
+  ],
+  retenir: ['**Lyrisme** : expression des sentiments personnels.', 'Indices : **je**, vocabulaire affectif, **apostrophe**, exclamations.', '**Anaphore** : répétition en début de vers ou de phrase.', '*Carpe diem* : profiter du présent.'],
+  exos: [
+    { type: 'choix', q: 'D’où vient le mot « lyrisme » ?', choix: ['De la lyre, un instrument', 'Du verbe lire', 'D’une ville grecque', 'Du mot livre'], bon: 0, aide: 'Pense à Orphée.', explique: 'La poésie lyrique était accompagnée à la **lyre**.' },
+    { type: 'paires', q: 'Relie chaque exemple à l’indice lyrique.', paires: [['« Ô nuit ! »', 'apostrophe'], ['« mon cœur »', 'première personne'], ['« sanglot, douleur »', 'vocabulaire affectif']], aide: 'À qui s’adresse « Ô » ?', explique: 'Ces indices se combinent souvent dans la même strophe.' },
+    { type: 'choix', q: 'Chez Ronsard, que représente la rose ?', choix: ['La jeunesse qui passe vite', 'La richesse', 'La guerre', 'La campagne'], bon: 0, aide: 'Que devient-elle le soir ?', explique: 'La fleur se fane en un jour, comme la beauté et la jeunesse.' },
+    { type: 'saisie', clavier: 'texte', q: 'Comment appelle-t-on la répétition d’un mot au début de plusieurs vers ?', bon: ['une anaphore', 'anaphore', 'l’anaphore'], aide: 'Le mot commence par « ana ».', explique: 'L’**anaphore** donne du rythme et insiste.' },
+    { type: 'trous', q: 'Complète.', texte: '« J’attends » au début de chaque vers est une {anaphore|rime}. « Ô ma ville » est une {apostrophe|comparaison}.', aide: 'Répétition, ou appel ?', explique: 'L’anaphore répète, l’apostrophe s’adresse à quelqu’un ou à quelque chose.' },
+    { type: 'choix', q: 'Quel effet produit l’anaphore « N’écris pas » ?', choix: ['Elle montre une douleur qui insiste', 'Elle fait rire', 'Elle raconte une action', 'Elle cache l’émotion'], bon: 0, aide: 'Répète un ordre plusieurs fois : que ressens-tu ?', explique: 'La répétition traduit l’obsession : la voix revient toujours à la même souffrance.' },
+    { type: 'choix', q: 'Vrai ou faux : Le « je » d’un poème lyrique raconte toujours la vie exacte de l’auteur.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Le « je » lyrique…', explique: 'C’est une voix, qui peut être inventée ou transformée.' },
+    { type: 'choix', q: '« Vivez, n’attendez pas demain ! » Quelle idée retrouves-tu ?', choix: ['Le *carpe diem*', 'La satire', 'Le merveilleux', 'La fatalité'], bon: 0, aide: '« Cueille le jour ».', explique: 'L’invitation à profiter du présent traverse toute la poésie amoureuse.' },
+    { type: 'ordre', q: 'Construis une explication complète.', bon: ['Le poète', 'répète « Reviens »', 'en début de vers :', 'cette anaphore', 'exprime', 'son impatience.'], aide: 'Je cite, je nomme, j’explique.', explique: 'Citer (« Reviens »), nommer (anaphore), expliquer (impatience).' },
+  ],
+};

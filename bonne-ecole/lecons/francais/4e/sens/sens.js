@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Distinguer sens propre, figuré, dénotation et connotation.',
+  tuto: [
+    { t: 'Un mot, des sens', texte: '**Polysémie** : un mot a plusieurs sens.\nLe **contexte** choisit pour toi.',
+      schema: exemples(['une ==clé== de porte', 'la ==clé== du mystère', 'une ==clé== de sol']),
+      dit: 'Clé de porte, clé du mystère, clé de sol. Un seul mot, plusieurs sens. C’est la polysémie. La plupart des mots courants sont polysémiques. Sans contexte, impossible de savoir duquel on parle.' },
+    { t: 'Propre et figuré', texte: '**Sens propre** : premier, concret. **Sens figuré** : imagé.\nLe sens figuré est souvent une ancienne **métaphore**.',
+      schema: tableau([['Propre', 'Figuré'], ['un plat **froid**', 'un accueil **froid**'], ['**dévorer** un os', '**dévorer** un livre'], ['un sol **glissant**', 'un sujet **glissant**']]),
+      dit: 'Un plat froid : sens propre, on peut le toucher. Un accueil froid : sens figuré, personne n’a mesuré la température. Le sens figuré vient souvent d’une métaphore que tout le monde a adoptée. Dévorer un livre ne laisse aucune trace de dents !' },
+    { t: 'Dénotation et connotation', texte: '**Dénotation** : la définition du dictionnaire.\n\n**Connotation** : les idées et les sentiments que le mot éveille.',
+      schema: exemples(['==cheval== (neutre), ==destrier== (noble), ==canasson== (moqueur)']),
+      dit: 'Cheval, destrier, canasson. Les trois désignent le même animal : c’est la dénotation. Mais destrier fait rêver de chevaliers, et canasson fait sourire. Ces impressions supplémentaires, ce sont les connotations. Choisir un mot, c’est choisir un regard.' },
+    { t: 'Mélioratif ou péjoratif', texte: '**Mélioratif** : il valorise. **Péjoratif** : il dévalorise.\nDes suffixes aussi : *-âtre, -ard, -asse* (*verdâtre, chauffard*).',
+      schema: tableau([['Péjoratif', 'Neutre', 'Mélioratif'], ['masure', 'maison', 'demeure'], ['bavard', 'qui parle', 'éloquent'], ['avare', 'qui dépense peu', 'économe']]),
+      dit: 'Un mot peut valoriser : il est mélioratif. Ou dévaloriser : il est péjoratif. Le même voisin est économe si tu l’aimes bien, et avare si tu ne l’aimes pas ! Certains suffixes sont péjoratifs : verdâtre, chauffard, paperasse.' },
+    { t: 'Le champ lexical', texte: 'Un **champ lexical** : les mots d’un même thème **dans un texte**.\nNe le confonds pas avec la **famille de mots** (même radical).',
+      schema: exemples(['orage, éclair, gronder, trempé → la tempête']),
+      dit: 'Dernier outil : le champ lexical, l’ensemble des mots qui évoquent un même thème dans un texte. Orage, éclair, gronder, trempé : la tempête. Attention, ce n’est pas une famille de mots : orage et orageux sont de la même famille, orage et éclair du même champ. À toi !' },
+  ],
+  retenir: ['**Polysémie** : plusieurs sens. **Propre** : concret. **Figuré** : imagé.', '**Dénotation** : définition. **Connotation** : ce que le mot évoque.', '**Mélioratif** valorise, **péjoratif** dévalorise.'],
+  exos: [
+    { type: 'paires', q: 'Propre ou figuré ?', paires: [['casser une vitre', 'sens propre'], ['casser l’ambiance', 'sens figuré']], aide: 'Peut-on la toucher ?', explique: 'L’ambiance n’est pas un objet : l’image est figurée.' },
+    { type: 'choix', q: 'Quel mot est péjoratif ?', choix: ['une bicoque', 'une maison', 'une villa', 'un manoir'], bon: 0, aide: 'Lequel vexerait ton hôte ?', explique: '*bicoque* désigne une maison petite et mal construite.' },
+    { type: 'choix', q: 'Quelle est la connotation de « destrier » ?', choix: ['La noblesse, le Moyen Âge', 'La ferme', 'La moquerie', 'La vitesse moderne'], bon: 0, aide: 'Qui monte un destrier ?', explique: 'Le mot évoque les chevaliers.' },
+    { type: 'trous', q: 'Mélioratif ou péjoratif ?', texte: '« un visage blanchâtre » : {péjoratif|mélioratif}. « un teint de porcelaine » : {mélioratif|péjoratif}.', aide: 'Lequel est un compliment ?', explique: '-âtre dévalorise, la porcelaine évoque la finesse.' },
+    { type: 'choix', q: 'Quel mot complète ce champ lexical : *scalpel, patient, anesthésie, …* ?', choix: ['chirurgien', 'jardinier', 'patience', 'impatient'], bon: 0, aide: 'Quel est le thème ?', explique: 'Le thème est la médecine. *patience* est de la famille de *patient*, pas du même champ.' },
+    { type: 'paires', q: 'Relie chaque mot neutre à son équivalent péjoratif.', paires: [['voiture', 'tacot'], ['parler', 'jacasser'], ['conducteur', 'chauffard'], ['écrivain', 'plumitif']], aide: 'Lequel se moque ?', explique: 'Le choix du mot révèle l’opinion de celui qui parle.' },
+    { type: 'choix', q: 'Un journaliste écrit « une poignée d’excités » au lieu de « deux cents manifestants ». Que fait-il ?', choix: ['Il dévalorise le groupe', 'Il informe de façon neutre', 'Il le valorise', 'Il donne un chiffre exact'], bon: 0, aide: 'Compare les deux expressions.', explique: '*poignée* minimise, *excités* est péjoratif : l’opinion passe par les mots.' },
+    { type: 'saisie', clavier: 'texte', q: 'Quel est l’adjectif péjoratif en -âtre formé sur « vert » ?', bon: 'verdâtre', aide: 'Le « t » change.', explique: 'vert + -âtre = **verdâtre** : un vert peu agréable.' },
+  ],
+};
