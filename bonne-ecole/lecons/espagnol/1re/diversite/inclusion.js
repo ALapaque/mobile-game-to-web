@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de l’inclusion, des minorités et des langues.',
+  tuto: [
+    { t: 'Les mots', texte: '[[la discapacidad]] : le handicap. [[la igualdad de oportunidades]] : l’égalité des chances. [[los prejuicios]] : les préjugés. [[superar]] : surmonter. [[fomentar]] : encourager.',
+      schema: exemples(['[[una persona con discapacidad]]', '[[Hay que superar los prejuicios.]]'], 'es'),
+      dit: 'On dit [[una persona con discapacidad]], une personne en situation de handicap : d’abord la personne. [[Superar los prejuicios]], surmonter les préjugés. [[Fomentar la igualdad]], encourager l’égalité.' },
+    { t: 'Deux exemples d’Espagne', texte: '**Pablo Pineda**, premier Européen porteur de trisomie 21 à obtenir un diplôme universitaire, est aussi acteur.\n\nLe film [[Campeones]] (2018) réunit des acteurs en situation de handicap mental ; il a reçu le **Goya** du meilleur film.',
+      schema: exemples(['[[Todos somos diferentes.]] Nous sommes tous différents.'], 'es'),
+      dit: 'Pablo Pineda a la trisomie vingt et un. Il a un diplôme universitaire, une première en Europe, et il joue dans des films. Et [[Campeones]], grand succès au cinéma, raconte une équipe de basket pas comme les autres. Qui apprend de qui ? C’est la question du film.' },
+    { t: 'Les Gitans d’Espagne', texte: 'Présents depuis le **15e siècle**, ils seraient plus de **700 000**. Leur culture a nourri le flamenco, mais ils subissent encore des **discriminations**.',
+      schema: exemples(['[[Siguen sufriendo discriminación.]]'], 'es'),
+      dit: 'Les Gitans vivent en Espagne depuis six siècles. Le flamenco leur doit beaucoup. Pourtant, beaucoup racontent des refus de logement ou d’emploi à cause de leur nom. [[Siguen sufriendo discriminación.]] Ils subissent toujours des discriminations.' },
+    { t: 'Un continent de langues', texte: 'Au **Paraguay**, le **guaraní** est officiel et parlé par la majorité. La **Bolivie** reconnaît **36** langues indigènes. Le **quechua** se parle du sud de la Colombie au nord de l’Argentine.',
+      schema: tableau([['Langue', 'Où ?'], ['[[el quechua]]', 'les Andes'], ['[[el guaraní]]', 'le Paraguay'], ['[[el náhuatl]]', 'le Mexique'], ['[[el maya]]', 'Mexique, Guatemala']], 'es'),
+      dit: 'L’Amérique dite latine parle des centaines de langues. Au Paraguay, presque tout le monde passe de l’espagnol au guaraní. La Bolivie reconnaît trente-six langues indigènes, en plus de l’espagnol. Perdre une langue, c’est perdre une façon de voir le monde.' },
+    { t: 'Donner et nuancer son avis', texte: '[[A mi parecer]] : à mon avis. [[Cabe destacar que]] : il faut souligner que. [[No cabe duda de que]] : il ne fait pas de doute que. [[Dudo que]] + subjonctif : je doute que.',
+      dit: 'Pour l’oral, varie tes formules. [[A mi parecer]], à mon avis. [[No cabe duda de que es un avance.]] Il ne fait pas de doute que c’est un progrès. [[Dudo que sea suficiente.]] Je doute que ce soit suffisant.' },
+  ],
+  retenir: ['[[superar los prejuicios]], [[fomentar la igualdad]]', 'Gitans, peuples autochtones : des cultures anciennes, encore discriminées.', '[[no cabe duda de que]] + indicatif, [[dudo que]] + subjonctif'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque langue à une région.', paires: [['[[el guaraní]]', 'Paraguay'], ['[[el quechua]]', 'Andes'], ['[[el náhuatl]]', 'Mexique'], ['[[el euskera]]', 'Pays basque']], aide: 'Le nahuatl était la langue des Aztèques.', explique: 'Quatre langues toujours vivantes à côté de l’espagnol.' },
+    { type: 'trous', q: 'Certitude ou doute.', texte: '[[No cabe duda de que]] {es|sea} [[útil, pero dudo que]] {sea|es} [[suficiente.]]', aide: 'L’un affirme, l’autre doute.', explique: '[[no cabe duda de que]] affirme : indicatif. [[dudar que]] : subjonctif.' },
+    { type: 'choix', q: 'Comment dire respectueusement « une personne handicapée » ?', choix: ['[[una persona con discapacidad]]', '[[un inútil]]', '[[una persona enferma]]'], bon: 0, aide: 'La personne d’abord.', explique: 'On nomme d’abord la personne. Un handicap n’est pas une maladie.' },
+    { type: 'choix', q: 'Écoute. Que faut-il encourager ?', choix: ['L’égalité des chances', 'La compétition', 'L’apprentissage des langues'], bon: 0, ecoute: 'Hay que fomentar la igualdad de oportunidades.', aide: 'igualdad.', explique: '[[fomentar la igualdad de oportunidades]] : encourager l’égalité des chances.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « surmonter » : [[Quiere]] … [[sus miedos.]]', bon: 'superar', aide: 'Il ressemble à supérieur.', explique: '[[superar]] : surmonter, dépasser.' },
+    { type: 'trous', q: 'Une discrimination.', texte: '[[No le alquilaron el piso]] {por|para} {su|sus} [[apellido.]]', aide: 'La cause. Un seul nom.', explique: '[[por]] : à cause de. [[su apellido]] : son nom de famille.' },
+    { type: 'choix', q: 'Lis : [[En casa hablo guaraní; en clase, español. Antes me daba vergüenza. Ahora doy clases de guaraní en internet.]] Qu’est-ce qui a changé ?', choix: ['Elle est fière de sa langue.', 'Elle a oublié le guaraní.', 'Elle a honte de l’espagnol.'], bon: 0, aide: 'dar vergüenza : faire honte. Antes, ahora.', explique: 'Avant elle avait honte, maintenant elle l’enseigne.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ils subissent toujours des préjugés. »', bon: ['Siguen', 'sufriendo', 'prejuicios.'], pieges: ['a sufrir'], aide: 'seguir + gérondif.', explique: '[[Siguen sufriendo prejuicios.]]' },
+  ],
+};

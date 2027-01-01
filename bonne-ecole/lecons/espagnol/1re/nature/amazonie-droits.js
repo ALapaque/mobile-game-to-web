@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de la protection de la nature en Amérique latine.',
+  tuto: [
+    { t: 'La Terre Mère', texte: 'Dans les Andes, la **Pachamama** est la Terre Mère : on lui offre des cadeaux, on lui demande la permission.\n\n[[pertenecer a]] : appartenir à.',
+      schema: exemples(['[[Pertenecemos a la tierra.]] Nous appartenons à la terre.'], 'es'),
+      dit: 'Pour de nombreux peuples des Andes, la terre n’est pas une marchandise. C’est la Pachamama, la Terre Mère. [[La tierra no nos pertenece, nosotros pertenecemos a la tierra.]] La terre ne nous appartient pas, c’est nous qui lui appartenons.' },
+    { t: 'L’Amazonie menacée', texte: '[[la selva]] : la forêt tropicale. [[talar]] : abattre des arbres. [[la deforestación]]. [[la ganadería]] : l’élevage. [[la minería]] : l’activité minière.',
+      schema: tableau([['Cause', 'En français'], ['[[la ganadería]]', 'l’élevage'], ['[[la minería]]', 'les mines'], ['[[los incendios]]', 'les incendies'], ['[[la tala ilegal]]', 'la coupe illégale']], 'es'),
+      dit: 'L’Amazonie s’étend sur le Brésil, mais aussi sur le Pérou, la Colombie, la Bolivie, l’Équateur, le Venezuela. On abat les arbres, [[se talan los árboles]], pour l’élevage, le soja, l’or. Et les peuples de la forêt perdent leur territoire.' },
+    { t: 'Des droits pour la nature', texte: 'En **2008**, l’**Équateur** inscrit les **droits de la nature** dans sa Constitution : une première mondiale.\n\nEn **2023**, les Équatoriens votent pour laisser sous terre le pétrole du parc **Yasuní**.',
+      dit: 'L’Équateur a osé. En deux mille huit, sa Constitution reconnaît des droits à la nature elle-même : une forêt peut être défendue devant un juge. En deux mille vingt-trois, par référendum, le pays décide de ne pas exploiter le pétrole d’un morceau du parc Yasuní.' },
+    { t: 'Berta Cáceres', texte: 'Militante **lenca** du **Honduras**. Elle s’oppose à un barrage sur un fleuve sacré. Prix Goldman en **2015**, assassinée en **2016**.',
+      schema: exemples(['[[Defendió el río hasta el final.]] Elle a défendu le fleuve jusqu’au bout.'], 'es'),
+      dit: 'Berta Cáceres défendait le fleuve Gualcarque contre un barrage, [[una presa.]] Elle reçoit en deux mille quinze le plus grand prix écologiste du monde. Un an plus tard, elle est assassinée chez elle. L’Amérique latine est la région la plus dangereuse pour ceux qui défendent la nature.' },
+    { t: 'Des solutions', texte: '[[las energías renovables]]. [[el ecoturismo]]. [[el comercio justo]] : le commerce équitable.\n\nAu **Costa Rica**, presque toute l’électricité vient de sources renouvelables.',
+      dit: 'Tout n’est pas perdu. Le Costa Rica produit presque toute son électricité sans charbon ni pétrole, et ses forêts ont regagné du terrain. [[Si cuidamos la selva, la selva nos cuida.]] Si nous prenons soin de la forêt, elle prend soin de nous.' },
+  ],
+  retenir: ['**Pachamama** : la Terre Mère des peuples andins.', '**Équateur, 2008** : les droits de la nature dans la Constitution.', '[[la selva, talar, la presa, las energías renovables]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[la selva]]', 'la forêt tropicale'], ['[[talar]]', 'abattre des arbres'], ['[[la presa]]', 'le barrage'], ['[[la ganadería]]', 'l’élevage']], aide: 'ganado : le bétail.', explique: '[[selva]] forêt tropicale, [[talar]] abattre, [[presa]] barrage, [[ganadería]] élevage.' },
+    { type: 'choix', q: 'Quel pays a inscrit les droits de la nature dans sa Constitution en 2008 ?', choix: ['L’Équateur', 'L’Espagne', 'Le Mexique'], bon: 0, aide: 'Le parc Yasuní s’y trouve.', explique: 'L’Équateur, pour la première fois au monde.' },
+    { type: 'trous', q: 'On abat les arbres.', texte: '[[Cada año se]] {talan|tala} [[miles de árboles.]]', aide: 'Le verbe s’accorde avec les arbres.', explique: '[[se talan miles de árboles]] : accord au pluriel.' },
+    { type: 'choix', q: 'Écoute. Que défendait Berta Cáceres ?', choix: ['Un fleuve', 'Une école', 'Une mine'], bon: 0, ecoute: 'Berta Cáceres defendía el río de su pueblo.', aide: 'el río.', explique: '[[el río]] : le fleuve, la rivière.' },
+    { type: 'trous', q: 'Appartenir.', texte: '[[La tierra no nos]] {pertenece|pertenecemos}[[: nosotros]] {pertenecemos|pertenece} [[a ella.]]', aide: 'Cherche le sujet de chaque verbe.', explique: '[[la tierra pertenece]], [[nosotros pertenecemos]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec [[proteger]], au subjonctif : [[Es urgente que nosotros]] … [[la selva.]]', bon: 'protejamos', aide: 'Le g devient j devant a.', explique: '[[protejo]] : [[protejamos]], avec j pour garder le même son.' },
+    { type: 'choix', q: 'Lis : [[La empresa prometió empleo. Diez años después, el río está contaminado y los jóvenes se han ido.]] Quel est le bilan ?', choix: ['La promesse n’a pas été tenue.', 'Le village s’est enrichi.', 'Le fleuve a été nettoyé.'], bon: 0, aide: 'Compare la promesse et le résultat.', explique: 'On promettait des emplois : le fleuve est pollué et les jeunes sont partis.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Si nous ne faisons rien, la forêt disparaîtra. »', bon: ['Si', 'no hacemos', 'nada,', 'la selva', 'desaparecerá.'], pieges: ['haremos'], aide: 'Après si, le présent.', explique: '[[si]] + présent, puis futur.' },
+  ],
+};

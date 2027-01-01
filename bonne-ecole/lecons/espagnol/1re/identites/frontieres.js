@@ -1,0 +1,30 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler des frontières et des migrations dans le monde hispanique.',
+  tuto: [
+    { t: 'Une ligne, deux idées', texte: 'Une frontière **sépare** ([[un muro, una valla]]) ou **relie** ([[un puente, un intercambio]]).',
+      schema: tableau([['Séparer', 'Relier'], ['[[el muro]]', '[[el puente]]'], ['[[rechazar]]', '[[acoger]]'], ['[[el miedo]]', '[[el intercambio]]']], 'es'),
+      dit: 'Une frontière peut être un mur, [[un muro]], ou un pont, [[un puente.]] Elle sépare deux pays, mais c’est aussi là que les langues et les cultures se mélangent. Toute la question est là.' },
+    { t: 'Mexique et États-Unis', texte: 'Plus de **3 000 km** de frontière. Des familles y vivent des deux côtés. Beaucoup de migrants y risquent leur vie : désert, fleuve, passeurs.',
+      schema: exemples(['[[Arriesgan su vida.]] Ils risquent leur vie.', '[[Cruzan el desierto.]] Ils traversent le désert.'], 'es'),
+      dit: 'Entre le Mexique et les États-Unis, plus de trois mille kilomètres de frontière. Un mur en couvre une partie. À Tijuana, des gens la traversent chaque jour pour aller travailler. D’autres tentent leur chance par le désert, avec un passeur, [[un coyote.]]' },
+    { t: 'Aux portes de l’Europe', texte: '**Ceuta** et **Melilla**, villes espagnoles en Afrique, sont entourées de hautes clôtures. D’autres migrants rejoignent les **Canaries** en barque : [[una patera]], [[un cayuco]].',
+      dit: 'L’Espagne a aussi ses frontières difficiles. À Ceuta et à Melilla, des clôtures, [[vallas]], de plusieurs mètres. Et vers les Canaries, des barques surchargées, [[pateras]] ou [[cayucos]], sur une des routes les plus dangereuses du monde.' },
+    { t: 'L’Espagne, des deux côtés', texte: 'Terre d’**émigration** jusqu’aux années 1970, terre d’**immigration** depuis les années 1990, puis de nouveau de départs de jeunes diplômés après la **crise de 2008**.',
+      schema: frise([['1960-1973', 'Départs vers l’Europe du Nord.'], ['1990-2008', 'Arrivées du Maroc, d’Équateur, de Roumanie…'], ['après 2008', 'Des jeunes diplômés partent.']]),
+      dit: 'L’histoire s’inverse. Les Espagnols partaient, puis le pays a accueilli. Et après la crise de deux mille huit, de jeunes diplômés sont repartis chercher du travail en Allemagne ou au Royaume-Uni. [[Emigrar, inmigrar]] : tout dépend du côté d’où l’on regarde.' },
+    { t: 'Construire un paragraphe', texte: '[[En primer lugar]] : d’abord. [[Además]] : de plus. [[En cambio]] : en revanche. [[Por lo tanto]] : par conséquent. [[En resumen]] : en résumé.',
+      dit: 'Pour convaincre, charpente ton texte. [[En primer lugar]], d’abord. [[Además]], de plus. [[En cambio]], en revanche. [[Por lo tanto]], par conséquent. [[En resumen]], en résumé. Un exemple précis vaut mieux que trois généralités.' },
+  ],
+  retenir: ['[[el muro, la valla]] et [[el puente, el intercambio]]', '[[arriesgar la vida, cruzar, acoger, rechazar]]', '[[en primer lugar, además, en cambio, por lo tanto, en resumen]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à son contraire.', paires: [['[[acoger]]', '[[rechazar]]'], ['[[el muro]]', '[[el puente]]'], ['[[emigrar]]', '[[inmigrar]]'], ['[[irse]]', '[[quedarse]]']], aide: 'quedarse : rester.', explique: 'Accueillir et rejeter, mur et pont, quitter son pays et s’installer dans un autre, partir et rester.' },
+    { type: 'trous', q: 'Le bon connecteur.', texte: '[[El muro separa.]] {En cambio|Por lo tanto}[[, el arte une.]]', aide: 'Les deux idées s’opposent.', explique: '[[en cambio]] : en revanche. [[por lo tanto]] : par conséquent.' },
+    { type: 'choix', q: 'Où se trouvent Ceuta et Melilla ?', choix: ['En Afrique du Nord', 'Aux Canaries', 'À la frontière portugaise'], bon: 0, aide: 'Elles sont voisines du Maroc.', explique: 'Deux villes espagnoles sur la côte nord de l’Afrique.' },
+    { type: 'choix', q: 'Écoute. Pourquoi Julio est-il parti ?', choix: ['Il ne trouvait pas de travail.', 'Il voulait voir du pays.', 'Il fuyait la guerre.'], bon: 0, ecoute: 'Julio se fue a Alemania porque no encontraba trabajo.', aide: 'no encontraba trabajo.', explique: '[[no encontraba trabajo]] : il ne trouvait pas de travail.' },
+    { type: 'trous', q: 'Exprimer le danger.', texte: '[[Muchos]] {arriesgan|arreglan} [[su vida]] {para|por} [[llegar a las islas.]]', aide: 'Risquer. Et un but.', explique: '[[arriesgar]] : risquer. [[para]] + infinitif : le but.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « de plus » : … [[, el viaje es muy caro.]]', bon: 'además', aide: 'Il porte un accent sur le a final.', explique: '[[además]] : de plus, en outre.' },
+    { type: 'choix', q: 'Lis : [[Mi madre nació en Tijuana y yo en San Diego. En casa mezclamos los dos idiomas. Cuando me preguntan de dónde soy, contesto: del puente.]] Que veut dire cette dernière réponse ?', choix: ['Il appartient aux deux cultures.', 'Il habite sous un pont.', 'Il ne sait pas où il est né.'], bon: 0, aide: 'Le pont est une image.', explique: 'Le pont relie les deux rives : il se sent des deux pays à la fois.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ils ont quitté leur pays malgré le danger. »', bon: ['Dejaron', 'su país', 'a pesar del', 'peligro.'], pieges: ['aunque'], aide: 'malgré + un nom.', explique: '[[a pesar de]] + nom : malgré. [[aunque]] serait suivi d’un verbe.' },
+  ],
+};

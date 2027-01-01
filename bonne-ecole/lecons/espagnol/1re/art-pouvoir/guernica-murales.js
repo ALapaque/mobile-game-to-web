@@ -1,0 +1,30 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser le rapport entre art et pouvoir.',
+  tuto: [
+    { t: 'Servir, dénoncer, subir', texte: 'Un pouvoir peut **commander** une œuvre, l’**utiliser** ou la **censurer**. Un artiste peut **dénoncer**.\n\n[[denunciar, censurar, encargar, comprometido]] (engagé).',
+      schema: tableau([['Espagnol', 'Français'], ['[[denunciar]]', 'dénoncer'], ['[[encargar]]', 'commander une œuvre'], ['[[comprometido]]', 'engagé'], ['[[el poder]]', 'le pouvoir']], 'es'),
+      dit: 'L’art et le pouvoir se surveillent. Le pouvoir commande, [[encarga]], ou censure, [[censura.]] L’artiste engagé, [[el artista comprometido]], dénonce, [[denuncia.]] Parfois au péril de sa vie.' },
+    { t: '*Guernica*', texte: 'Le **26 avril 1937**, l’aviation **allemande et italienne**, alliée de Franco, bombarde la ville basque de Guernica. **Picasso** peint sa toile en quelques semaines pour l’Exposition de Paris.',
+      schema: exemples(['[[Es un grito contra la guerra.]] C’est un cri contre la guerre.'], 'es'),
+      dit: 'Un jour de marché, des bombes tombent sur des civils. Picasso peint une toile immense, en noir, blanc et gris. Une mère et son enfant mort. Un cheval qui hurle. Une ampoule comme un œil. [[Es un grito contra la guerra.]] C’est un cri contre la guerre.' },
+    { t: 'Un tableau en exil', texte: 'Picasso refuse qu’il aille en Espagne tant qu’il n’y a pas de libertés. Il y arrive en **1981**. Il est aujourd’hui au musée **Reina Sofía**, à Madrid.',
+      dit: 'Picasso l’a exigé : pas d’Espagne sans libertés publiques. La toile attend à New York. Elle arrive à Madrid en mille neuf cent quatre-vingt-un. Picasso était mort depuis huit ans, et Franco depuis six.' },
+    { t: 'Les muralistes mexicains', texte: 'Après la **Révolution** de 1910, **Diego Rivera, José Clemente Orozco et David Alfaro Siqueiros** peignent l’histoire du peuple sur les murs publics, à la demande de l’État.',
+      schema: frise([['1910', 'Début de la Révolution mexicaine.'], ['1921', 'Le ministre Vasconcelos lance les commandes.'], ['1929', 'Rivera commence ses fresques au Palais national.']]),
+      dit: 'Au Mexique, beaucoup de gens ne savent pas lire. L’État commande alors des fresques géantes, [[murales]], pour raconter l’histoire aux passants. Rivera peint les Indiens, les paysans, les ouvriers. Est-ce de l’art libre, ou de la propagande ? Les deux à la fois, peut-être.' },
+    { t: 'Une voix que l’on tue', texte: 'Au **Chili**, le chanteur **Víctor Jara** est assassiné en septembre **1973**, quelques jours après le coup d’État de **Pinochet**. Ses chansons sont toujours chantées.',
+      dit: 'Víctor Jara chantait les pauvres et la justice. Après le coup d’État du onze septembre mille neuf cent soixante-treize, il est arrêté, torturé et tué. Ses chansons, interdites, ont circulé en secret. On peut tuer un chanteur, pas une chanson.' },
+  ],
+  retenir: ['*Guernica* (1937) : Picasso dénonce le bombardement de civils.', 'Muralisme : Rivera, Orozco, Siqueiros, au Mexique.', '[[denunciar, censurar, encargar, comprometido]]'],
+  exos: [
+    { type: 'choix', q: 'Que dénonce *Guernica* ?', choix: ['Le bombardement d’une ville basque', 'La conquête de l’Amérique', 'La mort de Franco'], bon: 0, aide: '26 avril 1937.', explique: 'Un bombardement de civils pendant la guerre civile.' },
+    { type: 'paires', q: 'Relie chaque artiste à son pays et à son art.', paires: [['Rivera', 'peintre, Mexique'], ['Jara', 'chanteur, Chili'], ['Picasso', 'peintre, Espagne']], aide: 'L’un d’eux chantait.', explique: 'Rivera est un muraliste mexicain, Jara un chanteur chilien, Picasso un peintre espagnol.' },
+    { type: 'trous', q: 'Commente.', texte: '[[Picasso]] {denuncia|anuncia} [[la violencia y]] {toma|toca} [[partido por las víctimas.]]', aide: 'dénoncer, prendre parti.', explique: '[[denunciar]] : dénoncer. [[tomar partido por]] : prendre parti pour.' },
+    { type: 'choix', q: 'Écoute. De quel type d’artiste parle-t-on ?', choix: ['Un artiste engagé', 'Un artiste censeur', 'Un artiste oublié'], bon: 0, ecoute: 'Era un artista comprometido con su pueblo.', aide: 'comprometido.', explique: '[[comprometido]] : engagé. C’est un faux ami !' },
+    { type: 'saisie', q: 'En quelle année *Guernica* arrive-t-il en Espagne ?', bon: 1981, aide: 'Six ans après la mort de Franco.', explique: '1981, une fois la démocratie installée.' },
+    { type: 'trous', q: 'L’État et l’art.', texte: '[[El gobierno les]] {encargó|prohibió} [[murales]] {para que|porque} [[el pueblo conociera su historia.]]', aide: 'Il a commandé. Et un but, suivi du subjonctif.', explique: '[[encargar]] : commander. [[para que]] + subjonctif : pour que.' },
+    { type: 'choix', q: 'Lis : [[Durante la dictadura, las canciones prohibidas pasaban de mano en mano, grabadas en cintas sin nombre.]] Que montre cette phrase ?', choix: ['La censure n’a pas fait taire les chansons.', 'Les chansons se vendaient bien.', 'Les chanteurs avaient oublié leur nom.'], bon: 0, aide: 'prohibidas, de mano en mano.', explique: 'Interdites, elles circulaient en secret sur des cassettes sans nom.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « le pouvoir » : [[el]] …', bon: 'poder', aide: 'C’est aussi un verbe.', explique: '[[el poder]] : le pouvoir. [[poder]] : pouvoir.' },
+  ],
+};

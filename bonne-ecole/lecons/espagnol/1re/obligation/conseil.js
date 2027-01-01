@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Exprimer l’obligation et le conseil avec précision.',
+  tuto: [
+    { t: 'Du général au personnel', texte: '[[hay que]] + infinitif : pour tous.\n\n[[tener que, deber]] + infinitif : pour quelqu’un.\n\n[[es necesario que, hace falta que]] + **subjonctif** : pour quelqu’un.',
+      schema: tableau([['Général', 'Personnel'], ['[[Hay que salir.]]', '[[Tienes que salir.]]'], ['[[Es necesario salir.]]', '[[Es necesario que salgas.]]']], 'es'),
+      dit: 'Il faut étudier, en général : [[hay que estudiar.]] Il faut que tu étudies : [[tienes que estudiar]], ou [[es necesario que estudies.]] Dès qu’il y a [[que]] et un sujet, vient le subjonctif.' },
+    { t: 'Hacer falta', texte: '[[Hace falta pan.]] Il faut du pain. [[Me hacen falta dos días.]] Il me faut deux jours.\n\nAvec un **nom**, [[hay que]] est impossible.',
+      schema: exemples(['[[Hace falta paciencia.]] Il faut de la patience.', '[[Me hacen falta dos días.]] Il me faut deux jours.'], 'es'),
+      dit: 'Il faut, suivi d’un nom : [[hace falta.]] [[Hace falta paciencia.]] Il faut de la patience. Il me faut : [[me hace falta.]] On peut dire aussi [[necesito paciencia.]]' },
+    { t: 'Conseiller', texte: '[[Deberías]] + infinitif. [[Te aconsejo que, te recomiendo que]] + subjonctif. [[Más vale que]] + subjonctif : il vaut mieux que.\n\n[[Yo en tu lugar]] + conditionnel.',
+      schema: tableau([['Nuance', 'Exemple'], ['ordre', '[[Tienes que dormir.]]'], ['conseil', '[[Deberías dormir.]]'], ['suggestion', '[[Yo que tú, dormiría.]]']], 'es'),
+      dit: 'Du plus direct au plus doux. [[Tienes que dormir.]] [[Deberías dormir.]] [[Te recomiendo que duermas.]] [[Yo en tu lugar, dormiría.]] Choisis selon la personne à qui tu parles.' },
+    { t: 'Deber ou deber de ?', texte: '[[deber]] + infinitif : **obligation**. [[deber de]] + infinitif : **probabilité**.\n\n[[Debe de estar enfermo.]] Il doit être malade.',
+      schema: exemples(['[[Debe trabajar más.]] Il doit travailler plus.', '[[Debe de estar en casa.]] Il doit être chez lui, sans doute.'], 'es'),
+      dit: 'Une nuance subtile. [[Debe trabajar]] : il doit travailler, c’est son devoir. [[Debe de trabajar aquí]] : il doit travailler ici, je suppose. Un petit [[de]], et l’ordre devient une hypothèse.' },
+    { t: 'Interdire, autoriser', texte: '[[Está prohibido]] + infinitif. [[Se prohíbe]]. [[No se permite]]. [[Dejar]] + infinitif : laisser. [[Me dejan salir.]]',
+      dit: 'Et pour les permissions : [[Mis padres me dejan salir]], mes parents me laissent sortir. [[No se permite la entrada]], entrée interdite. Dans un débat : [[habría que prohibirlo]], il faudrait l’interdire.' },
+  ],
+  retenir: ['[[hay que]] + infinitif ; [[hace falta]] + nom.', '[[es necesario que, te aconsejo que, más vale que]] + subjonctif', '[[deber]] : obligation. [[deber de]] : probabilité.'],
+  exos: [
+    { type: 'trous', q: 'Il faut de la patience.', texte: '{Hace falta|Hay que} [[paciencia.]]', aide: 'paciencia est un nom.', explique: 'Avec un nom : [[hace falta]]. [[hay que]] demande un infinitif.' },
+    { type: 'trous', q: 'Il faut que tu viennes.', texte: '[[Es necesario que]] {vengas|vienes}.', aide: 'que + un sujet.', explique: '[[es necesario que]] + subjonctif.' },
+    { type: 'paires', q: 'Relie chaque phrase à sa nuance.', paires: [['[[Tienes que ir.]]', 'obligation'], ['[[Deberías ir.]]', 'conseil'], ['[[Debe de ser Ana.]]', 'probabilité'], ['[[Está prohibido.]]', 'interdiction']], aide: 'deber de n’est pas deber.', explique: 'Obligation, conseil, supposition, interdiction.' },
+    { type: 'choix', q: 'Écoute. Que suppose-t-elle ?', choix: ['Il doit être malade.', 'Il est obligé de se soigner.', 'Il faut appeler un médecin.'], bon: 0, ecoute: 'No ha venido. Debe de estar enfermo.', aide: 'debe de estar.', explique: '[[debe de estar enfermo]] : il doit être malade, je suppose.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec [[descansar]] : [[Te recomiendo que]] …', bon: 'descanses', aide: 'Subjonctif, tu, verbe en -ar.', explique: '[[recomendar que]] + subjonctif : [[descanses]].' },
+    { type: 'trous', q: 'Trois conseils.', texte: '[[Más vale que]] {salgas|sales} [[ya. Yo en tu lugar]] {cogería|cogiera} [[un taxi. No te]] {hace|haces} [[falta la maleta.]]', aide: 'Subjonctif, conditionnel, puis « il ne te faut pas ».', explique: '[[más vale que]] + subjonctif. [[en tu lugar]] + conditionnel. [[hacer falta]] : c’est la valise qui commande le verbe.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il nous faut trois jours. »', bon: ['Nos', 'hacen', 'falta', 'tres días.'], pieges: ['hace'], aide: 'tres días est au pluriel.', explique: '[[Nos hacen falta tres días.]]' },
+    { type: 'choix', q: 'Lis : [[A los dieciséis años mis padres me dejaban salir, pero tenía que volver antes de las once.]] Quelle était la règle ?', choix: ['Sortir, mais rentrer avant 23 h', 'Ne jamais sortir', 'Sortir seulement à 23 h'], bon: 0, aide: 'dejar : laisser.', explique: '[[me dejaban salir]] : ils me laissaient sortir. [[antes de las once]] : avant onze heures.' },
+  ],
+};
