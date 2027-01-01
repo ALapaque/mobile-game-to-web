@@ -1,0 +1,87 @@
+# Enregistre les voix de Bonne École sur plusieurs machines à la fois. Se lance en changeant .github/voix.json sur la branche ci-dessous :
+# « lots » = nombre de parts, « leçons » = débuts d'identifiants (vide = toutes), « arret » = durée au bout de laquelle une part range ce qu'elle a et s'arrête.
+# Seul ce qui manque est enregistré. Chaque part dépose ses fichiers sur la branche ; rien ne touche main.
+name: Voix
+on:
+  push:
+    branches: [claude/project-thread-0s5002]
+    paths: [.github/voix.json]
+
+permissions:
+  contents: read
+
+env:
+  CLE: voix-voxcpm2-1
+  PAQUETS: voxcpm==2.0.3 torch==2.16.0 torchaudio==2.11.1 torchcodec==1.0.0 transformers==5.27.1 sherpa-onnx==2.0.4 onnxruntime==1.32.0 onnx==1.24.0 onnxscript==0.7.2 numpy==2.5.5 num2words==0.5.14 soundfile
+
+jobs:
+  modeles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      lots: ${{ steps.plan.outputs.lots }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: node -e 'const n=JSON.parse(require("fs").readFileSync(".github/voix.json")).lots; console.log("lots="+JSON.stringify(Array.from({length:n},(_,i)=>(i+1)+"/"+n)))' >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: modeles
+          key: ${{ env.CLE }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy ffmpeg
+          pip install -q $PAQUETS --extra-index-url https://download.pytorch.org/whl/cpu
+          python bonne-ecole/tools/voix-modeles.py modeles
+
+  enregistre:
+    needs: modeles
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        lot: ${{ fromJSON(needs.modeles.outputs.lots) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/cache/restore@v4
+        with:
+          path: modeles
+          key: ${{ env.CLE }}
+          fail-on-cache-miss: true
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -qy ffmpeg
+          pip install -q $PAQUETS --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Enregistrer
+        env:
+          LOT: ${{ matrix.lot }}
+          TQDM_DISABLE: '1'
+        run: |
+          mapfile -t F < <(node -e 'for (const x of JSON.parse(require("fs").readFileSync(".github/voix.json"))["leçons"]) console.log(x)')
+          A=$(node -p 'JSON.parse(require("fs").readFileSync(".github/voix.json")).arret')
+          timeout "$A" bash -c 'for i in 1 2 3; do python bonne-ecole/tools/voix.py modeles/vox modeles/sherpa-onnx-whisper-small "$@" && exit 0; echo "relance $i"; done; exit 1' _ "${F[@]}" 2>&1 | tee /tmp/voix.log; c=${PIPESTATUS[0]}
+          [ "$c" = 124 ] && echo 'Temps écoulé : le reste au prochain passage' || exit "$c"
+      - name: Ranger sur la branche
+        if: always()
+        env:
+          LOT: ${{ matrix.lot }}
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add bonne-ecole/voix; git diff --cached --quiet && exit 0
+          mkdir /tmp/sons; git diff --cached --name-only --diff-filter=AM -z | xargs -0 cp --parents -t /tmp/sons
+          { echo "Voix, part $LOT"; echo; grep -a 'morceaux,\|réécouter\|pas gardé\|relance\|signes' /tmp/voix.log | cut -c1-400; } > /tmp/message
+          for i in $(seq 12); do
+            git fetch -q --depth 1 origin "$GITHUB_REF_NAME"; git checkout -q -f --detach FETCH_HEAD; cp -r /tmp/sons/. .; git add bonne-ecole/voix; git commit -q -F /tmp/message
+            git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME" && exit 0; sleep $((RANDOM % 15 + 2))
+          done; exit 1
