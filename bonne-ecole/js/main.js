@@ -1,5 +1,5 @@
 // Bonne École : le chemin entre les écrans. Une adresse par écran (#/…), pour que le bouton « retour » du téléphone marche partout.
-import { S, moi, ajoute, garde, temps, points, jour } from './save.js';
+import { S, moi, ajoute, garde, hasard, temps, points, jour } from './save.js';
 import { MATIERES, CLASSES, NOM_CLASSE, matiere, lecons, lecon } from '../programme/index.js';
 import { riche, paragraphes, nu } from './texte.js';
 import { pose, tire } from './exos.js';
@@ -29,7 +29,7 @@ addEventListener('pointerdown', () => voix.reveille(), { passive: true });
 function accueil() {
   ecran('ardoise', `<header><a class="rond" href="../" aria-label="Tous les jeux">${I.maison}</a><h1>Bonne École</h1></header>
     <main class="etroit"><h2>${S.enfants.length ? 'Qui joue ?' : 'Ajoute un enfant pour commencer'}</h2><div class="eleves">${S.enfants.map(e => `<button type="button" data-e="${e.id}">${etiquette(e)}</button>`).join('')}<button type="button" id="ajout" class="vide">${I.plus}Ajouter un enfant</button></div>
-    <a class="parent" href="#/parent"><b>Espace parent</b><span>Suivre le travail, ici ou depuis un autre téléphone</span>${I.suite}</a></main>`);
+    <a class="lien" href="#/code">J’ai un code de parent</a><a class="parent" href="#/parent"><b>Espace parent</b><span>Suivre le travail, ici ou depuis un autre téléphone</span>${I.suite}</a></main>`);
   app.onclick = e => { const b = e.target.closest('[data-e]'); if (b) { S.moi = b.dataset.e; garde(); va('bureau'); } else if (e.target.closest('#ajout')) fiche(null, n => { S.moi = n.id; garde(); va('bureau'); }); };
 }
 /** Le popup d'un enfant : l'ajouter, ou changer son prénom, sa classe, son crabe, et qui le suit. */
@@ -209,7 +209,7 @@ function carnet(e, s) {
     ${revoir.length ? `<h2>À revoir ensemble</h2><ul class="lignes">${revoir.map(([id, f]) => `<li data-m="${id.split('/')[0]}"><b>${nl(id)}</b><span>${nm(id)}, ${f.mieux} % au mieux</span>${f.rate.length ? `<small>Questions ratées :${f.rate.map(q => `<br>${ech(q)}`).join('')}</small>` : ''}</li>`).join('')}</ul>` : ''}
     <h2>Dernières étapes</h2>${e.journal.length ? `<ul class="lignes">${e.journal.slice(0, 12).map(j => `<li data-m="${j.l.split('/')[0]}"><b>${nl(j.l)}</b><span>${nm(j.l)}, ${quand(j.t)}</span>${j.q === 'exos' ? `<em class="main">${j.bon}/${j.sur}</em>` : '<em>cours lu</em>'}</li>`).join('')}</ul>` : '<p>Rien pour l’instant.</p>'}
     <h2>Par matière</h2><ul class="lignes">${MATIERES.map(M => { const a = avance(e, M, e.classe); return `<li data-m="${M.id}"><b>${M.nom}</b><span>${a.sur ? `${a.n} sur ${pl(a.sur, 'étape')}` : 'Leçons à venir'}</span>${a.sur ? jauge(a.n, a.sur) : ''}</li>`; }).join('')}</ul>
-    ${s ? '<button type="button" id="stop" class="lien rouge">Arrêter de suivre cet enfant</button>' : ''}</main>`);
+    ${s ? `<h2>Nouveau téléphone ?</h2><p>Sur le nouveau téléphone de ${ech(e.nom)}, tape ce code dans « J’ai un code de parent » : toute la progression revient.</p><p class="code">${suivi.joli(s.code)}</p>` : ''}${s ? '<button type="button" id="stop" class="lien rouge">Arrêter de suivre cet enfant</button>' : ''}</main>`);
   let sur = false; if (s) $('#stop').onclick = ev => { if (!sur) { sur = true; ev.currentTarget.textContent = 'Arrêter et effacer son carnet de ce téléphone ?'; return; } S.suivis.splice(S.suivis.indexOf(s), 1); garde(); suivi.arrete(s.code); va('parent'); };
 }
 function suivre(code) { const s = S.suivis.find(x => x.code === code); if (!s?.enfant) return va('parent'); carnet(s.enfant, s); veille([s], (neuf, [r]) => { if (neuf) { const y = scrollY; carnet(s.enfant, s); scrollTo(0, y); } if (r === 'arrete' && !$('#fini')) $('.marge').insertAdjacentHTML('afterend', '<p id="fini" class="direct">Ton enfant a arrêté le partage. Tu gardes ici les dernières nouvelles reçues.</p>'); }, 8000); }
@@ -223,6 +223,12 @@ function code(recu) {
   }
   if (S.suivis.some(s => s.code === c)) { ecran('ardoise', `${haut('#/parent', 'C’est ton invitation')}<main class="etroit"><p>Ce lien est à ouvrir sur le téléphone de l’enfant, pas sur celui du parent.</p><a class="gros" href="#/inviter/${c}">Revoir l’invitation</a></main>`); return; }
   ecran('ardoise', `${haut('#/', 'Un parent t’invite')}<main class="etroit"><p>Il pourra voir depuis son téléphone ton prénom, ta classe, tes leçons, tes résultats et ton temps de travail. Rien d’autre : ni tes jeux, ni tes messages.</p><p>Tu pourras arrêter quand tu veux, dans « Ma fiche ».</p><h2>Qui es-tu ?</h2><div class="eleves">${S.enfants.map(e => `<button type="button" data-e="${e.id}">${etiquette(e)}</button>`).join('')}<button type="button" id="ajout" class="vide">${I.plus}${S.enfants.length ? 'Quelqu’un d’autre' : 'Écrire mon prénom'}</button></div><a class="lien" href="#/">Non merci</a></main>`);
+  // Le code a déjà servi : c'est peut-être le même enfant, avec un nouveau téléphone
+  if (!S.enfants.some(e => e.liens.some(l => l.code === c))) suivi.retrouve(c).then(e => {
+    if (!e || !$('#ajout') || !location.hash.match(/rejoindre|code/)) return;
+    $('.eleves').insertAdjacentHTML('beforebegin', `<button type="button" id="reprise" class="suivi">${etiquette(e)}<span><b>C’est moi</b>Reprendre toute ma progression sur ce téléphone</span>${I.suite}</button>`);
+    $('#reprise').onclick = () => { if (S.enfants.some(x => x.id === e.id)) e.id = hasard(8); e.liens = [{ code: c, le: Date.now() }]; S.enfants.push(e); S.moi = e.id; garde(); suivi.publie(e, null); va('bureau'); };
+  });
   const accepte = e => { if (!e.liens.some(l => l.code === c)) e.liens = [...e.liens, { code: c, le: Date.now() }].slice(-4); S.moi = e.id; garde(); suivi.publie(e, null); va('bureau'); };
   app.onclick = ev => { const b = ev.target.closest('[data-e]'); if (b) accepte(S.enfants.find(e => e.id === b.dataset.e)); else if (ev.target.closest('#ajout')) fiche(null, accepte); };
 }
