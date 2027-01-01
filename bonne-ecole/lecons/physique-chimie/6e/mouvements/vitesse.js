@@ -1,0 +1,30 @@
+import { tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Calculer une vitesse à partir d’une distance et d’une durée.',
+  tuto: [
+    { t: 'Qui est le plus rapide ?', texte: 'Zoé marche 10 km en 2 heures. Sam marche 12 km en 3 heures. Sam va plus loin, mais qui va le plus vite ?\n\nIl faut comparer la distance parcourue **en une heure**.',
+      dit: 'Zoé marche dix kilomètres en deux heures. Sam marche douze kilomètres en trois heures. Sam est allé plus loin. Mais qui va le plus vite ? Pour le savoir, il faut comparer la distance parcourue en une heure.' },
+    { t: 'On divise', texte: 'vitesse = distance ÷ durée\n\nZoé : $10 \\div 2 = 5$, soit ==5 km/h==.\n\nSam : $12 \\div 3 = 4$, soit 4 km/h.\n\nZoé est la plus rapide.',
+      dit: 'Le calcul est simple : on divise la distance par la durée. Zoé : dix divisé par deux, égale cinq. Elle fait cinq kilomètres en une heure. On dit cinq kilomètres par heure. Sam : douze divisé par trois, égale quatre kilomètres par heure. C’est Zoé la plus rapide !' },
+    { t: 'L’unité raconte le calcul', texte: 'Distance en **km** et durée en **h** : la vitesse est en **km/h**.\n\nDistance en **m** et durée en **s** : elle est en **m/s**.\n\n1 m/s veut dire 1 mètre à chaque seconde.',
+      schema: tableau([['Qui ?', 'Vitesse'], ['un marcheur', 'environ 5 km/h'], ['un vélo', 'environ 15 km/h'], ['une voiture sur autoroute', '130 km/h'], ['un TGV', '320 km/h']]),
+      dit: 'Regarde bien l’unité, elle raconte le calcul. Des kilomètres divisés par des heures donnent des kilomètres par heure. Des mètres divisés par des secondes donnent des mètres par seconde.' },
+    { t: 'Si la vitesse est constante', texte: 'Une voiture roule à 80 km/h. En 1 h : 80 km. En 2 h : 160 km. En une demi-heure : 40 km.\n\nLa distance est **proportionnelle** à la durée.',
+      schema: tableau([['Durée', 'Distance'], ['30 min', '40 km'], ['1 h', '80 km'], ['2 h', '160 km'], ['3 h', '240 km']]),
+      dit: 'Une voiture roule toujours à quatre-vingts kilomètres par heure. En une heure, elle parcourt quatre-vingts kilomètres. En deux heures, le double. En une demi-heure, la moitié. La distance est proportionnelle à la durée.' },
+    { t: 'Attention aux minutes', texte: '1 h = **60** min, et 1 min = **60** s.\n\nUne demi-heure, c’est 30 min, donc 0,5 h et pas 0,30 h.\n\nUn quart d’heure, c’est 15 min, donc 0,25 h.',
+      dit: 'Attention au piège du temps ! Dans une heure, il y a soixante minutes, et pas cent. Une demi-heure, c’est trente minutes, mais en nombre décimal, c’est zéro virgule cinq heure. Un quart d’heure, c’est zéro virgule vingt-cinq heure. À toi de calculer !' },
+  ],
+  retenir: ['**vitesse = distance ÷ durée**', 'km et h donnent des **km/h** ; m et s donnent des **m/s**.', '1 h = 60 min et 1 min = 60 s. 30 min = 0,5 h.'],
+  exos: [
+    h => { const v = h.un([4, 5, 15, 60, 90]), t = h.un([2, 3, 4]); return { type: 'saisie', q: `On parcourt ${v * t} km en ${t} h, à vitesse constante. Calcule la vitesse.`, unite: 'km/h', bon: v, aide: 'Quelle distance en une seule heure ?', explique: `$${v * t} \\div ${t} = ${v}$. La vitesse est de ${v} km/h.` }; },
+    h => { const v = h.un([2, 5, 8, 10]), t = h.un([10, 20, 5]); return { type: 'saisie', q: `Une coureuse parcourt ${v * t} m en ${t} s. Calcule sa vitesse.`, unite: 'm/s', bon: v, aide: 'Divise les mètres par les secondes.', explique: `$${v * t} \\div ${t} = ${v}$. Elle parcourt ${v} m chaque seconde.` }; },
+    { type: 'trous', q: 'Choisis la vitesse possible.', texte: 'Un piéton : {5 km/h|50 km/h}. Un TGV : {320 km/h|32 km/h}. Un escargot : {1 mm/s|1 m/s}.', aide: 'Un vélo roule à environ 15 km/h.', explique: 'On marche à environ 5 km/h, un TGV roule à 320 km/h, un escargot avance d’environ 1 mm par seconde.' },
+    h => { const v = h.un([60, 80, 110]), t = h.un([2, 3]); return { type: 'saisie', q: `Une voiture roule à ${v} km/h pendant ${t} h. Quelle distance parcourt-elle ?`, unite: 'km', bon: v * t, aide: `En 1 h, elle parcourt ${v} km.`, explique: `$${t} \\times ${v} = ${v * t}$ km.` }; },
+    { type: 'paires', q: 'Relie les durées égales.', paires: [['30 min', '0,5 h'], ['15 min', '0,25 h'], ['90 min', '1,5 h'], ['120 min', '2 h']], aide: '60 min = 1 h.', explique: '30 min est la moitié de 60 min : 0,5 h. 15 min en est le quart : 0,25 h.' },
+    h => { const v = h.un([12, 16, 20, 60, 90]); return { type: 'saisie', q: `On roule à ${v} km/h pendant **30 minutes**. Quelle distance parcourt-on ?`, unite: 'km', bon: v / 2, aide: '30 min, c’est la moitié d’une heure.', explique: `En 1 h : ${v} km. En une demi-heure : $${v} \\div 2 = ${v / 2}$ km.` }; },
+    { type: 'choix', q: 'Lina fait 6 km en 30 min à vélo. Quelle est sa vitesse ?', choix: ['12 km/h', '6 km/h', '3 km/h', '180 km/h'], bon: 0, aide: 'Quelle distance ferait-elle en 1 h ?', explique: 'En 1 h, deux fois plus longtemps, elle ferait 12 km. Sa vitesse est de 12 km/h.' },
+    { type: 'choix', q: 'Qui est le plus rapide ?', choix: ['Un chat : 60 m en 5 s', 'Un chien : 90 m en 9 s', 'Un lièvre : 55 m en 5 s'], bon: 0, aide: 'Calcule les trois vitesses en m/s.', explique: 'Chat : 12 m/s. Chien : 10 m/s. Lièvre : 11 m/s.' },
+    h => { const v = h.un([4, 5, 6]), t = h.un([2, 3, 4]); return { type: 'saisie', q: `Un randonneur marche à ${v} km/h. Combien de temps met-il pour faire ${v * t} km ?`, unite: 'h', bon: t, aide: `Combien de fois ${v} km dans ${v * t} km ?`, explique: `$${v * t} \\div ${v} = ${t}$. Il met ${t} h.` }; },
+  ],
+};

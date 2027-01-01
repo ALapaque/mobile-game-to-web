@@ -1,0 +1,34 @@
+import { dessin, tableau } from '../../../../js/schemas.js';
+const n = (v, d = 4) => v.toLocaleString('fr-FR', { maximumFractionDigits: d }).replace(/\s/g, ' ');
+const eprouvette = (v, x = 0, t = '') => `<g transform="translate(${x} 0)"><path class="trait" d="M30 15V175H90V15"/><rect class="couleur" opacity=".35" x="31" y="${175 - v}" width="58" height="${v}"/>${[0, 1, 2, 3, 4].map(i => `<path class="trait" d="M30 ${145 - 30 * i}h12"/><text x="14" y="${150 - 30 * i}">${20 * (i + 1)}</text>`).join('')}<text x="60" y="196">${t}</text></g>`;
+export default {
+  but: 'Choisir le bon appareil, lire un volume et convertir les unités.',
+  tuto: [
+    { t: 'Deux grandeurs', texte: 'La **masse** dit combien il y a de matière. Le **volume** dit quelle place elle prend.\n\nUn gros ballon de plage a un grand volume, mais une petite masse.',
+      schema: tableau([['', 'Appareil', 'Unités'], ['Masse', 'balance', 'g, kg'], ['Volume', 'éprouvette graduée', 'mL, L, cm³']]),
+      dit: 'Deux mots à ne pas confondre. La masse dit combien il y a de matière. On la mesure avec une balance. Le volume dit quelle place prend cette matière. Pour un liquide, on le mesure avec une éprouvette graduée. Un ballon de plage a un grand volume, mais une toute petite masse.' },
+    { t: 'Lire une éprouvette', texte: 'Pose l’éprouvette **à plat**, place tes yeux **au niveau du liquide**, et lis le bas de la surface.\n\nIci, le liquide arrive à 60 mL.',
+      schema: dessin('0 0 200 200', eprouvette(90, 40), 'Une éprouvette graduée de 20 en 20, remplie jusqu’à 60'),
+      dit: 'Pour lire un volume, pose l’éprouvette bien à plat sur la table. Place tes yeux juste au niveau du liquide. La surface est un peu creusée : on lit le bas du creux. Ici, on lit soixante millilitres.' },
+    { t: 'Le volume d’un caillou', texte: 'Un caillou n’a pas une forme simple. On le plonge dans l’eau : il **pousse** l’eau, et le niveau monte.\n\nVolume du caillou = volume après − volume avant.\n\n$80 - 60 = 20 \\text{ mL}$, soit 20 cm³.',
+      schema: dessin('0 0 300 205', eprouvette(90, 10, 'avant') + eprouvette(120, 170, 'après') + '<path class="encre" d="M215 173l8-16 14-3 12 9 2 10z"/>', 'Avec le caillou, le niveau passe de 60 à 80 millilitres'),
+      dit: 'Comment mesurer un caillou ? On le plonge dans l’eau. Il pousse l’eau, et le niveau monte. Avant, on lisait soixante millilitres. Après, on lit quatre-vingts. Le caillou occupe donc la différence : vingt millilitres. C’est la même chose que vingt centimètres cubes.' },
+    { t: 'Convertir', texte: 'Pour les masses : 1 kg = 1 000 g.\n\nPour les volumes : 1 L = 1 000 mL. Et aussi ==1 mL = 1 cm³== et ==1 L = 1 dm³==.',
+      schema: tableau([['L', 'dL', 'cL', 'mL'], ['1', '10', '100', '1 000'], ['0,5', '5', '50', '500'], ['0,25', '2,5', '25', '250']]),
+      dit: 'Passons aux conversions. Un kilogramme, c’est mille grammes. Un litre, c’est mille millilitres, ou cent centilitres. Et retiens ce pont très utile : un millilitre, c’est exactement un centimètre cube. Et un litre, c’est un décimètre cube.' },
+    { t: 'Et pour un gaz ?', texte: 'Un gaz aussi a un volume. On le recueille dans une éprouvette remplie d’eau et retournée : le gaz **chasse l’eau** et prend sa place.\n\nOn lit alors le volume de gaz sur les graduations.',
+      dit: 'Et l’air, peut-on le mesurer ? Oui ! On prend une éprouvette pleine d’eau, retournée dans une bassine. On y fait monter le gaz en bulles. Il chasse l’eau et prend sa place. Il suffit ensuite de lire son volume sur les graduations. À toi de mesurer !' },
+  ],
+  retenir: ['La **masse** se mesure avec une balance, en g ou en kg. 1 kg = 1 000 g.', 'Le **volume** se mesure avec une éprouvette graduée. 1 L = 1 000 mL et 1 mL = 1 cm³.', 'Volume d’un solide plongé dans l’eau = volume **après** − volume **avant**.'],
+  exos: [
+    { type: 'paires', q: 'Relie ce qui va ensemble.', paires: [['la masse', 'une balance'], ['le volume d’un liquide', 'une éprouvette'], ['la température', 'un thermomètre']], aide: 'Une éprouvette est graduée en millilitres.', explique: 'Balance pour la masse, éprouvette graduée pour le volume, thermomètre pour la température.' },
+    { type: 'saisie', q: 'Lis le volume de liquide.', schema: dessin('0 0 200 200', eprouvette(120, 40), 'Le liquide arrive en face de la graduation 80'), unite: 'mL', bon: 80, aide: 'Regarde quelle graduation est juste en face de la surface.', explique: 'La surface est en face de la graduation 80 : on lit 80 mL.' },
+    h => { const k = h.un([1.5, 2, 0.5, 3.2, 0.25]); return { type: 'saisie', q: `Convertis ${n(k)} kg en grammes.`, unite: 'g', bon: k * 1000, aide: '1 kg = 1 000 g.', explique: `On multiplie par 1 000 : $${n(k)} \\times 1000 = ${n(k * 1000)}$. Donc ${n(k)} kg = ${n(k * 1000)} g.` }; },
+    h => { const a = h.un([40, 50, 60]), v = h.un([12, 15, 18, 25]); return { type: 'saisie', q: `Une éprouvette contient ${a} mL d’eau. On y plonge un caillou : le niveau monte à ${a + v} mL. Quel est le volume du caillou ?`, unite: 'mL', bon: v, aide: 'De combien le niveau est-il monté ?', explique: `$${a + v} - ${a} = ${v}$. Le caillou occupe ${v} mL, soit ${v} cm³.` }; },
+    { type: 'choix', q: 'Où placer ses yeux pour bien lire une éprouvette ?', choix: ['Juste au niveau du liquide', 'Au-dessus de l’éprouvette', 'En dessous de l’éprouvette', 'N’importe où'], bon: 0, aide: 'De trop haut ou de trop bas, on lit de travers.', explique: 'À hauteur du liquide, le regard est horizontal et la lecture est juste.' },
+    h => { const m = h.un([250, 750, 1500, 330, 2000]); return { type: 'saisie', q: `Convertis ${n(m)} mL en litres.`, unite: 'L', bon: m / 1000, aide: '1 000 mL = 1 L. Le résultat est plus petit en litres.', explique: `On divise par 1 000 : ${n(m)} mL = ${n(m / 1000)} L.` }; },
+    { type: 'trous', q: 'Choisis l’unité qui convient.', texte: 'Un éléphant : 5 000 {kg|g|mL}. Une canette : 33 {cL|L|mL}. Une pomme : 150 {g|kg|L}. 1 mL, c’est 1 {cm³|dm³|m³}.', aide: 'Imagine l’objet dans ta main.', explique: 'Un éléphant pèse plusieurs tonnes (1 t = 1 000 kg), une canette contient 33 cL, une pomme environ 150 g.' },
+    { type: 'choix', q: 'Une bouteille de 1,5 L est pleine d’eau. Combien de verres de 25 cL peut-on remplir ?', choix: ['6', '4', '15', '60'], bon: 0, aide: 'Convertis 1,5 L en centilitres.', explique: '1,5 L = 150 cL, et $150 \\div 25 = 6$ verres.' },
+    h => { const a = h.un([30, 40, 50]), v = h.un([4, 5, 6]), k = h.un([5, 10]); return { type: 'saisie', q: `On plonge ${k} billes identiques dans une éprouvette. L’eau monte de ${a} mL à ${a + v * k} mL. Quel est le volume **d’une seule** bille ?`, unite: 'cm³', bon: v, aide: `Calcule d’abord le volume des ${k} billes.`, explique: `Les ${k} billes occupent $${a + v * k} - ${a} = ${v * k}$ mL. Une bille : $${v * k} \\div ${k} = ${v}$ mL, soit ${v} cm³.` }; },
+  ],
+};
