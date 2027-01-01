@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre le *Cahier de Douai* et son parcours, « Émancipations créatrices ».',
+  tuto: [
+    { t: 'Un cahier de fugueur', texte: 'En **1870**, **Arthur Rimbaud** n’a pas encore seize ans. Il **fugue** deux fois, passe par **Douai** et recopie **vingt-deux poèmes** qu’il confie au poète **Paul Demeny**.\n\nL’année suivante, il lui demande de les **brûler**. Demeny les garde.',
+      dit: 'Mille huit cent soixante-dix. La guerre éclate contre la Prusse. Rimbaud a quinze ans, bientôt seize. Il fuit Charleville et sa mère sévère. À Douai, il recopie vingt-deux poèmes et les confie à un ami. Un an plus tard, il écrit : brûlez-les. Heureusement, l’ami n’obéit pas.' },
+    { t: 'S’émanciper, mais de quoi ?', texte: 'S’émanciper, c’est **se libérer** d’une autorité.',
+      schema: tableau([['De…', 'Poème'], ['la famille, la ville', '*Ma Bohème*, *Sensation*'], ['la bourgeoisie', '*À la musique*'], ['la guerre, l’Empire', '*Le Dormeur du val*, *Le Mal*'], ['la beauté officielle', '*Vénus anadyomène*']]),
+      dit: 'S’émanciper, c’est se libérer d’une autorité. Rimbaud se libère de tout. De la famille, en marchant. Des bourgeois, en se moquant d’eux. De l’Empire et de la guerre. Et même de la beauté : sa Vénus sort d’une vieille baignoire, laide et malade.' },
+    { t: 'Marcher, sentir', texte: 'Le manteau est si **usé** qu’il n’existe plus qu’en **idée**. La misère devient **fête**.',
+      schema: exemples(['Je m’en allais, les poings dans mes poches crevées ;', 'Mon paletot aussi devenait idéal. (*Ma Bohème*)']),
+      dit: 'Je m’en allais, les poings dans mes poches crevées. Mon paletot aussi devenait idéal. Quelle trouvaille ! Le manteau est si troué qu’il n’est plus qu’une idée de manteau. Le vagabond se rit de sa pauvreté. La route le rend poète.' },
+    { t: 'Le Dormeur du val', texte: '…et au dernier vers :\nLe premier *trou* **annonce** les deux autres.',
+      schema: exemples(['C’est un trou de verdure où chante une rivière', 'Tranquille. Il a deux trous rouges au côté droit.']),
+      dit: 'Un soldat dort dans un vallon plein de lumière. Tout est doux, tout est frais. Mais des signes inquiètent : il est pâle, il a froid. Et le dernier vers tombe : il a deux trous rouges au côté droit. Il est mort. Relis le premier vers : un trou de verdure. Tout était dit.' },
+    { t: 'Jouer avec les règles', texte: 'Il écrit surtout des **alexandrins** et des **sonnets**, mais il les **bouscule** : rejets, mots familiers, mots crus, rimes moqueuses.\n\nIl apprend la règle **et** la casse : c’est l’émancipation **créatrice**.',
+      dit: 'Rimbaud connaît parfaitement les règles. Il écrit des sonnets, des alexandrins. Mais il les secoue : des rejets violents, des mots de tous les jours, des choses laides. Il ne rejette pas l’héritage, il s’en sert pour sauter plus loin. À toi !' },
+  ],
+  retenir: ['**1870**, 22 poèmes confiés à **Demeny**.', 'Il s’émancipe de la famille, des bourgeois, de la guerre, du **beau** officiel.', '*Le Dormeur du val* : la mort cachée jusqu’au **dernier vers**.', 'Il connaît la règle, et la **bouscule**.'],
+  exos: [
+    { type: 'choix', q: 'Que demande Rimbaud à Demeny en 1871 ?', choix: ['De brûler ses poèmes', 'De les publier', 'De les illustrer', 'De les traduire'], bon: 0, aide: 'Il les juge dépassés.', explique: 'Il avance si vite qu’il **renie** déjà son cahier.' },
+    { type: 'paires', q: 'Relie chaque poème à sa cible.', paires: [['Le Dormeur du val', 'la guerre'], ['À la musique', 'les bourgeois'], ['Vénus anadyomène', 'la beauté classique'], ['Ma Bohème', 'la vie rangée']], aide: 'Dans l’un, un soldat.', explique: 'Quatre façons de dire **non**.' },
+    { type: 'choix', q: '« On n’est pas sérieux, quand on a dix-sept ans. » Quel est le ton ?', choix: ['Léger et moqueur', 'Tragique', 'Solennel', 'Savant'], bon: 0, aide: 'Est-ce un reproche ?', explique: '*Roman* s’amuse des premières amours.' },
+    { type: 'trous', q: 'Complète.', texte: '« Mes poches crevées » disent la {pauvreté|richesse}. Mais le ton est {joyeux|triste}.', aide: 'Comment marche-t-il ?', explique: 'Le manque devient **liberté**.' },
+    { type: 'choix', q: 'Dans *Le Dormeur du val*, quel indice annonce la mort ?', choix: ['Le soldat est pâle et il a froid', 'Il ronfle', 'Il rêve de sa mère', 'La rivière se tait'], bon: 0, aide: 'Cherche un signe du corps.', explique: 'Tout est **double** : on lit d’abord le sommeil, puis la mort.' },
+    { type: 'choix', q: 'Quel est l’effet de « Tranquille. » en rejet au début du dernier vers ?', choix: ['Il suspend la phrase avant le choc', 'Il conclut dans la paix', 'Il fait rire', 'Il allonge le vers'], bon: 0, aide: 'Que lit-on juste après ?', explique: 'Le calme rend la chute plus **brutale**.' },
+    { type: 'choix', q: 'Pourquoi peindre une Vénus laide ?', choix: ['Pour se moquer de l’idéal classique', 'Parce qu’il ne sait pas décrire', 'Pour faire un portrait réel', 'Pour plaire aux bourgeois'], bon: 0, aide: 'Qui est Vénus d’habitude ?', explique: 'La **parodie** libère la poésie du joli obligatoire.' },
+    { type: 'choix', q: 'Quelle thèse correspond à « Émancipations créatrices » ?', choix: ['En se libérant des modèles, Rimbaud invente sa voix', 'Rimbaud imite fidèlement ses maîtres', 'Rimbaud refuse d’écrire en vers', 'Rimbaud obéit à l’école'], bon: 0, aide: 'Se libérer **et** créer.', explique: 'La révolte n’est pas seulement un thème : elle est dans la **forme**.' },
+    { type: 'choix', q: 'Vrai ou faux : Le *Cahier de Douai* est entièrement écrit en vers libres.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Combien de sonnets y trouve-t-on ?', explique: 'Les vers sont **réguliers**, mais malmenés de l’intérieur.' },
+  ],
+};

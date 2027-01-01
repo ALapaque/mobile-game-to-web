@@ -1,0 +1,33 @@
+import { tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser un mot du texte et choisir ses propres mots.',
+  tuto: [
+    { t: 'Ouvrir un mot', texte: '*Insupportable* : **in-** (négation) + **support** (radical) + **-able** (qu’on peut).',
+      schema: tableau([['Suffixe', 'Sens'], ['*-able, -ible*', 'qu’on peut'], ['*-tion, -ment*', 'action, résultat'], ['*-âtre, -ard*', 'péjoratif']]),
+      dit: 'Ouvre le mot insupportable comme une boîte. In, la négation. Support, le radical. Able, qu’on peut. Ce qu’on ne peut pas supporter. Certains suffixes jugent : verdâtre, c’est un vert désagréable. Chauffard, un mauvais chauffeur.' },
+    { t: 'Changer de classe', texte: '**Nominaliser** aide à rédiger : *Il ment, cela choque* → ***Son mensonge** choque*.',
+      schema: tableau([['Verbe', 'Nom', 'Adjectif'], ['obéir', 'obéissance', 'obéissant'], ['servir', 'servitude', 'servile']]),
+      dit: 'Transformer un verbe en nom, c’est nominaliser. Il ment, et cela choque. Son mensonge choque. La phrase est plus dense. C’est un outil magique pour les titres de tes parties et pour la contraction de texte.' },
+    { t: 'Il n’y a pas de vrais synonymes', texte: '*Peur, crainte, effroi, terreur* diffèrent par :',
+      schema: tableau([['Critère', 'Exemple'], ['**intensité**', 'crainte < terreur'], ['**registre**', 'trouille / peur'], ['**contexte**', 'craindre Dieu']]),
+      dit: 'Deux synonymes ne sont jamais tout à fait égaux. L’un est plus fort. L’un est plus familier. L’un va mieux avec tel mot. Quand un auteur choisit effroi plutôt que peur, demande-toi pourquoi. Tu viens de trouver une analyse.' },
+    { t: 'Des antonymes de plusieurs sortes', texte: 'Réunis, ils font une **antithèse** ou un **oxymore** : *servitude volontaire*.',
+      schema: tableau([['Type', 'Exemple'], ['**tout ou rien**', 'mort / vivant'], ['**par degrés**', 'chaud… tiède… froid'], ['**réciproques**', 'vendre / acheter']]),
+      dit: 'Les contraires aussi ont leurs nuances. Mort ou vivant, pas de milieu. Chaud et froid, il y a des degrés. Vendre et acheter, c’est la même scène vue des deux côtés. Et quand un auteur colle deux contraires, comme servitude volontaire, c’est un oxymore.' },
+    { t: 'Écrire plus précis', texte: 'Change de verbe, et ta copie change de **niveau**.',
+      schema: tableau([['Au lieu de…', 'Essaie…'], ['l’auteur *dit*', 'affirme, suggère, dénonce'], ['ça *montre*', 'révèle, souligne, traduit'], ['c’est *bien fait*', 'efficace, subtil, saisissant']]),
+      dit: 'À ton tour d’être précis. Dans une copie, ne répète pas l’auteur dit. Il affirme ? Il suggère ? Il dénonce ? Un procédé révèle, souligne, traduit. Ce choix montre que tu as compris. À toi !' },
+  ],
+  retenir: ['**Préfixe + radical + suffixe** : ouvre le mot.', '**Nominaliser** : du verbe au nom, pour condenser.', 'Synonymes : **intensité, registre, contexte**.', '*Dit* → **affirme, suggère, dénonce**.'],
+  exos: [
+    { type: 'choix', q: 'Que veut dire le suffixe de « rougeâtre » ?', choix: ['Une couleur imparfaite, peu agréable', 'Un rouge très vif', 'Une petite chose rouge', 'L’action de rougir'], bon: 0, aide: 'Aimerais-tu un mur rougeâtre ?', explique: '*-âtre* est **péjoratif**.' },
+    { type: 'paires', q: 'Relie chaque verbe à son nom.', paires: [['trahir', 'trahison'], ['mépriser', 'mépris'], ['asservir', 'asservissement'], ['feindre', 'feinte']], aide: 'Cherche le même radical.', explique: 'Ces noms font d’excellents **titres** d’axes.' },
+    { type: 'saisie', clavier: 'texte', q: 'Nominalise « révéler » : « la … du secret »', bon: 'révélation', aide: 'Suffixe -tion.', explique: '*Le secret est révélé* → *la **révélation** du secret*.' },
+    { type: 'ordre', q: 'Du plus faible au plus fort.', bon: ['inquiétude', 'peur', 'terreur'], aide: 'La terreur paralyse.', explique: 'C’est une **gradation** d’intensité.' },
+    { type: 'trous', q: 'Choisis le verbe précis.', texte: 'Zola {dénonce|raconte} l’hypocrisie. L’ironie {suggère|hurle} une critique.', aide: 'Lequel dit une attaque ? Lequel dit l’implicite ?', explique: 'Le verbe choisi est déjà une **interprétation**.' },
+    { type: 'choix', q: '« Obscure clarté » (Corneille) : quelle figure ?', choix: ['Un oxymore', 'Une litote', 'Une anaphore', 'Une métonymie'], bon: 0, aide: 'Deux contraires collés.', explique: 'Clarté et obscurité se **heurtent** dans un seul groupe.' },
+    { type: 'choix', q: '« Acheter » et « vendre » sont des antonymes…', choix: ['réciproques', 'tout ou rien', 'par degrés'], bon: 0, aide: 'La même scène, vue de chaque côté.', explique: 'L’un **suppose** l’autre.' },
+    { type: 'choix', q: 'Un personnage noble dit soudain « la trouille ». Quel effet ?', choix: ['Un choc de registres', 'Une rime', 'Une faute d’accord', 'Un archaïsme'], bon: 0, aide: 'Parle-t-on ainsi à la cour ?', explique: 'Le mot **familier** rompt le ton, souvent pour faire rire.' },
+    { type: 'choix', q: 'Vrai ou faux : Deux synonymes peuvent toujours se remplacer sans changer l’effet.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Essaie avec « trouille » et « effroi ».', explique: 'Chaque mot a son intensité, son registre, son **histoire**.' },
+  ],
+};

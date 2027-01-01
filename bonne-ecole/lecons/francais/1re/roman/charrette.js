@@ -1,0 +1,30 @@
+import { frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre *Le Chevalier de la charrette* et son parcours, « Le roman et l’invention de l’amour ».',
+  tuto: [
+    { t: 'Un roman en vers', texte: '**Chrétien de Troyes** écrit vers **1180**, à la demande de **Marie de Champagne**. *Roman* veut dire d’abord : texte en **langue romane**, et non en latin.\n\nL’œuvre est en **octosyllabes** rimés. **Godefroi de Lagny** l’achève.',
+      dit: 'Nous sommes à la fin du douzième siècle. Chrétien de Troyes écrit pour une grande dame, Marie de Champagne. Il écrit en langue romane, celle que tout le monde comprend, et en vers. Le mot roman vient de là. Un autre, Godefroi de Lagny, finira l’histoire.' },
+    { t: 'L’histoire', texte: 'Une reine enlevée, un inconnu qui part à sa recherche.',
+      schema: frise([['1', '**Méléagant** enlève la reine **Guenièvre**'], ['2', 'Un chevalier inconnu monte dans la **charrette**', 1], ['3', 'Il passe le **pont de l’Épée**'], ['4', 'La reine l’accueille froidement, puis l’aime'], ['5', 'Prisonnier, il s’évade et tue Méléagant']]),
+      dit: 'Méléagant enlève la reine Guenièvre et l’emmène au royaume de Gorre. Un chevalier sans nom part à sa recherche. Il passe un pont fait d’une épée tranchante. On apprendra tard qu’il s’appelle Lancelot. C’est la reine elle-même qui dit son nom.' },
+    { t: 'Deux pas d’hésitation', texte: 'La charrette sert à promener les **criminels**. Y monter, c’est se **déshonorer**.\n\nLancelot hésite **le temps de deux pas**. Raison dit non, Amour dit oui. Il monte.',
+      dit: 'Un nain lui dit : monte, et tu sauras où est la reine. Mais cette charrette, c’est celle des voleurs et des meurtriers. Lancelot hésite, juste le temps de deux pas. Puis il saute. La reine lui reprochera plus tard ces deux pas. Aimer, c’est ne pas compter.' },
+    { t: 'La fin’amor', texte: 'C’est l’**amour courtois**.',
+      schema: tableau([['Règle', 'Dans le roman'], ['la dame est **supérieure**', 'Lancelot obéit en tout'], ['l’amour est une **épreuve**', 'pont, combats, prison'], ['il est **secret**', 'il menace le roi Arthur']]),
+      dit: 'Les poètes du Sud ont inventé la fin’amor, l’amour parfait. L’amant sert sa dame comme un vassal sert son seigneur. Lancelot pousse cela à l’extrême : au tournoi, la reine lui ordonne de combattre au plus mal, et il obéit, sous les moqueries.' },
+    { t: 'Un héros paradoxal', texte: 'Il est le **meilleur** chevalier, et il passe pour **lâche**. Il perd son honneur, et il gagne une gloire plus haute.\n\nChrétien **admire**-t-il, ou **sourit**-il ? Les deux lectures se défendent.',
+      dit: 'Voilà le paradoxe. Le plus grand des chevaliers accepte la honte par amour. Est-ce sublime, ou un peu ridicule ? Par moments, le narrateur semble s’amuser de ce héros perdu dans ses pensées. Un bon candidat sait défendre les deux lectures. À toi !' },
+  ],
+  retenir: ['Vers **1180**, en octosyllabes, pour **Marie de Champagne**.', 'La **charrette** : la honte acceptée par amour.', '**Fin’amor** : l’amant sert sa dame comme un vassal.', 'Héros **paradoxal** : déshonoré, donc plus grand.'],
+  exos: [
+    { type: 'ordre', q: 'Remets l’histoire en ordre.', bon: ['L’enlèvement de la reine', 'La charrette', 'Le pont de l’Épée', 'La mort de Méléagant'], aide: 'La charrette ouvre la quête.', explique: 'Une **quête** : chaque épreuve mesure l’amour.' },
+    { type: 'choix', q: 'Pourquoi est-il honteux de monter dans la charrette ?', choix: ['Elle sert aux criminels', 'Elle est trop lente', 'Elle appartient au roi', 'Elle est réservée aux femmes'], bon: 0, aide: 'Qui promenait-on ainsi ?', explique: 'Le chevalier y perd sa **réputation** aux yeux de tous.' },
+    { type: 'paires', q: 'Relie chaque personnage à son rôle.', paires: [['Guenièvre', 'reine, épouse d’Arthur'], ['Méléagant', 'ravisseur'], ['Lancelot', 'amant et libérateur'], ['Marie de Champagne', 'commanditaire du livre']], aide: 'L’une est réelle.', explique: 'Marie est la **protectrice** de l’auteur, pas un personnage.' },
+    { type: 'trous', q: 'Complète.', texte: 'Lancelot hésite, car {Raison|Amour} lui dit de ne pas monter. {Amour|Raison} l’emporte.', aide: 'Qui protège la réputation ?', explique: 'Ces **allégories** montrent le combat intérieur.' },
+    { type: 'choix', q: 'Que reproche la reine à Lancelot quand il vient la délivrer ?', choix: ['D’avoir hésité deux pas', 'D’être arrivé trop tard', 'D’avoir perdu son épée', 'D’avoir révélé son nom'], bon: 0, aide: 'Pense à la charrette.', explique: 'L’amour parfait ne connaît pas l’**hésitation**.' },
+    { type: 'choix', q: 'Au tournoi, pourquoi Lancelot combat-il mal ?', choix: ['Pour obéir à la reine', 'Parce qu’il est blessé', 'Par peur', 'Pour tromper le roi'], bon: 0, aide: 'De qui vient l’ordre ?', explique: 'Il sacrifie même sa **gloire** : c’est la fin’amor poussée au bout.' },
+    { type: 'choix', q: 'Pourquoi retarder la révélation du nom du héros ?', choix: ['Pour créer du mystère et lier son identité à l’amour', 'Par oubli', 'Parce qu’il n’en a pas', 'Pour cacher l’auteur'], bon: 0, aide: 'Qui le prononce en premier ?', explique: 'C’est **Guenièvre** qui le nomme : il existe par elle.' },
+    { type: 'choix', q: 'Quelle thèse relie le mieux l’œuvre au parcours ?', choix: ['Le roman fait de l’amour une aventure aussi grande que la guerre', 'Le roman raconte la guerre', 'Le roman est écrit en latin', 'Le roman explique la vie des paysans'], bon: 0, aide: '« L’invention de l’amour ».', explique: 'L’amour devient le **moteur** du récit, et plus seulement la gloire.' },
+    { type: 'choix', q: 'Vrai ou faux : Chrétien de Troyes a écrit le roman seul, du début à la fin.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Qui achève l’œuvre ?', explique: '**Godefroi de Lagny** dit l’avoir terminé avec l’accord de Chrétien.' },
+  ],
+};

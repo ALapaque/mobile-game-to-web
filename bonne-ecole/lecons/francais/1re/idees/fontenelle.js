@@ -1,0 +1,31 @@
+import { frise, exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre les *Entretiens sur la pluralité des mondes* et leur parcours, « Le goût de la science ».',
+  tuto: [
+    { t: 'Philosopher dans un jardin', texte: '**Fontenelle** publie les *Entretiens* en **1686**. Le soir, un **philosophe** explique le ciel à une **marquise**.\n\nUn livre de science… en forme de **conversation galante**.',
+      dit: 'La nuit, dans un parc, un philosophe et une marquise regardent les étoiles. Il pourrait lui parler d’amour. Il lui parle d’astronomie. Et c’est charmant. Fontenelle invente une façon nouvelle de parler de science : sans ennuyer personne.' },
+    { t: 'Des soirs et des planètes', texte: 'Un 6e soir est ajouté en 1687.',
+      schema: frise([['1er soir', 'La Terre **tourne** sur elle-même et autour du Soleil', 1], ['2e, 3e soirs', 'La **Lune** serait-elle habitée ?'], ['4e soir', 'Les autres **planètes**'], ['5e soir', 'Chaque **étoile** est un soleil']]),
+      dit: 'Chaque soir, on s’éloigne un peu plus. D’abord la Terre, qui tourne, comme l’a dit Copernic. Puis la Lune, peut-être habitée. Puis les planètes. Et enfin, vertige : chaque étoile est un soleil, avec ses propres mondes. L’univers s’ouvre.' },
+    { t: 'La nature est un opéra', texte: 'Nous voyons le **spectacle**, mais pas les **machines** cachées derrière. Le savant est le **machiniste** curieux.',
+      schema: exemples(['Toute la philosophie n’est fondée que sur deux choses, sur ce qu’on a l’esprit curieux et les yeux mauvais.']),
+      dit: 'Fontenelle a une idée géniale : la nature est comme un opéra. On voit voler un acteur, mais on ne voit pas les cordes. Le savant, lui, veut voir les coulisses. Avoir l’esprit curieux et les yeux mauvais : si nos yeux voyaient tout, il n’y aurait plus rien à chercher.' },
+    { t: 'Vulgariser', texte: '**Vulgariser** : rendre accessible, sans rendre faux.',
+      schema: tableau([['Moyen', 'Exemple'], ['le **dialogue**', 'la marquise questionne, objecte'], ['la **comparaison**', 'l’opéra, le bateau'], ['l’**humour**', 'les habitants de la Lune']]),
+      dit: 'Vulgariser n’est pas un gros mot. C’est rendre la science accessible à tous. Fontenelle écrit en français, pas en latin. Il choisit une femme intelligente qui n’a pas étudié : elle pose nos questions, et souvent elle les pose très bien.' },
+    { t: 'Une leçon de modestie', texte: 'Si la Terre n’est plus au **centre**, l’homme non plus.\n\nLes **roses** croient leur jardinier éternel, car aucune ne l’a vu mourir. Et nous, que croyons-nous à tort ?',
+      dit: 'Derrière le charme, il y a une idée forte. La Terre n’est plus au centre du monde, et nous non plus. Fontenelle imagine des roses qui disent : notre jardinier est éternel, aucune rose ne l’a vu mourir. Nous sommes ces roses. Douter, c’est déjà penser. À toi !' },
+  ],
+  retenir: ['**1686** : un philosophe, une marquise, des soirs.', 'La nature est un **opéra** : chercher les machines.', '**Vulgariser** : dialogue, comparaisons, humour.', 'La Terre n’est plus le **centre** : leçon de modestie.'],
+  exos: [
+    { type: 'choix', q: 'Quelle forme prend le livre ?', choix: ['Une conversation', 'Un traité en latin', 'Un poème épique', 'Un journal'], bon: 0, aide: '« Entretiens ».', explique: 'Le **dialogue** rend la science vivante.' },
+    { type: 'choix', q: 'Quel savant soutenait que la Terre tourne autour du Soleil ?', choix: ['Copernic', 'Ptolémée', 'Aristote', 'Homère'], bon: 0, aide: 'Un astronome polonais.', explique: '**Copernic**, en 1543 : Fontenelle répand son idée.' },
+    { type: 'paires', q: 'Relie chaque image à son idée.', paires: [['l’opéra', 'la nature cache ses machines'], ['les roses', 'nos certitudes naïves'], ['les étoiles-soleils', 'des mondes sans nombre']], aide: 'Qui croit le jardinier éternel ?', explique: 'Chaque idée abstraite reçoit une **image**.' },
+    { type: 'ordre', q: 'Remets le voyage en ordre.', bon: ['La Terre', 'La Lune', 'Les planètes', 'Les étoiles'], aide: 'Du plus proche au plus lointain.', explique: 'Le lecteur s’habitue peu à peu à l’**immensité**.' },
+    { type: 'trous', q: 'Complète.', texte: 'Il faut avoir l’esprit {curieux|paresseux} et les yeux {mauvais|parfaits}.', aide: 'Si l’on voyait tout, chercherait-on ?', explique: 'C’est le **manque** qui donne envie de savoir.' },
+    { type: 'choix', q: 'Quel est le rôle de la marquise ?', choix: ['Poser les questions du lecteur', 'Réciter des leçons', 'Critiquer toute science', 'Faire rire d’elle'], bon: 0, aide: 'Elle n’a pas étudié, mais elle raisonne.', explique: 'Elle montre que la science est ouverte **à tous**, femmes comprises.' },
+    { type: 'choix', q: 'Pourquoi écrire en français ?', choix: ['Pour toucher un large public', 'Parce que le latin n’existait pas', 'Pour obéir au pape', 'Pour cacher ses idées'], bon: 0, aide: 'Qui lisait le latin ?', explique: 'Le choix de la langue est un choix de **partage**.' },
+    { type: 'choix', q: 'Que nous apprend la fable des roses ?', choix: ['Ne pas prendre notre expérience pour une vérité éternelle', 'Arroser les fleurs', 'Respecter les jardiniers', 'Les roses sont intelligentes'], bon: 0, aide: 'Combien de temps vit une rose ?', explique: 'Notre regard est trop **court** pour tout juger.' },
+    { type: 'choix', q: 'Vrai ou faux : Vulgariser la science, c’est la rendre fausse.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Que veut dire « accessible » ?', explique: 'C’est **traduire** sans trahir.' },
+  ],
+};

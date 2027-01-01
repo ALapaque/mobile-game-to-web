@@ -1,0 +1,33 @@
+import { tableau, frise, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Gérer les quatre heures et bâtir un commentaire solide.',
+  tuto: [
+    { t: 'L’épreuve', texte: 'Le texte porte sur un **objet d’étude**, mais il est tiré d’une œuvre **hors programme**. En voie générale, tu choisis : **commentaire ou dissertation**.',
+      schema: tableau([['Repère', 'Écrit de français'], ['durée', '**4 heures**'], ['coefficient', '**5**'], ['note', 'sur **20**']]),
+      dit: 'L’écrit dure quatre heures, coefficient cinq. En voie générale, tu as le choix entre le commentaire et la dissertation. Le texte du commentaire est nouveau pour toi. Pas de panique : tout ce qu’il faut pour l’expliquer est sous tes yeux.' },
+    { t: 'Gérer son temps', texte: 'Ce découpage est un conseil, pas une règle.',
+      schema: frise([['15 min', 'Choisir, lire deux fois'], ['1 h 15', 'Analyser, classer, bâtir le **plan**', 1], ['30 min', 'Introduction et conclusion au **brouillon**'], ['1 h 45', '**Rédiger** au propre'], ['15 min', '**Relire** l’orthographe']]),
+      dit: 'Quatre heures, ça se partage. Une heure et demie pour lire, chercher et construire. Une demi-heure pour l’introduction et la conclusion au brouillon. Presque deux heures pour rédiger. Et garde un quart d’heure pour relire : une copie pleine de fautes perd vite des points.' },
+    { t: 'Interroger le texte', texte: 'Quatre portes d’entrée, pour **n’importe quel** texte.',
+      schema: tableau([['Piste', 'Je cherche'], ['**genre**', 'les outils propres (vers, scène…)'], ['**registre**', 'comique, lyrique, tragique…'], ['**mouvement**', 'les étapes du texte'], ['**originalité**', 'ce qui résiste, étonne']]),
+      dit: 'Pour trouver des idées, quatre portes. Le genre : on ne lit pas un poème comme une scène. Le registre : quel effet ? Le mouvement : comment le texte avance-t-il ? Et surtout l’originalité : qu’est-ce qui me résiste ? C’est souvent là qu’est le meilleur axe.' },
+    { t: 'Du désordre au plan', texte: 'Regroupe tes remarques par **effet**, jamais par procédé.\nLes titres d’axes sont des **idées**.',
+      schema: tableau([['Mauvais', 'Bon'], ['Les métaphores', 'Une nature menaçante'], ['La ponctuation', 'Un narrateur affolé']]),
+      dit: 'Tu as vingt remarques. Ne les range pas par outil, les métaphores d’un côté, les verbes de l’autre. Range-les par effet. Une nature menaçante. Un narrateur affolé. Chaque titre doit être une idée, et répondre à ta question.' },
+    { t: 'Ce que lit le correcteur', texte: 'Un **fil** clair, des **citations** précises, une **langue** correcte.\nUn bref **bilan**, puis l’idée **suivante** : voilà une transition.',
+      schema: exemples(['**Transition** : Cette fête n’est pourtant qu’un masque : sous les rires, l’angoisse affleure.']),
+      dit: 'Le correcteur veut te suivre sans se perdre. Mets des transitions. Un bilan de ce que tu viens de prouver, puis l’idée suivante. Cite avec précision, soigne ta langue. Et si tu manques de temps, rédige toujours la conclusion. À toi !' },
+  ],
+  retenir: ['**4 heures**, coefficient **5**.', 'Classer par **effet**, pas par procédé.', 'Un titre d’axe est une **idée**.', '**Transition** = bilan + annonce.'],
+  exos: [
+    { type: 'saisie', q: 'Combien d’heures dure l’écrit de français ?', bon: 4, unite: 'heures', aide: 'Toute une matinée.', explique: '**Quatre heures** : apprends à les partager.' },
+    { type: 'choix', q: 'Le texte du commentaire vient…', choix: ['d’une œuvre hors programme, liée à un objet d’étude', 'de l’une des œuvres étudiées en classe', 'd’un journal du jour', 'd’un manuel de grammaire'], bon: 0, aide: 'Peut-on l’avoir déjà expliqué en classe ?', explique: 'Le lien se fait par l’**objet d’étude**.' },
+    { type: 'ordre', q: 'Remets le travail en ordre.', bon: ['Lire et relire', 'Analyser et classer', 'Rédiger', 'Relire l’orthographe'], aide: 'La relecture est la dernière.', explique: 'Le **plan** se fait avant la rédaction.' },
+    { type: 'choix', q: 'Quel titre d’axe est le meilleur ?', choix: ['Un amour raconté comme une guerre', 'Les champs lexicaux', 'L’analyse de la forme', 'La ponctuation et les verbes'], bon: 0, aide: 'Lequel est une idée ?', explique: 'Il annonce une **interprétation** qu’on a envie de vérifier.' },
+    { type: 'trous', q: 'Choisis.', texte: 'On classe ses remarques par {effet|procédé}. Une transition fait un bilan puis une {annonce|citation}.', aide: 'Quel classement mène à une idée ?', explique: 'Le **sens** commande, les procédés servent.' },
+    { type: 'paires', q: 'Relie chaque piste à une question.', paires: [['genre', 'Est-ce une scène, un récit ?'], ['registre', 'Dois-je rire ou trembler ?'], ['mouvement', 'Quelles sont les étapes ?'], ['originalité', 'Qu’est-ce qui m’étonne ?']], aide: 'Le registre, c’est l’effet.', explique: 'Quatre questions pour ne jamais rester **sans idée**.' },
+    { type: 'choix', q: 'Il reste vingt minutes et la dernière partie n’est pas finie. Que faire ?', choix: ['L’abréger et rédiger la conclusion', 'Tout recommencer', 'Recopier le brouillon en style télégraphique', 'Rendre sans conclure'], bon: 0, aide: 'Que doit avoir un commentaire complet ?', explique: 'Une copie **achevée** vaut mieux qu’une copie coupée.' },
+    { type: 'choix', q: 'Laquelle est une transition ?', choix: ['Ce calme, pourtant, n’est qu’apparent : la menace rôde.', 'Passons à la deuxième partie.', 'Deuxièmement.', 'Voir plus haut.'], bon: 0, aide: 'Cherche un bilan et une annonce.', explique: '« Ce calme » **résume**, « la menace » **annonce**.' },
+    { type: 'choix', q: 'Vrai ou faux : Puisque le texte est inconnu, il faut raconter la vie de l’auteur.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Où sont les preuves ?', explique: 'La biographie n’explique pas **comment** ce texte agit.' },
+  ],
+};

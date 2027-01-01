@@ -1,0 +1,30 @@
+import { frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre le roman de Simone Schwarz-Bart et son parcours, « Tisser les mémoires, habiter le monde ».',
+  tuto: [
+    { t: 'L’autrice et le livre', texte: '**Simone Schwarz-Bart**, écrivaine **guadeloupéenne**, publie *Pluie et vent sur Télumée Miracle* en **1972**.\n\nUne vieille femme, debout dans son jardin, **raconte** : c’est **Télumée**.',
+      dit: 'Ce roman nous emmène en Guadeloupe. Simone Schwarz-Bart le publie en mille neuf cent soixante-douze. Une vieille femme, Télumée, est debout dans son petit jardin. Elle se souvient, et elle nous raconte. Son récit ressemble à une voix qu’on écoute le soir.' },
+    { t: 'Une lignée de femmes', texte: 'Ce sont les **Lougandor**.',
+      schema: frise([['1', '**Minerve**, l’ancêtre, libérée à l’abolition de l’esclavage'], ['2', '**Toussine**, dite **Reine Sans Nom**', 1], ['3', '**Victoire**'], ['4', '**Télumée**']]),
+      dit: 'Avant de parler d’elle, Télumée présente les siennes. Minerve, l’ancêtre, a connu l’esclavage, aboli en mille huit cent quarante-huit. Puis Toussine, qu’on appelle Reine Sans Nom. Puis Victoire, la mère. Les hommes passent, les femmes transmettent.' },
+    { t: 'Deux parties', texte: 'On ne comprend une vie qu’en remontant à ses **racines**.',
+      schema: tableau([['Partie', 'Contenu'], ['la première, courte', 'l’histoire des **aïeules**'], ['la seconde, longue', 'la **vie** de Télumée']]),
+      dit: 'Le roman est bâti en deux temps. D’abord les ancêtres, rapidement. Ensuite la vie de Télumée, longuement. Comme si, pour dire je, il fallait d’abord dire nous. C’est exactement l’idée du parcours : tisser les mémoires.' },
+    { t: 'Pluie et vent', texte: 'Les malheurs s’abattent : travail chez les **Blancs** riches, violence d’**Élie** qu’elle aimait, mort d’**Amboise**, champs de canne.\n\nElle plie, et se **relève**. On la nommera **Télumée Miracle**.',
+      dit: 'La pluie et le vent du titre, ce sont les épreuves. Télumée sert dans une riche maison. Élie, son amour d’enfance, devient violent. Amboise, un homme bon, meurt pendant une grève. Il y a la canne, qui coupe les mains. Mais elle se redresse chaque fois. D’où ce beau surnom : Miracle.' },
+    { t: 'Une langue tissée', texte: 'Un **français** nourri de **créole** : proverbes, contes, chansons, images de la nature. **Man Cia**, l’amie de la grand-mère, mêle le monde **visible** et l’**invisible**.\n\n*Habiter le monde*, c’est y trouver sa **place**, même petite.',
+      dit: 'La langue du livre est un tissage. Du français, traversé par les images et les proverbes du créole. Le merveilleux y est naturel : man Cia parle avec les esprits. À la fin, Télumée n’a qu’un jardin. Mais elle y est chez elle, et elle dit sa joie. À toi !' },
+  ],
+  retenir: ['**1972**, Guadeloupe, récit à la **première personne**.', 'Les **Lougandor** : Minerve, Toussine, Victoire, Télumée.', '**Pluie et vent** : les épreuves. **Miracle** : se relever.', 'Français et **créole** tissés ensemble.'],
+  exos: [
+    { type: 'ordre', q: 'Remets les générations en ordre.', bon: ['Minerve', 'Toussine', 'Victoire', 'Télumée'], aide: 'De l’ancêtre à la narratrice.', explique: 'Quatre femmes, un même **fil** de mémoire.' },
+    { type: 'choix', q: 'Qui raconte l’histoire ?', choix: ['Télumée elle-même, âgée', 'Élie', 'Un voyageur', 'Minerve'], bon: 0, aide: 'Le récit dit « je ».', explique: 'Une vieille femme fait le **bilan** de sa vie.' },
+    { type: 'paires', q: 'Relie chaque personnage à sa place.', paires: [['Reine Sans Nom', 'la grand-mère'], ['man Cia', 'l’amie un peu sorcière'], ['Élie', 'le premier amour'], ['Amboise', 'le compagnon d’après']], aide: 'La grand-mère élève Télumée.', explique: 'Autour d’elle, ceux qui **soutiennent** et ceux qui blessent.' },
+    { type: 'trous', q: 'Complète.', texte: 'La pluie et le vent représentent les {épreuves|richesses}. « Miracle » salue la {résistance|fuite} de Télumée.', aide: 'Lis le titre comme une image.', explique: 'Le titre est une **métaphore** de toute une vie.' },
+    { type: 'choix', q: 'Pourquoi commencer par les aïeules ?', choix: ['Pour enraciner la vie de Télumée dans une mémoire', 'Pour retarder l’action', 'Parce qu’elle a oublié sa vie', 'Pour parler des hommes'], bon: 0, aide: '« Tisser les mémoires ».', explique: 'L’histoire d’une femme porte celle d’un **peuple**.' },
+    { type: 'choix', q: 'Quel passé pèse sur tous les personnages ?', choix: ['L’esclavage', 'La Révolution', 'La Première Guerre mondiale', 'La chevalerie'], bon: 0, aide: 'Il est aboli en 1848.', explique: 'La violence des champs de canne en **prolonge** la trace.' },
+    { type: 'choix', q: 'Quel est l’effet des proverbes et des images créoles ?', choix: ['Ils donnent à entendre une culture et sa sagesse', 'Ils rendent le texte comique', 'Ils prouvent que l’autrice ignore le français', 'Ils cachent l’histoire'], bon: 0, aide: 'Que transmet-on ainsi ?', explique: 'La langue devient elle-même une **mémoire**.' },
+    { type: 'choix', q: 'Que signifie « habiter le monde » pour Télumée à la fin ?', choix: ['Être en paix dans son jardin, malgré tout', 'Voyager partout', 'Posséder une plantation', 'Retourner chez Élie'], bon: 0, aide: 'Où est-elle quand elle raconte ?', explique: 'La dignité tient dans une **petite place** bien à soi.' },
+    { type: 'choix', q: 'Vrai ou faux : Le roman présente Télumée comme une victime brisée.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Quel est son surnom ?', explique: 'Il raconte surtout sa **force**, sans cacher la souffrance.' },
+  ],
+};

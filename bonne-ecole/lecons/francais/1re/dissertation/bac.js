@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Traiter un sujet de dissertation à partir d’une œuvre et de son parcours.',
+  tuto: [
+    { t: 'Le sujet', texte: 'Trois sujets au choix, **un par œuvre** possible. La dissertation porte sur l’**œuvre étudiée** et son **parcours**.\n\nAu bac, tu n’as **pas le livre** : il faut le **connaître**.',
+      dit: 'En dissertation, on te propose trois sujets, un pour chacune des œuvres au programme de l’objet d’étude. Tu prends celui de l’œuvre étudiée dans ta classe. Tu n’as pas le livre. Il faut donc arriver avec des scènes précises en tête, et quelques citations.' },
+    { t: 'Se constituer un trésor', texte: 'Pour chaque œuvre, une **fiche** :',
+      schema: tableau([['À savoir', 'Combien ?'], ['scènes ou pages clés', '6 à 8'], ['citations courtes', '6 à 8'], ['idées sur le parcours', '3 ou 4'], ['œuvres à rapprocher', '2 ou 3']]),
+      dit: 'Prépare ton trésor. Pour chaque œuvre, une fiche. Six à huit passages que tu peux raconter en deux phrases. Des citations courtes, faciles à retenir. Trois ou quatre idées sur le parcours. Et deux autres œuvres à rapprocher. Avec cela, tu peux affronter tous les sujets.' },
+    { t: 'Trois types de sujets', texte: 'Cherche toujours le mot qui **exagère** : *seulement, toujours, avant tout*.',
+      schema: tableau([['Formule', 'Piège'], ['« Pensez-vous que… ? »', 'répondre oui, et s’arrêter'], ['une **citation** à discuter', 'l’oublier en route'], ['« Dans quelle mesure… ? »', 'ne pas **nuancer**']]),
+      dit: 'Les sujets ont des visages différents, mais le même cœur : une affirmation à discuter. Repère le mot qui exagère. Seulement. Toujours. Avant tout. C’est par là que la discussion commence.' },
+    { t: 'Un plan, pas à pas', texte: 'Sujet : *Le Menteur* n’est-il qu’un éloge du mensonge ?',
+      schema: tableau([['Partie', 'Idée'], ['I', 'Oui, le mensonge y **brille**'], ['II', 'Mais la pièce en montre le **prix**'], ['III', 'C’est surtout un éloge du **théâtre**']]),
+      dit: 'Prenons un sujet sur Le Menteur. N’est-ce qu’un éloge du mensonge ? Oui, il y brille : Dorante nous éblouit. Mais il a un prix : quiproquos, colère du père. Alors, que célèbre vraiment Corneille ? L’art d’inventer. Le théâtre lui-même. La troisième partie change la question.' },
+    { t: 'Exploiter un exemple', texte: 'Scène + mot du texte + **lien** avec l’idée.',
+      schema: exemples(['**Nul** : On le voit dans l’acte V.', '**Mieux** : Quand Géronte lance « Êtes-vous gentilhomme ? », la comédie frôle la tragédie : mentir, pour un noble, c’est se renier.']),
+      dit: 'Un exemple ne se pose pas, il se travaille. Quelle scène ? Quel mot du texte ? Et qu’est-ce que cela prouve ? Relis toujours la dernière phrase de ton paragraphe : doit y revenir un mot du sujet. À toi !' },
+  ],
+  retenir: ['L’œuvre **étudiée** et son **parcours**, sans le livre.', 'Une **fiche** : scènes, citations, idées, rapprochements.', 'Cherche le mot qui **exagère**.', 'Exemple : scène + mot du texte + **lien**.'],
+  exos: [
+    { type: 'choix', q: 'Sur quoi porte la dissertation du bac général ?', choix: ['Sur l’œuvre étudiée et son parcours', 'Sur un texte inconnu', 'Sur l’actualité', 'Sur un film'], bon: 0, aide: 'Qu’as-tu lu toute l’année ?', explique: 'D’où l’importance de **lire** et de relire l’œuvre.' },
+    { type: 'choix', q: '« La poésie de Rimbaud n’est-elle que révolte ? » Quel mot ouvre la discussion ?', choix: ['n’est… que', 'poésie', 'de', 'Rimbaud'], bon: 0, aide: 'Lequel exagère ?', explique: '*Ne… que* = seulement : on cherchera ce qu’il y a **d’autre**.' },
+    { type: 'ordre', q: 'Remets ce plan en ordre (sujet : Rimbaud n’est-il que révolte ?).', bon: ['Une poésie qui refuse tout', 'Mais aussi une poésie du bonheur et des sens', 'Une émancipation qui invente une langue'], aide: 'Oui, mais, en fait…', explique: 'La troisième idée **réunit** refus et joie dans la création.' },
+    { type: 'paires', q: 'Relie chaque œuvre à un exemple utile.', paires: [['Le Chevalier de la charrette', 'les deux pas d’hésitation'], ['Pot-Bouille', 'l’accouchement d’Adèle'], ['Pour un oui ou pour un non', '« C’est bien, ça »']], aide: 'Une scène par œuvre.', explique: 'Une scène **précise** vaut dix généralités.' },
+    { type: 'trous', q: 'Choisis.', texte: 'Un argument est une {idée|scène}. Un exemple est une {scène|idée} analysée.', aide: 'Qui prouve quoi ?', explique: 'L’exemple **sert** l’argument.' },
+    { type: 'choix', q: 'Quel exemple est bien exploité ?', choix: ['La mort de Rosette prouve que la parole légère peut tuer', 'Rosette meurt à la fin', 'Musset a aimé George Sand', 'La pièce a trois actes'], bon: 0, aide: 'Lequel tire une conclusion ?', explique: 'Fait + **interprétation** liée au sujet.' },
+    { type: 'choix', q: 'Combien de sujets de dissertation sont proposés, et pourquoi ?', choix: ['Trois, un par œuvre possible', 'Un seul pour tous', 'Dix, au choix', 'Deux, un facile et un difficile'], bon: 0, aide: 'Combien d’œuvres par objet d’étude ?', explique: 'Chaque classe a étudié **une** des trois œuvres.' },
+    { type: 'choix', q: 'Quelle problématique convient à « *Le Menteur* n’est-il qu’un éloge du mensonge ? »', choix: ['Comment un vice peut-il devenir un plaisir de théâtre ?', 'Qui est Corneille ?', 'Dorante ment-il ?', 'Faut-il mentir à ses parents ?'], bon: 0, aide: 'Cherche la tension.', explique: 'Elle oppose la **morale** et le **plaisir**.' },
+    { type: 'choix', q: 'Vrai ou faux : Il vaut mieux citer beaucoup de titres que développer un exemple.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Qu’est-ce qui prouve ?', explique: 'Un titre **nommé** n’est pas un argument.' },
+  ],
+};

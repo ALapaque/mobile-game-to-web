@@ -1,0 +1,31 @@
+import { tableau, frise } from '../../../../js/schemas.js';
+export default {
+  but: 'Présenter l’œuvre de son choix et dialoguer avec le jury.',
+  tuto: [
+    { t: 'Huit minutes, huit points', texte: 'Tu **choisis** une œuvre parmi celles de l’année. Tu la **présentes** brièvement, puis le jury te **questionne**.\n\nOn évalue ta **lecture personnelle** et ta capacité à **dialoguer**.',
+      dit: 'La deuxième partie est la tienne. Tu as choisi une œuvre lue pendant l’année. Tu la présentes en deux ou trois minutes, puis la discussion commence. Le jury ne cherche pas à te piéger. Il veut rencontrer un lecteur.' },
+    { t: 'Choisir', texte: 'Une œuvre qui t’a **agacé** peut très bien marcher.',
+      schema: tableau([['Bonne raison', 'Mauvaise raison'], ['elle m’a **marqué**', 'elle est courte'], ['j’ai des **choses à dire**', 'un ami l’a prise'], ['je l’ai **relue**', 'j’ai lu le résumé']]),
+      dit: 'Ne choisis pas l’œuvre la plus courte. Choisis celle dont tu as envie de parler. Elle t’a bouleversé ? Parfait. Elle t’a énervé ? C’est bien aussi, si tu sais dire pourquoi. Et surtout, relis-la : un résumé ne tient pas deux questions.' },
+    { t: 'Une présentation vivante', texte: 'Pas une fiche de dictionnaire.',
+      schema: frise([['1', 'L’œuvre en **une phrase**'], ['2', '**Pourquoi** ce choix'], ['3', 'Un **passage** qui compte pour moi', 1], ['4', 'Ce qu’elle me fait **penser** aujourd’hui']]),
+      dit: 'Une bonne présentation a quatre étapes. L’œuvre en une phrase. La raison de ton choix. Un passage précis, que tu racontes et que tu expliques. Et l’écho que tu y trouves aujourd’hui. Évite la biographie récitée : le jury la connaît déjà.' },
+    { t: 'Répondre', texte: '**Jamais** seulement *oui* ou *non*.',
+      schema: tableau([['Situation', 'Réponse utile'], ['question claire', 'idée + **exemple** précis'], ['question floue', 'la **reformuler**'], ['je ne sais pas', 'le dire, et **chercher** à voix haute']]),
+      dit: 'Le jury te demande si le héros est lâche. Ne réponds pas non et puis silence. Dis : non, car dans telle scène, il fait ceci. Une idée, un exemple. Si tu ne comprends pas, reformule. Si tu ne sais pas, pense à voix haute. Chercher, c’est déjà répondre.' },
+    { t: 'Parler de ses goûts', texte: 'Un goût devient un argument avec un **parce que**.',
+      schema: tableau([['Trop court', 'Mieux'], ['« J’ai bien aimé. »', '« J’ai aimé **que** la fin reste ouverte. »'], ['« C’était dur. »', '« La scène de… m’a **mis mal à l’aise**, car… »']]),
+      dit: 'J’ai bien aimé, tout le monde peut le dire. J’ai aimé que la fin reste ouverte, parce que je continue à y penser : voilà une parole de lecteur. Ajoute toujours parce que. Ton avis devient alors un argument. À toi !' },
+  ],
+  retenir: ['Choisir une œuvre **dont on a envie de parler**.', 'Une phrase, un choix, un **passage**, un écho.', 'Réponse = idée + **exemple**.', '*J’aime* + **parce que** = un argument.'],
+  exos: [
+    { type: 'ordre', q: 'Remets la présentation en ordre.', bon: ['L’œuvre en une phrase', 'La raison de mon choix', 'Un passage marquant', 'Un écho aujourd’hui'], aide: 'Du livre vers toi.', explique: 'On part de l’œuvre, on finit sur ce qu’elle **éveille**.' },
+    { type: 'choix', q: 'Quelle est la meilleure raison de choisir une œuvre ?', choix: ['J’ai beaucoup à en dire', 'Elle a peu de pages', 'Il existe un film', 'Le titre est connu'], bon: 0, aide: 'Il faudra tenir huit minutes.', explique: 'L’**envie** de parler s’entend.' },
+    { type: 'choix', q: '« Lancelot est-il ridicule ? » Quelle réponse est la meilleure ?', choix: ['Parfois : au tournoi il se laisse humilier, mais par fidélité', 'Oui.', 'Non, c’est un héros.', 'Je ne me souviens plus du livre.'], bon: 0, aide: 'Idée + exemple + nuance.', explique: 'Le jury peut **rebondir** : le dialogue est lancé.' },
+    { type: 'trous', q: 'Complète.', texte: '« J’ai aimé » devient un argument avec {parce que|voilà}. Une réponse s’appuie sur un {exemple|résumé}.', aide: 'Comment justifier ?', explique: 'Le **parce que** oblige à penser.' },
+    { type: 'paires', q: 'Relie chaque situation à la bonne attitude.', paires: [['question floue', 'je reformule'], ['trou de mémoire', 'je cherche à voix haute'], ['désaccord du jury', 'je nuance mon avis']], aide: 'Le jury discute, il n’attaque pas.', explique: 'L’entretien évalue le **dialogue**.' },
+    { type: 'choix', q: 'Le jury dit : « Je ne suis pas de votre avis. » Que fais-tu ?', choix: ['Je défends mon idée avec un passage, en restant ouvert', 'Je change aussitôt d’avis', 'Je me tais', 'Je hausse le ton'], bon: 0, aide: 'Il veut voir comment tu argumentes.', explique: 'C’est une **invitation**, pas une sanction.' },
+    { type: 'choix', q: 'Quelle entrée est à éviter ?', choix: ['« Né en 1839 à… » et toute la biographie', '« Ce livre raconte une façade qui se fissure »', '« J’ai failli l’abandonner, et puis… »'], bon: 0, aide: 'Laquelle pourrait-on lire dans un dictionnaire ?', explique: 'Parle de **l’œuvre** et de ta lecture.' },
+    { type: 'choix', q: 'Vrai ou faux : Dire « je ne sais pas, mais je dirais que… » est une bonne réaction.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 0, aide: 'Vaut-il mieux se taire ?', explique: 'Le jury apprécie une pensée qui **cherche**.' },
+  ],
+};

@@ -1,0 +1,32 @@
+import { tableau, frise, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre la pièce de Musset et son parcours, « Les jeux du cœur et de la parole ».',
+  tuto: [
+    { t: 'Une pièce à lire', texte: '**Alfred de Musset** la publie en **1834**, l’année de sa rupture avec **George Sand**. Il destine son théâtre à la **lecture** : « un spectacle dans un fauteuil ».\n\n*Badiner*, c’est plaisanter. Le titre est un **proverbe**… et un avertissement.',
+      dit: 'Musset vient de vivre une passion orageuse avec George Sand. Il écrit cette pièce pour être lue, dans un fauteuil. Elle ne sera jouée qu’après sa mort. Badiner veut dire jouer, plaisanter. On ne joue pas avec l’amour. Le titre annonce la fin.' },
+    { t: 'Trois jeunes gens', texte: 'Le **baron** veut marier les deux cousins.',
+      schema: tableau([['Personnage', 'Situation'], ['**Perdican**', 'revient, docteur, au château'], ['**Camille**', 'sa cousine, sort du **couvent**'], ['**Rosette**', 'paysanne, sœur de lait de Camille']]),
+      dit: 'Perdican et Camille se retrouvent après dix ans. Le baron, père de Perdican, a tout prévu : ils se marieront. Mais Camille refuse. Au couvent, on lui a appris à se méfier des hommes. Alors Perdican, blessé, se tourne vers Rosette, une jeune paysanne. Et le jeu devient cruel.' },
+    { t: 'Le jeu de l’orgueil', texte: 'Chacun tend un **piège** à l’autre.',
+      schema: frise([['1', 'Camille refuse Perdican, puis lui écrit'], ['2', 'Il courtise **Rosette** pour la rendre jalouse'], ['3', 'Camille **cache** Rosette pour qu’elle entende la vérité'], ['4', 'Ils s’avouent leur amour… Rosette **meurt**', 1]]),
+      dit: 'Chacun tend des pièges à l’autre. Perdican séduit Rosette sous les yeux de Camille. Camille fait écouter Rosette derrière une tapisserie. Quand ils s’avouent enfin qu’ils s’aiment, un cri retentit. Rosette était là. Elle est morte.' },
+    { t: 'La grande tirade', texte: 'L’**énumération** noire, puis le **mais** : l’amour sauve.',
+      schema: exemples(['Tous les hommes sont menteurs, inconstants, faux, bavards…', 'mais il y a au monde une chose sainte et sublime, c’est l’union de deux de ces êtres si imparfaits et si affreux.']),
+      dit: 'À la fin de l’acte deux, Perdican répond à Camille. Tous les hommes sont menteurs, inconstants. Les femmes ne valent pas mieux. Il accumule les défauts. Et puis ce mais, qui renverse tout. Il y a une chose sainte et sublime : l’union de ces deux êtres imparfaits. Mieux vaut souffrir que ne pas vivre.' },
+    { t: 'Rire, puis trembler', texte: '**Blazius**, **Bridaine**, **dame Pluche** sont des **fantoches** : des pantins comiques. Le **chœur** des villageois commente.\n\nLe comique s’éteint peu à peu. Dernière réplique :',
+      schema: exemples(['Elle est morte. Adieu, Perdican !']),
+      dit: 'La pièce commence comme une farce. Un précepteur et un curé gourmands, une gouvernante desséchée, un baron dépassé. Ce sont des fantoches, des pantins. Puis le rire s’éteint. C’est le mélange des genres, cher aux romantiques. Et la fin tombe comme un couperet. À toi !' },
+  ],
+  retenir: ['**1834**, drame romantique écrit pour la **lecture**.', 'Camille et Perdican jouent par **orgueil**, Rosette en meurt.', '**Fantoches** comiques, fin **tragique** : mélange des genres.', 'La **parole** masque, blesse et avoue.'],
+  exos: [
+    { type: 'choix', q: 'Que veut dire « badiner » ?', choix: ['Plaisanter, jouer', 'Se marier', 'Se battre', 'Pleurer'], bon: 0, aide: 'Le titre dit ce qu’il ne faut pas faire.', explique: 'Ils **jouent** avec les sentiments, et perdent.' },
+    { type: 'paires', q: 'Relie chaque personnage à sa description.', paires: [['Camille', 'sort du couvent'], ['Perdican', 'revient avec un doctorat'], ['Rosette', 'jeune paysanne'], ['le baron', 'veut un mariage']], aide: 'Qui est la victime ?', explique: 'Rosette n’a pas les **mots** pour jouer à égalité.' },
+    { type: 'ordre', q: 'Remets l’action en ordre.', bon: ['Camille refuse Perdican', 'Il courtise Rosette', 'Ils s’avouent leur amour', 'Rosette meurt'], aide: 'L’aveu vient trop tard.', explique: 'La vérité arrive **après** le mal.' },
+    { type: 'trous', q: 'Complète.', texte: 'Blazius et Bridaine sont des {fantoches|héros}. Ils apportent le {comique|tragique}.', aide: 'Des pantins.', explique: 'Leur raideur s’oppose à la **profondeur** des amants.' },
+    { type: 'choix', q: 'Dans la tirade, que fait le mot « mais » ?', choix: ['Il renverse le tableau noir en éloge de l’amour', 'Il ajoute un défaut', 'Il clôt la scène', 'Il corrige une erreur'], bon: 0, aide: 'Que vient-il après ?', explique: 'La **chute** de la phrase porte la thèse.' },
+    { type: 'choix', q: 'Pourquoi Perdican courtise-t-il d’abord Rosette ?', choix: ['Par dépit, pour piquer Camille', 'Pour obéir au baron', 'Parce qu’il est pauvre', 'Pour faire rire'], bon: 0, aide: 'Qui regarde la scène ?', explique: 'L’**orgueil** blessé fait de Rosette un instrument.' },
+    { type: 'choix', q: 'Pourquoi la mort de Rosette est-elle si forte ?', choix: ['Elle punit un jeu dont elle est innocente', 'Elle était prévue par le baron', 'Elle fait rire le chœur', 'Elle résout tout'], bon: 0, aide: 'A-t-elle joué, elle ?', explique: 'La victime est la seule qui parlait **sincèrement**.' },
+    { type: 'choix', q: 'Quel lien avec « les jeux du cœur et de la parole » ?', choix: ['On se cache derrière les mots au lieu d’avouer', 'On ne parle jamais d’amour', 'La pièce est muette', 'Les mots n’ont aucun effet'], bon: 0, aide: 'Que font Camille et Perdican de leurs phrases ?', explique: 'La parole est un **masque**, puis une arme, puis un aveu.' },
+    { type: 'choix', q: 'Vrai ou faux : La pièce respecte la séparation classique des genres.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Rit-on ? Pleure-t-on ?', explique: 'Les **deux** : c’est un choix romantique.' },
+  ],
+};
