@@ -150,6 +150,13 @@ async function fill() {
     if (!r.ok || (want && await sum(r.clone()) !== want)) throw new Error('fichier inattendu : ' + f);
     await c.put(f, r);
   };
+  // Les leçons de Bonne École voyagent en paquets (tools/version.mjs) : un par matière et par classe, seulement s'il y manque plus de deux leçons
+  const sacs = {};
+  for (const f of BUILD ? todo : []) { const m = f.match(/^bonne-ecole\/lecons\/([^/]+)\/([^/]+)\//); if (m && !olds.some(([, h]) => h[f] === BUILD.files[f]) && !await c.match(f)) (sacs[`bonne-ecole/paquets/${m[1]}-${m[2]}.json`] ??= []).push(f); }
+  for (const p in sacs) if (sacs[p].length > 2) try {
+    const r = await fetch(new Request(p, { cache: 'no-cache' })), t = r.ok ? await r.json() : {};
+    for (const f of sacs[p]) if (typeof t[f] === 'string' && await sum(new Response(t[f])) === BUILD.files[f]) await c.put(f, new Response(t[f], { headers: { 'content-type': 'text/javascript; charset=utf-8' } }));
+  } catch { /* paquet perdu : les leçons viendront une par une */ }
   // Quatre à la fois, pour laisser du réseau et du processeur au jeu en cours
   await Promise.all(Array.from({ length: 4 }, async () => { while (todo.length) await one(todo.shift()); }));
   if (BUILD) await c.put(HASHES, new Response(JSON.stringify(BUILD.files)));

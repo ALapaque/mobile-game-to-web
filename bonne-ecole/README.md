@@ -17,7 +17,7 @@ Une matière est un parcours : une île par partie du programme, une escale par 
 2. Écrire le fichier de la leçon (modèles : les six premières).
 3. `node bonne-ecole/tools/verifier.mjs <matière>` doit finir à 0 défaut. Il ne juge pas le fond : relire chaque réponse et chaque fait.
 
-Rien à ajouter dans `sw.js` : `tools/version.mjs` prend toutes les leçons.
+Rien à ajouter dans `sw.js` : `tools/version.mjs` prend toutes les leçons, et les range en un paquet par matière et par classe pour l’installation hors ligne.
 
 ```js
 import { droite, frise, tableau, exemples, dessin } from '../../../../js/schemas.js';
@@ -31,7 +31,7 @@ export default {
 
 **Écriture** : `**gras**`, `*italique*`, `==surligné==`, `[[mot étranger]]` (se touche pour l'entendre), `$formule$` en LaTeX courant (`\frac`, `\sqrt`, `\vec`, `\times`, `\ch{H2O}`, `^`, `_`, `\text{N}`), ligne vide pour un paragraphe. Pas de tiret long.
 
-**`dit`** : des phrases qu'un professeur dirait, sans aucun signe ni chiffre ambigu (« moins deux », « mille sept cent quatre-vingt-neuf »). Les morceaux étrangers entre `[[ ]]` sont dits par une voix anglaise ou espagnole.
+**`dit`** : des phrases qu'un professeur dirait, sans aucun signe ni chiffre ambigu (« moins deux », « mille sept cent quatre-vingt-neuf »). Les morceaux étrangers entre `[[ ]]` sont dits par une voix anglaise ou espagnole. Entre deux morceaux étrangers, laisser une vraie phrase française : un « , et » tout seul se dit mal.
 
 **Exercices** : tous ont `explique` (pourquoi, pas seulement la réponse) et si possible `aide`. `q` est l'énoncé.
 

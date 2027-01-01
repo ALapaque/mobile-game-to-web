@@ -4,7 +4,7 @@ export default {
   tuto: [
     { t: 'Deux verbes pour « être »', texte: 'En français, un seul verbe : *être*. En espagnol, il y en a **deux** : [[ser]] et [[estar]]. Ils ne veulent pas dire la même chose.',
       schema: exemples(['[[Soy Lucía.]]', '[[Estoy en Madrid.]]'], 'es'),
-      dit: 'En français, on a un seul verbe : être. En espagnol, il y en a deux : [[ser]], et [[estar]]. Écoute Lucía. [[Soy Lucía. Estoy en Madrid.]] Je suis Lucía. Je suis à Madrid. Deux fois « je suis », mais deux verbes différents.' },
+      dit: 'En français, on a un seul verbe : être. En espagnol, il y en a deux. Le premier, c’est [[ser]]. Le second, c’est [[estar]]. Écoute Lucía. [[Soy Lucía. Estoy en Madrid.]] Je suis Lucía. Je suis à Madrid. Deux fois « je suis », mais deux verbes différents.' },
     { t: 'Ser : ce qu’on est', texte: '[[ser]] dit **l’identité** : le nom, l’origine, le métier, le caractère, la couleur. C’est une caractéristique.',
       schema: exemples(['[[Soy francés.]]', '[[Mi madre es médica.]]', '[[El coche es rojo.]]'], 'es'),
       dit: 'On utilise [[ser]] pour dire ce qu’on est : son identité, son origine, son métier, son caractère. [[Soy francés.]] Je suis français. [[Mi madre es médica.]] Ma mère est médecin. [[El coche es rojo.]] La voiture est rouge.' },

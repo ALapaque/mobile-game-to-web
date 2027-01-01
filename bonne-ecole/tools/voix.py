@@ -56,7 +56,7 @@ def charge():
 
 def entend(x, l):
     x = np.concatenate([np.zeros(12000, np.float32), x, np.zeros(24000, np.float32)])
-    y = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), np.convolve(x, np.ones(3) / 3, 'same')).astype(np.float32); st = R[l].create_stream(); st.accept_waveform(16000, y); R[l].decode_stream(st); return st.result.text.strip()
+    y = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), np.convolve(x, np.ones(3) / 3, 'same')).astype(np.float32); st = R[l].create_stream(); st.set_option('max_tokens_per_second', '25'); st.accept_waveform(16000, y); R[l].decode_stream(st); return st.result.text.strip()
 def bords(x):
     f = np.flatnonzero(np.abs(x) > .012); return x[max(0, f[0] - int(.04 * SR)):f[-1] + int(.12 * SR)] if len(f) else x[:0]
 
