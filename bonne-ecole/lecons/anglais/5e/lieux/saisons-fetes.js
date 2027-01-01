@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler des saisons et des grandes fêtes du monde anglophone.',
+  tuto: [
+    { t: 'Quatre saisons, un petit mot', texte: 'Devant une saison, un mois ou une année : ==[[in]]==. Devant une date précise : ==[[on]]==.',
+      schema: exemples(['[[in winter, in July, in 2030]]', '[[on 25th December, on my birthday]]']),
+      dit: 'Les saisons, d’abord. [[Spring, summer, autumn, winter.]] Aux États-Unis, l’automne se dit [[fall]], la chute, à cause des feuilles. On dit [[in winter]], [[in July]]. Mais pour un jour précis : [[on my birthday]], le jour de mon anniversaire.' },
+    { t: 'Dire la date', texte: 'On écrit [[4th July]] et on lit [[the fourth of July]]. Les nombres prennent ==-th==, sauf trois rebelles.',
+      schema: tableau([['Nombre', 'Rang'], ['1', '[[first, 1st]]'], ['2', '[[second, 2nd]]'], ['3', '[[third, 3rd]]'], ['4', '[[fourth, 4th]]'], ['5', '[[fifth, 5th]]']]),
+      dit: 'Pour la date, on utilise le rang, comme dans une course. [[First, second, third]], premier, deuxième, troisième. Ensuite, on ajoute t, h : [[fourth, fifth, sixth]]. Le quatre juillet se lit : [[the fourth of July.]] C’est la fête nationale américaine.' },
+    { t: 'L’automne : Halloween et Guy Fawkes', texte: 'Halloween, le [[31st October]], a des racines en **Irlande** et en **Écosse**. Au Royaume-Uni, le [[5th November]], on allume des feux pour la [[Bonfire Night]].',
+      schema: exemples(['[[Trick or treat!]]', '[[Remember, remember, the fifth of November.]]']),
+      dit: 'Halloween n’est pas une invention américaine : la fête a des racines celtes, en Irlande et en Écosse. Cinq jours plus tard, le Royaume-Uni fête [[Bonfire Night]]. On se souvient qu’en seize cent cinq, Guy Fawkes et ses complices ont voulu faire exploser le Parlement. Ils ont raté leur coup. Depuis, on fait des feux de joie.' },
+    { t: 'L’hiver et le printemps', texte: 'Cinq fêtes à connaître.',
+      schema: tableau([['La fête', 'Où et quand ?'], ['[[Thanksgiving]]', 'États-Unis, quatrième jeudi de novembre'], ['[[Boxing Day]]', 'Royaume-Uni, 26 décembre'], ['[[Hogmanay]]', 'Écosse, 31 décembre'], ['[[Saint Patrick’s Day]]', 'Irlande, 17 mars'], ['[[Diwali]]', 'fête des lumières, en automne']]),
+      dit: 'Aux États-Unis, [[Thanksgiving]] réunit les familles autour d’une dinde, fin novembre. Le lendemain de Noël, les Britanniques fêtent [[Boxing Day]]. En Écosse, le réveillon s’appelle [[Hogmanay]]. Le dix-sept mars, l’Irlande s’habille en vert pour la [[Saint Patrick’s Day]]. Et [[Diwali]], la fête hindoue des lumières, illumine aussi Londres et Leicester.' },
+    { t: 'Raconter une fête', texte: 'Au présent simple, car c’est une habitude.',
+      schema: exemples(['[[We always eat turkey.]]', '[[People light fireworks.]]', '[[We give presents to our family.]]']),
+      dit: 'Pour raconter une fête, utilise le présent simple, puisque ça revient chaque année. [[We always eat turkey]] : nous mangeons toujours de la dinde. [[People light fireworks]] : les gens allument des feux d’artifice. Et toi, quelle est ta fête préférée ?' },
+  ],
+  retenir: ['[[in]] + saison, mois, année. [[on]] + jour ou date.', '[[first]], [[second]], [[third]], puis **-th**.', '[[Bonfire Night]] : 5 novembre, Royaume-Uni. [[Thanksgiving]] : novembre, États-Unis.'],
+  exos: [
+    { type: 'trous', q: 'In ou on ?', texte: '[[My birthday is]] {in|on} [[March. The party is]] {on|in} [[Saturday. We ski]] {in|on} [[winter.]]', aide: 'Un mois, un jour, une saison.', explique: '*in* pour le mois et la saison, *on* pour le jour.' },
+    { type: 'paires', q: 'Relie chaque nombre à son rang.', paires: [['[[one]]', '[[first]]'], ['[[two]]', '[[second]]'], ['[[three]]', '[[third]]'], ['[[five]]', '[[fifth]]'], ['[[nine]]', '[[ninth]]']], aide: 'Trois rebelles, puis -th.', explique: 'Attention à l’orthographe de [[fifth]] et [[ninth]], qui perd son e.' },
+    { type: 'choix', q: 'Écoute. Quand a lieu la fête ?', ecoute: 'The party is on the thirteenth of May.', choix: ['Le 13 mai', 'Le 30 mai', 'Le 3 mai', 'Le 13 mars'], bon: 0, aide: '-teen ou -ty ?', explique: '[[thirteenth]], treizième. [[thirtieth]] serait le trentième.' },
+    { type: 'choix', q: 'Que fête-t-on au Royaume-Uni le 5 novembre ?', choix: ['L’échec du complot contre le Parlement', 'L’indépendance du pays', 'L’anniversaire du roi', 'La fin de la guerre'], bon: 0, aide: 'Pense à Guy Fawkes.', explique: 'En 1605, des conspirateurs ont voulu faire sauter le Parlement. On brûle souvent un mannequin sur le feu : [[a guy]].' },
+    { type: 'paires', q: 'Relie chaque fête à son pays.', paires: [['[[Thanksgiving]]', 'les États-Unis'], ['[[Hogmanay]]', 'l’Écosse'], ['[[Saint Patrick’s Day]]', 'l’Irlande'], ['[[Bonfire Night]]', 'l’Angleterre']], aide: 'Hogmanay est un mot du Nord.', explique: 'Le Canada a aussi son Thanksgiving, mais en octobre. Hogmanay est le réveillon écossais.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Nous mangeons toujours de la dinde à Noël. »', bon: ['We', 'always', 'eat', 'turkey', 'at Christmas.'], pieges: ['are'], aide: 'always se glisse devant le verbe.', explique: 'Sujet, *always*, verbe. On dit [[at Christmas]] pour la période de Noël.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le mot en lettres : [[the]] … [[of April]] (*3rd*)', bon: 'third', aide: 'C’est un des trois rebelles.', explique: '[[1st]] first, [[2nd]] second, [[3rd]] third.' },
+    { type: 'choix', q: 'Lis : [[On this day, families light small lamps and candles. They eat sweets and wear new clothes. It is an important Hindu festival.]] De quelle fête s’agit-il ?', choix: ['[[Diwali]]', '[[Halloween]]', '[[Easter]]', '[[Thanksgiving]]'], bon: 0, aide: 'Cherche le mot qui dit la religion.', explique: '[[Diwali]] est la fête des lumières, célébrée par les hindous, mais aussi par des sikhs et des jaïns.' },
+    { type: 'trous', q: 'La carte postale de Fiona.', texte: '{On|In} [[31st December, we celebrate Hogmanay. People]] {sing|sings} [[in the streets. The]] {first|one} [[day of January is a holiday. I love it]] {because|so} [[we stay up late!]]', aide: 'Une date, un pluriel, un rang, une raison.', explique: '*on* devant une date. *people* est un pluriel. [[the first day]], le premier jour.' },
+  ],
+};

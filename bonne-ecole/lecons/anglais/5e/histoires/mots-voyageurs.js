@@ -1,0 +1,33 @@
+import { tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre d’où viennent les mots anglais et déjouer les faux amis.',
+  tuto: [
+    { t: 'Une langue faite de mélanges', texte: 'L’anglais est né de plusieurs langues venues par la mer.',
+      schema: tableau([['Qui ?', 'Des mots restés'], ['Anglo-Saxons', '[[house, bread, water]]'], ['Vikings', '[[sky, egg, window]]'], ['Normands', '[[castle, prince, beef]]']]),
+      dit: 'L’anglais est un grand voyageur. Les Anglo-Saxons ont apporté [[house]] et [[bread]]. Les Vikings ont laissé [[sky]], le ciel, et [[egg]], l’œuf. Puis, en mille soixante-six, arrivent Guillaume et ses Normands, qui parlent une sorte de français.' },
+    { t: '1066 : le français débarque', texte: 'Après la bataille de **Hastings**, les nobles parlent français et le peuple anglais. D’où des mots en double.',
+      schema: tableau([['À la ferme (saxon)', 'À table (français)'], ['[[cow]]', '[[beef]]'], ['[[pig]]', '[[pork]]'], ['[[sheep]]', '[[mutton]]']]),
+      dit: 'Après la bataille de Hastings, les seigneurs parlent français. Les paysans, eux, parlent anglais et s’occupent des animaux. Résultat : l’animal vivant a un nom saxon, [[cow]], et dans l’assiette, il a un nom français, [[beef]]. Le cochon, [[pig]], devient [[pork]].' },
+    { t: 'Des mots du monde entier', texte: 'L’anglais continue d’adopter des mots partout où il passe.',
+      schema: tableau([['Le mot', 'Il vient de…'], ['[[shampoo, pyjamas]]', 'l’Inde'], ['[[kangaroo, boomerang]]', 'l’Australie'], ['[[moose, toboggan]]', 'l’Amérique du Nord'], ['[[ketchup]]', 'l’Asie']]),
+      dit: 'Ensuite, les bateaux anglais font le tour du monde, et les mots montent à bord. [[Shampoo]] et [[pyjamas]] viennent d’Inde. [[Kangaroo]], d’Australie, d’une langue aborigène. [[Moose]], l’élan, et [[toboggan]], des langues des peuples autochtones d’Amérique du Nord.' },
+    { t: 'Les faux amis', texte: 'Ils ressemblent au français… et te jouent des tours.',
+      schema: tableau([['Le mot', 'Son vrai sens'], ['[[a journey]]', 'un voyage, pas une journée'], ['[[actually]]', 'en fait, pas actuellement'], ['[[a coin]]', 'une pièce de monnaie, pas un coin'], ['[[sensible]]', 'raisonnable, pas sensible']]),
+      dit: 'Tant de mots communs, ça aide. Mais certains sont des traîtres ! [[A journey]] n’est pas une journée, c’est un voyage. [[Actually]] ne veut pas dire actuellement, mais en fait. [[A coin]], c’est une pièce de monnaie. Apprends-les par cœur, comme une liste de suspects.' },
+    { t: 'Deux anglais', texte: 'Britanniques et Américains n’ont pas toujours le même mot.',
+      schema: tableau([['Royaume-Uni', 'États-Unis'], ['[[biscuit]]', '[[cookie]]'], ['[[flat]]', '[[apartment]]'], ['[[holiday]]', '[[vacation]]'], ['[[colour]]', '[[color]]']]),
+      dit: 'Enfin, l’anglais voyage aussi de lui-même. À Londres, on mange [[a biscuit]], à New York, [[a cookie]]. On habite [[a flat]], ou [[an apartment]]. Et [[colour]] perd son u en traversant l’Atlantique. Les deux sont justes : choisis ton camp, et garde-le.' },
+  ],
+  retenir: ['Après **1066**, des milliers de mots français entrent en anglais.', 'Faux amis : [[journey]] voyage, [[actually]] en fait, [[coin]] pièce.', '[[flat]], [[holiday]], [[colour]] au Royaume-Uni. [[apartment]], [[vacation]], [[color]] aux États-Unis.'],
+  exos: [
+    { type: 'choix', q: 'Que s’est-il passé en 1066 ?', choix: ['Les Normands ont conquis l’Angleterre.', 'Les Vikings ont découvert l’Amérique.', 'Les Anglais ont conquis la Normandie.', 'Shakespeare est né.'], bon: 0, aide: 'La bataille de Hastings.', explique: 'Guillaume le Conquérant, duc de Normandie, devient roi d’Angleterre.' },
+    { type: 'paires', q: 'Relie l’animal à sa viande.', paires: [['[[cow]]', '[[beef]]'], ['[[pig]]', '[[pork]]'], ['[[sheep]]', '[[mutton]]']], aide: 'Les noms des viandes ressemblent au français.', explique: 'Bœuf, porc, mouton : les seigneurs normands nommaient ce qu’ils mangeaient.' },
+    { type: 'choix', q: '[[It was a long journey.]] Comment traduire ?', choix: ['C’était un long voyage.', 'C’était une longue journée.', 'C’était un long journal.'], bon: 0, aide: 'Faux ami !', explique: '[[journey]], voyage ou trajet. Une journée se dit [[a day]].' },
+    { type: 'paires', q: 'Relie le mot britannique au mot américain.', paires: [['[[flat]]', '[[apartment]]'], ['[[biscuit]]', '[[cookie]]'], ['[[holiday]]', '[[vacation]]'], ['[[autumn]]', '[[fall]]']], aide: 'fall, c’est aussi tomber.', explique: '[[fall]], la chute des feuilles. Tous ces mots sont corrects, selon le pays.' },
+    { type: 'choix', q: 'Écoute. Que dit cette personne ?', ecoute: 'Actually, I don’t like tea.', choix: ['En fait, elle n’aime pas le thé.', 'En ce moment, elle n’aime pas le thé.', 'Elle adore vraiment le thé.'], bon: 0, aide: 'Le premier mot est un faux ami.', explique: '[[actually]], en fait, à vrai dire. « Actuellement » se dit [[at the moment]] ou [[currently]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris ce mot à l’américaine : [[colour]]', bon: 'color', aide: 'Une lettre disparaît.', explique: 'Les Américains écrivent [[color]], [[favorite]], [[neighbor]].' },
+    { type: 'choix', q: 'Une phrase est mal traduite. Laquelle ?', choix: ['[[She is sensible]] : elle est sensible.', '[[I’ve got a coin]] : j’ai une pièce.', '[[a library]] : une bibliothèque.', '[[She is kind]] : elle est gentille.'], bon: 0, aide: 'Cherche le traître.', explique: '[[sensible]] veut dire raisonnable. « Sensible » se dit [[sensitive]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ce mot vient de l’Inde. »', bon: ['This', 'word', 'comes', 'from', 'India.'], pieges: ['come', 'of'], aide: 'Un mot, donc it. Et l’origine se dit avec un petit mot précis.', explique: '[[come from]], venir de. Avec *this word* : *comes*.' },
+    { type: 'trous', q: 'Un Américain à Londres.', texte: '[[I’m on]] {vacation|holiday} [[in London! I eat]] {cookies|biscuits}[[, I stay in an]] {apartment|flat}[[, and my]] {favorite|favourite} [[color is red, like the buses.]]', aide: 'Il est américain : écris comme lui. Un mot de la phrase te met sur la piste.', explique: 'Il écrit *color* sans u : il faut donc [[vacation]], [[cookies]], [[apartment]], [[favorite]].' },
+  ],
+};

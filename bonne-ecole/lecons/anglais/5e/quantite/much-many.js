@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de quantités avec much, many, some et any.',
+  tuto: [
+    { t: 'Peut-on compter ?', texte: 'Tout dépend du nom. **Dénombrable** : on compte, il a un pluriel. **Indénombrable** : une masse, ==jamais de -s==.',
+      schema: tableau([['On compte', 'On ne compte pas'], ['[[an apple, two apples]]', '[[water]]'], ['[[a coin, two coins]]', '[[money]]'], ['[[a chair, two chairs]]', '[[furniture]]']]),
+      dit: 'Avant de parler de quantité, une question : est-ce que ça se compte ? Une pomme, deux pommes, oui. Mais l’eau ? On ne dit pas deux eaux. [[Water]] est indénombrable. Et surprise : [[money]], l’argent, aussi. On compte les pièces, pas l’argent.' },
+    { t: 'Les surprises', texte: 'Certains mots se comptent en français, mais **pas en anglais**.',
+      schema: tableau([['En français', 'En anglais'], ['des informations', '[[information]]'], ['des conseils', '[[advice]]'], ['des devoirs', '[[homework]]'], ['des bagages', '[[luggage]]'], ['des meubles', '[[furniture]]']]),
+      dit: 'Voici la liste noire des Français. Des informations : [[information]], sans s. Des conseils : [[advice]]. Des devoirs : [[homework]]. Des bagages : [[luggage]]. On ne dit jamais an information, ni deux homeworks. Hélas, ça ne veut pas dire que tu n’as pas de devoirs.' },
+    { t: 'Much ou many', texte: 'Ce qui se compte : ==[[many]]==. Ce qui ne se compte pas : ==[[much]]==.',
+      schema: exemples(['[[How many books?]]', '[[How much water?]]', '[[I haven’t got much time.]]']),
+      dit: 'Beaucoup se dit [[many]] pour ce qui se compte : [[many books]]. Et [[much]] pour ce qui ne se compte pas : [[much water]]. On les trouve surtout dans les questions et les négations. [[How many books? How much time?]]' },
+    { t: 'A lot of : le joker', texte: 'Dans une phrase affirmative, ==[[a lot of]]== marche avec **tout**.',
+      schema: exemples(['[[I’ve got a lot of friends.]]', '[[I’ve got a lot of homework.]]']),
+      dit: 'Tu hésites ? Prends le joker : [[a lot of]]. Il marche avec tout, surtout dans les phrases affirmatives. [[A lot of friends, a lot of homework.]] Merci, joker.' },
+    { t: 'Some ou any', texte: '==[[some]]== : phrases affirmatives, et offres. ==[[any]]== : négations et questions.',
+      schema: tableau([['La phrase', 'Exemple'], ['affirmative', '[[There is some milk.]]'], ['négative', '[[There isn’t any milk.]]'], ['question', '[[Is there any milk?]]'], ['offre', '[[Would you like some tea?]]']]),
+      dit: 'Pour dire du, de la, des : [[some]] dans une phrase affirmative. [[There is some milk.]] Et [[any]] dans une négation ou une question : [[There isn’t any milk. Is there any milk?]] Exception polie : quand tu offres, tu gardes [[some]]. [[Would you like some tea?]]' },
+  ],
+  retenir: ['**many** + ce qui se compte. **much** + ce qui ne se compte pas. **a lot of** : les deux.', '[[information]], [[advice]], [[homework]], [[money]] : jamais de -s.', '**some** en affirmation et pour offrir, **any** en négation et question.'],
+  exos: [
+    { type: 'trous', q: 'Much ou many ?', texte: '[[How]] {many|much} [[eggs do we need? How]] {much|many} [[sugar?]]', aide: 'Peut-on dire « deux sucres » en parlant de la poudre ?', explique: 'Les œufs se comptent : *many*. Le sucre en poudre, non : *much*.' },
+    { type: 'choix', q: 'Quel mot ne prend **jamais** de -s en anglais ?', choix: ['[[homework]]', '[[book]]', '[[lesson]]', '[[exercise]]'], bon: 0, aide: 'C’est une surprise pour les Français.', explique: '[[homework]] est indénombrable : [[a lot of homework]].' },
+    { type: 'trous', q: 'Some ou any ?', texte: '[[There are]] {some|any} [[apples but there aren’t]] {any|some} [[bananas.]]', aide: 'Affirmation, puis négation.', explique: '*some* en affirmation, *any* avec la négation.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je n’ai pas beaucoup d’argent. »', bon: ['I', 'haven’t', 'got', 'much', 'money.'], pieges: ['many', 'moneys'], aide: 'L’argent ne se compte pas en anglais.', explique: '*money* est indénombrable : *much*, et pas de -s.' },
+    { type: 'choix', q: 'Écoute. Que fait cette personne ?', ecoute: 'Would you like some cake?', choix: ['Elle offre du gâteau.', 'Elle demande s’il reste du gâteau.', 'Elle refuse du gâteau.', 'Elle fait un gâteau.'], bon: 0, aide: 'Would you like : voudrais-tu.', explique: 'Pour offrir, on garde *some*, même dans une question.' },
+    { type: 'paires', q: 'Much ou many ? Classe chaque nom.', paires: [['[[advice]]', 'avec much'], ['[[friends]]', 'avec many'], ['[[money]]', 'avec much'], ['[[coins]]', 'avec many']], aide: 'Lesquels sont au pluriel ?', explique: '*friends* et *coins* se comptent. [[advice]], des conseils, et [[money]], l’argent, ne se comptent pas en anglais.' },
+    { type: 'choix', q: 'Comment dit-on « J’ai besoin de quelques informations » ?', choix: ['[[I need some information.]]', '[[I need some informations.]]', '[[I need an information.]]', '[[I need many informations.]]'], bon: 0, aide: 'Liste noire !', explique: '[[information]] n’a ni *an*, ni -s.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec trois mots, le joker : [[I’ve got]] … [[homework.]]', bon: ['a lot of', 'lots of'], aide: 'Il marche avec tout.', explique: '[[a lot of]] : devant un nom qui se compte ou non.' },
+    { type: 'trous', q: 'La liste de courses.', texte: '[[We haven’t got]] {any|some} [[milk. How]] {much|many} [[do we need? Two bottles. And we need]] {some|any} [[eggs, but not too]] {many|much}!', aide: 'Négation, masse, affirmation, objets comptables.', explique: 'On compte les bouteilles, pas le lait : *much*. Les œufs : *many*.' },
+  ],
+};
