@@ -1,0 +1,30 @@
+import { exemples, frise } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre les ruptures artistiques du XXe siècle.',
+  tuto: [
+    { t: 'Un monde neuf veut un art neuf', texte: 'Le poème parle d’avions, d’affiches, de tramways. Il **supprime la ponctuation**.\n\n*Avant-garde* : mot **militaire**, ceux qui marchent devant.',
+      schema: exemples(['À la fin tu es las de ce monde ancien (**Apollinaire**, *Alcools*, 1913)']),
+      dit: 'À la fin, tu es las de ce monde ancien. Apollinaire ouvre Alcools avec ce vers. Autour de lui, les avions, le métro, les affiches. Comment écrire comme avant ? Il supprime toute la ponctuation. Les artistes qui ouvrent la route forment une avant-garde. Le mot vient de l’armée.' },
+    { t: 'Les grands chocs', texte: 'En vingt ans, **tout** bouge.',
+      schema: frise([['1907', 'Picasso, *Les Demoiselles d’Avignon*'], ['1909', 'Marinetti, *Manifeste du futurisme*'], ['1916', '**Dada** naît à Zurich', 1], ['1917', 'Duchamp, *Fontaine*'], ['1924', 'Breton, *Manifeste du surréalisme*']]),
+      dit: 'Regarde ces dates, elles se bousculent. Picasso casse la figure humaine en facettes. Marinetti trouve une automobile plus belle qu’une statue antique. En pleine guerre, Dada rit de tout. Duchamp signe un urinoir. Et Breton lance le surréalisme. En moins de vingt ans, les règles ont volé en éclats.' },
+    { t: 'Dada et la guerre', texte: 'À Zurich, en pleine guerre, des artistes **refusent** une raison qui a conduit au **massacre**.\n\nHasard, cris, mots découpés : **Tzara** propose de tirer un poème **d’un chapeau**.',
+      dit: 'Pourquoi tant de folie ? Parce que le monde sérieux vient d’inventer les tranchées. Si la raison mène là, alors vive le non-sens. Tristan Tzara donne une recette : découpe un journal, mets les mots dans un chapeau, tire-les au hasard. Voilà un poème. C’est drôle, et c’est désespéré.' },
+    { t: 'Le surréalisme', texte: 'Libérer la pensée du **contrôle** de la raison : **écriture automatique**, rêves, rencontres **inattendues**.\n\nBreton a lu **Freud**. Il veut changer l’art **et** la vie.',
+      dit: 'Les surréalistes veulent construire, eux. Écrire sans réfléchir, aussi vite que possible, pour laisser parler l’inconscient. Noter ses rêves. Faire se rencontrer des objets qui n’ont rien à voir. L’image est d’autant plus forte que les deux choses sont éloignées. Le but ? Changer la vie.' },
+    { t: 'Est-ce encore de l’art ?', texte: 'En 1917, **Duchamp** envoie *Fontaine*, un urinoir, à une exposition. Refusé ! C’est un **ready-made** : l’artiste ne fabrique pas, il **choisit**.\n\nL’œuvre devient une **question** : qui décide de ce qui est art ?',
+      dit: 'Un urinoir, retourné et signé. Scandale ! Duchamp ne demande pas si c’est beau. Il demande : pourquoi appelez-vous art ce qui est au musée ? L’artiste n’a pas fabriqué l’objet, il l’a choisi. L’idée compte plus que la main. Cette question n’a pas fini de nous occuper. À toi !' },
+  ],
+  retenir: ['**Avant-garde** : rompre pour ouvrir la voie.', '**Manifeste** : un texte qui annonce un programme.', '**Dada** : le non-sens contre la raison meurtrière.', '**Surréalisme** : libérer l’inconscient. **Ready-made** : choisir suffit.'],
+  exos: [
+    { type: 'ordre', q: 'Remets dans l’ordre.', bon: ['Le futurisme', 'Dada', 'Le surréalisme'], aide: '1909, 1916, 1924.', explique: 'La guerre est au **milieu** : elle change le sens de la rupture.' },
+    { type: 'paires', q: 'Relie chaque nom à son geste.', paires: [['Duchamp', 'choisir un objet tout fait'], ['Tzara', 'tirer des mots d’un chapeau'], ['Breton', 'écrire sous la dictée du rêve'], ['Apollinaire', 'supprimer la ponctuation']], aide: 'Le surréalisme, c’est Breton.', explique: 'Quatre manières de casser l’**habitude**.' },
+    { type: 'choix', q: 'Qu’est-ce qu’un manifeste ?', choix: ['Un texte qui annonce un programme artistique', 'Un roman inachevé', 'Une critique de film', 'Un musée'], bon: 0, aide: 'Il « manifeste » quoi ?', explique: 'L’avant-garde se **proclame** autant qu’elle crée.' },
+    { type: 'choix', q: 'Pourquoi Dada naît-il pendant la guerre ?', choix: ['Par dégoût d’une raison qui mène au massacre', 'Pour aider l’armée', 'Par manque de papier', 'Pour revenir à l’Antiquité'], bon: 0, aide: 'Où mène la civilisation, en 1916 ?', explique: 'Le **non-sens** répond à l’absurdité réelle.' },
+    { type: 'trous', q: 'Complète.', texte: 'Le futurisme admire la {vitesse|lenteur}. Le surréalisme explore le {rêve|calcul}.', aide: 'L’automobile, l’inconscient.', explique: 'Deux ruptures aux rêves très **différents**.' },
+    { type: 'choix', q: 'Que met en cause un ready-made ?', choix: ['La définition même de l’art', 'La qualité des matériaux', 'Le prix des musées', 'La perspective'], bon: 0, aide: 'L’artiste a-t-il fabriqué l’objet ?', explique: 'L’**idée** et le regard font l’œuvre.' },
+    { type: 'choix', q: 'Quel est l’effet de l’absence de ponctuation chez Apollinaire ?', choix: ['Le sens circule, le rythme vient du vers', 'On ne comprend rien', 'Le poème est plus court', 'C’est plus facile à dicter'], bon: 0, aide: 'Qui fait les pauses ?', explique: 'Le lecteur devient **actif**.' },
+    { type: 'choix', q: 'Une image surréaliste rapproche plutôt :', choix: ['deux réalités très éloignées', 'deux synonymes', 'deux fleurs semblables', 'un mot et sa définition'], bon: 0, aide: 'Plus c’est loin…', explique: 'L’**étincelle** naît de la distance.' },
+    { type: 'choix', q: 'Vrai ou faux : Une avant-garde peut devenir un classique.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 0, aide: 'Où est Picasso aujourd’hui ?', explique: 'Au **musée** : la rupture d’hier devient l’héritage d’aujourd’hui.' },
+  ],
+};

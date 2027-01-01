@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Discuter le rapport entre création et tradition.',
+  tuto: [
+    { t: 'Rien ne naît de rien', texte: 'On voit **plus loin** parce qu’on est **porté**.',
+      schema: exemples(['Nous sommes comme des nains sur des épaules de géants. (attribué à **Bernard de Chartres**, XIIe siècle)']),
+      dit: 'Au douzième siècle, un maître disait : nous sommes comme des nains sur des épaules de géants. Nous voyons plus loin qu’eux. Non parce que nous sommes plus grands, mais parce qu’ils nous portent. Même celui qui rompt a besoin de quelque chose avec quoi rompre.' },
+    { t: 'Réécrire', texte: 'Reprendre, c’est **déplacer** le sens.',
+      schema: tableau([['Œuvre ancienne', 'Reprise'], ['*Antigone*, Sophocle', 'Anouilh, 1944'], ['*La Tempête*, Shakespeare', '**Césaire**, *Une tempête*, 1969'], ['*Les Ménines*, Vélasquez', 'Picasso, 1957']]),
+      dit: 'Créer, c’est souvent réécrire. Anouilh reprend Antigone pendant l’Occupation : dire non prend un sens nouveau. Aimé Césaire reprend La Tempête et donne la parole à l’esclave Caliban. Picasso peint les Ménines des dizaines de fois. Chaque reprise répond à son époque.' },
+    { t: 'La contrainte libère', texte: 'L’**Oulipo** (1960) invente des règles pour créer. **Perec** écrit *La Disparition* (1969) : un roman entier sans la lettre **e**.\n\nSous le jeu, un **manque** : ses parents, disparus pendant la guerre.',
+      dit: 'Pour l’Oulipo, la règle fait inventer. Georges Perec écrit trois cents pages sans une seule fois la lettre la plus fréquente du français. Un exploit ? Plus que cela. Sans e, on ne peut écrire ni père ni mère. Son père est mort à la guerre, sa mère à Auschwitz. La contrainte dit l’absence.' },
+    { t: 'L’art et la copie', texte: '**Walter Benjamin** : la photo et le cinéma **reproduisent** l’œuvre à l’infini. Elle perd son **aura**, sa présence unique, *ici et maintenant*.',
+      schema: tableau([['Perte', 'Gain'], ['le mystère de l’original', 'l’accès **pour tous**']]),
+      dit: 'Benjamin, dans les années trente, se demande ce que la technique fait à l’art. Une image copiée mille fois perd son aura, cette présence unique de l’original. Mais en échange, l’art sort du temple et va vers le peuple. Pense à tes écrans : la question est plus vive que jamais.' },
+    { t: 'Alors, rupture ou continuité ?', texte: 'L’œuvre nouvelle change même notre regard sur les **anciennes**.',
+      schema: tableau([['Thèse', 'Argument'], ['créer, c’est **rompre**', 'sinon on répète'], ['créer, c’est **hériter**', 'on part d’un langage'], ['créer, c’est **transformer**', 'on fait du neuf avec l’ancien']]),
+      dit: 'Trois réponses pour un essai. Il faut rompre, sinon on répète. Il faut hériter, sinon on n’a pas de mots. Et voici la troisième : créer, c’est transformer. Mieux encore, une œuvre nouvelle nous fait relire les anciennes autrement. Le passé aussi bouge. À toi !' },
+  ],
+  retenir: ['*Nains sur des épaules de géants* : l’héritage **porte**.', '**Réécrire**, c’est déplacer le sens.', '**Oulipo** : la contrainte fait inventer.', '**Aura** : la présence unique de l’original.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque reprise à sa source.', paires: [['Une tempête', 'Shakespeare'], ['Antigone d’Anouilh', 'Sophocle'], ['Les Ménines de Picasso', 'Vélasquez']], aide: 'Césaire répond à un Anglais.', explique: 'La reprise est un **dialogue**.' },
+    { type: 'choix', q: 'Que change Césaire dans *Une tempête* ?', choix: ['Il donne une voix forte à l’esclave Caliban', 'Il supprime l’île', 'Il écrit en latin', 'Il enlève la magie'], bon: 0, aide: 'Pense à la colonisation.', explique: 'Il **retourne** le regard du dominant.' },
+    { type: 'saisie', clavier: 'texte', q: 'Quelle lettre est absente de *La Disparition* ?', bon: ['e', 'la lettre e | le e'], aide: 'La plus fréquente en français.', explique: 'Sans **e**, ni « père » ni « mère » : le jeu devient deuil.' },
+    { type: 'trous', q: 'Complète.', texte: 'Pour Benjamin, la reproduction fait perdre l’{aura|encre} mais ouvre l’art à {tous|quelques-uns}.', aide: 'Un gain et une perte.', explique: 'Il refuse de choisir entre **nostalgie** et enthousiasme.' },
+    { type: 'choix', q: 'Que signifie l’image des nains et des géants ?', choix: ['On progresse grâce à ceux d’avant', 'Les Anciens étaient plus grands en taille', 'Il faut oublier le passé', 'Les modernes sont nuls'], bon: 0, aide: 'Qui porte qui ?', explique: 'C’est une leçon de **modestie** et de confiance.' },
+    { type: 'choix', q: 'Pourquoi monter *Antigone* en 1944 n’est-il pas neutre ?', choix: ['Dire non au pouvoir résonne avec l’Occupation', 'La pièce était interdite depuis l’Antiquité', 'Les acteurs étaient grecs', 'Le théâtre venait d’ouvrir'], bon: 0, aide: 'Qui gouverne Paris au début de 1944 ?', explique: 'Le **contexte** donne un sens nouveau à un vieux mythe.' },
+    { type: 'choix', q: 'Quelle est la meilleure problématique ?', choix: ['Peut-on créer sans rien devoir au passé ?', 'Qu’est-ce que l’Oulipo ?', 'Picasso peint-il bien ?', 'Quand Shakespeare est-il né ?'], bon: 0, aide: 'Cherche la tension.', explique: 'Elle oppose **nouveauté** et **dette**.' },
+    { type: 'ordre', q: 'Construis le raisonnement.', bon: ['Créer semble exiger de rompre.', 'Mais toute œuvre part d’un langage reçu.', 'Créer, c’est donc transformer un héritage.'], aide: 'Thèse, objection, dépassement.', explique: '*Mais* puis *donc* : la pensée **avance**.' },
+    { type: 'choix', q: 'Vrai ou faux : Une contrainte empêche toujours l’imagination.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Pense au sonnet, ou à Perec.', explique: 'Elle **oblige** à chercher des chemins imprévus.' },
+  ],
+};

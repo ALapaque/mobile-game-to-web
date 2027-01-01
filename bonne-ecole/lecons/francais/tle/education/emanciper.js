@@ -1,0 +1,31 @@
+import { tableau, exemples, frise } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre le lien entre éducation et liberté depuis les Lumières.',
+  tuto: [
+    { t: 'Trois mots à distinguer', texte: '*Émanciper* vient du droit romain : sortir de l’**autorité** d’un maître ou d’un père.',
+      schema: tableau([['Mot', 'Idée'], ['**éduquer**', 'former une personne entière'], ['**instruire**', 'transmettre des savoirs'], ['**émanciper**', 'rendre **autonome**']]),
+      dit: 'Éduquer, instruire, émanciper : ne les confonds pas. Instruire, c’est donner des connaissances. Éduquer, c’est former toute la personne. Émanciper, c’est la rendre capable de se passer de toi. Toute la question est là : peut-on rendre quelqu’un libre en le guidant ?' },
+    { t: 'Rousseau : laisser grandir', texte: '*Émile ou De l’éducation* (**1762**). L’enfant n’est pas un **adulte en miniature**. Il a ses propres manières de voir et de sentir.\n\nL’éducation **négative** : ne pas se presser d’enseigner, protéger, laisser **expérimenter**.',
+      dit: 'Rousseau change le regard sur l’enfance. L’enfant n’est pas un petit adulte raté. Il a son propre monde. Inutile de le gaver de mots. Mieux vaut le laisser toucher, tomber, chercher. Le maître prépare les expériences et s’efface. Mais est-il si effacé ? Il organise tout en secret.' },
+    { t: 'Kant : penser par soi-même', texte: 'L’état de **minorité** : laisser un autre penser à notre place. Ses causes : **paresse** et **lâcheté**.',
+      schema: exemples(['Aie le courage de te servir de ton propre entendement ! (*Qu’est-ce que les Lumières ?*, 1784)']),
+      dit: 'Pour Kant, être mineur n’est pas une question d’âge. C’est laisser les autres penser pour nous. Un livre, un chef, un écran. Pourquoi restons-nous mineurs ? Par paresse, et parce que nous avons peur. La devise des Lumières est un appel au courage : ose savoir.' },
+    { t: 'Condorcet : instruire pour la démocratie', texte: 'Sans instruction, l’égalité des droits reste un **mot**.',
+      schema: frise([['1791-1792', 'Condorcet : une **instruction publique** pour tous, filles et garçons'], ['1881-1882', 'Lois **Ferry** : école gratuite, obligatoire, laïque', 1], ['1959', 'Obligation portée à **16 ans**']]),
+      dit: 'Condorcet va plus loin : un peuple ignorant ne peut pas être libre, même avec de bonnes lois. Il faut donc une instruction pour tous, y compris les filles. Un siècle plus tard, les lois Ferry rendent l’école gratuite, obligatoire et laïque.' },
+    { t: 'Le paradoxe', texte: 'Peut-on **obliger** à être libre ? L’école impose des règles pour donner les moyens de s’en **passer**.\n\nUne éducation réussie rend le maître **inutile**.',
+      dit: 'Voilà le beau paradoxe. On oblige l’enfant à venir à l’école, pour qu’il devienne libre. Dressage, ou libération ? Tout dépend du but. Si le maître veut des disciples, il soumet. S’il veut devenir inutile, il émancipe. À toi !' },
+  ],
+  retenir: ['**Instruire** : savoirs. **Éduquer** : personne. **Émanciper** : autonomie.', '**Rousseau** : respecter l’enfance.', '**Kant** : oser penser par soi-même.', '**Condorcet** : pas de démocratie sans instruction.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque penseur à son idée.', paires: [['Rousseau', 'l’enfant n’est pas un petit adulte'], ['Kant', 'oser penser par soi-même'], ['Condorcet', 'instruire tous les citoyens']], aide: '*Émile*, c’est Rousseau.', explique: 'Trois voix des **Lumières**, trois accents.' },
+    { type: 'choix', q: 'Que signifie « émanciper » ?', choix: ['Rendre autonome', 'Punir', 'Instruire par cœur', 'Surveiller'], bon: 0, aide: 'Le mot vient du droit romain.', explique: 'Sortir d’une **tutelle**.' },
+    { type: 'trous', q: 'Complète.', texte: 'Pour Kant, rester mineur vient de la {paresse|jeunesse} et de la {lâcheté|pauvreté}.', aide: 'Est-ce une question d’âge ?', explique: 'C’est un **choix**, donc on peut en sortir.' },
+    { type: 'ordre', q: 'Remets dans l’ordre.', bon: ['*Émile* de Rousseau', 'Le projet de Condorcet', 'Les lois Ferry', 'L’école obligatoire jusqu’à 16 ans'], aide: '1762, 1792, 1882, 1959.', explique: 'L’idée **précède** la loi, parfois d’un siècle.' },
+    { type: 'choix', q: 'Pourquoi l’éducation de Rousseau est-elle dite « négative » ?', choix: ['Elle évite d’imposer trop tôt des leçons', 'Elle est méchante', 'Elle interdit tout', 'Elle ne sert à rien'], bon: 0, aide: 'Que fait le maître ?', explique: 'Il **protège** et prépare, au lieu de remplir.' },
+    { type: 'choix', q: 'Quelle objection peut-on faire à *Émile* ?', choix: ['Le maître manipule en secret les expériences', 'L’enfant n’apprend rien', 'Le maître est trop sévère', 'Il y a trop de livres'], bon: 0, aide: 'L’élève se croit libre…', explique: 'Une liberté **organisée** par un autre est-elle une liberté ?' },
+    { type: 'choix', q: 'Pour Condorcet, pourquoi instruire tout le peuple ?', choix: ['Pour que l’égalité des droits soit réelle', 'Pour former des soldats', 'Pour occuper les enfants', 'Pour imposer une religion'], bon: 0, aide: 'À quoi sert un droit que l’on ne comprend pas ?', explique: 'L’ignorant **dépend** de celui qui sait.' },
+    { type: 'choix', q: 'Quelle formule résume le paradoxe de l’éducation ?', choix: ['On contraint pour rendre libre', 'On libère pour contraindre', 'On apprend pour oublier', 'On obéit pour commander'], bon: 0, aide: 'Pense à l’école obligatoire.', explique: 'Le sens de la contrainte dépend de son **but**.' },
+    { type: 'choix', q: 'Vrai ou faux : Selon Kant, suivre aveuglément un livre, c’est être sorti de la minorité.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Qui pense à ta place ?', explique: 'Même un bon livre peut devenir un **tuteur**.' },
+  ],
+};

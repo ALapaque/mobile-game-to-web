@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Discuter la puissance de la technique et ses limites.',
+  tuto: [
+    { t: 'Le rêve de puissance', texte: '**Descartes** (1637) : la science peut nous rendre\nLe but est bon : **santé**, moins de peine. Et il écrit **comme** : il reste une distance.',
+      schema: exemples(['comme maîtres et possesseurs de la nature.']),
+      dit: 'Descartes rêve que la science nous rende comme maîtres et possesseurs de la nature. Comme, le petit mot compte. Son but est surtout la santé. Trois siècles plus tard, nous soignons, nous volons, nous modifions les gènes. Et la nature, elle, se dérègle.' },
+    { t: 'Un vieux mythe', texte: '**Prométhée** vole le **feu** aux dieux pour les hommes, et il est puni. *Hubris* : la **démesure**.\n*Frankenstein* (1818) a pour sous-titre *Le Prométhée **moderne***.',
+      schema: exemples(['Science sans conscience n’est que ruine de l’âme. (**Rabelais**)']),
+      dit: 'Les Grecs savaient déjà. Prométhée vole le feu aux dieux et l’offre aux hommes. Le feu chauffe, et le feu brûle. Cette démesure s’appelle l’hubris. Mary Shelley s’en souvient : son savant Frankenstein fabrique un être vivant, puis l’abandonne. Le vrai monstre, est-ce la créature, ou celui qui fuit ses responsabilités ?' },
+    { t: 'La technique est-elle neutre ?', texte: 'Un téléphone n’est pas qu’un outil : il change l’**attention**, l’attente, l’amitié.',
+      schema: tableau([['Thèse', 'Idée'], ['**neutre**', 'tout dépend de l’usage'], ['**pas neutre**', 'elle change notre façon de vivre']]),
+      dit: 'On dit souvent : la technique est neutre, tout dépend de ce qu’on en fait. Est-ce si sûr ? Le téléphone n’a pas seulement aidé à parler. Il a changé notre attention, notre patience, nos amitiés. Une technique n’est pas seulement un moyen. C’est un milieu dans lequel on vit.' },
+    { t: 'Jonas : répondre de l’avenir', texte: '**Hans Jonas**, *Le Principe responsabilité* (1979) : notre **pouvoir** dépasse notre **savoir**. Nous devons agir pour qu’une vie **humaine** reste possible demain.\n\nCeux qui ne sont pas encore **nés** ont des droits sur nous.',
+      dit: 'Hans Jonas part d’un fait nouveau. Nos actes peuvent toucher toute la planète, et des gens qui naîtront dans deux cents ans. L’ancienne morale parlait du voisin. Il en faut une pour l’avenir. Dans le doute, dit-il, écoute d’abord la prévision la plus inquiétante.' },
+    { t: 'Réparer ou augmenter ?', texte: 'Le **transhumanisme** veut repousser la vieillesse, même la mort. Mais la **finitude** donne peut-être sa **valeur** à la vie.',
+      schema: tableau([['Réparer', 'Augmenter'], ['une prothèse, un vaccin', 'une mémoire artificielle'], ['retrouver une capacité', '**dépasser** l’humain']]),
+      dit: 'Une prothèse répare. Une puce qui double la mémoire augmente. Où est la frontière ? Le transhumanisme rêve de vaincre la vieillesse, et pourquoi pas la mort. Mais si nous avions un temps infini, aurions-nous encore une raison de choisir, d’aimer, de commencer ? À toi !' },
+  ],
+  retenir: ['**Descartes** : *comme* maîtres et possesseurs.', '**Hubris** : la démesure, de Prométhée à Frankenstein.', 'La technique n’est pas qu’un outil : c’est un **milieu**.', '**Jonas** : responsables des générations futures.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque nom à son idée.', paires: [['Prométhée', 'voler le feu'], ['Frankenstein', 'créer un être et l’abandonner'], ['Jonas', 'répondre de l’avenir'], ['Rabelais', 'science sans conscience']], aide: '1979, c’est Jonas.', explique: 'Mythes et philosophie posent la **même** question.' },
+    { type: 'choix', q: 'Quel petit mot nuance la phrase de Descartes ?', choix: ['comme', 'maîtres', 'et', 'nature'], bon: 0, aide: 'Sommes-nous vraiment maîtres ?', explique: '*Comme* : une **ressemblance**, pas une identité.' },
+    { type: 'choix', q: 'Quelle est la faute de Frankenstein ?', choix: ['Abandonner celui qu’il a créé', 'Trop lire', 'Aimer la nature', 'Être pauvre'], bon: 0, aide: 'Que fait-il quand la créature ouvre les yeux ?', explique: 'Créer **oblige** : la responsabilité commence là.' },
+    { type: 'trous', q: 'Réparer ou augmenter ?', texte: 'Une prothèse de jambe après un accident : {réparer|augmenter}. Une vision nocturne pour tous : {augmenter|réparer}.', aide: 'Retrouve-t-on une capacité, ou en gagne-t-on une nouvelle ?', explique: 'La frontière est utile, mais souvent **floue**.' },
+    { type: 'saisie', clavier: 'texte', q: 'Quel mot grec désigne la démesure ?', bon: ['hubris', 'hybris | l’hubris | ubris'], aide: 'Il commence par h.', explique: 'L’**hubris** attire la punition des dieux.' },
+    { type: 'choix', q: 'Quel argument montre que la technique n’est pas neutre ?', choix: ['La voiture a transformé les villes et nos vies', 'Un marteau peut planter un clou', 'Un couteau coupe du pain', 'Une machine s’éteint'], bon: 0, aide: 'Cherche un changement de **milieu**.', explique: 'Elle **façonne** nos manières d’habiter.' },
+    { type: 'choix', q: 'En quoi Jonas renouvelle-t-il la morale ?', choix: ['Il y inclut ceux qui ne sont pas encore nés', 'Il interdit la science', 'Il supprime la responsabilité', 'Il ne parle que du passé'], bon: 0, aide: 'À qui devons-nous quelque chose ?', explique: 'Le **futur** devient un interlocuteur.' },
+    { type: 'ordre', q: 'Construis le raisonnement.', bon: ['La technique nous libère de nombreux maux.', 'Mais sa puissance peut se retourner contre nous.', 'Il faut donc une responsabilité à sa mesure.'], aide: 'Thèse, objection, dépassement.', explique: 'Ni rejet, ni adoration : une **limite** choisie.' },
+    { type: 'choix', q: 'Vrai ou faux : Pour critiquer la technique, il faut la refuser entièrement.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Jonas veut-il arrêter la médecine ?', explique: 'Critiquer, c’est **discerner** et fixer des règles.' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre comment la sensibilité devient un sujet majeur.',
+  tuto: [
+    { t: 'Sentir, c’est exister', texte: 'Au XVIIIe siècle, la **raison** règne. Mais Rousseau écoute aussi son **cœur** : au bord d’un lac, il goûte le simple **sentiment d’exister** (*Rêveries du promeneur solitaire*).\n\nLa sensibilité n’est plus une **faiblesse**.',
+      dit: 'Au siècle de la raison, Rousseau ose dire : je sens, donc je suis. Au bord d’un lac, bercé par l’eau, il ne pense à rien. Il éprouve juste la douceur d’exister. Cette petite rêverie annonce une révolution : ce que je ressens mérite d’être écrit.' },
+    { t: 'Le mal du siècle', texte: 'Un **vague des passions** : désirer sans savoir **quoi**.',
+      schema: exemples(['Levez-vous vite, orages désirés… (*René*)']),
+      dit: 'Une génération entière souffre sans savoir pourquoi. Chateaubriand appelle cela le vague des passions. René crie : levez-vous vite, orages désirés. Il veut tout, et rien ne lui suffit. Musset parlera d’un enfant du siècle, né trop tard, après les rêves de Napoléon.' },
+    { t: 'Le paysage, état d’âme', texte: 'Le lac, la montagne, l’automne **répondent** au « je ». En peinture, **Friedrich** place un homme de dos face aux nuages.',
+      schema: exemples(['Un seul être vous manque, et tout est dépeuplé. (Lamartine)']),
+      dit: 'Le paysage n’est plus un décor. Il devient un miroir. Un seul être vous manque, et tout est dépeuplé : le monde n’a pas changé, c’est le regard qui a changé. Le peintre Friedrich montre un voyageur de dos, face à une mer de nuages. Nous regardons avec lui.' },
+    { t: 'Le beau et le sublime', texte: 'Pour **Kant**, la tempête nous écrase, mais nous découvrons en nous une **grandeur** qui la dépasse.',
+      schema: tableau([['Notion', 'Ce qu’on éprouve'], ['le **beau**', 'harmonie, plaisir calme'], ['le **sublime**', 'plaisir mêlé d’**effroi**']]),
+      dit: 'Un jardin est beau. Une tempête, vue de loin, est sublime. Elle nous fait peur, et elle nous plaît. Pourquoi ? Kant répond : parce que notre corps est minuscule, mais notre esprit peut penser l’infini. Le sublime révèle notre grandeur.' },
+    { t: 'Sentir, puis construire', texte: 'L’émotion ne suffit pas : il faut une **forme**. Rythmes, images, silences la rendent **partageable**.\n\nLe « je » lyrique dit **moi** pour que chacun entende **nous**.',
+      dit: 'Attention, un poème n’est pas un cri. Lamartine travaille chaque vers. L’émotion brute reste enfermée en moi. Pour qu’elle passe en toi, il faut des mots, un rythme, des images. L’art transforme ma tristesse en quelque chose que tu peux habiter. À toi !' },
+  ],
+  retenir: ['La sensibilité devient une **voie de connaissance** de soi.', '**Mal du siècle** : désirer sans objet.', '**Paysage** = état d’âme.', '**Sublime** : plaisir mêlé d’effroi.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque auteur à son œuvre.', paires: [['Goethe', 'Werther'], ['Chateaubriand', 'René'], ['Lamartine', 'Méditations poétiques'], ['Rousseau', 'Rêveries']], aide: 'Le promeneur solitaire, c’est…', explique: 'De Rousseau à Lamartine, le « je » **s’affirme**.' },
+    { type: 'choix', q: 'Qu’est-ce que le « vague des passions » ?', choix: ['Un désir immense sans objet précis', 'Une peur de la mer', 'Un amour heureux', 'Une colère politique'], bon: 0, aide: 'Sait-on ce que l’on veut ?', explique: 'René appelle des **orages** : n’importe quoi plutôt que le vide.' },
+    { type: 'trous', q: 'Beau ou sublime ?', texte: 'Une tempête vue du rivage : {sublime|beau}. Un jardin fleuri et calme : {beau|sublime}.', aide: 'Lequel fait un peu peur ?', explique: 'Le sublime **dépasse** notre mesure.' },
+    { type: 'choix', q: '« Un seul être vous manque, et tout est dépeuplé. » Que dit ce vers ?', choix: ['Le regard du cœur change le monde', 'Une ville est vide', 'Une épidémie a eu lieu', 'La nature a disparu'], bon: 0, aide: 'Le monde a-t-il vraiment changé ?', explique: 'L’absence d’**un** efface **tous** les autres.' },
+    { type: 'choix', q: 'Pourquoi Friedrich peint-il son voyageur de dos ?', choix: ['Pour que nous regardions avec lui', 'Parce qu’il ne sait pas peindre un visage', 'Pour le cacher', 'Pour montrer son manteau'], bon: 0, aide: 'Où nous place-t-il ?', explique: 'Nous prenons sa **place** : le paysage devient intérieur.' },
+    { type: 'choix', q: 'Selon Kant, que découvre-t-on face au sublime ?', choix: ['La grandeur de notre esprit', 'Le danger de la mer', 'La beauté des fleurs', 'Notre ignorance'], bon: 0, aide: 'Le corps est petit, mais…', explique: 'L’esprit peut **penser** ce qui écrase le corps.' },
+    { type: 'choix', q: 'Que répondre à « un poème, c’est juste une émotion » ?', choix: ['L’émotion y est mise en forme', 'C’est exact', 'Un poème n’a pas d’émotion', 'C’est un calcul'], bon: 0, aide: 'Que fait le poète des mots ?', explique: 'Sans **forme**, rien ne se transmet.' },
+    { type: 'ordre', q: 'Remets dans l’ordre.', bon: ['*Werther*', '*René*', '*Méditations poétiques*', '*La Confession d’un enfant du siècle*'], aide: '1774, 1802, 1820, 1836.', explique: 'Le romantisme naît en **Europe** avant de gagner la France.' },
+    { type: 'choix', q: 'Vrai ou faux : Les romantiques inventent le sentiment, inconnu avant eux.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Louise Labé aimait-elle ?', explique: 'Ils ne l’inventent pas : ils en font le **centre** de l’œuvre.' },
+  ],
+};

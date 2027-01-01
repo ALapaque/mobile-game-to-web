@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Confronter la littérature et la philosophie sur la transmission.',
+  tuto: [
+    { t: 'L’école dans les romans', texte: '**Jules Vallès** dédie *L’Enfant* (1879) :\nL’école et la famille peuvent **blesser**. Le roman prend le parti de l’**enfant**.',
+      schema: exemples(['À tous ceux qui crevèrent d’ennui au collège ou qu’on fit pleurer dans la famille…']),
+      dit: 'Les romanciers se souviennent de l’école, et pas toujours avec tendresse. Jules Vallès dédie son livre à tous ceux qui crevèrent d’ennui au collège. Son héros est battu, humilié. Le roman donne la parole à celui qu’on n’écoutait pas. C’est une critique par l’émotion, et par l’humour.' },
+    { t: 'Le roman d’apprentissage', texte: '*Julien Sorel*, *Rastignac* : on apprend surtout **hors** de la classe.',
+      schema: tableau([['Maître', 'Leçon'], ['l’école', 'les livres, la règle'], ['la ville, les autres', 'les codes sociaux'], ['l’**échec**', 'la lucidité']]),
+      dit: 'Dans le roman d’apprentissage, la vraie école, c’est la vie. Julien Sorel connaît le Nouveau Testament par cœur, mais il doit encore apprendre à se tenir à table. L’échec est souvent le meilleur maître. Il apporte la lucidité, et parfois l’amertume.' },
+    { t: 'Ce qu’on transmet sans le dire', texte: '**Simone de Beauvoir**, *Le Deuxième Sexe* (1949) :\nJouets, gestes, attentes : l’éducation **fabrique** des rôles et les fait passer pour **naturels**.',
+      schema: exemples(['On ne naît pas femme : on le devient.']),
+      dit: 'On transmet aussi sans s’en rendre compte. Simone de Beauvoir montre comment on apprend aux filles à être des filles. Les jouets, les compliments, les interdits. Ce qui semblait naturel est une construction. Le voir, c’est déjà commencer à s’en libérer.' },
+    { t: 'L’école et l’égalité', texte: 'Les enfants de milieux cultivés **héritent** de codes que l’école attend sans les **enseigner**.',
+      schema: tableau([['Idée', 'Auteurs'], ['l’école **intègre** à la société', 'Durkheim'], ['elle peut **reproduire** les inégalités', 'Bourdieu et Passeron']]),
+      dit: 'L’école promet l’égalité. Tient-elle sa promesse ? Pour Durkheim, elle relie les individus à la société. Pour Bourdieu et Passeron, elle favorise sans le dire ceux qui ont déjà les bons codes, à la maison. On les appelle les héritiers. Ils le montrent en mille neuf cent soixante-quatre.' },
+    { t: 'Arendt : protéger le nouveau', texte: '**Hannah Arendt** : l’enfant est un **nouveau venu** dans un monde **ancien**. L’adulte doit lui **présenter** ce monde, et en répondre.\n\nTransmettre le passé, c’est permettre d’**inventer** la suite.',
+      dit: 'Hannah Arendt renverse la question. L’enfant est neuf, le monde est vieux. Si on ne lui présente pas ce monde, on l’abandonne. L’autorité du professeur vient de là : il dit, voici notre monde, j’en suis responsable. Hériter n’empêche pas d’inventer. C’est souvent la condition. À toi !' },
+  ],
+  retenir: ['**Vallès** : l’école vue par l’enfant blessé.', '**Beauvoir** : l’éducation fabrique des rôles.', '**Bourdieu et Passeron** : l’école peut reproduire les inégalités.', '**Arendt** : transmettre un monde ancien à un être neuf.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque auteur à son idée.', paires: [['Beauvoir', 'on apprend à devenir femme'], ['Arendt', 'l’enfant est un nouveau venu'], ['Durkheim', 'l’école relie à la société'], ['Vallès', 'l’ennui et les coups au collège']], aide: '*L’Enfant*, c’est un roman.', explique: 'Littérature et philosophie **dialoguent**.' },
+    { type: 'choix', q: 'Que veut dire Beauvoir ?', choix: ['Les rôles féminins sont appris', 'Les femmes n’existent pas', 'Tout est biologique', 'On change de sexe en grandissant'], bon: 0, aide: '« Devenir » : par quel moyen ?', explique: 'Le **naturel** apparent est une construction sociale.' },
+    { type: 'choix', q: 'Qui sont les « héritiers » de Bourdieu et Passeron ?', choix: ['Ceux qui reçoivent chez eux les codes de l’école', 'Les enfants de professeurs seulement', 'Ceux qui ont de l’argent à la banque', 'Les élèves sages'], bon: 0, aide: 'L’héritage n’est pas seulement de l’argent.', explique: 'C’est un héritage **culturel**.' },
+    { type: 'trous', q: 'Complète.', texte: 'Pour Arendt, l’enfant est {nouveau|ancien} dans un monde {ancien|nouveau}.', aide: 'Qui arrive ?', explique: 'L’école fait le **lien** entre les deux.' },
+    { type: 'choix', q: 'Dans la dédicace de Vallès, quel est l’effet de « crevèrent d’ennui » ?', choix: ['Le mot familier rend la souffrance brutale', 'Il rend l’école sympathique', 'Il imite un savant', 'Il excuse les maîtres'], bon: 0, aide: 'Dans quel registre est « crever » ?', explique: 'Le **familier** refuse le ton respectueux de l’institution.' },
+    { type: 'choix', q: 'Quel exemple montre un apprentissage hors de l’école ?', choix: ['Rastignac comprend les règles des salons', 'Émile lit un traité', 'Un élève récite', 'Un maître corrige'], bon: 0, aide: 'Où est-il ?', explique: 'La société a ses **examens**, sans programme affiché.' },
+    { type: 'choix', q: 'Comment concilier transmission et liberté ?', choix: ['Hériter donne de quoi inventer', 'Il faut tout oublier', 'Il faut tout répéter', 'C’est impossible'], bon: 0, aide: 'Un musicien apprend ses gammes…', explique: 'On dépasse mieux ce que l’on **connaît**.' },
+    { type: 'ordre', q: 'Construis un raisonnement.', bon: ['L’école veut libérer.', 'Mais elle peut reproduire les inégalités.', 'Il faut donc enseigner aussi les codes cachés.'], aide: 'Thèse, objection, dépassement.', explique: 'La **critique** ouvre ici sur une proposition.' },
+    { type: 'choix', q: 'Vrai ou faux : Pour Arendt, l’adulte doit laisser l’enfant découvrir le monde tout seul.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Que lui doit-on ?', explique: 'Ce serait l’**abandonner** : l’adulte est responsable du monde qu’il présente.' },
+  ],
+};

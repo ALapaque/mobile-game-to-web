@@ -1,0 +1,33 @@
+import { frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Connaître l’épreuve et préparer deux bonnes questions.',
+  tuto: [
+    { t: 'L’épreuve', texte: 'Note sur **20**, coefficient **8** en voie générale.\n\nTu arrives avec **deux questions**. Le jury en **choisit** une.',
+      schema: frise([['20 min', '**Préparation**'], ['10 min', '**Présentation**, debout', 1], ['10 min', '**Échange** avec le jury']]),
+      dit: 'Le Grand oral, c’est vingt minutes de préparation, puis vingt minutes devant le jury. Tu présentes ta question pendant dix minutes, debout. Ensuite, dix minutes d’échange. Tu as préparé deux questions pendant l’année. Le jury en choisit une. Il faut donc aimer les deux.' },
+    { t: 'Une vraie question', texte: 'Elle porte sur tes **spécialités**, seules ou croisées.',
+      schema: tableau([['Faible', 'Forte'], ['« Les robots »', '« Peut-on s’attacher à une machine ? »'], ['« La guerre en littérature »', '« Comment raconter ce que personne ne croit ? »']]),
+      dit: 'Un thème n’est pas une question. Les robots, c’est un thème. Peut-on s’attacher à une machine, c’est une question. On veut connaître la réponse. Elle doit s’appuyer sur tes spécialités, une seule ou les deux à la fois.' },
+    { t: 'Tester sa question', texte: 'Quatre tests, avant d’aller plus loin.',
+      schema: tableau([['Test', 'Si non…'], ['Peut-on y **répondre** en 10 min ?', 'réduis'], ['Est-ce que j’**hésite** moi-même ?', 'trop évident'], ['Ai-je **deux exemples** solides ?', 'cherche'], ['Est-ce **à moi** ?', 'change']]),
+      dit: 'Quatre tests. Peut-on y répondre en dix minutes ? Sinon, réduis. Est-ce que j’hésite vraiment ? Sinon, c’est trop évident. Ai-je au moins deux exemples solides ? Et surtout, est-ce ma question, ou celle d’un site internet ? Le jury sent la différence tout de suite.' },
+    { t: 'Bâtir la présentation', texte: 'Tu dois **expliquer le choix** de ta question.',
+      schema: frise([['1', '**Accroche** : une scène, un fait'], ['2', '**Pourquoi** cette question, pour moi'], ['3', 'Deux ou trois **étapes**, avec exemples', 1], ['4', '**Réponse** claire']]),
+      dit: 'Commence par une image ou un fait qui accroche. Dis ensuite pourquoi cette question te touche : c’est attendu. Puis avance en deux ou trois étapes, chacune avec un exemple. Et finis par une réponse franche. Le jury doit pouvoir la répéter en sortant.' },
+    { t: 'Écrire pour l’oreille', texte: 'Prépare des **mots clés**, pas un texte à réciter.',
+      schema: tableau([['À l’écrit', 'À l’oral'], ['phrases longues', 'phrases **courtes**'], ['« ci-dessus »', '« **on vient de voir** »'], ['un plan visible', 'un plan **annoncé**']]),
+      dit: 'Un discours n’est pas une dissertation lue. Fais des phrases courtes. Répète ta question en route, pour que personne ne se perde. Annonce tes étapes. Et n’apprends pas un texte par cœur : au premier trou, tout s’écroule. Apprends un chemin. À toi !' },
+  ],
+  retenir: ['20 min de préparation, **10 + 10** min de passage.', '**Deux questions** prêtes, le jury choisit.', 'Un **thème** n’est pas une **question**.', 'Des mots clés et un **chemin**, pas un texte récité.'],
+  exos: [
+    { type: 'saisie', q: 'Combien de questions dois-tu préparer ?', bon: 2, unite: 'questions', aide: 'Le jury en choisit une.', explique: '**Deux**, liées à tes spécialités.' },
+    { type: 'trous', q: 'Thème ou question ?', texte: '« L’intelligence artificielle » : {thème|question}. « Une machine peut-elle créer ? » : {question|thème}.', aide: 'Laquelle appelle une réponse ?', explique: 'Une question met la pensée en **mouvement**.' },
+    { type: 'ordre', q: 'Remets la présentation en ordre.', bon: ['Accrocher', 'Expliquer mon choix', 'Avancer par étapes', 'Répondre'], aide: 'La réponse vient au bout.', explique: 'L’auditeur a besoin d’un **chemin** clair.' },
+    { type: 'choix', q: 'Quelle question est la mieux formulée ?', choix: ['La fiction peut-elle témoigner d’une guerre ?', 'La guerre', 'Qui a gagné la guerre de 14 ?', 'Parlons de la littérature et de l’Histoire en général'], bon: 0, aide: 'Ouverte, précise, faisable.', explique: '« Qui a gagné ? » est **fermée**, « en général » est trop **vaste**.' },
+    { type: 'choix', q: 'Ta question demanderait deux heures de réponse. Que faire ?', choix: ['La réduire à un cas précis', 'Parler plus vite', 'Supprimer les exemples', 'L’abandonner le jour même'], bon: 0, aide: 'Resserre.', explique: '*L’art change-t-il le monde ?* devient *Un poème peut-il résister ?*' },
+    { type: 'paires', q: 'Relie chaque moment à sa durée.', paires: [['préparation', '20 minutes'], ['présentation', '10 minutes, debout'], ['échange', '10 minutes, avec le jury']], aide: 'L’échange dure autant que la présentation.', explique: 'Il faut donc préparer **les deux**.' },
+    { type: 'choix', q: 'Quelle accroche est la meilleure ?', choix: ['« En 1917, un artiste envoie un urinoir à une exposition. »', '« Bonjour, je vais vous parler d’art. »', '« L’art est important. »', '« Selon le dictionnaire… »'], bon: 0, aide: 'Laquelle fait dresser l’oreille ?', explique: 'Un fait **surprenant** crée l’attente.' },
+    { type: 'choix', q: 'Pourquoi ne pas réciter par cœur ?', choix: ['Un trou de mémoire fait tout perdre, et la voix s’éteint', 'C’est interdit de mémoriser', 'C’est trop court', 'Le jury suit ton texte écrit'], bon: 0, aide: 'Que se passe-t-il si tu oublies un mot ?', explique: 'Un **plan** en tête résiste mieux qu’un texte.' },
+    { type: 'choix', q: 'Vrai ou faux : Il suffit de bien préparer une seule des deux questions.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Qui choisit ?', explique: 'Le **jury** : une chance sur deux de se tromper.' },
+  ],
+};

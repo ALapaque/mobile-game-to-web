@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Explorer la perception chez Baudelaire, Proust et Bergson.',
+  tuto: [
+    { t: 'Les sens se répondent', texte: 'La **synesthésie** mêle les sens : un parfum *vert*, une voix *chaude*.\n\nLa poésie perçoit des liens **invisibles**.',
+      schema: exemples(['Les parfums, les couleurs et les sons se répondent. (**Baudelaire**)']),
+      dit: 'Un parfum peut-il être vert ? Une voix peut-elle être chaude ? Oui, pour Baudelaire. Les parfums, les couleurs et les sons se répondent. Ce mélange des sens s’appelle la synesthésie. Le poète n’embellit pas le monde, il sent des liens que l’habitude nous cache.' },
+    { t: 'Peindre l’impression', texte: 'On ne dit plus **la chose**, mais **l’effet** qu’elle produit.',
+      schema: exemples(['Il pleure dans mon cœur', 'Comme il pleut sur la ville. (Verlaine)']),
+      dit: 'En mille huit cent soixante-quatorze, Monet expose un port dans la brume. On ne voit presque rien, et tout y est. On se moque : impressionnisme ! La même année, Verlaine écrit : il pleure dans mon cœur comme il pleut sur la ville. Il pleure, comme il pleut. Personne ne pleure, c’est le temps qu’il fait en moi.' },
+    { t: 'Proust et la madeleine', texte: 'Un gâteau trempé dans le thé, et toute l’**enfance** remonte.\n\nC’est la **mémoire involontaire** : elle ne se commande pas, elle passe par le **corps**.',
+      dit: 'Le narrateur de Proust goûte un morceau de madeleine trempé dans le thé. Une joie immense l’envahit. Pourquoi ? Il cherche, et soudain tout Combray, le village de son enfance, sort de la tasse. L’intelligence ne pouvait pas le retrouver. Une saveur l’a fait.' },
+    { t: 'Bergson : les étiquettes et la durée', texte: '*Ma* tristesse n’est pas *la* tristesse.',
+      schema: tableau([['Notion', 'Idée'], ['les **mots**', 'des étiquettes trop générales'], ['la **durée**', 'le temps **vécu**, qui s’étire'], ['l’**art**', 'montre ce qu’on ne voyait plus']]),
+      dit: 'Nous ne voyons pas les choses, dit Bergson. Nous lisons des étiquettes collées dessus. Je dis tristesse, et je perds ma tristesse à moi, unique. De même, l’horloge ne mesure pas le temps vécu : une minute d’ennui dure une heure. L’artiste, lui, soulève l’étiquette.' },
+    { t: 'Peut-on tout dire ?', texte: 'Le langage est **commun**, l’émotion est **unique**. L’écrivain cherche à **tordre** les mots : images neuves, rythmes, phrases longues.\n\nCe n’est pas l’échec du langage, c’est sa **littérature**.',
+      dit: 'Voilà le problème : les mots sont à tout le monde, et mon émotion n’est qu’à moi. Faut-il se taire ? Non. Il faut inventer. Une image neuve, une phrase qui épouse la sensation. La littérature commence là où l’étiquette ne suffit plus. À toi !' },
+  ],
+  retenir: ['**Synesthésie** : les sens se mêlent.', '**Impression** : dire l’effet, pas la chose.', '**Mémoire involontaire** : le corps se souvient.', '**Durée** : le temps vécu, pas celui de l’horloge.'],
+  exos: [
+    { type: 'choix', q: '« Une voix de velours. » Quel procédé ?', choix: ['Une synesthésie', 'Une litote', 'Une anaphore', 'Une hyperbole'], bon: 0, aide: 'L’ouïe et le toucher.', explique: 'Un **son** est décrit comme une **matière**.' },
+    { type: 'paires', q: 'Relie chaque auteur à sa notion.', paires: [['Baudelaire', 'les sens se répondent'], ['Proust', 'la mémoire involontaire'], ['Bergson', 'le temps vécu'], ['Verlaine', 'la pluie dans le cœur']], aide: 'Le thé, c’est Proust.', explique: 'Poètes et philosophe cherchent la **même** chose : la sensation vraie.' },
+    { type: 'trous', q: 'Complète.', texte: 'L’horloge mesure un temps {régulier|vécu}. La durée est un temps {vécu|régulier}.', aide: 'Une minute d’ennui…', explique: 'La durée **s’étire** ou se contracte selon ce qu’on vit.' },
+    { type: 'choix', q: 'Pourquoi la mémoire de la madeleine est-elle « involontaire » ?', choix: ['Elle surgit sans qu’on la cherche', 'Elle est fausse', 'Elle appartient à un autre', 'Elle s’apprend par cœur'], bon: 0, aide: 'Le narrateur avait-il décidé de se souvenir ?', explique: 'C’est un **goût** qui déclenche tout.' },
+    { type: 'choix', q: 'Que veut dire « nous lisons des étiquettes » ?', choix: ['Le mot nous cache la chose singulière', 'Nous achetons trop', 'Nous ne savons pas lire', 'Les objets sont bien rangés'], bon: 0, aide: 'Regarde-t-on encore un arbre quand on a dit « arbre » ?', explique: 'L’habitude **remplace** le regard.' },
+    { type: 'choix', q: 'Qu’y a-t-il d’étrange dans « Il pleure dans mon cœur » ?', choix: ['Un verbe personnel employé comme « il pleut »', 'Une faute d’accord', 'Une rime absente', 'Un mot inventé'], bon: 0, aide: 'Qui est « il » ?', explique: 'La tristesse devient une **météo** intérieure, sans cause.' },
+    { type: 'choix', q: 'Que reproche-t-on d’abord au tableau de Monet ?', choix: ['De sembler inachevé', 'D’être trop précis', 'D’imiter les Anciens', 'D’être trop grand'], bon: 0, aide: 'Ne montre-t-il pas qu’une impression ?', explique: 'Ce reproche devient le **nom** d’un mouvement.' },
+    { type: 'choix', q: 'Quelle thèse nuance « les mots trahissent ce que je sens » ?', choix: ['La littérature invente des façons neuves de dire', 'Il faut arrêter d’écrire', 'Les mots sont parfaits', 'L’émotion n’existe pas'], bon: 0, aide: 'Que fait le poète ?', explique: 'La limite du langage **stimule** la création.' },
+    { type: 'choix', q: 'Vrai ou faux : Pour Bergson, deux heures d’horloge sont toujours vécues comme égales.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Pense à un bon film et à une salle d’attente.', explique: 'La **durée** n’est pas le temps des horloges.' },
+  ],
+};
