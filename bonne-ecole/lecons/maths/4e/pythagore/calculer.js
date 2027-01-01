@@ -1,0 +1,32 @@
+import { tableau } from '../../../../js/schemas.js';
+import { fig, P, T, L, droit, n, arr } from '../../_outils.js';
+import { rect } from './_figures.js';
+const T3 = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20]];
+const carres = fig(300, 290, [P([[110, 120], [110, 180], [190, 180]], 'jaune'), P([[50, 120], [110, 120], [110, 180], [50, 180]]), P([[110, 180], [190, 180], [190, 260], [110, 260]]), P([[110, 120], [190, 180], [250, 100], [170, 40]], 'rose'), droit([110, 120], [110, 180], [190, 180], 10), T(80, 156, '9'), T(150, 226, '16'), T(180, 116, '25')], 'Un carré construit sur chaque côté d’un triangle rectangle 3, 4, 5. Les aires sont 9, 16 et 25');
+export default {
+  but: 'Calculer une longueur dans un triangle rectangle.',
+  tuto: [
+    { t: 'Le grand côté', texte: 'Dans un triangle **rectangle**, le côté en face de l’angle droit s’appelle l’**hypoténuse**. C’est toujours le plus long.', schema: rect('', '', 'hypoténuse'),
+      dit: 'Dans un triangle rectangle, cherche le petit carré de l’angle droit. Le côté juste en face s’appelle l’hypoténuse. C’est toujours le plus long des trois. Avant tout calcul, repère-le !' },
+    { t: 'Trois carrés', texte: 'Construis un carré sur chaque côté. Les aires : $9 + 16 = 25$.\n\nLes deux petits carrés remplissent **exactement** le grand !', schema: carres,
+      dit: 'Voici une découverte vieille de plusieurs milliers d’années. Sur chaque côté, on construit un carré. Neuf, et seize : ensemble, cela fait vingt-cinq. Exactement l’aire du grand carré ! Et cela marche pour tous les triangles rectangles.' },
+    { t: 'Le théorème', texte: 'Si ABC est rectangle en A, alors\n\n$BC^2 = AB^2 + AC^2$\n\nL’hypoténuse est **seule** de son côté.', schema: rect('AB', 'AC', 'BC'),
+      dit: 'C’est le théorème de Pythagore. Le carré de l’hypoténuse est égal à la somme des carrés des deux autres côtés. L’hypoténuse est seule de son côté de l’égalité, les deux autres sont ensemble.' },
+    { t: 'La racine carrée', texte: '$BC^2 = 6^2 + 8^2 = 36 + 64 = 100$\n\nQuel nombre positif a pour carré 100 ? Sa **racine carrée** : $BC = \\sqrt{100} = 10$.\n\nSi ça ne tombe pas juste, la touche √ de la calculatrice donne une valeur **approchée** : $\\sqrt{50} \\approx 7,07$.',
+      dit: 'On trouve B C au carré égale cent. Mais on veut B C. Quel nombre, multiplié par lui-même, donne cent ? Dix ! C’est la racine carrée de cent. Quand ça ne tombe pas juste, la touche racine de la calculatrice donne une valeur approchée.' },
+    { t: 'Un petit côté', texte: 'Si l’hypoténuse est **connue**, on **soustrait**.\n\n$AB^2 = BC^2 - AC^2$\n\n$AB^2 = 13^2 - 12^2 = 169 - 144 = 25$\n\n$AB = 5$', schema: tableau([['On cherche…', 'On…'], ['l’hypoténuse', 'ajoute les carrés'], ['un petit côté', 'soustrait les carrés']]),
+      dit: 'Et si tu connais déjà l’hypoténuse ? Alors on soustrait. Treize au carré moins douze au carré, vingt-cinq. Le côté mesure cinq. Dernier contrôle : un petit côté doit être plus court que l’hypoténuse. Sinon, tu as ajouté au lieu de soustraire.' },
+  ],
+  retenir: ['Triangle rectangle : **hypoténuse² = somme des carrés des deux autres côtés**.', 'On cherche l’hypoténuse : on **ajoute**. Un petit côté : on **soustrait**.', 'On finit par la **racine carrée**.'],
+  exos: [
+    { type: 'choix', q: 'Le triangle EFG est rectangle en F. Quelle est son **hypoténuse** ?', schema: rect('', '', '', ['F', 'E', 'G']), choix: ['[EG]', '[EF]', '[FG]'], bon: 0, aide: 'Elle est en face de l’angle droit.', explique: 'L’angle droit est en F. Le côté en face est [EG].' },
+    h => { const a = h.entier(4, 12); return { type: 'saisie', q: `Calcule $\\sqrt{${a * a}}$.`, bon: a, aide: `Quel nombre positif, multiplié par lui-même, donne ${a * a} ?`, explique: `${a} × ${a} = ${a * a}.` }; },
+    { type: 'choix', q: 'RST est rectangle en S. Quelle égalité est vraie ?', choix: ['$RT^2 = RS^2 + ST^2$', '$RS^2 = RT^2 + ST^2$', '$RT = RS + ST$', '$ST^2 = RS^2 + RT^2$'], bon: 0, aide: 'L’hypoténuse ne contient pas la lettre S.', explique: 'L’hypoténuse est [RT], elle est seule de son côté.' },
+    h => { const [a, b, c] = h.un(T3); return { type: 'saisie', q: 'Calcule BC.', schema: rect(a + ' cm', b + ' cm', '?'), unite: 'cm', bon: c, aide: `$BC^2 = ${a}^2 + ${b}^2$`, explique: `$BC^2 = ${a * a} + ${b * b} = ${c * c}$, donc BC = ${c} cm.` }; },
+    h => { const [a, b, c] = h.un(T3); return { type: 'saisie', q: 'Calcule AB.', schema: rect('?', b + ' cm', c + ' cm'), unite: 'cm', bon: a, aide: 'L’hypoténuse est connue : on soustrait.', explique: `$AB^2 = ${c * c} - ${b * b} = ${a * a}$, donc AB = ${a} cm.` }; },
+    { type: 'choix', q: 'Les côtés de l’angle droit mesurent 4 cm et 5 cm. Combien mesure l’hypoténuse, à peu près ?', choix: ['6,4 cm', '9 cm', '41 cm', '3 cm'], bon: 0, aide: '$4^2 + 5^2 = 41$. Et ensuite ?', explique: '$\\sqrt{41} \\approx 6,4$. 41 est le **carré** de la longueur.' },
+    { type: 'saisie', q: 'Une échelle de 6,5 m est posée contre un mur. Son pied est à 2,5 m du mur. À quelle hauteur arrive-t-elle ?', schema: fig(240, 190, [L(60, 15, 60, 170, 'bleu'), L(60, 170, 220, 170), L(60, 40, 130, 170, 'rouge'), droit([60, 40], [60, 170], [130, 170]), T(106, 92, '6,5 m', 'rouge', 'start'), T(97, 188, '2,5 m', 'bleu'), T(50, 110, '?', '', 'end')], 'Une échelle contre un mur'), unite: 'm', bon: 6, aide: 'L’échelle est l’hypoténuse.', explique: '$6,5^2 - 2,5^2 = 42,25 - 6,25 = 36$, donc 6 m.' },
+    { type: 'saisie', q: 'Un écran mesure 48 cm de haut et 64 cm de large. Combien mesure sa **diagonale** ?', schema: fig(260, 165, [P([[30, 15], [210, 15], [210, 140], [30, 140]]), L(30, 140, 210, 15, 'rouge'), droit([210, 15], [210, 140], [30, 140]), T(120, 160, '64 cm', 'bleu'), T(217, 84, '48', 'bleu', 'start'), T(106, 72, '?', 'rouge')], 'Un rectangle et sa diagonale'), unite: 'cm', bon: 80, aide: 'La diagonale est l’hypoténuse d’un triangle rectangle.', explique: '$48^2 + 64^2 = 2304 + 4096 = 6400$, et $\\sqrt{6400} = 80$.' },
+    h => { const k = h.entier(2, 9), [a, b, c] = h.un([[3, 4, 5], [5, 12, 13]]); return { type: 'saisie', q: `Un bateau fait ${n(arr(a * k))} km vers le nord, puis ${n(arr(b * k))} km vers l’est. À quelle distance est-il de son départ, en ligne droite ?`, unite: 'km', bon: c * k, aide: 'Nord et est font un angle droit.', explique: `$${a * k}^2 + ${b * k}^2 = ${(c * k) ** 2}$, et $\\sqrt{${(c * k) ** 2}} = ${c * k}$.` }; },
+  ],
+};

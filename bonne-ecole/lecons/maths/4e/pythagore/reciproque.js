@@ -1,0 +1,28 @@
+import { fig, P, T, L, Q, droit } from '../../_outils.js';
+const tri = (a, b, c, alt) => fig(300, 180, [P([[40, 140], [110, 25], [265, 140]]), T(28, 156, 'A'), T(108, 18, 'B'), T(278, 156, 'C'), T(64, 76, a, 'bleu', 'end'), T(196, 72, b, 'bleu', 'start'), T(152, 164, c, 'bleu')], alt || `Un triangle ABC de côtés ${a}, ${b} et ${c}`);
+export default {
+  but: 'Prouver qu’un triangle est rectangle, ou qu’il ne l’est pas.',
+  tuto: [
+    { t: 'Droit, ou presque ?', texte: 'Ce triangle a l’air rectangle en B. Mais **à l’œil**, on ne distingue pas 89° de 90°. Il faut une preuve.', schema: tri('6 cm', '8 cm', '10 cm'),
+      dit: 'Ce triangle a l’air rectangle. Mais un dessin peut mentir : à l’œil, impossible de voir la différence entre quatre-vingt-neuf et quatre-vingt-dix degrés. Avec les trois longueurs, on va le prouver.' },
+    { t: 'La réciproque', texte: 'Si le carré du **plus grand** côté est égal à la somme des carrés des deux autres, **alors** le triangle est rectangle.\n\nC’est la réciproque du théorème de Pythagore.',
+      dit: 'Le théorème de Pythagore marche aussi dans l’autre sens. Si l’égalité est vraie, alors le triangle est rectangle. L’angle droit se trouve en face du plus grand côté. On appelle cela la réciproque.' },
+    { t: 'Bien rédiger', texte: 'On calcule **séparément** :\n\n- le plus grand côté : $10^2 = 100$ ;\n- les deux autres : $6^2 + 8^2 = 36 + 64 = 100$.\n\nC’est égal : d’après la réciproque, ABC est rectangle **en B**.',
+      dit: 'La rédaction compte beaucoup. D’un côté, le carré du plus grand. De l’autre, la somme des deux autres. On compare ensuite. Surtout, n’écris pas l’égalité au début : tu ne sais pas encore si elle est vraie !' },
+    { t: 'Et si c’est différent ?', texte: 'Côtés 4, 5 et 6 :\n\n$6^2 = 36$, mais $4^2 + 5^2 = 41$.\n\n$36 \\neq 41$ : le triangle n’est **pas** rectangle. S’il l’était, l’égalité serait vraie.',
+      dit: 'Quatre, cinq, six. Trente-six d’un côté, quarante et un de l’autre. Ce n’est pas égal. Alors le triangle n’est pas rectangle, c’est certain. Même si c’est presque égal, presque ne suffit pas.' },
+    { t: 'Le truc du maçon', texte: 'Pour vérifier un coin de mur, on marque 3 m d’un côté, 4 m de l’autre. Si la diagonale mesure **5 m**, l’angle est droit !', schema: fig(260, 185, [L(50, 20, 50, 160, 'bleu'), L(50, 160, 230, 160, 'bleu'), L(50, 55, 190, 160, 'rouge'), Q(50, 55), Q(190, 160), droit([50, 20], [50, 160], [230, 160]), T(42, 112, '3 m', '', 'end'), T(120, 180, '4 m'), T(130, 98, '5 m', 'rouge', 'start')], 'Un coin de mur : 3 m, 4 m et 5 m de diagonale'),
+      dit: 'Les maçons s’en servent tous les jours. Trois mètres sur un mur, quatre sur l’autre. Si la diagonale fait cinq mètres, le coin est bien droit. Essaie avec le coin de ta table, en prenant des dizaines de centimètres !' },
+  ],
+  retenir: ['On compare **(plus grand côté)²** et la **somme des carrés** des deux autres.', 'Égal : le triangle est **rectangle**. Différent : il ne l’est **pas**.', 'L’angle droit est **en face** du plus grand côté.'],
+  exos: [
+    { type: 'choix', q: 'Un triangle a des côtés de 7 cm, 25 cm et 24 cm. Que calcule-t-on ?', choix: ['$25^2$, puis $7^2 + 24^2$', '$24^2$, puis $7^2 + 25^2$', '$7 + 24$, puis 25', '$7^2$, puis $24^2 + 25^2$'], bon: 0, aide: 'Le plus grand côté est seul.', explique: 'On compare $625$ et $49 + 576 = 625$ : il est rectangle.' },
+    h => { const [a, b, c, o] = h.un([[3, 4, 5, 1], [5, 6, 8, 0], [9, 12, 15, 1], [7, 8, 11, 0], [8, 15, 17, 1], [5, 12, 13, 1], [6, 7, 9, 0]]); return { type: 'choix', q: `Un triangle de côtés ${a} cm, ${b} cm et ${c} cm est-il rectangle ?`, choix: ['Oui', 'Non'], fixe: 1, bon: o ? 0 : 1, aide: `Compare $${c}^2$ et $${a}^2 + ${b}^2$.`, explique: `$${c}^2 = ${c * c}$ et $${a}^2 + ${b}^2 = ${a * a + b * b}$ : ${o ? 'égal, il est rectangle' : 'différent, il n’est pas rectangle'}.` }; },
+    { type: 'choix', q: '$MN = 12$, $NP = 20$, $MP = 16$. Le triangle MNP est rectangle. **En quel point** ?', choix: ['M', 'N', 'P'], bon: 0, aide: 'L’angle droit est en face du plus grand côté.', explique: 'Le plus grand côté est [NP]. En face, il y a M. Et $144 + 256 = 400 = 20^2$.' },
+    { type: 'trous', q: 'Complète la preuve. ABC a pour côtés AB = 5 cm, AC = 12 cm et BC = 13 cm.', texte: 'Le plus grand côté est {BC|AC|AB}. BC² = {169|26|144}. AB² + AC² = 25 + 144 = {169|289|17}. C’est égal, donc ABC est rectangle en {A|B|C}.', aide: 'Commence par 13 × 13.', explique: 'L’angle droit est en face de [BC], donc en A.' },
+    { type: 'ordre', q: 'Remets la démonstration dans l’ordre.', bon: ['Le plus grand côté est [EF]', 'Je calcule EF²', 'Je calcule DE² + DF²', 'Les résultats sont égaux', 'Donc DEF est rectangle en D'], aide: 'On conclut à la fin.', explique: 'On calcule séparément, on compare, puis on conclut.' },
+    { type: 'choix', q: 'Un triangle a des côtés de 10 cm, 10 cm et 14,1 cm. Il est…', choix: ['presque rectangle, mais pas rectangle', 'rectangle', 'équilatéral'], bon: 0, aide: '$14,1^2 = 198,81$', explique: '$10^2 + 10^2 = 200$, et $198,81 \\neq 200$. Presque égal n’est pas égal.' },
+    { type: 'choix', q: 'Un menuisier fabrique un cadre de 60 cm sur 80 cm. La diagonale mesure 101 cm. Que peut-il dire ?', choix: ['Les coins ne sont pas droits', 'Les coins sont droits', 'Il ne peut rien dire'], bon: 0, aide: 'Combien devrait mesurer la diagonale ?', explique: '$60^2 + 80^2 = 10\\,000 = 100^2$. Elle devrait mesurer 100 cm.' },
+    { type: 'saisie', q: 'Deux côtés d’un triangle mesurent 20 cm et 21 cm. Combien doit mesurer le **plus grand côté** pour qu’il soit rectangle ?', unite: 'cm', bon: 29, aide: '$20^2 + 21^2$, puis la racine carrée.', explique: '$400 + 441 = 841 = 29^2$.' },
+  ],
+};
