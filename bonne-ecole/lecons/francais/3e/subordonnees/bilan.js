@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Identifier et analyser n’importe quelle subordonnée.',
+  tuto: [
+    { t: 'La carte des subordonnées', texte: 'Trois grandes familles.\nAjoute l’**interrogative indirecte** : *je me demande **si**…*',
+      schema: tableau([['Famille', 'Rôle et mot d’introduction'], ['relative', 'complète un **nom** : qui, que, dont, où'], ['complétive', 'complète un **verbe** : que'], ['circonstancielle', 'ajoute une **circonstance** : quand, si, bien que']]),
+      dit: 'Voici la carte. La relative complète un nom. La complétive complète un verbe. La circonstancielle ajoute une circonstance. Et une quatrième, plus discrète : l’interrogative indirecte, je me demande si, je ne sais pas où. Avec cette carte, tu peux analyser n’importe quelle phrase.' },
+    { t: 'La méthode', texte: '1. Entoure les **verbes conjugués**.\n2. Trouve le **mot** qui introduit chaque subordonnée.\n3. Demande ce qu’elle **complète**.\n4. Donne sa **nature**, puis sa **fonction**.',
+      dit: 'Au brevet, procède par étapes. Un : les verbes conjugués. Deux : le mot qui introduit chaque subordonnée. Trois : qu’est-ce qu’elle complète ? Quatre : tu donnes la nature, puis la fonction. Nature, c’est ce qu’elle est. Fonction, c’est son rôle.' },
+    { t: 'Nature et fonction', texte: '*Nature* : subordonnée conjonctive complétive. *Fonction* : COD de *sais*.\n*Nature* : subordonnée relative. *Fonction* : complément de l’antécédent *livre*.',
+      schema: exemples(['Je sais ==que tu viendras==.', 'Le livre ==que tu lis== est à moi.']),
+      dit: 'Deux exemples complets. Je sais que tu viendras : nature, subordonnée conjonctive complétive. Fonction, complément d’objet direct de sais. Le livre que tu lis : nature, subordonnée relative. Fonction, complément de l’antécédent livre. Deux informations à donner, toujours.' },
+    { t: 'Le mot que, champion du déguisement', texte: 'Regarde ce qui l’entoure.',
+      schema: tableau([['Phrase', 'Que est…'], ['Le gâteau **que** tu manges', 'pronom relatif'], ['Je veux **que** tu viennes', 'conjonction'], ['**Que** veux-tu ?', 'pronom interrogatif'], ['**Que** c’est beau !', 'adverbe exclamatif'], ['Il **ne** boit **que** du thé', 'restriction']]),
+      dit: 'Que est le champion du déguisement. Pronom relatif après un nom. Conjonction après un verbe. Pronom interrogatif dans une question. Adverbe dans une exclamation. Et restriction avec ne. Ne réponds jamais trop vite quand on t’interroge sur que.' },
+    { t: 'Les propositions sans mot d’introduction', texte: 'Elles ont leur **propre sujet**, mais pas de verbe conjugué.',
+      schema: exemples(['==La nuit tombant==, ils rentrèrent. → **participiale**', 'J’entends ==les oiseaux chanter==. → **infinitive**']),
+      dit: 'Deux dernières, plus rares. La participiale : la nuit tombant, ils rentrèrent. Son sujet est la nuit. L’infinitive : j’entends les oiseaux chanter. Son sujet est les oiseaux. Pas de mot pour les introduire, pas de verbe conjugué, mais un sujet à elles. À toi !' },
+  ],
+  retenir: ['**Relative** : nom. **Complétive** : verbe. **Circonstancielle** : circonstance.', 'Toujours donner la **nature** et la **fonction**.', '*Que* : relatif, conjonction, interrogatif, exclamatif ou restriction.', '**Participiale** et **infinitive** : un sujet propre, pas de mot d’introduction.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque subordonnée à sa nature.', paires: [['*Dès qu’il rentre*, il lit.', 'circonstancielle'], ['Je sens *que tu hésites*.', 'complétive'], ['la rue *où je vis*', 'relative'], ['Je demande *s’il vient*.', 'interrogative indirecte']], aide: 'Nom, verbe, circonstance, ou question ?', explique: 'Cherche le mot complété avant de répondre.' },
+    { type: 'choix', q: 'Quelle est la fonction de la subordonnée dans « J’attends que la pluie cesse » ?', choix: ['COD de « attends »', 'Sujet', 'CC de temps', 'Complément de l’antécédent'], bon: 0, aide: 'J’attends quoi ?', explique: '*J’attends cela* : complétive COD.' },
+    { type: 'trous', q: 'Nature de « que ».', texte: '« Je crois que oui » : {conjonction|pronom relatif}. « Le film que j’aime » : {pronom relatif|conjonction}.', aide: 'Y a-t-il un nom repris ?', explique: '*film* est l’antécédent du second « que ». Dans le premier, rien n’est repris.' },
+    { type: 'choix', q: '« L’orage approchant, les bergers descendirent. » Quelle est la proposition « L’orage approchant » ?', choix: ['Participiale', 'Relative', 'Infinitive', 'Principale'], bon: 0, aide: 'Quelle est la forme de son verbe ?', explique: '*approchant* est un participe présent, et « L’orage » est son sujet.' },
+    { type: 'saisie', q: 'Combien de propositions dans : « Je crois que l’homme qui nous suivait a disparu quand la lune s’est cachée. » ?', bon: 4, aide: 'Compte les verbes conjugués.', explique: 'Je crois (principale), que l’homme a disparu (complétive), qui nous suivait (relative), quand la lune s’est cachée (circonstancielle).' },
+    { type: 'choix', q: 'Dans quelle phrase « que » marque-t-il une restriction ?', choix: ['Elle ne lit que des romans.', 'Elle dit que tu lis.', 'Le roman que je lis est long.', 'Que lis-tu ?'], bon: 0, aide: 'Remplace par « seulement ».', explique: '*Elle lit seulement des romans.*' },
+    { type: 'choix', q: 'Une subordonnée peut être sujet. Dans quelle phrase ?', choix: ['Que tu réussisses me réjouit.', 'Je veux que tu réussisses.', 'Il est certain de réussir.', 'Si tu réussis, je ris.'], bon: 0, aide: 'Qu’est-ce qui me réjouit ?', explique: 'La complétive placée en tête est sujet du verbe *réjouit*.' },
+    { type: 'ordre', q: 'Construis une phrase complexe à deux subordonnées.', bon: ['Quand', 'tu sauras', 'ce que', 'j’ai vu,', 'tu comprendras.'], pieges: ['que j’ai vu', 'dont'], aide: '« ce » attend un pronom relatif COD.', explique: 'Une circonstancielle, et une relative complétant le pronom « ce ».' },
+    { type: 'choix', q: 'Dans « J’ai vu l’aigle plonger », quelle est la nature du groupe « l’aigle plonger » ?', choix: ['Une proposition infinitive', 'Une relative', 'Une participiale', 'Un groupe nominal'], bon: 0, aide: 'Qui plonge ? À quelle forme est le verbe ?', explique: '« l’aigle » est sujet de l’infinitif « plonger ».' },
+  ],
+};

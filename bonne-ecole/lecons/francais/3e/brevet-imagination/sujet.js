@@ -1,0 +1,30 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser la consigne et écrire une suite de texte réussie.',
+  tuto: [
+    { t: 'L’épreuve', texte: 'La **rédaction** dure **1 h 30** et compte pour **40 points** sur 100. Deux sujets au choix : **imagination** ou **réflexion**. Le **dictionnaire** est autorisé pour cette partie.\n\nLe sujet d’imagination demande souvent une **suite** ou un **récit** lié au texte étudié.',
+      dit: 'La rédaction du brevet dure une heure trente, et elle vaut quarante points sur cent. Tu choisis entre deux sujets : imagination ou réflexion. Tu as droit au dictionnaire, apporte-le ! Le sujet d’imagination te demande le plus souvent d’écrire la suite du texte, ou un récit en rapport avec lui.' },
+    { t: 'Décortiquer la consigne', texte: 'Souligne chaque contrainte : ce sont des **points**. Fais-en une **liste à cocher**.',
+      schema: exemples(['Racontez ==la suite== de cette scène ==du point de vue de la mère==. Votre récit comportera ==un dialogue== et ==une description==.']),
+      dit: 'Prends un stylo, et découpe la consigne. Racontez la suite. Du point de vue de la mère. Un dialogue. Une description. Voilà quatre contraintes. Fais-en une petite liste, et coche-les à la fin. La moitié des points perdus vient d’une consigne mal lue.' },
+    { t: 'Rester fidèle au texte', texte: 'Relève dans le texte de départ :\n\n- le **narrateur** : *je* ou *il* ;\n- les **temps** : passé simple ou présent ;\n- l’**époque**, le **lieu**, les **personnages** ;\n- le **ton** : grave, drôle, angoissant.',
+      dit: 'Ta suite doit s’emboîter dans le texte. Alors, note : qui raconte, je ou il ? À quels temps ? À quelle époque ? Avec quels personnages, et sur quel ton ? Si l’histoire se passe en mille neuf cent quatorze, personne ne sort son téléphone.' },
+    { t: 'Un plan simple', texte: 'Peu d’actions, mais développées.',
+      schema: frise([['1', '**Accrocher** : reprendre juste après la dernière phrase'], ['2', '**Un** événement, pas cinq'], ['3', 'Le cœur : actions, **sensations**, **pensées**, dialogue', 1], ['4', 'Une **fin** nette, qui change quelque chose']]),
+      dit: 'Ton plan tient en quatre points. Accroche-toi à la dernière phrase du texte. Choisis un seul événement. Développe-le, avec des sensations, des pensées, un dialogue. Et termine par une vraie fin. Un conseil : une scène bien racontée vaut mieux que cinq aventures résumées.' },
+    { t: 'Gérer son temps', texte: 'Écris **une ligne sur deux** au brouillon, et respecte la longueur demandée.',
+      schema: tableau([['Durée', 'Étape'], ['10 min', 'lire, souligner, choisir'], ['20 min', 'brouillon : idées et plan'], ['45 min', 'rédaction au propre'], ['15 min', 'relecture en trois passages']]),
+      dit: 'Et le temps ? Dix minutes pour choisir. Vingt pour le brouillon : des idées et un plan, pas tout le texte. Quarante-cinq pour rédiger. Et quinze pour relire : les verbes, les noms, les participes. Ces quinze dernières minutes rapportent beaucoup de points. À toi !' },
+  ],
+  retenir: ['Transforme la **consigne** en liste à cocher.', 'Respecte **narrateur, temps, époque, ton** du texte.', '**Un** événement développé : actions, sensations, pensées, dialogue.', 'Garde **quinze minutes** pour relire.'],
+  exos: [
+    { type: 'saisie', q: 'Combien de points vaut la rédaction au brevet, sur les 100 de l’épreuve de français ?', bon: 40, aide: 'Le texte en vaut 50, la dictée 10.', explique: '50 + 10 + 40 = 100.' },
+    { type: 'choix', q: '« Racontez la scène du point de vue du chien. Vous insisterez sur les sensations. » Quelle contrainte est oubliée dans un texte à la 3e personne, vu par un voisin ?', choix: ['Le point de vue', 'Les sensations', 'Le titre', 'La longueur'], bon: 0, aide: 'Qui doit raconter, ou percevoir ?', explique: 'Le récit doit passer par le regard du chien.' },
+    { type: 'choix', q: 'Le texte de départ se passe en 1916 et dit « je ». Quelle phrase peut ouvrir ta suite ?', choix: ['Je serrai la lettre contre moi et sortis dans la neige.', 'Il alluma son ordinateur.', 'Je lui envoyai un message vocal.', 'Elle est sortie, genre, trop vite.'], bon: 0, aide: 'Époque, narrateur, ton.', explique: 'Le narrateur, l’époque et le registre sont respectés.' },
+    { type: 'ordre', q: 'Remets les étapes du travail dans l’ordre.', bon: ['Analyser la consigne', 'Relever les éléments du texte', 'Faire un plan', 'Rédiger', 'Relire trois fois'], aide: 'On lit avant d’écrire.', explique: 'Le temps passé à préparer fait gagner du temps à la rédaction.' },
+    { type: 'choix', q: 'Quelle stratégie rapporte le plus ?', choix: ['Un seul événement, bien développé', 'Cinq aventures résumées', 'Une longue liste de personnages', 'Une fin en « je me réveillai »'], bon: 0, aide: 'Qualité ou quantité ?', explique: 'Le correcteur valorise le développement : sensations, pensées, dialogue.' },
+    { type: 'paires', q: 'Relie chaque élément à un exemple.', paires: [['sensation', 'Le métal me glaça.'], ['pensée', 'M’avait-il reconnu ?'], ['action', 'Je poussai la porte.']], aide: 'Corps, tête, geste.', explique: 'Alterner les trois donne de l’épaisseur au récit.' },
+    { type: 'trous', q: 'Garde le système du texte (passé, « il »).', texte: 'Il {s’approcha|s’approche} du mur. Une voix {murmurait|murmure} derrière. Il {retint|a retenu} son souffle.', aide: 'Passé simple pour les actions, imparfait pour le décor.', explique: 'On ne change pas de système en cours de route.' },
+    { type: 'choix', q: 'Il te reste dix minutes. Que fais-tu ?', choix: ['Je relis : verbes, noms, participes', 'J’ajoute deux personnages', 'Je recommence', 'Je décore la copie'], bon: 0, aide: 'Où se cachent les points faciles ?', explique: 'La langue est évaluée dans toute l’épreuve : une relecture ciblée rapporte.' },
+  ],
+};

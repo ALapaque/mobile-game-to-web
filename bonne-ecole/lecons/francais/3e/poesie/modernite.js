@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre comment la poésie change au XXe siècle.',
+  tuto: [
+    { t: 'Un monde neuf, des mots neufs', texte: 'Au début du XXe siècle arrivent l’avion, le cinéma, la publicité. Les poètes veulent une poésie **à leur image**.\nPremier vers de *Zone*, d’**Apollinaire** (*Alcools*, 1913).',
+      schema: exemples(['À la fin tu es las de ce monde ancien']),
+      dit: 'L’avion, l’automobile, le cinéma. Au début du vingtième siècle, tout va plus vite. Peut-on encore écrire comme Ronsard ? Apollinaire ouvre son recueil Alcools par ce vers : à la fin tu es las de ce monde ancien. Le programme est clair : du nouveau !' },
+    { t: 'Libérer le vers', texte: 'Les règles s’assouplissent.\nApollinaire supprime aussi la **ponctuation**.',
+      schema: tableau([['Forme', 'Ce qui change'], ['vers libre', 'ni rime ni longueur fixes'], ['poème en prose', 'pas de retour à la ligne'], ['calligramme', 'le texte **dessine** son sujet']]),
+      dit: 'Les règles tombent une à une. Le vers libre n’a ni rimes ni longueur obligatoires. Le poème en prose ne va même plus à la ligne. Le calligramme dessine ce qu’il raconte : un poème sur la pluie tombe en lignes verticales. Et Apollinaire supprime toute la ponctuation.' },
+    { t: 'La tour Eiffel bergère', texte: 'Un monument **moderne** devient une bergère, image très **ancienne**. Les ponts sont des moutons, les sirènes des bateaux sont leurs bêlements.',
+      schema: exemples(['Bergère ô tour Eiffel le troupeau des ponts bêle ce matin']),
+      dit: 'Bergère ô tour Eiffel le troupeau des ponts bêle ce matin. Quelle image ! La tour garde les ponts comme une bergère ses moutons. Et les sirènes des bateaux deviennent des bêlements. Le plus moderne rencontre le plus ancien, et l’on voit Paris pour la première fois.' },
+    { t: 'Le surréalisme', texte: 'Vers 1924, **André Breton** et ses amis explorent le **rêve** et l’**inconscient**. Ils rapprochent des mots que rien n’unit : plus les réalités sont éloignées, plus l’image est **forte**.\n\nJeux célèbres : l’**écriture automatique**, le **cadavre exquis**.',
+      dit: 'Après la Première Guerre mondiale, les surréalistes veulent libérer l’imagination. Ils écrivent sans réfléchir, aussi vite que possible : c’est l’écriture automatique. Ils inventent des jeux : chacun écrit un mot sans voir celui des autres. Et les images les plus folles naissent de mots que rien ne destinait à se rencontrer.' },
+    { t: 'Lire sans avoir peur', texte: 'Un poème moderne ne se « résout » pas. Demande-toi :\n\n- Qu’est-ce que je **vois**, j’**entends**, je **ressens** ?\n- Quels mots se **répondent** ?\n- Que fait la **mise en page** ?',
+      dit: 'Comment lire un poème qui semble étrange ? N’essaie pas de le traduire. Demande-toi d’abord ce que tu vois, ce que tu entends, ce que tu ressens. Repère les mots qui se répondent. Regarde les blancs de la page. Le sens vient ensuite, et il y en a souvent plusieurs. À toi !' },
+  ],
+  retenir: ['**Vers libre** : ni rime ni longueur fixes. **Calligramme** : poème-dessin.', '**Apollinaire**, *Alcools* (1913) : modernité, pas de ponctuation.', '**Surréalisme** : rêve, inconscient, images inattendues.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque forme à sa définition.', paires: [['vers libre', 'sans rime ni longueur fixe'], ['calligramme', 'poème qui dessine'], ['poème en prose', 'sans retour à la ligne']], aide: '« Calli » : beau. « Gramme » : lettre.', explique: 'Trois façons de renouveler la poésie.' },
+    { type: 'choix', q: 'À quoi Apollinaire compare-t-il les ponts de Paris ?', choix: ['À un troupeau', 'À des rails', 'À des géants', 'À des bateaux'], bon: 0, aide: 'Qui est la bergère ?', explique: 'La tour Eiffel garde les ponts comme des moutons.' },
+    { type: 'choix', q: 'Quel signe de l’écriture traditionnelle disparaît dans *Alcools* ?', choix: ['La ponctuation', 'Les majuscules', 'Les verbes', 'Le titre'], bon: 0, aide: 'Relis le vers sur la tour Eiffel.', explique: 'Sans ponctuation, le lecteur trouve lui-même le rythme et le sens.' },
+    { type: 'trous', q: 'Complète.', texte: 'Les surréalistes s’intéressent au {rêve|calcul} et à {l’inconscient|la grammaire}.', aide: 'Breton avait étudié la médecine et lu Freud.', explique: 'Ils cherchent ce que la raison nous cache.' },
+    { type: 'choix', q: 'Pourquoi l’image de la tour-bergère est-elle moderne ?', choix: ['Elle unit un monument récent et une figure ancienne', 'Elle parle de moutons', 'Elle est triste', 'Elle rime avec le vers suivant'], bon: 0, aide: 'Quand la tour a-t-elle été construite ?', explique: 'La tour date de 1889 : Apollinaire la fait entrer dans le monde des vieux poèmes de bergers.' },
+    { type: 'choix', q: 'Un poème sur un jet d’eau a ses mots disposés en courbes. Comment l’appelle-t-on ?', choix: ['Un calligramme', 'Un sonnet', 'Une fable', 'Un alexandrin'], bon: 0, aide: 'La forme montre le sujet.', explique: '*La Colombe poignardée et le jet d’eau* d’Apollinaire en est un exemple.' },
+    { type: 'ordre', q: 'Remets les étapes de lecture dans l’ordre.', bon: ['Noter ce que je ressens', 'Relever les mots qui se répondent', 'Nommer les procédés', 'Proposer un sens'], aide: 'On part de l’impression.', explique: 'L’analyse précise une première impression, elle ne la remplace pas.' },
+    { type: 'choix', q: 'Vrai ou faux : Un poème moderne n’a qu’une seule interprétation correcte.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Et la dernière page du cours ?', explique: 'Plusieurs lectures sont possibles, à condition de s’appuyer sur le texte.' },
+  ],
+};

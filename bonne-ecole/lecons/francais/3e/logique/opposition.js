@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Exprimer l’opposition, la concession et la condition.',
+  tuto: [
+    { t: 'S’opposer ou concéder', texte: '**Opposition** : deux faits **contraires**.\n**Concession** : un fait **n’empêche pas** l’autre, contre toute attente.',
+      schema: exemples(['Léa aime la ville, ==alors que== Tom aime la campagne.', '==Bien qu’==il pleuve, il sort.']),
+      dit: 'Deux liens qu’on confond. L’opposition met face à face deux faits différents : Léa aime la ville, alors que Tom aime la campagne. La concession est plus surprenante : bien qu’il pleuve, il sort. La pluie aurait dû l’en empêcher, et pourtant, non.' },
+    { t: 'Les outils', texte: 'Attention au mode !',
+      schema: tableau([['Outil', 'Suivi de'], ['bien que, quoique', '**subjonctif**'], ['même si', '**indicatif**'], ['malgré, en dépit de', 'un **nom**'], ['pourtant, cependant', 'une proposition'], ['certes… mais', 'une proposition']]),
+      dit: 'Attention à ce qui suit. Bien que et quoique : subjonctif. Même si : indicatif. Malgré : un nom, jamais malgré que. Pourtant et cependant relient deux propositions. Et certes, mais, tu le connais déjà : c’est l’arme de l’argumentation.' },
+    { t: 'Une idée, quatre phrases', texte: 'Le sens ne change pas, la construction si.',
+      schema: exemples(['==Bien qu’==il ==soit== fatigué, il court.', '==Même s’==il ==est== fatigué, il court.', '==Malgré== sa fatigue, il court.', 'Il est fatigué, ==pourtant== il court.']),
+      dit: 'Exerce-toi à dire la même chose de quatre façons. Bien qu’il soit fatigué, il court. Même s’il est fatigué. Malgré sa fatigue. Il est fatigué, pourtant il court. Le sens est le même, la construction change. C’est souvent demandé au brevet.' },
+    { t: 'La condition', texte: 'Le lien entre une condition et son résultat.',
+      schema: tableau([['Outil', 'Exemple'], ['si + indicatif', 'Si tu viens, je reste.'], ['à condition que + subj.', 'à condition que tu viennes'], ['à moins que + subj.', 'à moins qu’il pleuve'], ['en + participe présent', 'En partant tôt, tu arriveras.']]),
+      dit: 'Et la condition ? Le plus simple, c’est si, avec l’indicatif. À condition que et à moins que demandent le subjonctif. On peut aussi utiliser un gérondif : en partant tôt, tu arriveras à l’heure. Cela veut dire : si tu pars tôt.' },
+    { t: 'quoique ou quoi que ?', texte: '*Quel que* s’accorde avec le nom.',
+      schema: exemples(['==Quoique== malade, il joue. → *bien que*', '==Quoi que== tu dises, je pars. → *quelle que soit la chose que*', '==Quelles que== soient tes raisons…']),
+      dit: 'Un piège d’orthographe. Quoique, en un mot, veut dire bien que. Quoi que, en deux mots, veut dire : quelle que soit la chose que. Et quel que, suivi du verbe être, s’accorde : quelles que soient tes raisons. À toi !' },
+  ],
+  retenir: ['**Concession** : un fait attendu n’a pas lieu. *Bien que* + **subjonctif**, *même si* + **indicatif**.', '**Malgré** + nom. Jamais « malgré que » à l’écrit soigné.', '**Condition** : *si* + indicatif, *à condition que* + subjonctif.', '*Quoique* = bien que. *Quoi que* = quelle que soit la chose que.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque phrase à son lien.', paires: [['Il rit, tandis qu’elle pleure.', 'opposition'], ['Il rit bien qu’il soit triste.', 'concession'], ['Il rira si tu viens.', 'condition']], aide: 'Contraste, surprise, ou condition ?', explique: 'La concession contredit ce qu’on attendait.' },
+    { type: 'trous', q: 'Choisis le mode.', texte: 'Bien qu’il {ait|a} raison, il se tait. Même s’il {a|ait} raison, il se tait.', aide: 'L’une demande le subjonctif.', explique: '*bien que* : subjonctif. *même si* : indicatif.' },
+    { type: 'saisie', clavier: 'texte', q: 'Transforme : « Bien qu’il ait peur, il avance. » → « … sa peur, il avance. » (un mot)', bon: ['Malgré', 'En dépit de'], aide: 'Suivi d’un nom.', explique: '**Malgré** + groupe nominal.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['Malgré le froid, il nage.', 'Malgré qu’il fait froid, il nage.', 'Bien qu’il fait froid, il nage.', 'Même s’il fasse froid, il nage.'], bon: 0, aide: 'Vérifie ce qui suit chaque outil.', explique: '*malgré* + nom. *bien que* voudrait « fasse », *même si* voudrait « fait ».' },
+    { type: 'trous', q: 'Un mot ou deux ?', texte: '{Quoi qu’|Quoiqu’}il arrive, je serai là. {Quoiqu’|Quoi qu’}il soit jeune, il est sage.', aide: 'Essaie « bien que ».', explique: '*Bien qu’il soit jeune* marche : un mot. *Bien qu’il arrive* change le sens : deux mots.' },
+    { type: 'choix', q: '« En insistant, tu aurais réussi. » Qu’exprime « En insistant » ?', choix: ['La condition', 'Le but', 'La cause', 'L’opposition'], bon: 0, aide: 'Remplace par « si ».', explique: '*Si tu avais insisté, tu aurais réussi.*' },
+    { type: 'ordre', q: 'Construis une phrase de concession.', bon: ['Bien que', 'la route', 'soit longue,', 'elle', 'sourit.'], pieges: ['est longue'], aide: 'Subjonctif !', explique: '*bien que* + *soit*.' },
+    { type: 'trous', q: 'Accorde.', texte: '{Quelles|Quels|Quelque} que soient les difficultés, et {quel|quelle} que soit le temps, nous irons.', aide: 'Une difficulté, un temps.', explique: '*les difficultés* : féminin pluriel. *le temps* : masculin singulier.' },
+  ],
+};

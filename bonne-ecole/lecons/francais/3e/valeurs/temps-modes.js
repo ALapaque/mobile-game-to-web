@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Justifier l’emploi d’un temps ou d’un mode dans un texte.',
+  tuto: [
+    { t: 'Répondre à la question du brevet', texte: '« Relevez le temps et **expliquez son emploi**. » Trois éléments :\n\n1. le **temps** ; 2. la **valeur** ; 3. la **preuve** dans le texte.',
+      schema: exemples(['L’imparfait a ici une valeur de ==répétition==, comme le montre « chaque soir ».']),
+      dit: 'Au brevet, on te demande souvent la valeur d’un temps. Ta réponse a trois morceaux. Le nom du temps. Sa valeur. Et la preuve dans le texte. L’imparfait a ici une valeur de répétition, comme le montre chaque soir. Une phrase, et tous les points.' },
+    { t: 'Une affaire d’aspect', texte: 'L’**aspect** : comment voit-on l’action ?',
+      schema: tableau([['Aspect', 'Temps', 'Effet'], ['**non borné**', 'imparfait', 'on est dedans'], ['**borné**', 'passé simple', 'on la voit entière'], ['**accompli**', 'temps composés', 'elle est terminée']]),
+      dit: 'Un mot savant, mais utile : l’aspect. C’est la façon dont on regarde l’action. L’imparfait ne montre pas ses limites, on est dedans. Le passé simple la montre en entier. Les temps composés la montrent terminée. Ce n’est pas une question de durée, mais de regard.' },
+    { t: 'Présent et futur, encore', texte: 'Le **futur historique** anticipe dans un récit du passé.',
+      schema: tableau([['Forme', 'Valeur'], ['présent', 'énonciation, habitude, vérité générale, narration'], ['futur', 'action à venir, ordre, vérité historique']]),
+      dit: 'Le présent a quatre grandes valeurs, tu les connais. Le futur, lui, peut surprendre. Victor Hugo meurt. Deux millions de personnes suivront son cercueil. C’est du passé, et pourtant c’est au futur : l’historien se place au moment de l’événement, et regarde devant lui.' },
+    { t: 'Les modes : du réel au rêve', texte: 'Le conditionnel est aujourd’hui classé dans l’**indicatif**, mais il garde ces valeurs.',
+      schema: tableau([['Mode', 'Présente l’action comme'], ['indicatif', 'réelle, certaine'], ['conditionnel', 'soumise à condition, incertaine'], ['subjonctif', 'voulue, crainte, jugée'], ['impératif', 'ordonnée, conseillée']]),
+      dit: 'Et les modes ? L’indicatif pose l’action comme réelle. Le conditionnel la rend incertaine, ou dépendante d’une condition. Le subjonctif la passe au filtre d’un sentiment ou d’une volonté. L’impératif la commande. Note que le conditionnel est désormais rangé dans l’indicatif.' },
+    { t: 'Potentiel, irréel', texte: 'Trois degrés de l’hypothèse.',
+      schema: exemples(['Si j’==avais== le temps (demain), je ==viendrais==. → **potentiel** : possible', 'Si j’==étais== un oiseau, je ==volerais==. → **irréel du présent**', 'Si tu ==avais su==, tu ==serais venu==. → **irréel du passé**']),
+      dit: 'Pour finir, trois nuances de l’hypothèse. Le potentiel : c’est encore possible. L’irréel du présent : je ne suis pas un oiseau, je rêve. L’irréel du passé : c’est trop tard, et souvent je regrette. La forme ne suffit pas toujours, il faut réfléchir au sens. À toi !' },
+  ],
+  retenir: ['Réponse : **temps + valeur + preuve**.', '**Aspect** : non borné (imparfait), borné (passé simple), accompli (composés).', 'Hypothèse : **potentiel**, **irréel du présent**, **irréel du passé**.'],
+  exos: [
+    { type: 'choix', q: '« Chaque été, nous *retrouvions* le même banc. » Quelle réponse est complète ?', choix: ['Imparfait de répétition, comme l’indique « chaque été ».', 'C’est l’imparfait.', 'C’est de la répétition.', 'Le verbe est « retrouver ».'], bon: 0, aide: 'Temps, valeur, preuve.', explique: 'Les trois éléments attendus sont présents.' },
+    { type: 'paires', q: 'Relie chaque temps à son aspect.', paires: [['imparfait', 'non borné'], ['passé simple', 'borné'], ['plus-que-parfait', 'accompli']], aide: 'Dedans, entière, ou terminée ?', explique: 'L’aspect dit comment on regarde l’action.' },
+    { type: 'choix', q: '« Napoléon quitte l’île d’Elbe. Trois mois plus tard, il *perdra* tout. » Valeur du futur ?', choix: ['Futur historique', 'Ordre', 'Promesse', 'Politesse'], bon: 0, aide: 'L’action est-elle à venir pour nous ?', explique: 'Le narrateur se place au temps de l’événement et annonce la suite.' },
+    { type: 'trous', q: 'Nomme l’hypothèse.', texte: '« Si j’étais invisible, j’entrerais » : {irréel|potentiel}. « Si tu passais demain, on dînerait » : {potentiel|irréel}.', aide: 'Est-ce encore possible ?', explique: 'L’invisibilité est impossible, le dîner de demain reste possible.' },
+    { type: 'paires', q: 'Relie chaque phrase à ce qu’exprime son mode.', paires: [['Qu’il parte !', 'volonté'], ['Il serait parti.', 'incertitude'], ['Il est parti.', 'certitude'], ['Pars !', 'ordre']], aide: 'Subjonctif, conditionnel, indicatif, impératif.', explique: 'Le même verbe, quatre façons de considérer l’action.' },
+    { type: 'choix', q: 'Pourquoi l’auteur passe-t-il de l’imparfait au présent : « La mer dormait. Soudain, une lame *se dresse* et nous *frappe*. » ?', choix: ['Présent de narration, pour la vivacité', 'Vérité générale sur la mer', 'Habitude du narrateur', 'Erreur de conjugaison'], bon: 0, aide: 'Quel effet sur le lecteur ?', explique: 'Le présent surgit comme la vague et nous place au cœur de l’action.' },
+    { type: 'choix', q: '« Il régna soixante-douze ans. » Pourquoi le passé simple, pour une durée si longue ?', choix: ['La durée est bornée, vue en entier', 'L’action est brève', 'C’est une habitude', 'C’est une erreur'], bon: 0, aide: 'Ne confonds pas aspect et durée.', explique: 'Début et fin sont connus : l’action est présentée comme un tout.' },
+    { type: 'saisie', clavier: 'texte', q: '« Si tu étais venu, tu m’ (voir). » → « tu m’… vu ». Écris l’auxiliaire.', bon: 'aurais', aide: 'Irréel du passé.', explique: 'Conditionnel passé : tu m’**aurais** vu.' },
+  ],
+};

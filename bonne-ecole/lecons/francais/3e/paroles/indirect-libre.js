@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Distinguer et transformer les trois discours.',
+  tuto: [
+    { t: 'Trois façons de rapporter', texte: 'Le troisième mélange les deux autres.',
+      schema: tableau([['Discours', 'Exemple'], ['direct', 'Elle soupira : « Je suis perdue ! »'], ['indirect', 'Elle soupira qu’elle était perdue.'], ['indirect libre', 'Elle soupira. **Elle était perdue !**']]),
+      dit: 'Tu connais le discours direct et le discours indirect. Voici un troisième. Elle soupira. Elle était perdue ! Pas de guillemets, pas de que. Et pourtant, c’est bien elle qui pense : je suis perdue. C’est le discours indirect libre.' },
+    { t: 'Rappels : du direct à l’indirect', texte: 'Trois changements.\nQuestion totale : **si**. Ordre : **de** + infinitif.',
+      schema: tableau([['Élément', 'Direct', 'Indirect (passé)'], ['personne', 'je, tu', 'il, elle'], ['temps', 'présent, futur', 'imparfait, conditionnel'], ['repères', 'demain, ici', 'le lendemain, là']]),
+      dit: 'Rappel. Du direct à l’indirect, on change les personnes, les temps et les repères. Je viendrai demain devient : il dit qu’il viendrait le lendemain. Une question qui appelle oui ou non prend si. Un ordre prend de, et l’infinitif.' },
+    { t: 'Reconnaître l’indirect libre', texte: '- Ni guillemets, ni verbe de parole **dans la phrase**, ni *que*.\n- Les **temps et personnes du récit** : *il, elle*, imparfait.\n- Le **ton du personnage** : *!*, *?*, mots familiers.',
+      schema: exemples(['Il relut la lettre. ==Pourquoi partait-elle ? C’était trop bête !==']),
+      dit: 'Trois indices. Pas de guillemets ni de que. Les temps et les personnes du récit. Mais le ton du personnage : des questions, des exclamations, son vocabulaire. Il relut la lettre. Pourquoi partait-elle ? C’était trop bête ! On entend sa voix dans la bouche du narrateur.' },
+    { t: 'À quoi sert-il ?', texte: 'Il fait entrer dans la **pensée** du personnage **sans couper le récit**. Flaubert, Maupassant et Zola l’adorent.\n\nOn ne sait plus toujours **qui parle** : le narrateur, ou le personnage ?',
+      dit: 'Pourquoi l’utiliser ? Parce qu’il est souple. Le récit continue, et l’on glisse dans la tête du personnage. Parfois, on hésite : est-ce le narrateur qui le dit, ou le personnage qui le pense ? Cette ambiguïté plaît beaucoup à Flaubert, Maupassant et Zola.' },
+    { t: 'Le quatrième : le discours narrativisé', texte: 'On **résume** les paroles, sans les citer.\nOn sait qu’il y a eu parole, mais pas quels mots.',
+      schema: exemples(['Il ==annonça son départ==.', 'Ils ==parlèrent de la récolte==.']),
+      dit: 'Un dernier, pour être complet. Il annonça son départ. Ils parlèrent de la récolte. On sait qu’ils ont parlé, et de quoi, mais pas avec quels mots. C’est le discours narrativisé, ou récit de paroles. Il sert à aller vite. À toi de transformer !' },
+  ],
+  retenir: ['**Direct** : guillemets, mots exacts. **Indirect** : subordonnée.', '**Indirect libre** : sans guillemets ni *que*, au temps du récit, avec le **ton** du personnage.', '**Narrativisé** : les paroles sont **résumées**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque phrase à son discours.', paires: [['Il dit : « J’ai faim. »', 'direct'], ['Il dit qu’il avait faim.', 'indirect'], ['Il grogna. Qu’il avait faim !', 'indirect libre'], ['Il réclama à manger.', 'narrativisé']], aide: 'Guillemets, « que », ton, ou résumé ?', explique: 'Une même parole, quatre façons de la faire entendre.' },
+    { type: 'choix', q: 'Quel passage est au discours indirect libre ?', choix: ['Elle hésita. Fallait-il ouvrir ? Et si c’était lui ?', 'Elle se demanda s’il fallait ouvrir.', '« Faut-il ouvrir ? » se demanda-t-elle.', 'Elle hésita à ouvrir.'], bon: 0, aide: 'Des questions, sans guillemets ni « si » introducteur.', explique: 'Les questions sont celles du personnage, au temps du récit.' },
+    { type: 'trous', q: 'Transforme à l’indirect.', texte: '« Je reviendrai demain. » → Il promit qu’il {reviendrait|reviendra} {le lendemain|demain}.', aide: 'Le verbe « promit » est au passé.', explique: 'Futur : conditionnel. *demain* : le lendemain.' },
+    { type: 'choix', q: '« As-tu compris ? » Transforme : Il lui demanda…', choix: ['s’il avait compris.', 's’il a compris ?', 'qu’il avait compris.', 'si tu avais compris.'], bon: 0, aide: 'Question totale, récit au passé.', explique: '*si* + *il* = *s’il*, passé composé devient plus-que-parfait, pas de point d’interrogation.' },
+    { type: 'choix', q: 'Mets à l’indirect : Le juge ordonna : « Sortez ! »', choix: ['Le juge ordonna de sortir.', 'Le juge ordonna que sortir.', 'Le juge ordonna s’ils sortaient.', 'Le juge ordonna sortez.'], bon: 0, aide: 'Ordre : « de » + …', explique: 'L’impératif devient *de* + infinitif.' },
+    { type: 'ordre', q: 'Transforme en indirect libre : Il pensa : « Je suis riche ! »', bon: ['Il compta', 'les pièces.', 'Il', 'était', 'riche !'], pieges: ['suis', '« Je'], aide: 'Pas de guillemets, temps du récit, ton gardé.', explique: '*je suis* devient *il était*, et le point d’exclamation garde l’émotion.' },
+    { type: 'choix', q: 'Quel indice fait entendre la voix du personnage dans : « Il rentra. Cette fichue clé ne tournait pas ! » ?', choix: ['Le mot « fichue » et le point d’exclamation', 'Le passé simple', 'Le mot « clé »', 'Le pronom « Il »'], bon: 0, aide: 'Qui s’énerve ?', explique: 'Le narrateur resterait neutre : le mot familier vient du personnage.' },
+    { type: 'choix', q: 'Pourquoi utiliser le discours narrativisé ?', choix: ['Pour résumer des paroles peu importantes', 'Pour citer exactement', 'Pour faire rire', 'Pour montrer un accent'], bon: 0, aide: '« Ils parlèrent du temps. »', explique: 'On garde l’information et l’on accélère le récit.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets à l’indirect : Elle avoua : « Je mens. » → « Elle avoua qu’elle … » (un mot)', bon: 'mentait', aide: 'Présent : devient imparfait.', explique: '*avoua* est au passé : *mens* devient **mentait**.' },
+  ],
+};
