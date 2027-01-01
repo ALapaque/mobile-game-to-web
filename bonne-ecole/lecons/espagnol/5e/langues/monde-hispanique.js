@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Découvrir les pays et les langues du monde hispanique.',
+  tuto: [
+    { t: 'Une langue mondiale', texte: 'Environ **500 millions** de personnes ont l’espagnol pour langue maternelle. Seul le chinois mandarin fait plus.',
+      schema: tableau([['Où ?', 'Exemple'], ['Europe', '[[España]]'], ['Amérique', '[[México, Perú, Chile]]'], ['Afrique', '[[Guinea Ecuatorial]]']], 'es'),
+      dit: 'L’espagnol est la langue maternelle d’environ cinq cents millions de personnes. Au monde, seul le chinois mandarin en a davantage.' },
+    { t: 'Pourquoi en Amérique ?', texte: 'En **1492**, Christophe Colomb arrive en Amérique au service de l’Espagne. Les Espagnols y fondent ensuite un empire.',
+      dit: 'Pourquoi parle-t-on espagnol si loin de l’Espagne ? Parce qu’en mille quatre cent quatre-vingt-douze, Christophe Colomb arrive en Amérique pour la reine Isabelle et le roi Ferdinand. L’Espagne conquiert ensuite un immense empire.' },
+    { t: 'En Espagne aussi, plusieurs langues', texte: 'L’espagnol s’appelle aussi **castillan**. Dans certaines régions, une autre langue est officielle : **catalan**, **galicien**, **basque**.',
+      schema: tableau([['Région', 'Langue'], ['Catalogne', 'catalan'], ['Galice', 'galicien'], ['Pays basque', 'basque']], 'es'),
+      dit: 'En Espagne, on ne parle pas qu’une langue. À Barcelone, on entend le catalan. En Galice, le galicien. Au Pays basque, le basque, [[el euskera]], qui ne ressemble à aucune autre langue connue.' },
+    { t: 'Des mots qui voyagent', texte: 'De l’**arabe** : [[azúcar]] (sucre), [[almohada]] (oreiller).\n\nDu **nahuatl**, langue des Aztèques : [[chocolate]], [[tomate]], [[aguacate]] (avocat).',
+      schema: exemples(['[[el azúcar]] mot venu de l’arabe', '[[el chocolate]] mot venu du nahuatl'], 'es'),
+      dit: 'Les mots racontent l’histoire. Certains viennent de l’arabe, comme [[azúcar]], le sucre. D’autres viennent du nahuatl, la langue des Aztèques : [[chocolate, tomate, aguacate.]]' },
+    { t: 'Même langue, mots différents', texte: 'Une voiture : [[coche]] en Espagne, [[carro]] dans une bonne partie de l’Amérique.\n\nVous, à des amis : [[vosotros]] en Espagne, [[ustedes]] en Amérique.',
+      dit: 'D’un pays à l’autre, l’espagnol change un peu. Une voiture, c’est [[un coche]] à Madrid, et [[un carro]] à Mexico. Mais tout le monde se comprend !' },
+  ],
+  retenir: ['Environ 500 millions de personnes ont l’espagnol pour langue maternelle.', 'Langues d’Espagne : castillan, catalan, galicien, basque.', '1492 : Colomb arrive en Amérique.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque région à sa langue.', paires: [['Catalogne', 'catalan'], ['Galice', 'galicien'], ['Pays basque', 'basque']], aide: 'Les noms se ressemblent.', explique: 'Trois régions où une autre langue est officielle à côté du castillan.' },
+    { type: 'choix', q: 'Dans quel pays d’Afrique l’espagnol est-il langue officielle ?', choix: ['La Guinée équatoriale', 'Le Sénégal', 'Madagascar'], bon: 0, aide: 'Son nom parle de l’équateur.', explique: 'La Guinée équatoriale, [[Guinea Ecuatorial]], est une ancienne colonie espagnole.' },
+    { type: 'choix', q: 'Quel autre nom donne-t-on à l’espagnol ?', choix: ['Le castillan', 'Le catalan', 'Le latin'], bon: 0, aide: 'Il vient de la Castille.', explique: 'Le castillan, parce qu’il est né en Castille.' },
+    { type: 'saisie', q: 'En quelle année Christophe Colomb arrive-t-il en Amérique ?', bon: 1492, aide: 'À la fin du 15e siècle.', explique: 'Le 12 octobre 1492.' },
+    { type: 'choix', q: 'Écoute. De quel pays vient cette personne ?', choix: ['Du Chili', 'De Chine', 'Du Mexique'], bon: 0, ecoute: 'Soy chilena y hablo español.', aide: 'On entend soy chilena.', explique: '[[chilena]] : chilienne. Chinoise se dirait [[china]].' },
+    { type: 'paires', q: 'Relie chaque mot à sa langue d’origine ou à son pays.', paires: [['[[azúcar]]', 'arabe'], ['[[chocolate]]', 'nahuatl'], ['[[carro]]', 'voiture, au Mexique'], ['[[coche]]', 'voiture, en Espagne']], aide: 'Les Aztèques buvaient déjà du cacao.', explique: '[[azúcar]] vient de l’arabe, [[chocolate]] du nahuatl. Une voiture : [[carro]] ou [[coche]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « En Espagne, on parle plusieurs langues. »', bon: ['En España', 'se hablan', 'varias', 'lenguas.'], pieges: ['varios'], aide: 'lengua est féminin.', explique: '[[En España se hablan varias lenguas.]] [[varias]] s’accorde avec [[lenguas]], féminin.' },
+    { type: 'trous', q: 'Quelle langue parle-t-on ?', texte: '[[En Brasil hablan]] {portugués|español} [[y en Perú hablan]] {español|portugués}.', aide: 'Le Brésil est l’exception d’Amérique du Sud la plus connue.', explique: 'Au Brésil, on parle portugais. Au Pérou, espagnol, et aussi quechua.' },
+  ],
+};

@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre la fête des morts au Mexique.',
+  tuto: [
+    { t: 'Une fête joyeuse', texte: 'Au Mexique, les **1er et 2 novembre**, les familles fêtent leurs morts : [[el Día de Muertos]]. On croit que leurs âmes reviennent pour une nuit.',
+      schema: exemples(['[[Es una fiesta alegre.]] C’est une fête joyeuse.'], 'es'),
+      dit: 'Au Mexique, on ne pleure pas les morts : on les invite ! Le premier et le deux novembre, c’est [[el Día de Muertos.]] On dit que les âmes des disparus reviennent voir leur famille.' },
+    { t: 'L’autel', texte: 'À la maison, on prépare [[un altar]] avec des [[ofrendas]] : photos, bougies, plats préférés du disparu.',
+      schema: tableau([['Sur l’autel', 'En français'], ['[[la foto]]', 'la photo'], ['[[la vela]]', 'la bougie'], ['[[el pan de muerto]]', 'le pain des morts'], ['[[las flores]]', 'les fleurs']], 'es'),
+      dit: 'Chaque famille prépare [[un altar]], un autel. On y pose [[una foto]], une photo. [[Velas]], des bougies. [[Flores]], des fleurs. Et ce que la personne aimait manger !' },
+    { t: 'La fleur orange', texte: 'La fleur de la fête est [[el cempasúchil]], une sorte d’œillet d’Inde orange. Sa couleur et son parfum guident les âmes jusqu’à la maison.',
+      dit: 'Partout, tu vois une fleur orange au nom difficile : [[el cempasúchil.]] On fait des chemins de pétales pour guider les morts jusqu’à la maison.' },
+    { t: 'Crânes et squelettes', texte: 'On offre des **têtes de mort en sucre**, [[las calaveras]]. On se déguise en **Catrina**, une élégante dame squelette imaginée par le dessinateur José Guadalupe Posada.',
+      schema: exemples(['[[una calavera de azúcar]] une tête de mort en sucre'], 'es'),
+      dit: '[[Las calaveras]] sont des têtes de mort en sucre, avec un prénom écrit dessus. Et la dame au grand chapeau, c’est [[la Catrina]], un squelette très élégant. Elle rappelle que riches et pauvres sont égaux devant la mort.' },
+    { t: 'Un trésor du monde', texte: 'La fête mélange les croyances des peuples indiens du Mexique et la Toussaint catholique. Elle est inscrite au patrimoine de l’**UNESCO**.',
+      dit: 'D’où vient cette fête ? D’un mélange. Les peuples du Mexique honoraient déjà leurs morts avant l’arrivée des Espagnols, qui ont apporté la Toussaint. Aujourd’hui, l’UNESCO la protège. Attention, ce n’est pas Halloween !' },
+  ],
+  retenir: ['[[el Día de Muertos]] : 1er et 2 novembre, au Mexique.', '[[un altar]] avec photos, bougies, fleurs et pain.', 'Un mélange de croyances indiennes et de Toussaint catholique.'],
+  exos: [
+    { type: 'choix', q: 'Quand fête-t-on [[el Día de Muertos]] ?', choix: ['Les 1er et 2 novembre', 'Le 31 décembre', 'Le 14 juillet'], bon: 0, aide: 'C’est au moment de la Toussaint.', explique: 'Le 1er et le 2 novembre.' },
+    { type: 'paires', q: 'Relie chaque objet.', paires: [['[[la vela]]', 'la bougie'], ['[[la flor]]', 'la fleur'], ['[[el pan]]', 'le pain'], ['[[la calavera]]', 'la tête de mort']], aide: 'pan ressemble à pain.', explique: '[[vela]] bougie, [[flor]] fleur, [[pan]] pain, [[calavera]] tête de mort.' },
+    { type: 'trous', q: 'L’autel de la famille.', texte: '[[En el altar]] {hay|es} {una foto|un foto} [[de mi abuelo.]]', aide: 'Il y a. Et foto est une exception en -o.', explique: '[[hay]] : il y a. [[la foto]] est féminin, car c’est l’abrégé de [[fotografía]].' },
+    { type: 'choix', q: 'Écoute. Qu’y a-t-il sur l’autel ?', choix: ['Des bougies et du pain', 'Des fleurs et du pain', 'Des bougies et une photo'], bon: 0, ecoute: 'En el altar hay velas y pan.', aide: 'velas, puis pan.', explique: '[[velas]] : des bougies. [[pan]] : du pain.' },
+    { type: 'choix', q: 'À quoi servent les pétales orange ?', choix: ['À guider les âmes', 'À faire un gâteau', 'À chasser les fantômes'], bon: 0, aide: 'On en fait des chemins.', explique: 'La couleur et le parfum du [[cempasúchil]] montrent le chemin aux âmes.' },
+    { type: 'choix', q: 'Qui est [[la Catrina]] ?', choix: ['Une dame squelette élégante', 'Une reine aztèque', 'Une fleur orange'], bon: 0, aide: 'Elle porte un grand chapeau.', explique: 'La Catrina vient d’un dessin de José Guadalupe Posada.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Les familles préparent un autel. »', bon: ['Las familias', 'preparan', 'un', 'altar.'], pieges: ['prepara'], aide: 'Elles sont plusieurs.', explique: '[[Las familias preparan un altar.]]' },
+    { type: 'choix', q: 'Quelle phrase est juste ?', choix: ['La fête mélange deux traditions.', 'C’est Halloween, en espagnol.', 'C’est une fête triste et silencieuse.'], bon: 0, aide: 'Relis la dernière page du cours.', explique: 'Elle unit les croyances des peuples du Mexique et la fête catholique.' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre des légendes du monde hispanique.',
+  tuto: [
+    { t: 'La souris des dents', texte: 'En Espagne, ce n’est pas une petite souris sans nom : c’est [[el Ratoncito Pérez]]. Le père Luis Coloma a écrit son histoire à la fin du 19e siècle pour le jeune roi Alfonso XIII.',
+      schema: exemples(['[[El ratón deja un regalo.]] La souris laisse un cadeau.'], 'es'),
+      dit: 'Quand un enfant espagnol perd une dent, il la met sous l’oreiller, [[debajo de la almohada.]] Dans la nuit passe [[el Ratoncito Pérez]] ! Un écrivain, Luis Coloma, a raconté son histoire pour un petit roi de huit ans.' },
+    { t: 'Saint Georges et le dragon', texte: 'En Catalogne, le **23 avril**, on offre un **livre** et une **rose**. La légende : un chevalier tue un dragon, et une rose naît de son sang.',
+      schema: frise([['1', '[[Un dragón ataca el pueblo.]]'], ['2', '[[El caballero lucha contra el dragón.]]'], ['3', '[[Nace una rosa roja.]]']]),
+      dit: '[[Había una vez un dragón.]] Il était une fois un dragon. Il voulait manger la princesse. Le chevalier Jordi tue le dragon, et de son sang naît une rose rouge. Depuis, en Catalogne, le vingt-trois avril, on offre des livres et des roses.' },
+    { t: 'La Llorona', texte: 'Au **Mexique**, on raconte qu’une femme en blanc pleure la nuit près des rivières : [[la Llorona]], « celle qui pleure ».',
+      schema: exemples(['[[Llora por la noche.]] Elle pleure la nuit.'], 'es'),
+      dit: 'Au Mexique, le soir, on se raconte une histoire qui fait peur. [[La Llorona es una mujer vestida de blanco. Llora por la noche, cerca del río.]] Elle est habillée de blanc et elle pleure la nuit, près de la rivière.' },
+    { t: 'Le vocabulaire des contes', texte: '[[Había una vez…]] : il était une fois.',
+      schema: tableau([['Espagnol', 'Français'], ['[[el caballero]]', 'le chevalier'], ['[[la bruja]]', 'la sorcière'], ['[[el fantasma]]', 'le fantôme'], ['[[el bosque]]', 'la forêt']], 'es'),
+      dit: 'Pour comprendre un conte, retiens ces mots. [[El caballero]], le chevalier. [[La princesa]], la princesse. [[El dragón.]] [[El fantasma]], le fantôme. [[La bruja]], la sorcière. [[El bosque]], la forêt.' },
+    { t: 'Réel ou imaginaire ?', texte: '[[existe de verdad]] : ça existe vraiment. [[es una leyenda]] : c’est une légende.\n\nLa fête du 23 avril est réelle, le dragon ne l’est pas !',
+      dit: 'Attention à bien séparer. [[El dragón es una leyenda.]] Le dragon est une légende. Mais la fête du livre et de la rose [[existe de verdad]], elle existe vraiment. Prêt pour le défi ?' },
+  ],
+  retenir: ['[[Había una vez]] : il était une fois.', '[[el Ratoncito Pérez]] : la petite souris espagnole.', '23 avril en Catalogne : un livre et une rose.'],
+  exos: [
+    { type: 'choix', q: 'Que signifie [[Había una vez]] ?', choix: ['Il était une fois', 'Il y a longtemps que', 'À la prochaine fois'], bon: 0, aide: 'C’est le début des contes.', explique: '[[Había una vez]] ouvre un conte, comme « il était une fois ».' },
+    { type: 'paires', q: 'Relie chaque personnage à sa traduction.', paires: [['[[la bruja]]', 'la sorcière'], ['[[el caballero]]', 'le chevalier'], ['[[el fantasma]]', 'le fantôme'], ['[[el ratón]]', 'la souris']], aide: 'caballero vient de caballo, le cheval.', explique: '[[bruja]] sorcière, [[caballero]] chevalier, [[fantasma]] fantôme, [[ratón]] souris.' },
+    { type: 'trous', q: 'La souris passe la nuit.', texte: '[[El Ratoncito Pérez]] {deja|dejan} [[un regalo debajo]] {de la|del} [[almohada.]]', aide: 'Une seule souris. Et almohada va avec la.', explique: '[[deja]] : il laisse. [[debajo de la almohada]] : sous l’oreiller.' },
+    { type: 'choix', q: 'Écoute. Que fait le chevalier ?', choix: ['Il lutte contre le dragon.', 'Il danse avec la princesse.', 'Il mange le dragon.'], bon: 0, ecoute: 'El caballero lucha contra el dragón.', aide: 'luchar ressemble à lutter.', explique: '[[lucha contra el dragón]] : il lutte contre le dragon.' },
+    { type: 'ordre', q: 'Remets la légende catalane dans l’ordre.', bon: ['Un dragón ataca el pueblo.', 'El caballero lucha.', 'El dragón muere.', 'Nace una rosa.'], aide: 'La rose naît du sang du dragon.', explique: 'Attaque, combat, mort du dragon, puis naissance de la rose.' },
+    { type: 'choix', q: 'Qu’offre-t-on en Catalogne le 23 avril ?', choix: ['Un livre et une rose', 'Un dragon en peluche', 'Une dent et un cadeau'], bon: 0, aide: 'C’est aussi la journée mondiale du livre.', explique: 'On offre un livre et une rose. Le 23 avril est aussi la Journée mondiale du livre.' },
+    { type: 'choix', q: '[[La Llorona]] : que veut dire ce nom ?', choix: ['Celle qui pleure', 'Celle qui chante', 'La femme en noir'], bon: 0, aide: 'llorar : pleurer.', explique: 'Il vient de [[llorar]], pleurer. Elle est habillée de blanc.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[Había una]] … (il était une fois)', bon: 'vez', aide: 'Trois lettres, avec un z.', explique: '[[una vez]] : une fois.' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Raconter sa journée avec les verbes pronominaux.',
+  tuto: [
+    { t: 'Je me lève', texte: 'Comme en français, certains verbes ont un petit mot devant : [[me levanto]], je **me** lève.',
+      schema: exemples(['[[Me levanto.]] Je me lève.', '[[Me ducho.]] Je me douche.', '[[Me visto.]] Je m’habille.'], 'es'),
+      dit: 'Le matin, je me lève. En espagnol : [[me levanto.]] Le petit mot [[me]] joue le même rôle qu’en français.' },
+    { t: 'Conjuguer', texte: 'Le verbe se conjugue normalement. Devant, on met [[me, te, se, nos, os, se]].',
+      schema: tableau([['', 'levantarse'], ['je', '[[me levanto]]'], ['tu', '[[te levantas]]'], ['il, elle', '[[se levanta]]'], ['nous', '[[nos levantamos]]'], ['vous', '[[os levantáis]]'], ['ils, elles', '[[se levantan]]']], 'es'),
+      dit: 'Écoute bien. [[Me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan.]]' },
+    { t: 'Les moments du jour', texte: '[[por la mañana]] : le matin. [[por la tarde]] : l’après-midi. [[por la noche]] : le soir.\n\n[[a las siete]] : à sept heures.',
+      schema: exemples(['[[Me levanto a las siete.]] Je me lève à 7 h.', '[[Por la noche leo.]] Le soir, je lis.'], 'es'),
+      dit: 'Pour dire quand : [[por la mañana]], le matin. [[Por la tarde]], l’après-midi. [[Por la noche]], le soir. Et l’heure : [[a las siete]], à sept heures.' },
+    { t: 'Les repas', texte: '[[desayunar]] : prendre le petit déjeuner. [[comer]] : déjeuner. [[merendar]] : goûter. [[cenar]] : dîner.\n\nEn Espagne, on déjeune vers 14 h ou 15 h et on dîne vers 21 h.',
+      schema: frise([['8 h', '[[Desayuno.]]'], ['14 h 30', '[[Como con mi familia.]]'], ['18 h', '[[Meriendo.]]'], ['21 h', '[[Ceno.]]']]),
+      dit: 'Il y a quatre repas. [[Desayunar]], le petit déjeuner. [[Comer]], le déjeuner, vers deux ou trois heures en Espagne. [[Merendar]], le goûter. Et [[cenar]], le dîner, vers neuf heures.' },
+    { t: 'Mettre dans l’ordre', texte: '[[primero]] : d’abord. [[luego]] : ensuite. [[después]] : après. [[por último]] : enfin.',
+      dit: 'Pour raconter, relie tes phrases. [[Primero me ducho, luego desayuno, después voy al instituto.]] D’abord je me douche, ensuite je déjeune, après je vais au collège. À toi !' },
+  ],
+  retenir: ['[[me, te, se, nos, os, se]] devant le verbe.', '[[por la mañana, por la tarde, por la noche]]', '[[desayunar, comer, merendar, cenar]]'],
+  exos: [
+    { type: 'trous', q: 'Je me lève à sept heures.', texte: '{Me|Se} [[levanto]] {a|en} [[las siete.]]', aide: 'Je me… Et à quelle heure ?', explique: '[[me levanto]] : je me lève. [[a las siete]] : à sept heures.' },
+    { type: 'paires', q: 'Relie chaque repas à son heure en Espagne.', paires: [['[[desayunar]]', '8 h'], ['[[comer]]', '14 h 30'], ['[[merendar]]', '18 h'], ['[[cenar]]', '21 h']], aide: 'En Espagne, on mange plus tard qu’en France.', explique: 'Petit déjeuner, déjeuner, goûter, dîner.' },
+    { type: 'choix', q: 'Écoute. Que fait Elena ?', choix: ['Elle se douche le soir.', 'Elle se douche le matin.', 'Elle se couche tôt.'], bon: 0, ecoute: 'Elena se ducha por la noche.', aide: 'noche, c’est le soir ou la nuit.', explique: '[[se ducha]] : elle se douche. [[por la noche]] : le soir.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[Tú]] … [[levantas muy tarde.]]', bon: 'te', aide: 'Je me, tu …', explique: 'Avec [[tú]] : [[te levantas]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Nous nous levons à huit heures. »', bon: ['Nos', 'levantamos', 'a las', 'ocho.'], pieges: ['Os'], aide: 'Nous nous… : nos.', explique: '[[Nos levantamos a las ocho.]] [[Os]] va avec vous.' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue [[ducharse]] : [[Mis hermanos se]] …', bon: 'duchan', aide: 'Ils sont plusieurs, famille en -ar.', explique: '[[se duchan]] : ils se douchent.' },
+    { type: 'choix', q: 'Lis : [[Primero desayuno, luego me ducho y por último me visto.]] Que fait-il en dernier ?', choix: ['Il s’habille.', 'Il se douche.', 'Il déjeune.'], bon: 0, aide: 'por último veut dire enfin.', explique: '[[por último me visto]] : enfin, je m’habille.' },
+    { type: 'trous', q: 'La journée de Marc et Lola.', texte: '[[Marc y Lola]] {se|nos} [[levantan pronto y]] {cenan|cena} {por la|a las} [[noche.]]', aide: 'Ils se lèvent. Et le moment du jour.', explique: '[[se levantan]], [[cenan]] au pluriel, et [[por la noche]].' },
+  ],
+};

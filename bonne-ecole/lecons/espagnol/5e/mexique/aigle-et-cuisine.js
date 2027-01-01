@@ -1,0 +1,31 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Connaître la légende de Mexico et la cuisine mexicaine.',
+  tuto: [
+    { t: 'Un drapeau qui raconte', texte: 'Au centre du drapeau mexicain : un **aigle** sur un **cactus**, qui dévore un **serpent**.',
+      schema: tableau([['Espagnol', 'Français'], ['[[el águila]]', 'l’aigle'], ['[[el cactus]]', 'le cactus'], ['[[la serpiente]]', 'le serpent'], ['[[la bandera]]', 'le drapeau']], 'es'),
+      dit: 'Regarde le drapeau du Mexique : vert, blanc, rouge. Au milieu, [[un águila]], un aigle, posé sur un cactus, mange [[una serpiente.]] Ce dessin raconte une légende.' },
+    { t: 'La légende des Aztèques', texte: 'Leur dieu leur avait dit : « Construisez votre ville là où vous verrez cet aigle. » Ils le virent sur un lac et fondèrent **Tenochtitlan**, vers **1325**.',
+      schema: frise([['vers 1325', 'Les Aztèques fondent Tenochtitlan.'], ['1521', 'L’Espagnol Hernán Cortés prend la ville.'], ['aujourd’hui', '[[Ciudad de México]], la capitale.']]),
+      dit: 'Les Aztèques marchaient depuis longtemps. Leur dieu leur avait promis un signe. Un jour, sur une île, au milieu d’un lac, ils voient l’aigle ! Ils construisent là leur capitale : Tenochtitlan. C’est aujourd’hui Mexico.' },
+    { t: 'Le maïs, roi de la cuisine', texte: 'Avec le maïs, on fait [[la tortilla]], une galette plate. Garnie et pliée, elle devient [[un taco]].\n\nEn Espagne, [[la tortilla]] est une **omelette** aux pommes de terre !',
+      dit: 'Au Mexique, tout commence par le maïs, [[el maíz.]] On en fait [[la tortilla]], une galette. Pliée et remplie, c’est [[un taco.]] Attention, en Espagne, [[la tortilla]] est une omelette !' },
+    { t: 'Des saveurs', texte: '[[el aguacate]] : l’avocat, base du [[guacamole]]. [[el chile]] : le piment. [[el cacao]] : les Aztèques le buvaient.',
+      schema: exemples(['[[¡Pica!]] Ça pique !', '[[Está rico.]] C’est bon.'], 'es'),
+      dit: 'Goûtons ! [[El guacamole]], à base d’avocat. [[El chile]], le piment : attention, [[¡pica!]] Ça pique ! Et le chocolat : les Aztèques buvaient déjà le cacao, mais amer et épicé.' },
+    { t: 'Commander au restaurant', texte: '[[Quiero…]] : je veux. [[Para mí…]] : pour moi. [[La cuenta, por favor]] : l’addition, s’il vous plaît.',
+      schema: exemples(['[[Para mí, dos tacos.]] Pour moi, deux tacos.', '[[La cuenta, por favor.]] L’addition, s’il vous plaît.'], 'es'),
+      dit: 'Tu as faim ? Commande ! [[Para mí, dos tacos, por favor. Y para beber, agua.]] Et à la fin : [[la cuenta, por favor.]] L’addition, s’il vous plaît.' },
+  ],
+  retenir: ['Drapeau : un aigle sur un cactus, avec un serpent.', 'Mexico est bâtie sur **Tenochtitlan**, la capitale des Aztèques.', '[[la tortilla]] : galette au Mexique, omelette en Espagne.'],
+  exos: [
+    { type: 'choix', q: 'Quel animal l’aigle du drapeau mexicain tient-il ?', choix: ['Un serpent', 'Un poisson', 'Un lézard'], bon: 0, aide: 'una serpiente.', explique: 'Il dévore un serpent, posé sur un cactus.' },
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[el aguacate]]', 'l’avocat'], ['[[el maíz]]', 'le maïs'], ['[[el chile]]', 'le piment'], ['[[la cuenta]]', 'l’addition']], aide: 'Le guacamole se fait avec des aguacates.', explique: '[[aguacate]] avocat, [[maíz]] maïs, [[chile]] piment, [[cuenta]] addition.' },
+    { type: 'choix', q: 'Quel peuple a fondé Tenochtitlan ?', choix: ['Les Aztèques', 'Les Incas', 'Les Espagnols'], bon: 0, aide: 'Les Incas, eux, vivaient au Pérou.', explique: 'Les Aztèques, vers 1325.' },
+    { type: 'trous', q: 'Au restaurant.', texte: '{Para|Por} [[mí, dos tacos,]] {por|para} [[favor.]]', aide: 'Pour moi… s’il vous plaît.', explique: '[[para mí]] : pour moi. [[por favor]] : s’il vous plaît.' },
+    { type: 'choix', q: 'À Madrid, tu commandes [[una tortilla]]. Que t’apporte-t-on ?', choix: ['Une omelette', 'Une galette de maïs', 'Une tarte'], bon: 0, aide: 'On est en Espagne, pas au Mexique.', explique: 'En Espagne, [[la tortilla]] est une omelette, souvent aux pommes de terre.' },
+    { type: 'choix', q: 'Écoute. Que veut ce client ?', choix: ['L’addition', 'De l’eau', 'Deux tacos'], bon: 0, ecoute: 'La cuenta, por favor.', aide: 'Le mot ressemble à compte.', explique: '[[la cuenta]] : l’addition.' },
+    { type: 'ordre', q: 'Remets dans l’ordre du temps.', bon: ['Los aztecas ven el águila.', 'Fundan la ciudad.', 'Llega Hernán Cortés.', 'Nace México.'], aide: 'D’abord l’aigle, puis la ville.', explique: 'L’aigle, la fondation vers 1325, Cortés en 1519, puis le Mexique indépendant en 1821.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « L’aigle mange un serpent. »', bon: ['El', 'águila', 'come', 'una serpiente.'], pieges: ['un'], aide: 'serpiente est féminin en espagnol.', explique: '[[El águila come una serpiente.]] Le mot [[serpiente]] est féminin.' },
+  ],
+};
