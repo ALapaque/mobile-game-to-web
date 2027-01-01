@@ -155,3 +155,5 @@ dialog .coche2{display:flex;align-items:center;gap:12px;min-height:44px}dialog .
 .teintes{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0}.teintes label{position:relative;display:block;padding:5px;border-radius:14px;border:3px solid #0000}.teintes .pince{width:58px}.teintes input{position:absolute;opacity:0}.teintes label:has(:checked){border-color:var(--c)}.teintes legend{font-weight:700;padding:0}
 .feuille{margin-bottom:0;border-radius:26px 26px 0 0;width:100%;max-width:560px;padding-bottom:max(22px,env(safe-area-inset-bottom));animation:monte .25s ease-out}.feuille p{margin:6px 0 16px}.feuille .prix{display:flex;align-items:center;gap:6px;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+/* iPhone : l'interrupteur invisible qui fait vibrer les gros boutons */
+footer .gros,.pave button{position:relative}.inter{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;touch-action:manipulation}button:disabled .inter{pointer-events:none}
