@@ -1,0 +1,29 @@
+import { tableau } from '../../../../js/schemas.js';
+import { repere, py, n } from '../../_outils.js';
+const s = (() => { let g = 7, k = 0; const o = [0]; for (let i = 1; i <= 400; i++) { g = (g * 1103515245 + 12345) % 2147483648; if (g / 2147483648 < .5) k++; o.push(k / i); } return o; })();
+export default {
+  but: 'Modéliser le hasard, et comprendre la loi des grands nombres.',
+  tuto: [
+    { t: 'Un modèle', texte: 'L’**univers** $\\Omega$ est l’ensemble de toutes les issues.\n\nUne **loi de probabilité** donne à chaque issue un nombre entre 0 et 1, et la somme vaut **1**.', schema: tableau([['Issue', 'rouge', 'vert', 'bleu'], ['Probabilité', '0,5', '0,3', '0,2']]),
+      dit: 'Pour étudier le hasard, on construit un modèle. L’univers, c’est la liste de toutes les issues. À chacune, on attribue une probabilité. Le total doit faire un. C’est un choix, une hypothèse, pas une vérité absolue.' },
+    { t: 'Équiprobabilité', texte: 'Si toutes les issues ont la même chance :\n\n$P(A) = \\frac{\\text{nombre d’issues de } A}{\\text{nombre total d’issues}}$\n\nSinon, on **ajoute** les probabilités des issues de A.',
+      dit: 'Dé équilibré, carte tirée au hasard : toutes les issues se valent, et il suffit de compter. Mais pour une roue inégale, compter les couleurs serait faux. On additionne alors les probabilités des issues qui conviennent.' },
+    { t: 'Réunion, intersection', texte: '$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$\n\nSans cela, on compterait **deux fois** ce qui est dans A et dans B.\n\nEt $P(\\overline{A}) = 1 - P(A)$.',
+      dit: 'Probabilité de A ou B : j’ajoute les deux, et j’enlève l’intersection, qui a été comptée deux fois. Comme pour les cartes : les cœurs plus les as, moins l’as de cœur.' },
+    { t: 'La loi des grands nombres', texte: 'Quand on répète **beaucoup** une expérience, la fréquence observée est, sauf exception, **proche de la probabilité**.', schema: repere({ x: [0, 400], y: [0, 1], px: 100, py: .25, courbes: [[x => s[Math.round(x)], 'bleu', 1, 400], [() => .5, 'rouge']], nx: 'lancers', ny: 'fréquence de pile', h: 230 }, 'La fréquence de pile bouge beaucoup au début, puis se stabilise près de 0,5'),
+      dit: 'Regarde la courbe bleue : c’est la fréquence de pile, au fil des lancers. Au début, elle s’agite. Puis elle se calme, et se colle à un demi. C’est la loi des grands nombres. Les casinos et les assureurs en vivent.' },
+    { t: 'Simuler avec Python', texte: 'Le module **random** fabrique du hasard. Cette fonction renvoie la fréquence du 6 sur $n$ lancers.', schema: py('from random import randint\n\ndef frequence(n):\n    c = 0\n    for i in range(n):\n        if randint(1, 6) == 6:\n            c = c + 1\n    return c / n'),
+      dit: 'Lancer un dé dix mille fois à la main ? Laisse faire la machine. Randint choisit un entier au hasard entre un et six. Le compteur augmente à chaque six. À la fin, on divise par n. Essaie avec dix, puis avec un million !' },
+  ],
+  retenir: ['La somme des probabilités de toutes les issues vaut **1**.', '$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$', 'Grand nombre d’essais : la **fréquence** est proche de la **probabilité**.'],
+  exos: [
+    h => { const a = h.entier(1, 4), b = h.entier(1, 4); return { type: 'saisie', q: 'Quelle probabilité manque dans cette loi ?', schema: tableau([['Issue', '1', '2', '3'], ['Probabilité', n(a / 10), n(b / 10), '?']]), bon: +(1 - a / 10 - b / 10).toFixed(1), aide: 'Le total vaut 1.', explique: `$1 - ${n(a / 10)} - ${n(b / 10)} = ${n(1 - a / 10 - b / 10)}$.` }; },
+    h => { const a = h.entier(3, 6) / 10, b = h.entier(3, 5) / 10, c = h.entier(1, 2) / 10; return { type: 'saisie', q: `$P(A) = ${n(a)}$, $P(B) = ${n(b)}$ et $P(A \\cap B) = ${n(c)}$. Calcule $P(A \\cup B)$.`, bon: +(a + b - c).toFixed(1), aide: 'N’oublie pas d’enlever l’intersection.', explique: `$${n(a)} + ${n(b)} - ${n(c)} = ${n(a + b - c)}$.` }; },
+    { type: 'choix', q: 'On lance une pièce équilibrée 10 000 fois. Quel résultat serait **très** surprenant ?', choix: ['6 500 piles', '5 040 piles', '4 970 piles', '5 000 piles'], bon: 0, aide: 'La fréquence doit être proche de 0,5.', explique: '0,65 est bien trop loin de 0,5 pour autant de lancers.' },
+    { type: 'trous', q: 'On tire une carte dans un jeu de 32 cartes. A : « c’est un as ». C : « c’est un cœur ».', texte: 'P(A) = {4/32|1/32|8/32}. P(C) = {8/32|4/32}. P(A ∩ C) = {1/32|0|12/32}. Donc P(A ∪ C) = {11/32|12/32|13/32}.', aide: '4 as, 8 cœurs, et un as de cœur.', explique: '4 + 8 − 1 = 11.' },
+    { type: 'choix', q: 'Après 8 « pile » de suite, la loi des grands nombres dit que…', choix: ['rien ne change pour le lancer suivant', 'face va sortir plus souvent', 'la pièce est truquée'], bon: 0, aide: 'La pièce a-t-elle une mémoire ?', explique: 'Chaque lancer garde une chance sur deux. Ces 8 piles finiront simplement noyés dans la masse.' },
+    { type: 'saisie', q: 'Combien **c** vaut-il environ à la fin ?', schema: py('c = 0\nfor i in range(600):\n    if randint(1, 6) == 6:\n        c = c + 1'), bon: 100, aide: 'Un sixième de 600.', explique: 'On attend environ 600 ÷ 6 = 100, mais chaque essai donnera un nombre un peu différent.' },
+    { type: 'choix', q: 'Un sondage interroge 1 000 personnes au hasard : 53 % disent oui. Peut-on dire que 53 % de **tous** les habitants diraient oui ?', choix: ['C’est une estimation proche, pas une certitude', 'Oui, exactement', 'Non, on n’en sait rien du tout'], bon: 0, aide: 'Pense à la fréquence et à la probabilité.', explique: 'La fréquence de l’échantillon est proche de la vraie proportion, à quelques points près.' },
+    { type: 'saisie', q: 'Une roue a 3 couleurs. La probabilité du vert est le double de celle du bleu, et celle du rouge est 0,4. Quelle est la probabilité du **bleu** ?', bon: .2, aide: '$x + 2x + 0,4 = 1$', explique: '$3x = 0,6$, donc $x = 0,2$.' },
+  ],
+};
