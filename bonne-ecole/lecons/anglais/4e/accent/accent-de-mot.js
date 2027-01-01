@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Repérer et placer l’accent dans les mots de deux et trois syllabes.',
+  tuto: [
+    { t: 'Une syllabe domine', texte: 'Dans chaque mot de plusieurs syllabes, une seule est ==plus forte, plus longue, plus haute==.',
+      schema: exemples(['[[**PHO**to]]', '[[gui**TAR**]]', '[[ba**NA**na]]']),
+      dit: 'Le français est plat comme un lac : toutes les syllabes se valent. L’anglais est montagneux : dans chaque mot, une syllabe dépasse. [[Photo.]] [[Guitar.]] [[Banana.]] Mal placer l’accent, c’est risquer de ne pas être compris, même avec les bons sons.' },
+    { t: 'Le reste s’écrase', texte: 'Les syllabes faibles deviennent souvent un petit « e » neutre, noté ==/ə/==, le **schwa**.',
+      schema: tableau([['Le mot', 'Ce qu’on entend'], ['[[about]]', '[[a]] se dit /ə/'], ['[[teacher]]', '[[er]] se dit /ə/'], ['[[banana]]', 'deux /ə/ autour du NA']]),
+      dit: 'Quand une syllabe est forte, les autres s’écrasent. Elles deviennent un petit son paresseux, entre le e et le rien. Écoute : [[about]]. [[Teacher]]. [[Banana]]. Ce son s’appelle le schwa. C’est le son le plus fréquent de l’anglais, alors laisse ta bouche se reposer.' },
+    { t: 'Deux syllabes : nom ou verbe ?', texte: 'Les **noms** sont souvent accentués au début. Certains mots changent d’accent, et de sens !',
+      schema: tableau([['Le nom', 'Le verbe'], ['[[a **RE**cord]] : un disque', '[[to re**CORD**]] : enregistrer'], ['[[a **PRE**sent]] : un cadeau', '[[to pre**SENT**]] : présenter']]),
+      dit: 'La plupart des noms de deux syllabes sont forts au début : [[mother, table, window.]] Et beaucoup de verbes sont forts à la fin : [[begin, forget, decide.]] Certains mots jouent les deux rôles. [[A record]], un disque. [[To record]], enregistrer. L’accent fait tout.' },
+    { t: 'Les terminaisons qui commandent', texte: 'Avant **-tion**, **-sion**, **-ic**, **-ity**, l’accent tombe juste ==avant==.',
+      schema: exemples(['[[edu**CA**tion]]', '[[fan**TAS**tic]]', '[[uni**VER**sity]]']),
+      dit: 'Certaines terminaisons donnent des ordres. Avec t, i, o, n, avec i, c, ou avec i, t, y, l’accent tombe juste avant. [[Education. Fantastic. University.]] Tu connais des centaines de ces mots, et tu sais maintenant les prononcer.' },
+    { t: 'Ceux qui ne changent rien', texte: 'Les terminaisons **-er, -ing, -ly, -ness, -ful** ne déplacent **pas** l’accent.',
+      schema: exemples(['[[**HAP**py, **HAP**pily, **HAP**piness]]', '[[be**GIN**, be**GIN**ner, be**GIN**ning]]']),
+      dit: 'D’autres terminaisons sont plus discrètes : elles ne déplacent rien. [[Happy, happily, happiness.]] L’accent ne bouge pas. [[Begin, beginner, beginning.]] Pareil. Quand tu apprends un mot nouveau, apprends toujours sa musique avec lui.' },
+  ],
+  retenir: ['Une seule syllabe forte par mot. Les autres s’écrasent en /ə/.', 'Noms de deux syllabes : souvent le **début**. Verbes : souvent la **fin**.', 'L’accent tombe juste avant **-tion**, **-ic**, **-ity**.'],
+  exos: [
+    { type: 'choix', q: 'Écoute. Quelle syllabe est forte ?', ecoute: 'guitar', choix: ['La deuxième : gui-**TAR**', 'La première : **GUI**-tar'], bon: 0, aide: 'Laquelle est la plus longue ?', explique: '[[guitar]] fait exception parmi les noms : l’accent est à la fin.' },
+    { type: 'choix', q: 'Écoute. Quelle syllabe est forte ?', ecoute: 'photo', choix: ['La première : **PHO**-to', 'La deuxième : pho-**TO**'], bon: 0, aide: 'Les Français appuient à la fin. Et l’anglais ?', explique: '[[photo]] : au début, comme la plupart des noms de deux syllabes.' },
+    { type: 'choix', q: 'Dans quel mot l’accent est-il sur la **deuxième** syllabe ?', choix: ['[[begin]]', '[[window]]', '[[teacher]]', '[[happy]]'], bon: 0, aide: 'L’un d’eux est un verbe.', explique: '[[be**GIN**]] : beaucoup de verbes de deux syllabes sont forts à la fin.' },
+    { type: 'choix', q: 'Où est l’accent dans [[information]] ?', choix: ['in-for-**MA**-tion', '**IN**-for-ma-tion', 'in-**FOR**-ma-tion', 'in-for-ma-**TION**'], bon: 0, aide: 'Une terminaison commande.', explique: 'L’accent tombe juste avant **-tion**.' },
+    { type: 'paires', q: 'Relie chaque mot à sa syllabe forte.', paires: [['[[banana]]', 'la deuxième'], ['[[family]]', 'la première'], ['[[Japanese]]', 'la dernière'], ['[[hospital]]', 'la première']], aide: 'Dis-les à voix haute en exagérant.', explique: 'ba-**NA**-na, **FA**-mi-ly, Ja-pa-**NESE**, **HOS**-pi-tal. Les mots en -ese sont forts à la fin.' },
+    { type: 'choix', q: 'Écoute. Ici, [[record]] est…', ecoute: 'They want to record a song.', choix: ['un verbe : enregistrer', 'un nom : un disque'], bon: 0, aide: 'Où est l’accent ? Et que trouve-t-on juste avant ?', explique: '[[to re**CORD**]] : accent à la fin, c’est le verbe.' },
+    { type: 'choix', q: 'Dans quel mot l’accent a-t-il **changé de place** par rapport à [[**PHO**tograph]] ?', choix: ['[[photographer]]', '[[photographs]]', '[[photographed]]'], bon: 0, aide: 'Une seule terminaison allonge vraiment le mot.', explique: '[[**PHO**tograph]], mais [[pho**TO**grapher]] : l’accent avance d’une syllabe.' },
+    { type: 'choix', q: 'Quel mot ne suit pas la même musique que les autres ?', choix: ['[[difficult]]', '[[fantastic]]', '[[romantic]]', '[[electric]]'], bon: 0, aide: 'Trois ont la même terminaison.', explique: 'Les mots en **-ic** : accent juste avant. [[**DIF**ficult]] est fort au début.' },
+    { type: 'ordre', q: 'Écoute, puis remets la phrase dans l’ordre.', ecoute: 'The university is fantastic.', bon: ['The', 'university', 'is', 'fantastic.'], pieges: ['universe'], aide: 'Deux terminaisons qui commandent.', explique: '[[uni**VER**sity]], [[fan**TAS**tic]] : l’accent tombe juste avant -ity et -ic.' },
+  ],
+};

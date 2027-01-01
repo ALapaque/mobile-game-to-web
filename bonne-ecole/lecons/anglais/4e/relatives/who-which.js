@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Relier deux phrases et préciser de qui ou de quoi on parle.',
+  tuto: [
+    { t: 'Une phrase au lieu de deux', texte: 'Le pronom relatif évite de répéter.',
+      schema: exemples(['[[I’ve got a friend. She speaks Irish.]]', '[[I’ve got a friend **who** speaks Irish.]]']),
+      dit: 'Au lieu de dire deux petites phrases, on en fait une belle. [[I’ve got a friend. She speaks Irish.]] Ça devient : [[I’ve got a friend who speaks Irish.]] J’ai une amie qui parle irlandais. [[Who]] remplace [[she]].' },
+    { t: 'Une personne ou une chose ?', texte: 'Le français choisit entre *qui* et *que*. L’anglais choisit entre ==personne== et ==chose==.',
+      schema: tableau([['Pour…', 'On utilise', 'Exemple'], ['une personne', '[[who]]', '[[the girl who sings]]'], ['une chose, un animal', '[[which]]', '[[the bus which is late]]'], ['les deux', '[[that]]', '[[the bus that is late]]']]),
+      dit: 'Attention, la logique n’est pas celle du français. L’anglais ne demande pas : sujet ou complément ? Il demande : une personne ou une chose ? Une personne, [[who]]. Une chose, [[which]]. Et [[that]] marche pour les deux. Encore un joker !' },
+    { t: 'Ne répète pas le sujet', texte: 'Le relatif **remplace** le pronom.',
+      schema: tableau([['Juste', 'Faux'], ['[[the man who lives here]]', 'the man who he lives here'], ['[[the film that I saw]]', 'the film that I saw it']]),
+      dit: 'Une erreur fréquente : garder les deux. On ne dit pas [[the man who he lives here]]. [[Who]] a déjà pris la place de [[he]]. Pareil avec : le film que j’ai vu, [[the film that I saw]], et rien après.' },
+    { t: 'Le relatif peut disparaître', texte: 'Quand il est **complément** (en français : *que*), on peut l’enlever.',
+      schema: exemples(['[[The film (that) I saw was great.]]', '[[The girl (who) I met is Irish.]]']),
+      dit: 'Encore plus court. Si en français tu dirais que, l’anglais peut tout enlever. Le film que j’ai vu : [[the film I saw]]. La fille que j’ai rencontrée : [[the girl I met]]. Mais si c’est qui, impossible : [[the girl who sings]], on garde [[who]].' },
+    { t: 'Whose et where', texte: '==[[whose]]== : dont, pour la possession. ==[[where]]== : où.',
+      schema: exemples(['[[a boy whose father is a pilot]]', '[[the village where I was born]]']),
+      dit: 'Deux derniers pour la route. [[Whose]] marque la possession : [[a boy whose father is a pilot]], un garçon dont le père est pilote. Jamais d’article derrière. Et [[where]], pour un lieu : [[the village where I was born]], le village où je suis né.' },
+  ],
+  retenir: ['**who** : personne. **which** : chose ou animal. **that** : les deux.', 'Traduction de *que* : le relatif peut disparaître.', '[[whose]] + nom, sans article : dont le, dont la.'],
+  exos: [
+    { type: 'trous', q: 'Who ou which ?', texte: '[[The man]] {who|which} [[lives next door has got a dog]] {which|who} [[never sleeps.]]', aide: 'Une personne, puis un animal.', explique: '*who* pour une personne, *which* ou *that* pour un animal.' },
+    { type: 'choix', q: 'Réunis les deux phrases : [[I know a girl. She can juggle.]]', choix: ['[[I know a girl who can juggle.]]', '[[I know a girl who she can juggle.]]', '[[I know a girl which can juggle.]]', '[[I know a girl can juggle.]]'], bon: 0, aide: 'Une personne, et on ne répète pas le sujet.', explique: '*who* remplace *she*. Il est sujet : il ne peut pas disparaître.' },
+    { type: 'choix', q: 'Dans quelle phrase peut-on **enlever** le mot [[that]] ?', choix: ['[[The cake that you made is delicious.]]', '[[The cake that is on the table is mine.]]', '[[The dog that barks is old.]]', '[[The boy that won is my cousin.]]'], bon: 0, aide: 'Cherche celle où l’on traduit par « que ».', explique: '« Le gâteau **que** tu as fait » : [[the cake you made]]. Dans les autres, *that* est sujet.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Voici le livre que j’ai acheté. »', bon: ['Here is', 'the book', 'I', 'bought.'], pieges: ['who', 'it'], aide: 'Le mot « que » a disparu.', explique: '[[the book I bought]] : pas besoin de relatif, et surtout pas de *it*.' },
+    { type: 'choix', q: 'Écoute. Qui joue pour l’Irlande ?', ecoute: 'She’s the woman whose son plays for Ireland.', choix: ['Le fils de la femme', 'La femme', 'Le mari de la femme', 'Le fils d’une amie'], bon: 0, aide: 'whose : dont.', explique: '[[whose son]], « dont le fils ». Après *whose*, pas d’article.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[This is the house]] … [[I was born.]]', bon: 'where', aide: 'C’est un lieu.', explique: '[[where]], où. On pourrait aussi dire [[the house I was born in]].' },
+    { type: 'paires', q: 'Relie chaque début à sa fin.', paires: [['[[A vet is a person]]', '[[who looks after animals.]]'], ['[[A kettle is an object]]', '[[which boils water.]]'], ['[[A library is a place]]', '[[where you borrow books.]]'], ['[[An orphan is a child]]', '[[whose parents are dead.]]']], aide: 'Une personne, un objet, un lieu, une possession.', explique: 'Voilà une méthode pour expliquer un mot inconnu sans dictionnaire !' },
+    { type: 'trous', q: 'Le suspect.', texte: '[[The man]] {who|which} [[stole the painting has a scar. The car]] {that|who} [[he used was red. The hotel]] {where|which} [[he slept is closed. And the girl]] {whose|who} [[phone he took has talked!]]', aide: 'Personne, chose, lieu, possession.', explique: '*who* sujet, *that* pour la voiture, *where* pour le lieu, [[whose phone]], « dont il a pris le téléphone ».' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[The film that I saw it was sad.]]', '[[The film that I saw was sad.]]', '[[The film I saw was sad.]]', '[[The film which I saw was sad.]]'], bon: 0, aide: 'Un mot répète ce que le relatif remplace déjà.', explique: '*it* est en trop : *that* remplace déjà le film.' },
+  ],
+};

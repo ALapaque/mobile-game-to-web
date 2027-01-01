@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Présenter une invention, son auteur et son utilité.',
+  tuto: [
+    { t: 'À quoi ça sert ?', texte: '[[It is used for]] + **-ing**, ou [[You use it to]] + **verbe**.',
+      schema: exemples(['[[A thermometer is used for measuring temperature.]]', '[[You use it to measure temperature.]]']),
+      dit: 'Pour présenter un objet, dis à quoi il sert. [[It is used for measuring temperature]] : il sert à mesurer la température. Ou plus simple : [[You use it to measure temperature.]] Après [[for]], le verbe en i, n, g. Après [[to]], le verbe tout simple.' },
+    { t: 'Décrire l’objet', texte: 'Sa matière, sa forme, sa taille.',
+      schema: tableau([['En anglais', 'En français'], ['[[It’s made of metal.]]', 'C’est en métal.'], ['[[It’s round, square, flat.]]', 'rond, carré, plat'], ['[[It’s as big as a book.]]', 'aussi grand qu’un livre'], ['[[It runs on batteries.]]', 'Ça marche à piles.']]),
+      dit: 'Ensuite, décris-le. [[It’s made of metal]] : c’est en métal. [[Wood]], le bois, [[glass]], le verre. [[It’s round, it’s flat.]] [[It’s as big as a book]] : aussi grand qu’un livre. [[It runs on batteries]] : ça marche avec des piles.' },
+    { t: 'Des inventeurs du monde anglophone', texte: 'Quatre idées qui ont changé la vie.',
+      schema: tableau([['Qui ?', 'Quoi ?'], ['[[Alexander Graham Bell]]', 'un téléphone breveté, 1876'], ['[[Mary Anderson]]', 'les essuie-glaces, 1903'], ['[[Alexander Fleming]]', 'la pénicilline, 1928'], ['[[Tim Berners-Lee]]', 'le Web, 1989']]),
+      dit: 'Quelques noms à connaître. [[Alexander Graham Bell]], né en Écosse, dépose le brevet du téléphone en mille huit cent soixante-seize. L’Américaine [[Mary Anderson]] imagine les essuie-glaces. L’Écossais [[Fleming]] découvre la pénicilline, un peu par hasard. Et le Britannique [[Tim Berners-Lee]] imagine le Web, qu’il a offert gratuitement au monde.' },
+    { t: 'Inventer ou découvrir ?', texte: '==[[invent]]== : créer ce qui n’existait pas. ==[[discover]]== : trouver ce qui existait déjà.',
+      schema: exemples(['[[Bell invented a telephone.]]', '[[Fleming discovered penicillin.]]']),
+      dit: 'Ne confonds pas. [[To invent]], c’est créer quelque chose de nouveau. [[To discover]], c’est trouver quelque chose qui était déjà là. Le champignon de Fleming existait avant lui. Le téléphone, non.' },
+    { t: 'Vendre son idée', texte: 'Montre le problème, puis la solution. [[Thanks to]] : grâce à. [[without]] : sans.',
+      schema: exemples(['[[Thanks to this machine, you can sleep longer.]]', '[[Without it, life is so hard!]]']),
+      dit: 'Et si c’était toi, l’inventeur ? Montre d’abord le problème, puis ta solution. [[Are you always late? Thanks to this machine, you can sleep longer!]] [[Thanks to]], grâce à. [[Without it]], sans elle. Ajoute un peu d’enthousiasme, et c’est une publicité.' },
+  ],
+  retenir: ['[[used for]] + -ing, [[used to]] + verbe pour dire à quoi ça sert.', '[[made of wood]] : en bois. [[run on batteries]] : marcher à piles.', '[[invent]] : créer. [[discover]] : trouver.'],
+  exos: [
+    { type: 'trous', q: 'For ou to ?', texte: '[[An umbrella is used]] {for|to} [[protecting you from the rain. You use a key]] {to|for} [[open a door.]]', aide: 'Regarde la forme du verbe qui suit.', explique: '*for* + -ing, *to* + verbe simple.' },
+    { type: 'choix', q: 'Invention ou découverte ? [[In 1781, William Herschel]] … [[the planet Uranus.]]', choix: ['[[discovered]]', '[[invented]]', '[[built]]', '[[wrote]]'], bon: 0, aide: 'La planète était-elle là avant lui ?', explique: 'Uranus existait déjà : on la découvre, [[discover]].' },
+    { type: 'paires', q: 'Relie chaque invention à son auteur.', paires: [['[[a telephone]]', '[[Alexander Graham Bell]]'], ['[[the Web]]', '[[Tim Berners-Lee]]'], ['[[windscreen wipers]]', '[[Mary Anderson]]'], ['[[penicillin, a discovery]]', '[[Alexander Fleming]]']], aide: 'windscreen : le pare-brise.', explique: 'Anderson a eu l’idée des essuie-glaces en voyant un conducteur de tramway sortir pour dégager la neige.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « C’est en bois. »', bon: ['It', 'is', 'made', 'of', 'wood.'], pieges: ['in'], aide: 'Fait « de » quelle matière ?', explique: '[[made of]] + la matière.' },
+    { type: 'choix', q: 'Écoute. De quel objet s’agit-il ?', ecoute: 'It’s small, flat and made of plastic. You use it to pay.', choix: ['Une carte bancaire', 'Une pièce', 'Un portefeuille en cuir', 'Une montre'], bon: 0, aide: 'to pay : payer.', explique: '[[small]], [[flat]], [[made of plastic]] : une carte, [[a bank card]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : « **Grâce à** ce robot, j’ai du temps. » … [[this robot, I have time.]]', bon: 'thanks to', aide: 'Deux mots, dont le premier ressemble à merci.', explique: '[[thanks to]] : grâce à.' },
+    { type: 'choix', q: 'Lis : [[In 1968, a scientist wanted to make a very strong glue. He failed: his glue was weak. Years later, a colleague used it to stick small pieces of paper in his song book.]] Quel objet est né de cet échec ?', choix: ['Les petites notes adhésives', 'Le ruban adhésif', 'La colle forte', 'L’enveloppe'], bon: 0, aide: 'weak : faible. stick : coller.', explique: 'La colle faible de Spencer Silver est devenue la note repositionnable. Un échec peut être une idée qui attend.' },
+    { type: 'trous', q: 'La publicité.', texte: '[[Do you hate]] {cleaning|clean} [[your room? This robot is used for]] {picking|pick} [[up socks. It’s]] {made of|made in} [[metal and it]] {runs|walks} [[on batteries.]] {Without|With} [[it, your socks win!]]', aide: 'hate, puis for. Et la fin est une menace.', explique: '*hate* et *for* demandent -ing. [[made of]] + matière, alors que [[made in]] donnerait le pays.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Cette machine sert à faire des crêpes. »', bon: ['This machine', 'is', 'used', 'for', 'making', 'pancakes.'], pieges: ['make', 'do'], aide: 'Après for, quelle forme ?', explique: '[[is used for]] + verbe en -ing. On dit [[make]] pour fabriquer ou cuisiner.' },
+  ],
+};
