@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir entre imparfait, passé simple et plus-que-parfait.',
+  tuto: [
+    { t: 'Premier plan, arrière-plan', texte: 'Le **passé simple** porte les actions du **premier plan**. L’**imparfait** peint l’**arrière-plan**.',
+      schema: exemples(['La place ==était== déserte. Un homme ==traversa==, ==hésita==, ==disparut==.']),
+      dit: 'Imagine une photo. Devant, les personnages bougent. Derrière, il y a le décor. Dans un récit, c’est pareil. La place était déserte : l’imparfait, c’est l’arrière-plan. Un homme traversa, hésita, disparut : le passé simple, c’est le premier plan.' },
+    { t: 'L’imparfait : pas de limites', texte: 'On ne voit ni le début ni la fin de l’action.',
+      schema: tableau([['Emploi', 'Exemple'], ['description', 'Le ciel **rougissait**.'], ['habitude', 'Tous les soirs, il **passait**.'], ['action interrompue', 'Je **dormais** quand…']]),
+      dit: 'L’imparfait montre une action sans bornes. On ne sait ni quand elle commence, ni quand elle finit. Il décrit : le ciel rougissait. Il répète : tous les soirs, il passait. Il pose une action qu’une autre va interrompre : je dormais quand.' },
+    { t: 'Le passé simple : net et précis', texte: 'L’action est **délimitée** : elle a un début et une fin.\nL’action peut être longue ! Ce qui compte, c’est qu’on la voit **en entier**.',
+      schema: exemples(['Il ==régna== cinquante ans.', 'Il ==ouvrit== la porte.']),
+      dit: 'Le passé simple voit l’action en entier, avec un début et une fin. Il ouvrit la porte. Attention, elle n’est pas forcément courte : il régna cinquante ans. On la regarde de l’extérieur, comme un bloc.' },
+    { t: 'Le retour en arrière', texte: 'Le **plus-que-parfait** raconte ce qui s’était passé **avant**.',
+      schema: exemples(['Elle retrouva la bague que sa mère ==avait cachée==.']),
+      dit: 'Et pour revenir en arrière ? Le plus-que-parfait. Elle retrouva la bague que sa mère avait cachée. La mère a caché la bague bien avant. Ce temps ouvre une petite fenêtre sur le passé du passé.' },
+    { t: 'À l’oral, le passé composé', texte: 'À l’oral et dans une lettre, le **passé composé** remplace le passé simple.\nChoisis l’un **ou** l’autre, et garde-le.',
+      schema: exemples(['Récit : Il ==ouvrit== et ==vit== un chat.', 'Oral : Il ==a ouvert== et il ==a vu== un chat.']),
+      dit: 'Quand tu parles, tu ne dis pas : il ouvrit. Tu dis : il a ouvert. Le passé composé remplace le passé simple à l’oral. Dans un récit écrit, tu peux choisir l’un ou l’autre. Mais ne les mélange pas ! À toi.' },
+  ],
+  retenir: ['**Imparfait** : arrière-plan, habitude, action sans limites.', '**Passé simple** : premier plan, action vue en entier.', '**Plus-que-parfait** : avant le moment du récit.'],
+  exos: [
+    { type: 'trous', q: 'Premier plan ou décor ?', texte: 'La pluie {tombait|tomba} depuis le matin. Tout à coup, le barrage {céda|cédait}.', aide: '« depuis le matin », « tout à coup ».', explique: 'Décor sans limites : imparfait. Événement soudain : passé simple.' },
+    { type: 'choix', q: 'Pourquoi écrit-on « Il vécut cent ans » au passé simple ?', choix: ['On voit cette durée en entier', 'C’est très rapide', 'C’est une habitude', 'C’est un décor'], bon: 0, aide: 'Début, fin : a-t-on les deux ?', explique: 'La durée est délimitée : le passé simple convient, même pour une action longue.' },
+    { type: 'paires', q: 'Relie chaque verbe à son rôle.', paires: [['il pleuvait', 'décor'], ['elle cria', 'action'], ['ils avaient fui', 'retour en arrière']], aide: 'Imparfait, passé simple, plus-que-parfait.', explique: 'Trois temps, trois places dans le récit.' },
+    { type: 'trous', q: 'Complète ce récit.', texte: 'Chaque matin, le moine {sonnait|sonna} la cloche. Un jour, elle {resta|restait} muette : on l’{avait volée|vola}.', aide: 'Habitude, événement, puis ce qui s’est passé avant.', explique: 'Imparfait, passé simple, plus-que-parfait.' },
+    { type: 'choix', q: 'Quelle phrase mélange mal les temps ?', choix: ['Il entra et a pris la lampe.', 'Il entra et prit la lampe.', 'Il est entré et a pris la lampe.', 'Il entrait quand la lampe tomba.'], bon: 0, aide: 'Passé simple et passé composé ensemble ?', explique: '« entra » (passé simple) et « a pris » (passé composé) ne vont pas dans le même système.' },
+    { type: 'saisie', clavier: 'texte', q: 'Passe à l’écrit : « Il a regardé le ciel. » → « Il … le ciel. » (passé simple)', bon: 'regarda', aide: 'Verbe en -er.', explique: '*a regardé* devient **regarda**.' },
+    { type: 'ordre', q: 'Remets ce récit dans l’ordre.', bon: ['Le village dormait.', 'Une cloche sonna.', 'Les habitants sortirent.', 'Quelqu’un avait allumé un feu sur la colline.'], aide: 'Le décor, l’événement, la réaction, l’explication.', explique: 'Le plus-que-parfait final explique ce qui s’était passé avant.' },
+    { type: 'choix', q: '« Je *lisais* quand le téléphone *sonna*. » Que se passe-t-il ?', choix: ['Une action en cours est interrompue', 'Deux habitudes se suivent', 'Deux actions sont simultanées et longues', 'La sonnerie vient avant la lecture'], bon: 0, aide: 'Qui coupe l’autre ?', explique: 'L’imparfait pose l’action en cours, le passé simple l’interrompt.' },
+  ],
+};

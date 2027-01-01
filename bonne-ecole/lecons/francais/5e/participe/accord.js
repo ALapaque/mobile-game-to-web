@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Accorder le participe avec être, avec avoir, ou tout seul.',
+  tuto: [
+    { t: 'D’abord, le bon participe', texte: 'Mets-le au **féminin** pour entendre la lettre finale.',
+      schema: tableau([['Verbe', 'Féminin', 'Masculin'], ['prendre', 'prise', 'pri**s**'], ['écrire', 'écrite', 'écri**t**'], ['finir', 'finie', 'fini'], ['ouvrir', 'ouverte', 'ouver**t**']]),
+      dit: 'Avant d’accorder, il faut écrire le bon participe. L’astuce : mets-le au féminin. La lettre est écrite : donc écrit, avec un t. La clé est prise : pris, avec un s. La tâche est finie : fini, sans rien.' },
+    { t: 'Seul : comme un adjectif', texte: 'Sans auxiliaire, il s’accorde avec le **nom**.',
+      schema: exemples(['des fenêtres ==fermées==', '==Épuisés==, les coureurs s’assoient.']),
+      dit: 'Premier cas : le participe est seul. Il se comporte comme un adjectif. Des fenêtres fermées. Épuisés, les coureurs s’assoient. Ici, le participe est en tête, mais il s’accorde avec les coureurs.' },
+    { t: 'Avec être : avec le sujet', texte: 'Le sujet donne son genre et son nombre au participe.',
+      schema: exemples(['Ma sœur est ==partie==.', 'Les lettres sont ==arrivées==.', 'Elles ont été ==invitées==. (auxiliaire : *ont été*, verbe *être*)']),
+      dit: 'Deuxième cas : avec être, accord avec le sujet. Ma sœur est partie. Les lettres sont arrivées. Attention, le verbe être peut lui-même être composé : elles ont été invitées. C’est bien être, donc on accorde.' },
+    { t: 'Avec avoir : cherche le COD', texte: 'Jamais d’accord avec le sujet. Pose la question *qui ? quoi ?* après le verbe.',
+      schema: tableau([['COD', 'Accord', 'Exemple'], ['après', 'non', 'J’ai cueilli des fleurs.'], ['avant', 'oui', 'Les fleurs que j’ai cueillies.'], ['aucun', 'non', 'Elles ont ri.']]),
+      dit: 'Troisième cas : avec avoir. On ne regarde jamais le sujet. On cherche le complément d’objet direct. J’ai cueilli des fleurs : il est après, pas d’accord. Les fleurs que j’ai cueillies : il est avant, j’accorde. Elles ont ri : pas de complément, pas d’accord.' },
+    { t: 'Où se cache le COD placé avant ?', texte: 'Trois cachettes à surveiller.',
+      schema: exemples(['un pronom : Je ==les== ai vu==s==.', 'le relatif *que* : la robe ==que== j’ai mis==e==', 'une question : ==Quelle route== as-tu suivi==e== ?']),
+      dit: 'Où se cache ce complément placé avant ? Le plus souvent, dans un pronom : je les ai vus. Dans le relatif que : la robe que j’ai mise. Ou dans une question : quelle route as-tu suivie ? Trois cachettes à surveiller. À toi !' },
+  ],
+  retenir: ['**Seul** : accord avec le nom.', 'Avec **être** : accord avec le **sujet**.', 'Avec **avoir** : accord avec le **COD placé avant**, sinon rien.'],
+  exos: [
+    { type: 'trous', q: 'Écris le bon participe.', texte: 'Il a {écrit|écris} un mot et {pris|prit} son manteau. Il a {fini|finit}.', aide: 'Mets-les au féminin.', explique: 'écri**te**, pri**se**, fini**e** : le féminin fait entendre la lettre.' },
+    { type: 'saisie', clavier: 'texte', q: 'Accorde : « Les portes sont (fermer). » Écris le participe.', bon: 'fermées', aide: 'Avec être : accord avec le sujet.', explique: '*Les portes* : féminin pluriel.' },
+    { type: 'choix', q: '« Elles ont … toute la nuit. » (danser)', choix: ['dansé', 'dansées', 'dansés', 'danser'], bon: 0, aide: 'Avoir, et pas de COD.', explique: '« toute la nuit » est un CC de temps : pas d’accord.' },
+    { type: 'paires', q: 'Relie chaque phrase à la règle.', paires: [['Elle est née ici.', 'accord avec le sujet'], ['Je les ai lus.', 'accord avec le COD'], ['Elles ont souri.', 'pas d’accord'], ['des rêves oubliés', 'accord avec le nom']], aide: 'Être, avoir ou rien ?', explique: 'Quatre situations, toute la règle.' },
+    { type: 'trous', q: 'Cherche le COD.', texte: 'La chanson que tu as {écrite|écrit} est belle. Tu as {écrit|écrite} une belle chanson.', aide: 'Avant ou après ?', explique: '« que » (la chanson) est avant : *écrite*. « une belle chanson » est après : *écrit*.' },
+    { type: 'saisie', clavier: 'texte', q: '« Ces poires, je les ai (cueillir). » Écris le participe.', bon: 'cueillies', aide: '« les » = ces poires.', explique: 'COD placé avant, féminin pluriel : **cueillies**.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Quelles photos as-tu choisies ?', 'Quelles photos as-tu choisi ?', 'Quelles photos as-tu choisis ?', 'Quels photos as-tu choisies ?'], bon: 0, aide: 'Le COD est dans la question.', explique: '« Quelles photos » est COD et placé avant : féminin pluriel.' },
+    { type: 'trous', q: 'Le participe seul.', texte: '{Surpris|Surprit} par l’orage, les campeurs {trempés|trempé} rentrent.', aide: 'Accorde avec « les campeurs ».', explique: '*surpris* finit déjà par « s ». *trempés* prend la marque du pluriel.' },
+    { type: 'choix', q: '« Ils nous ont … à la gare. » (Une fille et un garçon parlent.)', choix: ['attendus', 'attendu', 'attendues', 'attendre'], bon: 0, aide: 'Que remplace « nous » ?', explique: '« nous » est COD, placé avant, masculin pluriel (une fille et un garçon).' },
+  ],
+};

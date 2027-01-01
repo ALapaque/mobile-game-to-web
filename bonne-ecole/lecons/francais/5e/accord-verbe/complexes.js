@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Accorder avec un sujet éloigné, inversé ou collectif.',
+  tuto: [
+    { t: 'La méthode du noyau', texte: 'Barre les compléments du nom : *Le bruit réveille.* Le verbe suit le **noyau**.',
+      schema: exemples(['Le **bruit** des motos dans les rues ==réveille== le quartier.']),
+      dit: 'Le bruit des motos dans les rues réveille le quartier. Qu’est-ce qui réveille ? Le bruit. Barre les compléments, garde le noyau, accorde. Les mots au pluriel juste avant le verbe ne sont que des leurres.' },
+    { t: 'Plusieurs noms', texte: 'Regarde le mot qui relie les noms.',
+      schema: tableau([['Sujet', 'Accord'], ['A **et** B', 'pluriel'], ['A **ou** B, **ni** A **ni** B', 'pluriel, sauf si un seul est possible'], ['A **comme** B, entre virgules', 'singulier']]),
+      dit: 'Avec et, c’est le pluriel. Avec ou, réfléchis. Le froid ou la fatigue l’arrêteront : les deux sont possibles, pluriel. Paul ou Zoé sera capitaine : un seul peut l’être, singulier. C’est le sens qui décide.' },
+    { t: 'Les mots de quantité', texte: 'L’accord se fait souvent avec ce qui suit *de*.',
+      schema: tableau([['Sujet', 'Accord'], ['beaucoup de, peu de, la plupart des', 'avec le nom pluriel'], ['une foule de, un groupe de', 'les deux sont possibles'], ['chaque, aucun', 'singulier']]),
+      dit: 'Beaucoup d’élèves rient. La plupart des élèves rient. On accorde avec le nom au pluriel. Une foule de gens attend, ou attendent : les deux sont acceptés. Chaque élève et aucun élève : singulier.' },
+    { t: 'Le pronom relatif qui', texte: 'Le verbe prend la personne et le nombre de l’**antécédent**.',
+      schema: exemples(['C’est **toi** qui ==as== raison.', '**Les fleurs** qui ==poussent== ici…', 'C’est **nous** qui ==partons==.']),
+      dit: 'Avec qui, regarde le mot juste avant. C’est toi qui as raison, comme tu as. C’est nous qui partons. Les fleurs qui poussent. Qui n’a pas de personne à lui : il prend celle de son antécédent.' },
+    { t: 'Le sujet inversé', texte: 'Pense aux descriptions, aux questions et aux **incises**.',
+      schema: exemples(['Sur le mur ==grimpent== des lézards.', 'Que ==font== tes voisins ?', '« Attendez ! » ==crièrent== les enfants.']),
+      dit: 'Le sujet inversé apparaît dans les descriptions, dans les questions, et dans les incises d’un dialogue. Attendez, crièrent les enfants. Ce sont les enfants qui crient : e, r, e, n, t. Pose toujours la question : qui est-ce qui ? À toi !' },
+  ],
+  retenir: ['Barre les compléments et accorde avec le **noyau**.', '*La plupart des élèves **rient**.* *Chaque élève **rit**.*', '*C’est toi qui **as**, c’est nous qui **partons**.*'],
+  exos: [
+    { type: 'trous', q: 'Trouve le noyau.', texte: 'La liste des courses {est|sont} longue. Les clés du garage {ont|a} disparu.', aide: 'Barre « des courses » et « du garage ».', explique: '*La liste* est longue. *Les clés* ont disparu.' },
+    { type: 'choix', q: '« C’est moi qui … le gâteau. »', choix: ['ai fait', 'a fait', 'ont fait', 'est fait'], bon: 0, aide: 'J’…', explique: 'L’antécédent de « qui » est *moi* : comme « j’ai fait ».' },
+    { type: 'paires', q: 'Relie chaque sujet à la bonne forme de « dormir ».', paires: [['Chaque enfant', 'dort'], ['La plupart des enfants', 'dorment'], ['Toi et lui', 'dormez'], ['C’est toi qui', 'dors']], aide: 'Un seul à la fois, ou plusieurs ?', explique: '*chaque* : singulier. *la plupart* : pluriel. *toi et lui* = vous. *toi qui* = tu.' },
+    { type: 'saisie', clavier: 'texte', q: '« Dans la vallée (couler) deux rivières. » Écris le verbe au présent.', bon: 'coulent', aide: 'Qu’est-ce qui coule ?', explique: '*Deux rivières* coulent : sujet inversé.' },
+    { type: 'trous', q: 'Le sens décide.', texte: 'Ce soir, Ali ou Jeanne {sera|seront} élu président du club. La pluie et le vent {redoublent|redouble}.', aide: 'Combien de présidents ?', explique: 'Un seul sera élu : singulier. Deux sujets avec « et » : pluriel.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Toi et moi sommes prêts.', 'Toi et moi sont prêts.', 'Toi et moi êtes prêts.', 'Toi et moi est prêt.'], bon: 0, aide: 'Toi et moi = …', explique: '*Toi et moi* équivaut à **nous**.' },
+    { type: 'saisie', clavier: 'texte', q: '« “Au feu !” (crier) les voisins. » Écris le verbe au passé simple.', bon: 'crièrent', aide: 'Qui crie ? Verbe en -er.', explique: 'Le sujet « les voisins » est inversé : cri**èrent**.' },
+    { type: 'choix', q: '« L’équipe de mes cousins … tous ses matchs. »', choix: ['gagne', 'gagnent', 'gagnes', 'gagner'], bon: 0, aide: 'Une équipe.', explique: 'Le noyau est « L’équipe » : singulier, même si elle compte onze joueurs.' },
+    { type: 'trous', q: 'Accorde avec l’antécédent.', texte: 'Les oiseaux qui {chantent|chante} et toi qui les {écoutes|écoute}.', aide: 'Ils chantent, tu écoutes.', explique: '*les oiseaux* : ils. *toi* : tu, donc « -es ».' },
+  ],
+};

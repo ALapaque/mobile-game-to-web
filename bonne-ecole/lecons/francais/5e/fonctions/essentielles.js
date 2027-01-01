@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Donner la fonction d’un groupe de mots avec des tests.',
+  tuto: [
+    { t: 'Classe ou fonction ?', texte: 'La **classe** est ce qu’un mot **est**. La **fonction** est le rôle qu’il **joue** dans la phrase.',
+      schema: exemples(['==Le chien== dort. → groupe nominal, sujet', 'Je lave ==le chien==. → groupe nominal, COD']),
+      dit: 'Deux mots qu’on confond. La classe, c’est la carte d’identité : nom, verbe, adjectif. Elle ne change pas. La fonction, c’est le rôle dans la phrase. Le chien dort : il est sujet. Je lave le chien : il est complément d’objet direct. Même acteur, autre rôle.' },
+    { t: 'Le tableau des tests', texte: 'Une fonction, un test.',
+      schema: tableau([['Fonction', 'Test'], ['sujet', 'c’est… qui'], ['COD', 'le, la, les + verbe'], ['COI', 'lui, leur, en, y'], ['attribut', 'signe =']]),
+      dit: 'Pour trouver la fonction, teste. C’est, qui, encadre le sujet. Le, la, les remplacent le complément direct. Lui, leur, en, y remplacent le complément indirect. Et si l’on peut mettre le signe égal entre le sujet et le groupe, c’est un attribut.' },
+    { t: 'COD ou attribut', texte: 'L’attribut suit un **verbe attributif** : *être, devenir, sembler, paraître, rester*.',
+      schema: exemples(['Ma cousine ==est une artiste==. → attribut', 'Ma cousine ==connaît une artiste==. → COD']),
+      dit: 'Ma cousine est une artiste : il n’y a qu’une personne, c’est un attribut. Ma cousine connaît une artiste : il y a deux personnes, c’est un complément d’objet direct. Regarde le verbe, c’est lui qui te donne la réponse.' },
+    { t: 'COI et ses pronoms', texte: '*Y* et *en* remplacent surtout des **choses**.',
+      schema: tableau([['Construction', 'Pronom'], ['parler **à** Tom', '**lui** parler'], ['parler **de** Tom', 'parler **de lui**'], ['penser **à** la fête', '**y** penser'], ['rêver **de** voyages', '**en** rêver']]),
+      dit: 'Le complément d’objet indirect change de pronom selon la préposition. Parler à Tom : lui parler. Penser à la fête : y penser. Rêver de voyages : en rêver. Pour les choses, on utilise y quand c’est à, et en quand c’est de.' },
+    { t: 'Un ou deux compléments', texte: 'COD : *son vélo*. COI : *à Karim*. On dit aussi **complément d’objet second**.',
+      schema: exemples(['Elle prête ==son vélo== ==à Karim==.', 'Elle ==le== ==lui== prête.']),
+      dit: 'Certains verbes prennent deux compléments : donner, prêter, offrir, envoyer. Elle prête son vélo à Karim. Son vélo : complément direct. À Karim : complément indirect, qu’on appelle aussi complément d’objet second. Avec des pronoms : elle le lui prête. À toi d’enquêter !' },
+  ],
+  retenir: ['**Classe** : ce que le mot est. **Fonction** : le rôle qu’il joue.', '*C’est… qui* : sujet. *Le, la, les* : COD. *Lui, leur, y, en* : COI.', 'Verbe attributif et signe **=** : attribut.'],
+  exos: [
+    { type: 'trous', q: 'Classe ou fonction ?', texte: '« Adjectif » est une {classe|fonction}. « Sujet » est une {fonction|classe}.', aide: 'Carte d’identité, ou rôle ?', explique: 'L’adjectif est une classe de mots, le sujet est un rôle.' },
+    { type: 'paires', q: 'Relie le groupe en italique à sa fonction.', paires: [['*La neige* fond.', 'sujet'], ['J’aime *la neige*.', 'COD'], ['Je rêve *de neige*.', 'COI'], ['C’est *de la neige*.', 'attribut']], aide: 'Regarde le verbe de chaque phrase.', explique: 'Le même nom prend quatre fonctions.' },
+    { type: 'choix', q: '« Il reste silencieux. » Quelle est la fonction de « silencieux » ?', choix: ['attribut du sujet', 'COD', 'COI', 'sujet'], bon: 0, aide: 'Quel genre de verbe est « rester » ?', explique: '*rester* est attributif : il = silencieux.' },
+    { type: 'saisie', clavier: 'texte', q: 'Remplace par un pronom : « Je pense à mon voyage. » → « J’… pense. »', bon: 'y', aide: 'Une chose, avec « à ».', explique: '*à* + chose : **y**.' },
+    { type: 'saisie', clavier: 'texte', q: 'Remplace par un pronom : « Nous parlons de ce film. » → « Nous … parlons. »', bon: 'en', aide: 'Une chose, avec « de ».', explique: '*de* + chose : **en**.' },
+    { type: 'choix', q: 'Dans « Le facteur remet une lettre à la voisine », quelle est la fonction de « à la voisine » ?', choix: ['COI', 'COD', 'sujet', 'attribut'], bon: 0, aide: 'Il *lui* remet une lettre.', explique: 'Il y a déjà un COD, « une lettre ». Ce COI s’appelle aussi complément d’objet second.' },
+    { type: 'ordre', q: 'Remplace les deux compléments : « Léo offre ces fleurs à ses parents. »', bon: ['Léo', 'les', 'leur', 'offre.'], pieges: ['lui', 'leurs'], aide: 'COD d’abord, COI ensuite.', explique: 'ces fleurs = les. à ses parents = leur, sans « s ».' },
+    { type: 'choix', q: 'Dans quelle phrase « une étoile » est-il attribut ?', choix: ['Le soleil est une étoile.', 'Le marin suit une étoile.', 'Une étoile brille.', 'Elle dessine une étoile.'], bon: 0, aide: 'Où peut-on mettre le signe égal ?', explique: 'soleil = étoile, avec le verbe *être*.' },
+    { type: 'choix', q: '« Courir me plaît. » Classe et fonction de « Courir » ?', choix: ['infinitif, sujet', 'nom, COD', 'verbe conjugué, sujet', 'infinitif, attribut'], bon: 0, aide: 'C’est… qui me plaît.', explique: '*C’est courir qui me plaît* : un infinitif peut être sujet.' },
+  ],
+};
