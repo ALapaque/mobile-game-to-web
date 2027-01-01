@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Rapporter des paroles telles qu’elles ont été dites.',
+  tuto: [
+    { t: 'Les mots exacts', texte: 'Au **discours direct**, on cite les paroles **sans les changer**.\nOn entend la voix du personnage : son ton, ses hésitations, son registre.',
+      schema: exemples(['Le capitaine cria : « Terre ! »']),
+      dit: 'Il y a deux façons de rapporter des paroles. Aujourd’hui, la première : le discours direct. On cite les mots exacts. Le capitaine cria : terre ! On entend sa voix, son émotion. Le lecteur a l’impression d’être sur le bateau.' },
+    { t: 'Les marques', texte: 'Quatre indices ne trompent pas.',
+      schema: tableau([['Marque', 'Exemple'], ['verbe de parole', 'demanda, cria'], ['deux-points', ':'], ['guillemets', '« »'], ['temps et personnes de la conversation', '« Je viens demain. »']]),
+      dit: 'Comment le reconnaître ? Un verbe de parole : demanda, cria. Les deux-points. Les guillemets. Et à l’intérieur, les temps et les personnes de la conversation : je, tu, le présent, demain.' },
+    { t: 'Récit et paroles : deux systèmes', texte: 'Dans le récit : *elle, se leva* (passé). Dans les paroles : *je, suis* (présent).',
+      schema: exemples(['Elle se leva et dit : « ==Je suis== prête. »']),
+      dit: 'Remarque bien. Elle se leva et dit : je suis prête. Dans le récit, c’est elle, et le passé. Dans les paroles, c’est je, et le présent. Ce sont deux mondes différents. Les guillemets servent de frontière.' },
+    { t: 'Trois places pour le verbe', texte: 'Le verbe de parole peut se trouver :',
+      schema: exemples(['**avant** : Il murmura : « J’ai froid. »', '**au milieu** : « J’ai froid, murmura-t-il, rentrons. »', '**après** : « J’ai froid », murmura-t-il.']),
+      dit: 'Le verbe de parole peut se placer avant, au milieu, ou après. Il murmura : j’ai froid. J’ai froid, murmura-t-il, rentrons. J’ai froid, murmura-t-il. Au milieu et après, le sujet passe derrière le verbe.' },
+    { t: 'Le verbe donne le ton', texte: '*Ordonner, supplier, ironiser, bégayer, avouer* : chaque verbe ajoute une intention.',
+      schema: exemples(['« Viens », ==supplia==-t-elle.', '« Viens », ==ordonna==-t-elle.']),
+      dit: 'Pour finir, regarde la force du verbe. Viens, supplia-t-elle. Viens, ordonna-t-elle. Les paroles sont les mêmes, et pourtant la scène est toute différente. Choisis bien ton verbe de parole, il fait le travail d’un acteur. À toi !' },
+  ],
+  retenir: ['Discours **direct** : les paroles **exactes**, entre guillemets.', 'Récit et paroles ont chacun leurs **temps** et leurs **personnes**.', 'Après les paroles, le **sujet est inversé** : *dit-il*.'],
+  exos: [
+    { type: 'choix', q: 'Quelle phrase est au discours direct ?', choix: ['Il dit : « Je pars. »', 'Il dit qu’il part.', 'Il annonce son départ.', 'Il part.'], bon: 0, aide: 'Cherche les guillemets.', explique: 'Les mots exacts sont cités entre guillemets, après deux-points.' },
+    { type: 'choix', q: 'Que manque-t-il dans « Il demanda Où es-tu ? »', choix: ['Deux-points et guillemets', 'Une virgule', 'Un tiret seulement', 'Rien du tout'], bon: 0, aide: 'On annonce, on ouvre, on ferme.', explique: '*Il demanda : « Où es-tu ? »*' },
+    { type: 'paires', q: 'Relie chaque verbe à l’intention.', paires: [['supplier', 'prière'], ['ordonner', 'commandement'], ['avouer', 'aveu'], ['chuchoter', 'voix basse']], aide: 'Joue la phrase « Viens » avec chaque verbe.', explique: 'Le verbe de parole renseigne sur le ton et les sentiments.' },
+    { type: 'trous', q: 'Respecte les deux systèmes.', texte: 'Le roi se {leva|lève} et déclara : « Je {suis|étais} content de vous. »', aide: 'Récit au passé, paroles au présent.', explique: 'Le récit est au passé simple, la parole prononcée est au présent.' },
+    { type: 'choix', q: 'Quelle incise est correcte ?', choix: ['« Attends ! » s’écria-t-elle.', '« Attends ! » elle s’écria-t.', '« Attends ! » s’écria elle.', '« Attends ! » t-elle s’écria.'], bon: 0, aide: 'Sujet inversé, et deux voyelles à séparer.', explique: 's’écria-t-elle : le « t » évite la rencontre de deux voyelles.' },
+    { type: 'ordre', q: 'Remets dans l’ordre, avec l’incise au milieu.', bon: ['« Demain,', 'promit le vieil homme,', 'je te montrerai', 'le passage secret. »'], aide: 'Les guillemets t’indiquent le début et la fin.', explique: 'L’incise coupe les paroles, entre deux virgules.' },
+    { type: 'choix', q: 'Quel est l’intérêt du discours direct dans un récit ?', choix: ['Il fait entendre la voix des personnages', 'Il raccourcit toujours le texte', 'Il évite la ponctuation', 'Il supprime les personnages'], bon: 0, aide: 'Que ressent le lecteur ?', explique: 'Le récit devient vivant : on croit assister à la scène.' },
+    { type: 'saisie', clavier: 'texte', q: 'Trouve le verbe : « dire la vérité qu’on cachait », il commence par « a ». (infinitif)', bon: 'avouer', aide: 'Le coupable finit par…', explique: '**Avouer** suppose que l’on cachait quelque chose.' },
+  ],
+};

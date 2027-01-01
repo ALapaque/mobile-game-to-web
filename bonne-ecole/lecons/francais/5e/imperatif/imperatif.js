@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Écrire l’impératif avec les bons pronoms.',
+  tuto: [
+    { t: 'Trois personnes, aucun sujet', texte: 'Il exprime l’**ordre**, le **conseil**, la **prière**, l’**interdiction**, le **souhait** : *Dors bien !*',
+      schema: exemples(['==Viens== ! ==Venons== ! ==Venez== !']),
+      dit: 'Viens, venons, venez. Trois personnes, et pas de sujet. L’impératif donne un ordre, mais pas seulement. Il conseille : prends ton temps. Il interdit : n’entre pas. Il souhaite : dors bien.' },
+    { t: 'Le s de la discorde', texte: 'Pas de **s** après **e** ou **a**, avec *tu*.',
+      schema: tableau([['Verbe', 'Impératif'], ['chanter', 'chante'], ['aller', 'va'], ['ouvrir, cueillir', 'ouvre, cueille'], ['finir, prendre', 'finis, prends']]),
+      dit: 'La règle du s. Si le verbe finit par e ou par a, pas de s : chante, va, ouvre, cueille. Sinon, un s : finis, prends, viens. Ouvrir et cueillir se comportent comme les verbes en e r.' },
+    { t: 'Les irréguliers', texte: 'Quatre verbes à connaître.\nEt *vouloir* : *veuillez patienter*.',
+      schema: tableau([['être', 'avoir', 'savoir'], ['sois', 'aie', 'sache'], ['soyons', 'ayons', 'sachons'], ['soyez', 'ayez', 'sachez']]),
+      dit: 'Quelques verbes ont des formes spéciales. Être : sois, soyons, soyez. Avoir : aie, ayons, ayez. Savoir : sache, sachons, sachez. Et vouloir, dans les formules polies : veuillez patienter.' },
+    { t: 'Un ou deux pronoms', texte: 'Ordre affirmatif : **après** le verbe, avec des traits d’union.',
+      schema: exemples(['Donne==-le-moi==. Dis==-le-lui==.', 'Ne ==me le== donne pas. Ne ==le lui== dis pas.']),
+      dit: 'Avec des pronoms, l’ordre des mots change. Donne-le-moi : d’abord la chose, puis la personne, avec des traits d’union. À la forme négative, tout repasse devant : ne me le donne pas. Entraîne-toi à voix haute, ton oreille est une bonne alliée.' },
+    { t: 'Vas-y, manges-en', texte: 'Devant **y** et **en**, le **s** revient.\nEt *moi, toi* deviennent **m’, t’** : *donne-m’en, va-t’en*.',
+      schema: exemples(['Va==s==-y. Parle==s==-en. Pense==s==-y.']),
+      dit: 'Devant y et en, le s revient, pour la prononciation : vas-y, parles-en, penses-y. Et moi devient m apostrophe : donne-m’en. Jamais donne-moi-z-en ! Va-t’en prend une apostrophe, car t vient de toi. À toi !' },
+  ],
+  retenir: ['Pas de **s** après **e** ou **a** : *chante, ouvre, va*.', '**Sois, aie, sache, veuillez**.', 'Affirmatif : *donne-le-moi*. Négatif : *ne me le donne pas*.', '*Vas-y, parles-en, va-t’en*.'],
+  exos: [
+    { type: 'trous', q: 'Avec ou sans « s » ?', texte: '{Ouvre|Ouvres} la fenêtre, {prends|prend} ton sac et {va|vas} jouer.', aide: 'Après « e » ou « a » ?', explique: '*ouvre* et *va* : pas de « s ». *prends* : oui.' },
+    { type: 'saisie', clavier: 'texte', q: 'Donne un conseil à un ami : « (avoir) confiance ». Écris seulement le verbe.', bon: 'aie', aide: 'Ne confonds pas avec le cri de douleur.', explique: '**aie** : sans « s » et sans tréma.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['Donne-le-moi.', 'Donne-moi-le.', 'Donnes-le-moi.', 'Donne le moi.'], bon: 0, aide: 'La chose d’abord, puis la personne.', explique: 'COD, puis COI, avec deux traits d’union, et pas de « s » à *donne*.' },
+    { type: 'choix', q: 'Mets à la forme négative : « Dis-le-lui. »', choix: ['Ne le lui dis pas.', 'Ne dis-le-lui pas.', 'Ne lui le dis pas.', 'Dis-le-lui pas.'], bon: 0, aide: 'Les pronoms repassent devant.', explique: '*Ne le lui dis pas* : l’ordre « le lui » reste le même.' },
+    { type: 'trous', q: 'Pense à la prononciation.', texte: '{Penses|Pense}-y ce soir et {parles|parle}-en à ta mère.', aide: 'Le « s » revient devant…', explique: 'Devant « y » et « en », le « s » réapparaît.' },
+    { type: 'paires', q: 'Relie chaque phrase à ce qu’elle exprime.', paires: [['Sors d’ici !', 'ordre'], ['Dormez bien.', 'souhait'], ['N’entrez pas.', 'interdiction'], ['Goûte avant de saler.', 'conseil']], aide: 'Imagine qui parle.', explique: 'Un seul mode, plusieurs intentions.' },
+    { type: 'saisie', clavier: 'texte', q: 'Formule de politesse : « … agréer mes salutations. » (vouloir, avec vous)', bon: 'veuillez', aide: 'On le lit à la fin des lettres.', explique: '*vouloir* à l’impératif : **veuillez**.' },
+    { type: 'ordre', q: 'Construis la réponse à « Je veux des cerises ».', bon: ['Donne', '-lui', '-en', 'trois.'], pieges: ['Donnes', '-les'], aide: '« en » reprend « des cerises ».', explique: '*Donne-lui-en trois* : pas de « s », car « en » ne suit pas directement le verbe.' },
+  ],
+};

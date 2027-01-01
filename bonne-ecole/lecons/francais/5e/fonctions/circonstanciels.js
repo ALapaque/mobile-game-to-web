@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser un complément circonstanciel : sens, classe, place.',
+  tuto: [
+    { t: 'Un décor mobile', texte: 'Les **compléments circonstanciels** forment le **groupe circonstanciel** de la phrase. On peut le plus souvent les **déplacer** et les **supprimer**.',
+      schema: exemples(['==Par prudence==, ==chaque soir==, elle ferme le portail ==à double tour==.']),
+      dit: 'Par prudence, chaque soir, elle ferme le portail à double tour. Enlève tout : elle ferme le portail. La phrase tient debout. Déplace : elle ferme le portail chaque soir. Ça marche. Mobiles et facultatifs, voilà les compléments circonstanciels.' },
+    { t: 'Quatre circonstances principales', texte: 'Une question pour chacune.',
+      schema: tableau([['CC', 'Question', 'Exemple'], ['lieu', 'où ?', 'sous l’escalier'], ['temps', 'quand ?', 'dès l’aube'], ['manière', 'comment ?', 'à pas lents'], ['cause', 'pourquoi ?', 'faute de temps']]),
+      dit: 'Au programme, quatre circonstances. Le lieu : sous l’escalier. Le temps : dès l’aube. La manière : à pas lents. La cause : faute de temps. Tu rencontreras aussi le moyen, avec une clé, et le but, pour réussir.' },
+    { t: 'Cause ou but ?', texte: 'La **cause** vient **avant** l’action, le **but** est visé **après**.',
+      schema: exemples(['Il court ==par peur==. → cause', 'Il court ==pour s’échapper==. → but']),
+      dit: 'On confond souvent la cause et le but. La cause vient avant : il court par peur, la peur le pousse. Le but vient après : il court pour s’échapper, c’est ce qu’il veut obtenir. Demande-toi si c’est un point de départ, ou un objectif.' },
+    { t: 'Différentes classes', texte: 'Plusieurs sortes de mots peuvent jouer ce rôle.',
+      schema: exemples(['==Lentement==, la barque s’éloigne. → adverbe', '==Dans la brume==, elle disparaît. → groupe prépositionnel', '==Ce jour-là==, tout changea. → groupe nominal', '==En chantant==, il avance. → gérondif']),
+      dit: 'Quelle est la classe du complément ? Un adverbe : lentement. Un groupe avec préposition : dans la brume. Un groupe nominal : ce jour-là. Ou encore un gérondif : en chantant. Le gérondif, c’est en, suivi d’un verbe en a n t.' },
+    { t: 'Attention aux faux amis', texte: 'Après *aller, habiter, mettre*, le complément de lieu ne se supprime pas : il est **essentiel**.',
+      schema: exemples(['Il va ==à Lyon==. → le verbe *aller* en a besoin', 'Il pense ==à Lyon==. → COI : *il y pense*']),
+      dit: 'Dernier piège. Il va à Lyon : tu ne peux pas dire seulement il va. Ce lieu est indispensable au verbe, il est essentiel. Et dans il pense à Lyon, ce n’est pas un lieu du tout, c’est un complément d’objet indirect. Réfléchis au sens ! À toi.' },
+  ],
+  retenir: ['Un **CC** est le plus souvent mobile et supprimable.', 'Lieu, temps, manière, cause… et aussi moyen, but.', '**Cause** : avant l’action. **But** : visé après.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque groupe à sa circonstance.', paires: [['faute de preuves', 'cause'], ['d’un air triste', 'manière'], ['au sommet du phare', 'lieu'], ['pendant l’orage', 'temps']], aide: 'Pose la question qui convient.', explique: '*Faute de* signifie « parce qu’on n’a pas ».' },
+    { type: 'trous', q: 'Cause ou but ?', texte: 'Elle économise {pour|par} partir en Italie. Il a menti {par|pour} timidité.', aide: 'Objectif, ou point de départ ?', explique: '*Pour* vise un but. *Par* indique ici ce qui a poussé à agir.' },
+    { type: 'choix', q: '« En sifflant, le facteur traversa la cour. » Quelle est la classe du CC ?', choix: ['gérondif', 'adverbe', 'groupe nominal', 'adjectif'], bon: 0, aide: 'en + …ant', explique: '*En sifflant* est un gérondif, CC de manière.' },
+    { type: 'choix', q: 'Quel complément n’est pas un CC ?', choix: ['Je me souviens *de cet été*.', 'Je dors *en été*.', '*Cet été*, je pars.', 'Je nage *chaque été*.'], bon: 0, aide: 'Dans quelle phrase ne peux-tu pas le déplacer ?', explique: '*Se souvenir de* : c’est un COI, remplaçable par « en ».' },
+    { type: 'saisie', q: 'Combien de CC dans : « À minuit, sans un bruit, le renard vola deux œufs derrière la grange. » ?', bon: 3, aide: 'Quand ? Comment ? Où ? Et « deux œufs » ?', explique: 'À minuit (temps), sans un bruit (manière), derrière la grange (lieu). « deux œufs » est COD.' },
+    { type: 'choix', q: 'Transforme « avec douceur » en adverbe.', choix: ['doucement', 'doux', 'douce', 'adoucir'], bon: 0, aide: 'Féminin + -ment.', explique: 'douce + ment = **doucement** : même circonstance, autre classe.' },
+    { type: 'ordre', q: 'Mets la cause en tête, le lieu à la fin.', bon: ['À cause du vent,', 'le voilier', 'rentra', 'au port.'], aide: 'Pourquoi… où.', explique: 'La cause en tête, suivie d’une virgule.' },
+    { type: 'choix', q: 'Vrai ou faux : Dans « Il habite à Nantes », on peut supprimer « à Nantes » sans changer le sens du verbe.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Essaie : « Il habite. »', explique: '*Habiter* demande un lieu : ce complément est essentiel.' },
+  ],
+};

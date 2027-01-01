@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître et employer la phrase non verbale.',
+  tuto: [
+    { t: 'Une phrase peut se passer de verbe', texte: 'Ce sont des **phrases non verbales** : elles ont un sens, une majuscule, un point, mais **aucun verbe conjugué**.',
+      schema: exemples(['Quel silence !', 'Attention, travaux.', 'Départ demain à l’aube.']),
+      dit: 'Quel silence ! Attention, travaux. Départ demain à l’aube. As-tu entendu un verbe conjugué ? Non. Et pourtant, tu as tout compris. Ce sont des phrases non verbales. Elles ont un sens, une majuscule et un point. C’est suffisant.' },
+    { t: 'Autour de quoi sont-elles construites ?', texte: 'Quand le noyau est un **nom**, on parle de phrase **nominale**.',
+      schema: tableau([['Noyau', 'Exemple'], ['un nom', 'Silence absolu.'], ['un adjectif', 'Magnifique, ce but !'], ['un adverbe', 'Jamais !'], ['une interjection', 'Aïe !']]),
+      dit: 'À la place du verbe, un autre mot devient le centre. Un nom : silence absolu, c’est une phrase nominale. Un adjectif : magnifique, ce but ! Un adverbe : jamais ! Ou un simple cri : aïe !' },
+    { t: 'Où les rencontre-t-on ?', texte: 'Titres, affiches, pancartes, messages, journal intime, descriptions.\nElles vont **à l’essentiel**.',
+      schema: exemples(['==Victoire== des Bleues en finale', '==Sortie== de secours']),
+      dit: 'Où les trouve-t-on ? Partout où il faut aller vite. Les titres de journaux : victoire des Bleues en finale. Les pancartes : sortie de secours. Les messages, les notes. La phrase sans verbe va droit au but.' },
+    { t: 'L’effet dans un récit', texte: 'L’auteur pose des **images**, comme des photos. Le rythme est **haché**, l’émotion plus forte.',
+      schema: exemples(['La nuit. Le vent. Une lanterne au loin.']),
+      dit: 'Les romanciers l’adorent aussi. La nuit. Le vent. Une lanterne au loin. Trois images, trois coups de pinceau. Pas de verbe, donc pas d’action : tout est suspendu. Le rythme est haché, et l’émotion plus vive.' },
+    { t: 'Transformer', texte: 'Verbe → nom : c’est la **nominalisation**.',
+      schema: tableau([['Avec verbe', 'Sans verbe'], ['Le train part.', 'Départ du train.'], ['Le roi est mort.', 'Mort du roi.'], ['On a découvert un trésor.', 'Découverte d’un trésor.']]),
+      dit: 'Pour fabriquer un titre, change le verbe en nom. Le train part : départ du train. Le roi est mort : mort du roi. On a découvert un trésor : découverte d’un trésor. Cette opération s’appelle la nominalisation. À toi, futur journaliste !' },
+  ],
+  retenir: ['**Phrase non verbale** : aucun verbe conjugué, mais un sens complet.', 'Si son noyau est un nom, elle est **nominale**.', '**Nominaliser**, c’est changer un verbe en nom : *partir, départ*.'],
+  exos: [
+    { type: 'choix', q: 'Quelle phrase est non verbale ?', choix: ['Belle journée pour une balade !', 'Il fait beau.', 'Viens te promener.', 'Je marche.'], bon: 0, aide: 'Cherche celle qui n’a pas de verbe conjugué.', explique: 'Le noyau est le nom « journée ».' },
+    { type: 'saisie', clavier: 'texte', q: 'Transforme en nom : « arriver » → « l’… des coureurs »', bon: 'arrivée', aide: 'Nom féminin en -ée.', explique: '*arriver* donne **arrivée**.' },
+    { type: 'paires', q: 'Relie chaque verbe à son nom.', paires: [['naître', 'naissance'], ['construire', 'construction'], ['vendre', 'vente'], ['ouvrir', 'ouverture']], aide: 'Construis le titre d’un article avec chacun.', explique: 'Les suffixes changent : -ance, -tion, -ture… ou aucun.' },
+    { type: 'choix', q: 'Quel est le noyau de « Superbe, cette robe ! » ?', choix: ['un adjectif', 'un nom', 'un adverbe', 'un verbe'], bon: 0, aide: 'Quel mot dit l’essentiel ?', explique: '« Superbe » porte l’idée : la phrase est construite autour d’un adjectif.' },
+    { type: 'trous', q: 'Fabrique des titres.', texte: '{Découverte|Découvrir} d’une tombe royale. {Retour|Revenir} des hirondelles.', aide: 'Un titre nominal commence par un nom.', explique: '*découvrir* devient *découverte*, *revenir* devient *retour*.' },
+    { type: 'choix', q: 'Quel effet produit « Un cri. Puis le silence. » ?', choix: ['Un rythme haché et inquiétant', 'Une longue explication', 'Un effet comique', 'Une question'], bon: 0, aide: 'Lis avec les pauses.', explique: 'Les phrases brèves, sans verbe, arrêtent le temps et créent la tension.' },
+    { type: 'choix', q: 'Vrai ou faux : Une phrase non verbale n’est pas une vraie phrase.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'A-t-elle un sens ?', explique: 'Elle a un sens complet, une majuscule et un point : c’est une phrase.' },
+    { type: 'ordre', q: 'Transforme « Le pont a été fermé à cause de la neige » en titre.', bon: ['Fermeture', 'du pont', 'à cause', 'de la neige'], pieges: ['Fermer', 'est'], aide: 'Commence par un nom.', explique: '*fermer* devient *fermeture*, et il n’y a plus de verbe conjugué.' },
+  ],
+};

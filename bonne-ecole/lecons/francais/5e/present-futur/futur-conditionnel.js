@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Former les deux temps et choisir le bon.',
+  tuto: [
+    { t: 'Deux frères', texte: 'Même **radical**, terminaisons différentes.',
+      schema: tableau([['Personne', 'Futur', 'Conditionnel'], ['je', 'finir**ai**', 'finir**ais**'], ['tu', 'finir**as**', 'finir**ais**'], ['il', 'finir**a**', 'finir**ait**'], ['nous', 'finir**ons**', 'finir**ions**'], ['ils', 'finir**ont**', 'finir**aient**']]),
+      dit: 'Le futur et le conditionnel sont deux frères. Ils ont le même radical. Seules les terminaisons changent. Je finirai, je finirais. Nous finirons, nous finirions. Le conditionnel emprunte les terminaisons de l’imparfait.' },
+    { t: 'Les radicaux à connaître', texte: '*Mourir* fait aussi *je mou**rr**ai*.',
+      schema: exemples(['être → ==ser==-, avoir → ==aur==-, aller → ==ir==-', 'voir → ==verr==-, pouvoir → ==pourr==-, courir → ==courr==-', 'tenir → ==tiendr==-, devoir → ==devr==-, savoir → ==saur==-']),
+      dit: 'Certains radicaux sont irréguliers, mais ils servent pour les deux temps. Je serai, je serais. Je verrai, je pourrai, je courrai, je mourrai, avec deux r. Je tiendrai, je devrai, je saurai.' },
+    { t: 'Valeurs du futur', texte: 'Il ne sert pas qu’à prédire.',
+      schema: tableau([['Valeur', 'Exemple'], ['action à venir', 'Il pleuvra demain.'], ['ordre, consigne', 'Tu rangeras ta chambre.'], ['promesse', 'Je reviendrai.']]),
+      dit: 'Le futur annonce : il pleuvra demain. Mais il peut aussi donner un ordre : tu rangeras ta chambre. C’est plus doux qu’un impératif, mais c’est bien un ordre ! Et il sert à promettre : je reviendrai.' },
+    { t: 'Valeurs du conditionnel', texte: 'Il présente l’action comme **non certaine**.',
+      schema: tableau([['Valeur', 'Exemple'], ['condition', 'Si j’osais, je chanterais.'], ['souhait', 'J’aimerais voyager.'], ['politesse', 'Pourrais-tu m’aider ?'], ['information non vérifiée', 'Le voleur serait en fuite.']]),
+      dit: 'Le conditionnel, lui, n’affirme pas. Si j’osais, je chanterais : c’est soumis à une condition. J’aimerais voyager : un souhait. Pourrais-tu m’aider : la politesse. Et dans la presse : le voleur serait en fuite. Cela veut dire : on n’en est pas sûr.' },
+    { t: 'Le système avec si', texte: 'Présent → **futur**. Imparfait → **conditionnel**. Jamais de *-rai* ni *-rais* juste après *si*.',
+      schema: exemples(['Si tu ==viens==, je ==serai== content. (possible)', 'Si tu ==venais==, je ==serais== content. (imaginé)']),
+      dit: 'Pour finir, le système avec si. Si tu viens, au présent, je serai content, au futur. Si tu venais, à l’imparfait, je serais content, au conditionnel. Présent et futur vont ensemble. Imparfait et conditionnel vont ensemble. À toi !' },
+  ],
+  retenir: ['Même radical ; futur : **ai, as, a** ; conditionnel : **ais, ais, ait**.', '*Si* + présent → **futur**. *Si* + imparfait → **conditionnel**.', 'Le conditionnel dit ce qui n’est **pas certain**.'],
+  exos: [
+    { type: 'trous', q: 'Respecte le système.', texte: 'Si tu cours, tu {arriveras|arriverais} à l’heure. Si tu courais, tu {arriverais|arriveras} à l’heure.', aide: 'Présent et futur, imparfait et…', explique: 'Présent : futur. Imparfait : conditionnel.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au futur : « je (courir) ». Écris seulement le verbe.', bon: 'courrai', aide: 'Deux « r ».', explique: 'cour**r**ai : un « r » du radical, un « r » de la terminaison.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au conditionnel : « ils (savoir) ». Écris seulement le verbe.', bon: 'sauraient', aide: 'Futur : ils sauront.', explique: 'saur- + aient = **sauraient**.' },
+    { type: 'paires', q: 'Relie chaque phrase à sa valeur.', paires: [['Tu te tairas !', 'ordre'], ['Je voudrais un café.', 'politesse'], ['L’accusé serait innocent.', 'non vérifié'], ['Il neigera jeudi.', 'action à venir']], aide: 'Qui parle, et pourquoi ?', explique: 'Une même forme peut avoir plusieurs valeurs : c’est le contexte qui décide.' },
+    { type: 'choix', q: 'Un journal écrit : « Une comète *frôlerait* la Terre. » Que veut dire le journaliste ?', choix: ['Ce n’est pas confirmé', 'C’est certain', 'C’est un ordre', 'C’est un souhait'], bon: 0, aide: 'Pourquoi pas « frôlera » ?', explique: 'Ce conditionnel signale une information non vérifiée.' },
+    { type: 'trous', q: 'Fais le test avec « nous ».', texte: 'Dès ce soir, je {préviendrai|préviendrais} Paul. Sans toi, je {serais|serai} perdu.', aide: 'Nous préviendrons. Sans toi, nous serions.', explique: 'Certitude : futur. Hypothèse (« sans toi » = « si tu n’étais pas là ») : conditionnel.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['S’il pleuvait, nous jouerions ici.', 'S’il pleuvrait, nous jouerions ici.', 'S’il pleuvait, nous jouerons ici.', 'S’il pleuvra, nous jouerons ici.'], bon: 0, aide: 'Imparfait + conditionnel.', explique: '« pleuvait » est à l’imparfait, « jouerions » au conditionnel.' },
+    { type: 'ordre', q: 'Construis une phrase polie.', bon: ['Auriez-', 'vous', 'l’heure,', 's’il vous plaît ?'], pieges: ['Aurez-'], aide: 'Quel temps adoucit la demande ?', explique: '*Auriez-vous* : conditionnel de politesse.' },
+  ],
+};

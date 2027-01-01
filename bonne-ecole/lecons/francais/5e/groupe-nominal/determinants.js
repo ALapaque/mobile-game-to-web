@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Nommer les déterminants et enrichir un groupe nominal.',
+  tuto: [
+    { t: 'Minimal ou étendu', texte: '**GN minimal** : déterminant + nom. **GN étendu** : avec des expansions.',
+      schema: exemples(['==un chat==', '==un== gros ==chat== roux ==de gouttière== ==qui ronronne==']),
+      dit: 'Un chat : c’est un groupe nominal minimal. Un gros chat roux de gouttière, qui ronronne : c’est un groupe nominal étendu. Le nom chat reste au centre. On lui a ajouté des expansions, comme on décore un sapin.' },
+    { t: 'Articles', texte: 'L’article est le déterminant le plus courant.\n*Au, aux, du, des* peuvent cacher une préposition : *au = à + le*.',
+      schema: tableau([['Article', 'Formes', 'Emploi'], ['défini', 'le, la, l’, les', 'chose connue'], ['indéfini', 'un, une, des', 'chose non précisée'], ['partitif', 'du, de la, de l’', 'une quantité']]),
+      dit: 'Les déterminants les plus courants sont les articles. Le défini : le chat, celui qu’on connaît. L’indéfini : un chat, n’importe lequel. Le partitif : du pain, une certaine quantité. Et attention à au et aux, qui contiennent la préposition à.' },
+    { t: 'Les autres déterminants', texte: 'Ils ajoutent une information au nom.',
+      schema: tableau([['Sorte', 'Exemples'], ['possessif', 'mon, ta, leurs'], ['démonstratif', 'ce, cet, cette, ces'], ['indéfini', 'quelques, chaque, aucun'], ['numéral', 'deux, cent'], ['interrogatif', 'quel, quelle']]),
+      dit: 'D’autres déterminants donnent plus d’informations. Le possessif dit à qui : mon, ta, leurs. Le démonstratif montre : ce, cette, ces. L’indéfini reste vague : quelques, chaque, aucun. Le numéral compte : deux, cent. L’interrogatif questionne : quel livre ?' },
+    { t: 'Trois expansions', texte: 'L’expansion précise le nom. On peut en général la supprimer.',
+      schema: tableau([['Expansion', 'Exemple'], ['épithète', 'une rue **étroite**'], ['complément du nom', 'une rue **de Paris**'], ['proposition relative', 'une rue **qui monte**']]),
+      dit: 'Trois façons d’étendre un groupe nominal. Un adjectif épithète : une rue étroite. Un complément du nom, avec une préposition : une rue de Paris. Une proposition relative, avec qui, que, dont, où : une rue qui monte.' },
+    { t: 'ce, cet, leur, leurs', texte: '*Cet* s’emploie devant un nom masculin qui commence par une voyelle ou un *h* muet.',
+      schema: exemples(['==ce== héros, ==cet== arbre, ==cet== homme', 'ils rangent ==leur== chambre (une seule)', 'ils rangent ==leurs== affaires (plusieurs)']),
+      dit: 'Deux détails d’orthographe. Ce devient cet devant une voyelle ou un h muet : cet arbre, cet homme. Et leur prend un s quand il y a plusieurs choses : leurs affaires. Mais attention, seulement quand il est devant un nom ! À toi.' },
+  ],
+  retenir: ['**GN minimal** : déterminant + nom. **Étendu** : avec des expansions.', 'Expansions : **épithète**, **complément du nom**, **proposition relative**.', '*Leur* devant un nom pluriel : **leurs**. Devant un verbe : toujours **leur**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque déterminant à sa sorte.', paires: [['ma', 'possessif'], ['cette', 'démonstratif'], ['chaque', 'indéfini'], ['trois', 'numéral']], aide: 'Lequel montre ? Lequel compte ?', explique: 'Possessif : à qui. Démonstratif : on montre. Indéfini : on reste vague. Numéral : on compte.' },
+    { type: 'choix', q: 'Dans « une lettre qui vient de loin », quelle est l’expansion ?', choix: ['une proposition relative', 'un adjectif épithète', 'un complément du nom', 'un attribut'], bon: 0, aide: 'Par quel mot commence-t-elle ?', explique: '« qui vient de loin » commence par le pronom relatif « qui » et contient un verbe.' },
+    { type: 'trous', q: 'Choisis le déterminant.', texte: '{cet|ce|cette} animal, {ce|cet} dragon, {cette|cet} étoile', aide: 'Masculin devant voyelle, masculin, féminin.', explique: '*animal* est masculin et commence par une voyelle : cet.' },
+    { type: 'choix', q: '« Elle boit du thé. » Quel est le déterminant « du » ?', choix: ['un article partitif', 'un article défini', 'un possessif', 'un démonstratif'], bon: 0, aide: 'Elle boit une certaine quantité.', explique: 'On ne peut pas compter le thé : on en prend une partie.' },
+    { type: 'trous', q: 'Un ou plusieurs ?', texte: 'Les oiseaux nourrissent {leurs|leur} petits et gardent {leur|leurs} nid. Je {leur|leurs} donne des graines.', aide: 'Devant un verbe, « leur » est un pronom.', explique: '*leurs petits* : plusieurs. *leur nid* : un seul. *je leur donne* : pronom, invariable.' },
+    { type: 'ordre', q: 'Construis un GN étendu.', bon: ['une', 'vieille', 'montre', 'en or', 'qui', 'retarde'], aide: 'Adjectif, nom, complément du nom, relative.', explique: 'Trois expansions du nom « montre » : épithète, complément du nom, relative.' },
+    { type: 'choix', q: 'Réduis au minimum : « les longues soirées d’hiver que nous aimons ».', choix: ['les soirées', 'les soirées d’hiver', 'l’hiver', 'nous aimons'], bon: 0, aide: 'Supprime les trois expansions.', explique: 'Il reste le déterminant et le nom noyau.' },
+    { type: 'paires', q: 'Relie chaque expansion à sa nature.', paires: [['un pull *rouge*', 'épithète'], ['un pull *en laine*', 'complément du nom'], ['un pull *que j’aime*', 'relative']], aide: 'Adjectif, préposition ou « que » ?', explique: 'Les trois expansions complètent le même nom « pull ».' },
+  ],
+};

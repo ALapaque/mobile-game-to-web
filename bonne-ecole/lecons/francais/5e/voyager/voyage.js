@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Lire un poème de voyage et expliquer ses images.',
+  tuto: [
+    { t: 'Deux sortes de voyages', texte: 'En poésie, on peut voyager **vraiment** (ports, trains, îles) ou **en rêve**, sans quitter sa chambre : c’est le voyage **intérieur**.\n\nSouvent, le lieu parle aussi de **celui qui regarde**.',
+      dit: 'Les poètes aiment partir. Certains racontent de vrais voyages, avec des ports, des trains, des îles. D’autres voyagent sans bouger, par le rêve ou le souvenir. C’est le voyage intérieur. Et souvent, le paysage décrit parle surtout de celui qui le regarde.' },
+    { t: 'Revenir chez soi', texte: '**Joachim Du Bellay**, *Les Regrets* (1558). *Cestuy-là* = celui-là : Jason. *Usage* = expérience.',
+      schema: exemples(['Heureux qui, comme Ulysse, a fait un beau voyage,', 'Ou comme cestuy-là qui conquit la toison,', 'Et puis est retourné, plein d’usage et raison,', 'Vivre entre ses parents le reste de son âge !']),
+      dit: 'Écoute Joachim Du Bellay, au seizième siècle. Heureux qui, comme Ulysse, a fait un beau voyage. Le poète vit à Rome, loin de son village. Il envie Ulysse, non pas d’être parti, mais d’être rentré chez lui, plein d’expérience. Le sentiment qui l’habite, c’est la nostalgie.' },
+    { t: 'Partir en rêve', texte: '**Charles Baudelaire**, *L’Invitation au voyage* (1857). Ces deux vers reviennent comme un **refrain**. Le pays n’a pas de nom : c’est un lieu idéal.',
+      schema: exemples(['Là, tout n’est qu’ordre et beauté,', 'Luxe, calme et volupté.']),
+      dit: 'Trois siècles plus tard, Charles Baudelaire invite celle qu’il aime dans un pays rêvé. Là, tout n’est qu’ordre et beauté, luxe, calme et volupté. Ces vers reviennent comme un refrain de chanson. Le pays n’a pas de nom, car il n’existe peut-être que dans le rêve.' },
+    { t: 'Le champ lexical', texte: 'Un **champ lexical** réunit les mots d’un même thème dans un texte.\nRepérer un champ lexical, c’est trouver le **thème** du poème.',
+      schema: tableau([['Thème', 'Mots'], ['la mer', 'voile, houle, écume, large'], ['le départ', 'quai, adieu, valise'], ['la lumière', 'éclat, doré, briller']]),
+      dit: 'Un outil précieux : le champ lexical. Ce sont tous les mots du texte qui parlent du même thème. Voile, houle, écume, large : la mer. Quai, adieu, valise : le départ. Quand tu as trouvé le champ lexical, tu tiens le sujet du poème.' },
+    { t: 'Expliquer un vers', texte: 'Une méthode en trois temps : je **cite**, je **nomme**, j’**explique**.\n\n*« Le train est un serpent de feu »* : c’est une **métaphore**. Elle montre la forme longue du train et ses lumières dans la nuit.',
+      dit: 'Pour expliquer un vers, trois gestes. Je cite : le train est un serpent de feu. Je nomme : c’est une métaphore. J’explique : elle montre la forme longue du train et ses lumières dans la nuit. Citer, nommer, expliquer. À toi !' },
+  ],
+  retenir: ['Le voyage peut être **réel** ou **intérieur**.', '**Champ lexical** : les mots d’un même thème dans un texte.', 'Pour commenter : je **cite**, je **nomme**, j’**explique**.'],
+  exos: [
+    { type: 'choix', q: 'Selon Du Bellay, pourquoi Ulysse est-il heureux ?', choix: ['Il est rentré chez lui', 'Il a gagné une guerre', 'Il est devenu roi de Rome', 'Il est parti pour toujours'], bon: 0, aide: 'Relis les troisième et quatrième vers.', explique: '« est retourné… vivre entre ses parents » : le bonheur est dans le retour.' },
+    { type: 'saisie', clavier: 'texte', q: 'Comment appelle-t-on la tristesse douce d’être loin de chez soi ou du passé ?', bon: ['la nostalgie', 'nostalgie'], aide: 'Le mot commence par « nost ».', explique: 'Le mot **nostalgie** vient du grec : *nostos*, le retour, et *algos*, la douleur.' },
+    { type: 'choix', q: 'Quel mot n’appartient pas au champ lexical de la mer ?', choix: ['sentier', 'vague', 'marin', 'écume'], bon: 0, aide: 'Lequel trouve-t-on dans une forêt ?', explique: '*sentier* appartient au thème de la marche ou de la forêt.' },
+    { type: 'paires', q: 'Relie chaque groupe de mots à son thème.', paires: [['quai, adieu, mouchoir', 'le départ'], ['dune, soif, chameau', 'le désert'], ['givre, flocon, pâle', 'l’hiver']], aide: 'Imagine la scène.', explique: 'Trois mots suffisent souvent à installer un décor.' },
+    { type: 'ordre', q: 'Remets la méthode dans l’ordre pour commenter un vers.', bon: ['Je cite le vers', 'Je nomme le procédé', 'J’explique son effet'], aide: 'On montre la preuve avant d’en parler.', explique: 'Citer, nommer, expliquer : la citation prouve, l’explication donne le sens.' },
+    { type: 'choix', q: '« Les nuages sont des îles qui voyagent. » Quels procédés vois-tu ?', choix: ['Une métaphore et une personnification', 'Une comparaison avec « comme »', 'Une rime et un refrain', 'Aucun procédé'], bon: 0, aide: 'Y a-t-il un outil ? Les îles voyagent-elles ?', explique: 'Nuages = îles, sans outil : métaphore. « qui voyagent » leur prête une action humaine.' },
+    { type: 'trous', q: 'Complète l’explication.', texte: 'Le poète compare la vague à un {cheval|livre} : elle est {rapide|immobile} et sa crinière est {l’écume|le sable}.', aide: 'Cherche une image qui bouge.', explique: 'Le point commun est le mouvement, et la crinière blanche fait voir l’écume.' },
+    { type: 'choix', q: 'Pourquoi les deux vers de Baudelaire reviennent-ils plusieurs fois ?', choix: ['Pour bercer le lecteur comme un refrain', 'Par erreur', 'Pour raconter un combat', 'Pour donner une adresse'], bon: 0, aide: 'Pense à une chanson douce.', explique: 'La répétition crée une musique apaisante, en accord avec les mots « calme » et « ordre ».' },
+    { type: 'choix', q: 'Vrai ou faux : Le voyage intérieur est un voyage en voiture dans son propre pays.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Où se passe-t-il ?', explique: 'Il se passe dans l’imagination, le rêve ou le souvenir.' },
+  ],
+};

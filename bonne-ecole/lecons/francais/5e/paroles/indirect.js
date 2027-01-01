@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Transformer des paroles directes en paroles indirectes.',
+  tuto: [
+    { t: 'Raconter ce qui a été dit', texte: 'Plus de guillemets ni de deux-points. Les paroles deviennent une **proposition subordonnée**.',
+      schema: exemples(['Direct : Il dit : « ==J’ai== faim. »', 'Indirect : Il dit ==qu’il a== faim.']),
+      dit: 'Au discours indirect, on ne cite plus, on raconte. Il dit : j’ai faim, devient : il dit qu’il a faim. Les guillemets disparaissent, les deux-points aussi. Les paroles se transforment en proposition subordonnée, qui commence par que.' },
+    { t: 'Les personnes changent', texte: 'Demande-toi : **qui** est ce « je » ?',
+      schema: exemples(['Léa dit : « ==Je== cherche ==mon== chien. »', 'Léa dit qu’==elle== cherche ==son== chien.']),
+      dit: 'Premier changement : les personnes. Léa dit : je cherche mon chien. Qui est ce je ? C’est Léa. Donc, elle dit qu’elle cherche son chien. Je devient elle, et mon devient son.' },
+    { t: 'Le mot de liaison', texte: 'Il dépend du type de phrase.',
+      schema: tableau([['Paroles', 'Indirect'], ['information', 'dire **que**'], ['question oui ou non', 'demander **si**'], ['question avec *où, quand*', 'demander **où, quand**'], ['ordre', 'dire **de** + infinitif']]),
+      dit: 'Deuxième changement : le mot de liaison. Une information : il dit que. Une question à laquelle on répond oui ou non : il demande si. Une question avec où ou quand : on garde le mot. Un ordre : il me dit de venir, avec un infinitif.' },
+    { t: 'Les temps, si le récit est au passé', texte: 'Quand le verbe de parole est au **passé**, les temps se décalent.',
+      schema: tableau([['Direct', 'Indirect'], ['présent', 'imparfait'], ['passé composé', 'plus-que-parfait'], ['futur', 'conditionnel']]),
+      dit: 'Troisième changement, seulement si le verbe principal est au passé. Le présent devient imparfait. Le passé composé devient plus-que-parfait. Le futur devient conditionnel. Il a dit : je viendrai. Il a dit qu’il viendrait.' },
+    { t: 'Les mots du temps', texte: 'Ils changent aussi dans un récit au passé.\nEt le **point d’interrogation** disparaît : *Il demanda où j’allais.*',
+      schema: tableau([['Direct', 'Indirect'], ['aujourd’hui', 'ce jour-là'], ['demain', 'le lendemain'], ['hier', 'la veille'], ['ici', 'là']]),
+      dit: 'Dernier changement : les repères. Demain devient le lendemain. Hier devient la veille. Aujourd’hui, ce jour-là. Et une question rapportée perd son point d’interrogation : il demanda où j’allais, point. À toi de transformer !' },
+  ],
+  retenir: ['Discours **indirect** : pas de guillemets, une **subordonnée**.', 'On change les **personnes**, puis les **temps** si le récit est au passé.', 'Question oui ou non : **si**. Ordre : **de** + infinitif.', '*Demain* devient *le lendemain*, *hier* devient *la veille*.'],
+  exos: [
+    { type: 'choix', q: 'Quelle phrase est au discours indirect ?', choix: ['Elle dit qu’elle est prête.', 'Elle dit : « Je suis prête. »', '« Je suis prête », dit-elle.', 'Je suis prête !'], bon: 0, aide: 'Pas de guillemets.', explique: 'Les paroles sont devenues une subordonnée introduite par « que ».' },
+    { type: 'trous', q: 'Change les personnes.', texte: 'Tom dit : « Je perds mes clés. » → Tom dit qu’{il|je} perd {ses|mes} clés.', aide: 'Qui est « je » ?', explique: '*Je* est Tom : il. *mes* devient *ses*.' },
+    { type: 'trous', q: 'Choisis le mot de liaison.', texte: '« Viens-tu ? » → Il demande {si|que} je viens. « Où vas-tu ? » → Il demande {où|si} je vais.', aide: 'Peut-on répondre oui ou non ?', explique: 'Question totale : si. Question partielle : on garde « où ».' },
+    { type: 'choix', q: '« Ferme la porte ! » Transforme : Il me dit…', choix: ['de fermer la porte.', 'que fermer la porte.', 'si je ferme la porte.', 'ferme la porte.'], bon: 0, aide: 'Un ordre : « de » et…', explique: 'L’impératif devient *de* + infinitif.' },
+    { type: 'paires', q: 'Relie chaque temps à celui qui le remplace après un verbe au passé.', paires: [['présent', 'imparfait'], ['futur', 'conditionnel'], ['passé composé', 'plus-que-parfait']], aide: '« Je viendrai » : il a dit qu’il viendrait.', explique: 'Ce décalage s’appelle la concordance des temps.' },
+    { type: 'saisie', clavier: 'texte', q: 'Il a dit : « Je partirai. » → Il a dit qu’il … (un mot)', bon: 'partirait', aide: 'Futur : devient conditionnel.', explique: '*partirai* (futur) devient **partirait** (conditionnel).' },
+    { type: 'trous', q: 'Change les repères.', texte: 'Elle avoua : « J’ai menti hier. » → Elle avoua qu’elle {avait menti|a menti} {la veille|hier}.', aide: 'Le récit est au passé.', explique: 'Passé composé : plus-que-parfait. *hier* : la veille.' },
+    { type: 'choix', q: 'Quelle phrase est bien écrite ?', choix: ['Il voulait savoir où j’habitais.', 'Il voulait savoir où j’habitais ?', 'Il voulait savoir où est-ce que j’habitais.', 'Il voulait savoir où habitais-je.'], bon: 0, aide: 'Une question rapportée n’est plus une question directe.', explique: 'Ni point d’interrogation, ni « est-ce que », ni inversion.' },
+    { type: 'ordre', q: 'Transforme : Le roi demanda : « As-tu vu mon fils ? »', bon: ['Le roi', 'lui demanda', 's’', 'il avait vu', 'son fils.'], pieges: ['a-t-il vu', 'mon fils'], aide: '« si » s’élide devant « il ».', explique: '*si il* devient *s’il*, le passé composé devient plus-que-parfait, *mon* devient *son*.' },
+  ],
+};
