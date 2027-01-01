@@ -1,0 +1,31 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Connaître les événements de 1492 et en discuter.',
+  tuto: [
+    { t: 'Trois événements, une année', texte: 'Les **Rois catholiques**, Isabelle de Castille et Ferdinand d’Aragon, gouvernent ensemble.',
+      schema: frise([['2 janvier', 'Ils prennent **Grenade**, dernier royaume musulman.'], ['31 mars', 'Ils ordonnent l’**expulsion des juifs** non convertis.'], ['12 octobre', '**Christophe Colomb** atteint l’Amérique.']]),
+      dit: 'Mille quatre cent quatre-vingt-douze. L’Espagne est gouvernée par Isabelle de Castille et Ferdinand d’Aragon, [[los Reyes Católicos.]] En une seule année, trois événements vont tout changer.' },
+    { t: 'Le voyage de Colomb', texte: '[[Cristóbal Colón]] part de **Palos**, en Andalousie, le **3 août**. Il a trois navires : la [[Pinta]], la [[Niña]] et la [[Santa María]]. Il cherche une route vers les **Indes**.',
+      schema: exemples(['[[Colón buscaba las Indias.]] Colomb cherchait les Indes.'], 'es'),
+      dit: 'Colomb veut aller aux Indes par l’ouest. Il part avec trois navires : la [[Pinta]], la [[Niña]] et la [[Santa María.]] Le douze octobre, il touche une île des Bahamas. Il croit être en Asie ! Voilà pourquoi on a appelé les habitants des Indiens.' },
+    { t: 'Un échange immense', texte: 'D’Amérique vers l’Europe : **maïs, tomate, pomme de terre, cacao**.\n\nD’Europe vers l’Amérique : **cheval, blé, canne à sucre**… et des maladies.',
+      schema: tableau([['D’Amérique', 'D’Europe'], ['[[el tomate]]', '[[el caballo]]'], ['[[la patata]]', '[[el trigo]]'], ['[[el maíz]]', '[[el azúcar]]']], 'es'),
+      dit: 'Tout se met à voyager. L’Europe découvre la tomate, la pomme de terre, le maïs, le cacao. L’Amérique découvre le cheval, le blé, la canne à sucre. Mais aussi des maladies, comme la variole, qui font des ravages.' },
+    { t: 'L’envers du décor', texte: 'Conquête, travail forcé et maladies tuent une grande partie des peuples indigènes. Bientôt, des Africains sont déportés et réduits en **esclavage**.',
+      dit: 'Pour les peuples d’Amérique, c’est une catastrophe. La guerre, le travail forcé et surtout les maladies tuent des millions de personnes. Et pour remplacer cette main-d’œuvre, des Africains sont réduits en esclavage.' },
+    { t: 'Découverte ou rencontre ?', texte: 'Le **12 octobre** est la fête nationale espagnole. En Amérique latine, plusieurs pays ont rebaptisé cette date, par exemple [[Día de la Resistencia Indígena]] au Venezuela.',
+      schema: exemples(['[[¿Descubrimiento o conquista?]] Découverte ou conquête ?'], 'es'),
+      dit: 'Faut-il dire [[descubrimiento]], découverte ? Des millions de gens vivaient déjà là. Certains préfèrent [[encuentro]], rencontre, ou [[conquista]], conquête. Le choix d’un mot, c’est déjà une opinion. Et toi, qu’en penses-tu ?' },
+  ],
+  retenir: ['**1492** : prise de Grenade, expulsion des juifs, arrivée de Colomb.', 'Vers l’Europe : maïs, tomate, pomme de terre, cacao.', 'Pour les peuples d’Amérique : conquête, maladies, travail forcé.', '[[el descubrimiento, el encuentro, la conquista]]'],
+  exos: [
+    { type: 'ordre', q: 'Range ces événements de 1492.', bon: ['Toma de Granada', 'Expulsión de los judíos', 'Salida de Palos', 'Llegada a América'], aide: 'Janvier, mars, août, octobre.', explique: '2 janvier, 31 mars, 3 août, 12 octobre.' },
+    { type: 'choix', q: 'Que cherchait Colomb ?', choix: ['Une route vers les Indes', 'Un nouveau continent', 'Des tomates'], bon: 0, aide: 'Il partait vers l’ouest pour arriver à l’est.', explique: 'Il voulait rejoindre l’Asie par l’ouest.' },
+    { type: 'paires', q: 'D’où vient chaque produit ?', paires: [['[[el tomate]]', 'd’Amérique'], ['[[el caballo]]', 'd’Europe'], ['[[el maíz]]', 'd’Amérique'], ['[[el trigo]]', 'd’Europe']], aide: 'el trigo : le blé.', explique: 'Tomate et maïs viennent d’Amérique. Cheval et blé y arrivent d’Europe.' },
+    { type: 'choix', q: 'Écoute. Combien de navires avait Colomb ?', choix: ['Trois', 'Deux', 'Treize'], bon: 0, ecoute: 'Cristóbal Colón salió de Palos con tres barcos.', aide: 'tres.', explique: '[[tres barcos]] : trois navires.' },
+    { type: 'choix', q: 'Qui étaient [[los Reyes Católicos]] ?', choix: ['Isabelle de Castille et Ferdinand d’Aragon', 'Charles Quint et Philippe II', 'Colomb et Cortés'], bon: 0, aide: 'Un couple de souverains.', explique: 'Isabelle et Ferdinand, dont le mariage a réuni deux couronnes.' },
+    { type: 'trous', q: 'Raconte au passé.', texte: '[[Colón]] {salió|salía} [[en agosto y]] {llegó|llegaba} [[a América en octubre. Todavía]] {creía|creyó} [[que estaba en Asia.]]', aide: 'Deux actions, puis ce qu’il croyait encore à ce moment-là.', explique: 'Actions au passé simple : [[salió, llegó]]. Une idée qui dure : [[creía]], à l’imparfait.' },
+    { type: 'choix', q: 'Pourquoi certains refusent-ils le mot [[descubrimiento]] ?', choix: ['Parce que des peuples vivaient déjà en Amérique', 'Parce que Colomb était italien', 'Parce que la date est fausse'], bon: 0, aide: 'Peut-on découvrir un lieu habité ?', explique: 'Des millions de personnes y vivaient. On parle plutôt de rencontre ou de conquête.' },
+    { type: 'choix', q: 'Quelle a été la première cause de mort des peuples indigènes ?', choix: ['Les maladies venues d’Europe', 'La faim en Europe', 'Un tremblement de terre'], bon: 0, aide: 'La variole, par exemple.', explique: 'Ils n’étaient pas protégés contre la variole ou la rougeole.' },
+  ],
+};

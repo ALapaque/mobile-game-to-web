@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler des métiers, de son stage et de son avenir.',
+  tuto: [
+    { t: 'Nommer un métier', texte: 'Avec [[ser]], **sans article** : [[Mi madre es enfermera.]]\n\nLes mots en **-ista** ne changent pas : [[el periodista, la periodista]].',
+      schema: tableau([['Lui', 'Elle'], ['[[enfermero]]', '[[enfermera]]'], ['[[profesor]]', '[[profesora]]'], ['[[periodista]]', '[[periodista]]'], ['[[médico]]', '[[médica]]']], 'es'),
+      dit: 'Pour dire un métier, pas d’article. [[Mi madre es enfermera.]] Ma mère est infirmière. [[Mi tío es cocinero.]] Mon oncle est cuisinier. Et [[periodista]], journaliste, sert pour un homme ou une femme.' },
+    { t: 'Le monde du travail', texte: '[[la empresa]] : l’entreprise. [[el sueldo]] : le salaire. [[el jefe, la jefa]] : le chef, la cheffe. [[los compañeros]] : les collègues. [[el paro]] : le chômage.',
+      dit: 'Quelques mots de l’entreprise, [[la empresa.]] [[El sueldo]], le salaire. [[La jefa]], la cheffe. [[Los compañeros]], les collègues. Et [[el paro]], le chômage.' },
+    { t: 'Le stage de 3e', texte: '[[hacer unas prácticas en]] : faire un stage dans.',
+      schema: exemples(['[[Hice unas prácticas en un hospital.]] J’ai fait un stage dans un hôpital.', '[[Aprendí mucho.]] J’ai beaucoup appris.'], 'es'),
+      dit: 'En troisième, tu fais un stage. [[Hice unas prácticas en una panadería.]] J’ai fait un stage dans une boulangerie. [[Aprendí mucho.]] J’ai beaucoup appris.' },
+    { t: 'Hier et aujourd’hui', texte: '[[antes]] + imparfait, [[ahora]] + présent.',
+      schema: tableau([['Antes', 'Ahora'], ['[[trabajaba en el campo]]', '[[trabaja en la ciudad]]'], ['[[escribía cartas]]', '[[escribe correos]]']], 'es'),
+      dit: 'Le travail a changé. [[Antes mucha gente trabajaba en el campo.]] Avant, beaucoup de gens travaillaient aux champs. [[Ahora muchos trabajan con un ordenador.]] Maintenant, beaucoup travaillent avec un ordinateur.' },
+    { t: 'Et toi, plus tard ?', texte: '[[De mayor quiero ser…]] : plus tard, je veux être…\n\n[[Me gustaría trabajar en…]] : j’aimerais travailler dans…',
+      schema: exemples(['[[De mayor quiero ser piloto.]] Plus tard, je veux être pilote.'], 'es'),
+      dit: 'Et plus tard ? [[De mayor quiero ser veterinaria.]] Plus tard, je veux être vétérinaire. Ou, plus poli : [[me gustaría ser cocinero.]] J’aimerais être cuisinier. [[Y tú, ¿qué quieres ser?]]' },
+  ],
+  retenir: ['Métier avec [[ser]], sans article : [[Es enfermera]].', '[[hacer unas prácticas]] : faire un stage.', '[[De mayor quiero ser…]] : plus tard, je veux être…'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque métier à son lieu.', paires: [['[[el cocinero]]', '[[el restaurante]]'], ['[[la enfermera]]', '[[el hospital]]'], ['[[el profesor]]', '[[el instituto]]'], ['[[la dependienta]]', '[[la tienda]]']], aide: 'dependienta : vendeuse.', explique: 'Cuisinier, infirmière, professeur, vendeuse.' },
+    { type: 'choix', q: 'Quelle phrase est juste ?', choix: ['[[Mi padre es médico.]]', '[[Mi padre es un médico.]]', '[[Mi padre está médico.]]'], bon: 0, aide: 'Un métier, sans article.', explique: 'On dit le métier avec [[ser]], sans article.' },
+    { type: 'trous', q: 'Mon stage.', texte: '{Hice|Hago} [[unas]] {prácticas|prácticos} [[en una tienda el mes pasado.]]', aide: 'Le mois dernier. Et le mot est au féminin pluriel.', explique: '[[el mes pasado]] demande le passé : [[hice unas prácticas]].' },
+    { type: 'choix', q: 'Écoute. Que veut-elle devenir ?', choix: ['Journaliste', 'Infirmière', 'Pilote'], bon: 0, ecoute: 'De mayor quiero ser periodista.', aide: 'periodista.', explique: '[[periodista]] : journaliste.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « le salaire » : [[el]] …', bon: ['sueldo', 'salario'], aide: 'Il commence par s.', explique: '[[el sueldo]], ou [[el salario]].' },
+    { type: 'trous', q: 'Avant et maintenant.', texte: '[[Antes mi abuelo]] {trabajaba|trabaja} [[en el campo. Ahora mi madre]] {trabaja|trabajaba} [[en una oficina.]]', aide: 'antes, puis ahora.', explique: '[[antes]] + imparfait, [[ahora]] + présent.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « J’aimerais travailler avec des animaux. »', bon: ['Me', 'gustaría', 'trabajar', 'con', 'animales.'], pieges: ['trabajo'], aide: 'Après me gustaría, un infinitif.', explique: '[[Me gustaría trabajar con animales.]]' },
+    { type: 'choix', q: 'Lis : [[Me levantaba a las seis, hacía el pan y por la tarde estaba muy cansado, pero me gustó.]] Où a-t-il fait son stage ?', choix: ['Dans une boulangerie', 'Dans une école', 'Dans un garage'], bon: 0, aide: 'hacía el pan.', explique: '[[hacer el pan]] : faire le pain. C’est une [[panadería]].' },
+  ],
+};

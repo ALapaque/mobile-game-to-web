@@ -1,0 +1,30 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre les migrations du monde hispanique.',
+  tuto: [
+    { t: 'Les mots du départ', texte: '[[irse]] : partir, s’en aller. [[dejar su país]] : quitter son pays. [[huir de]] : fuir. [[buscar trabajo]] : chercher du travail. [[la frontera]] : la frontière.',
+      schema: tableau([['Espagnol', 'Français'], ['[[irse]]', 'partir'], ['[[huir de]]', 'fuir'], ['[[cruzar la frontera]]', 'passer la frontière'], ['[[volver]]', 'revenir']], 'es'),
+      dit: 'Pourquoi part-on ? [[Para buscar trabajo]], pour chercher du travail. [[Para huir de la guerra]], pour fuir la guerre. On quitte son pays, [[deja su país]], et on passe la frontière, [[cruza la frontera.]]' },
+    { t: '1939 : la Retirada', texte: 'À la fin de la **guerre civile espagnole** (1936-1939), près de **500 000** réfugiés passent en France en quelques semaines.',
+      dit: 'En mille neuf cent trente-neuf, la guerre civile se termine. Le général Franco a gagné. Près de cinq cent mille Espagnols fuient vers la France, à pied, en plein hiver. C’est la Retirada. Beaucoup sont enfermés dans des camps sur les plages.' },
+    { t: 'Les années 1960', texte: 'Des centaines de milliers d’Espagnols partent travailler en **France**, en **Allemagne** et en **Suisse**.',
+      schema: frise([['1939', 'La **Retirada** : fuir la dictature.'], ['1960-1973', 'Partir pour travailler en Europe.'], ['depuis 1990', 'L’Espagne devient un pays d’**arrivée**.']]),
+      dit: 'Dans les années soixante, les Espagnols partent encore, mais cette fois pour travailler. En France, beaucoup sont maçons, ouvriers agricoles ou employées de maison. Peut-être as-tu une grand-mère espagnole ?' },
+    { t: 'Vers les États-Unis', texte: 'Plus de **60 millions** de personnes d’origine hispanique vivent aux États-Unis. Le fleuve [[Río Bravo]] marque une grande partie de la frontière avec le Mexique.',
+      dit: 'Aujourd’hui, beaucoup de Latino-Américains vont vers les États-Unis. Plus de soixante millions de personnes d’origine hispanique y vivent. Le voyage est souvent long et dangereux, [[largo y peligroso.]]' },
+    { t: 'Raconter un parcours', texte: '[[Nació en…]] : il est né à… [[Se fue a los veinte años]] : il est parti à vingt ans. [[Echa de menos a su familia]] : sa famille lui manque.',
+      schema: exemples(['[[Echo de menos a mi familia.]] Ma famille me manque.'], 'es'),
+      dit: 'Écoute le parcours de Rosa. [[Rosa nació en Ecuador. Se fue a los veinte años. Ahora vive en Madrid, pero echa de menos a su familia.]] Sa famille lui manque. Retiens bien [[echar de menos]] !' },
+  ],
+  retenir: ['[[irse, huir, cruzar la frontera, volver]]', '**1939**, la Retirada : près de 500 000 réfugiés espagnols en France.', '[[echar de menos]] : quelqu’un ou quelque chose nous manque.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque verbe à sa traduction.', paires: [['[[irse]]', 'partir'], ['[[huir]]', 'fuir'], ['[[volver]]', 'revenir'], ['[[buscar]]', 'chercher']], aide: 'huir ressemble à fuir.', explique: '[[irse]] partir, [[huir]] fuir, [[volver]] revenir, [[buscar]] chercher.' },
+    { type: 'choix', q: 'Qu’est-ce que la Retirada ?', choix: ['La fuite des réfugiés espagnols en 1939', 'Le départ de Colomb en 1492', 'Le retour des émigrés en 1975'], bon: 0, aide: 'C’est à la fin de la guerre civile.', explique: 'En 1939, près de 500 000 Espagnols passent en France.' },
+    { type: 'trous', q: 'Une raison de partir.', texte: '[[Se fue]] {para|por} [[buscar trabajo.]]', aide: 'Le but.', explique: '[[para]] + infinitif : pour, le but.' },
+    { type: 'choix', q: 'Écoute. Qu’est-ce qui lui manque ?', choix: ['Son pays', 'Son travail', 'Sa voiture'], bon: 0, ecoute: 'Echo de menos mi país.', aide: 'echo de menos a…', explique: '[[echo de menos mi país]] : mon pays me manque.' },
+    { type: 'trous', q: 'L’histoire de Rosa.', texte: '[[Rosa]] {nació|nace} [[en Quito en 1990.]] {Se fue|Se va} [[a los veinte años y ahora]] {vive|vivió} [[en Madrid.]]', aide: 'Passé, passé, puis maintenant.', explique: '[[nació]] et [[se fue]] au passé simple, [[vive]] au présent avec [[ahora]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « la frontière » : [[la]] …', bon: 'frontera', aide: 'Le mot ressemble au français.', explique: '[[la frontera]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ils ont quitté leur pays à cause de la guerre. »', bon: ['Dejaron', 'su país', 'por', 'la guerra.'], pieges: ['para'], aide: 'La cause.', explique: '[[por]] dit la cause : à cause de la guerre.' },
+    { type: 'choix', q: 'Lis : [[Mi abuelo llegó a Lyon en 1964. Trabajaba en la construcción y mandaba dinero a su familia.]] Pourquoi était-il venu ?', choix: ['Pour travailler', 'Pour fuir la guerre', 'Pour étudier'], bon: 0, aide: 'mandaba dinero : il envoyait de l’argent.', explique: 'Il travaillait dans le bâtiment et envoyait de l’argent : une émigration de travail.' },
+  ],
+};

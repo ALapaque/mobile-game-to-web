@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de solidarité et de personnes engagées.',
+  tuto: [
+    { t: 'Les mots de l’engagement', texte: '[[ayudar a]] : aider. [[luchar por]] : lutter pour. [[defender]] : défendre. [[los derechos humanos]] : les droits humains. [[una ONG]] : une ONG. [[un voluntario]] : un bénévole.',
+      schema: tableau([['Espagnol', 'Français'], ['[[ayudar a]]', 'aider'], ['[[luchar por]]', 'lutter pour'], ['[[el voluntario]]', 'le bénévole'], ['[[los derechos]]', 'les droits']], 'es'),
+      dit: 'S’engager, c’est aider, [[ayudar.]] C’est lutter pour une cause, [[luchar por una causa.]] C’est défendre les droits, [[defender los derechos.]] Et celui qui donne son temps est [[un voluntario]], un bénévole.' },
+    { t: 'Rigoberta Menchú', texte: 'Femme maya du **Guatemala**, elle défend les droits des peuples autochtones. Prix **Nobel de la paix** en **1992**.',
+      schema: exemples(['[[Lucha por los derechos de su pueblo.]] Elle lutte pour les droits de son peuple.'], 'es'),
+      dit: 'Rigoberta Menchú est née dans un village maya du Guatemala. Une partie de sa famille a été tuée pendant la guerre civile. Elle raconte, elle témoigne, elle défend son peuple. En mille neuf cent quatre-vingt-douze, elle reçoit le prix Nobel de la paix.' },
+    { t: 'Les Mères de la place de Mai', texte: 'En **Argentine**, sous la dictature (1976-1983), des milliers de personnes disparaissent. Depuis **1977**, leurs mères défilent, un foulard blanc sur la tête.',
+      schema: exemples(['[[¿Dónde están nuestros hijos?]] Où sont nos enfants ?'], 'es'),
+      dit: 'À Buenos Aires, la dictature fait disparaître des milliers d’opposants. Leurs mères se réunissent sur la place de Mai. [[¿Dónde están nuestros hijos?]] Où sont nos enfants ? Un foulard blanc, [[un pañuelo blanco]], est leur symbole.' },
+    { t: 'Près de chez toi', texte: '[[recoger comida]] : collecter de la nourriture. [[donar ropa]] : donner des vêtements. [[limpiar la playa]] : nettoyer la plage. [[acompañar a personas mayores]] : tenir compagnie à des personnes âgées.',
+      schema: exemples(['[[Cada gesto cuenta.]] Chaque geste compte.'], 'es'),
+      dit: 'On peut s’engager tout près. Collecter de la nourriture, donner des vêtements, nettoyer une plage. [[Cada gesto cuenta.]] Chaque geste compte.' },
+    { t: 'Dire pour quoi', texte: '[[luchar por]] : lutter **pour** une cause.\n\n[[luchar contra]] : lutter **contre**.\n\n[[Ojalá]] + subjonctif : pourvu que !',
+      dit: 'On lutte pour la paix : [[por la paz.]] On lutte contre le racisme : [[contra el racismo.]] Et pour exprimer un espoir : [[¡Ojalá cambie el mundo!]] Pourvu que le monde change !' },
+  ],
+  retenir: ['[[ayudar a]], [[luchar por]], [[luchar contra]], [[defender]]', '**Rigoberta Menchú** : Guatemala, prix Nobel de la paix 1992.', '**Mères de la place de Mai** : Argentine, depuis 1977.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque verbe à sa traduction.', paires: [['[[ayudar]]', 'aider'], ['[[luchar]]', 'lutter'], ['[[defender]]', 'défendre'], ['[[donar]]', 'donner']], aide: 'donar ressemble à don.', explique: '[[ayudar]] aider, [[luchar]] lutter, [[defender]] défendre, [[donar]] donner.' },
+    { type: 'trous', q: 'Lutter.', texte: '[[Luchan]] {por|contra} [[la paz y]] {contra|por} [[el racismo.]]', aide: 'Pour l’une, contre l’autre.', explique: '[[por]] la cause que l’on défend, [[contra]] ce que l’on combat.' },
+    { type: 'choix', q: 'De quel pays vient Rigoberta Menchú ?', choix: ['Du Guatemala', 'D’Argentine', 'D’Espagne'], bon: 0, aide: 'Elle est d’origine maya.', explique: 'Elle est née au Guatemala.' },
+    { type: 'choix', q: 'Écoute. Que fait Marcos le samedi ?', choix: ['Il aide des personnes âgées.', 'Il nettoie la plage.', 'Il joue avec ses frères.'], bon: 0, ecoute: 'Los sábados Marcos ayuda a personas mayores.', aide: 'personas mayores.', explique: '[[personas mayores]] : des personnes âgées.' },
+    { type: 'choix', q: 'Quel est le symbole des Mères de la place de Mai ?', choix: ['Un foulard blanc', 'Une rose rouge', 'Une bougie'], bon: 0, aide: 'un pañuelo.', explique: 'Un foulard blanc, [[un pañuelo blanco]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[Ana es]] … [[en un comedor social.]] (bénévole)', bon: 'voluntaria', aide: 'Ana est une femme.', explique: '[[voluntario]] pour un homme, [[voluntaria]] pour une femme.' },
+    { type: 'trous', q: 'Aider quelqu’un.', texte: '[[Ayudo]] {a|de} [[mis vecinos y ellos]] {me|mi} [[ayudan también.]]', aide: 'Devant des personnes, un petit mot s’ajoute. Puis : ils m’aident.', explique: '[[ayudar a]] quelqu’un. [[me]] : me, moi. [[mi]] : mon.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Elles cherchaient leurs enfants disparus. »', bon: ['Buscaban', 'a', 'sus hijos', 'desaparecidos.'], pieges: ['su hijos'], aide: 'Devant des personnes, on ajoute a.', explique: '[[Buscaban a sus hijos desaparecidos.]] Le [[a]] est obligatoire devant des personnes.' },
+  ],
+};

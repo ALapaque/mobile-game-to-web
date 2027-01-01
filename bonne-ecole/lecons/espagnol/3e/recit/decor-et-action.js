@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir le bon temps pour raconter une histoire.',
+  tuto: [
+    { t: 'Le décor et l’action', texte: 'L’**imparfait** peint le décor. Le **passé simple** fait avancer l’histoire.',
+      schema: exemples(['[[Dormía cuando sonó el teléfono.]] Je dormais quand le téléphone a sonné.'], 'es'),
+      dit: 'Imagine un film. Le décor, l’ambiance, ce qui durait : c’est l’imparfait. Ce qui se passe, l’événement : c’est le passé simple. [[Dormía cuando sonó el teléfono.]] Je dormais quand le téléphone a sonné.' },
+    { t: 'L’imparfait', texte: 'Description, état, habitude, action en cours : [[Era de noche. Llovía.]]',
+      schema: exemples(['[[Era de noche y llovía.]] Il faisait nuit et il pleuvait.'], 'es'),
+      dit: 'À l’imparfait, rien n’avance. [[Era de noche]], il faisait nuit. [[Llovía]], il pleuvait. [[La casa estaba vacía]], la maison était vide. On plante le décor.' },
+    { t: 'Le passé simple', texte: 'Événement, action terminée, suite d’actions : [[Abrió la puerta, entró y gritó.]]',
+      schema: exemples(['[[Abrió la puerta y entró.]] Il a ouvert la porte et il est entré.'], 'es'),
+      dit: 'Au passé simple, ça bouge ! [[Abrió la puerta, entró y gritó.]] Il ouvrit la porte, il entra et il cria. Chaque verbe est une nouvelle image.' },
+    { t: 'Les mots qui aident', texte: 'Imparfait : [[mientras]] (pendant que), [[siempre]], [[todos los días]].\n\nPassé simple : [[de repente]] (soudain), [[entonces]] (alors), [[un día]].',
+      schema: tableau([['Imparfait', 'Passé simple'], ['[[mientras]]', '[[de repente]]'], ['[[todos los días]]', '[[un día]]'], ['[[siempre]]', '[[entonces]]']], 'es'),
+      dit: '[[De repente]], soudain : voilà l’événement, donc le passé simple. [[Mientras]], pendant que : voilà ce qui durait, donc l’imparfait. [[Mientras comíamos, llegó Ana.]] Pendant que nous mangions, Ana est arrivée.' },
+    { t: 'Un récit complet', texte: 'Lis et repère les deux temps.',
+      schema: exemples(['[[Era tarde y hacía frío.]]', '[[De repente, oí un ruido.]]', '[[Me paré y miré: era un gato.]]'], 'es'),
+      dit: 'Écoute ce petit récit. [[Era tarde y hacía frío. Caminaba sola por la calle. De repente, oí un ruido. Me paré y miré: era un gato.]] Décor, puis action, puis explication.' },
+  ],
+  retenir: ['**Imparfait** : décor, habitude, action en cours.', '**Passé simple** : événement, suite d’actions.', '[[mientras]] + imparfait, [[de repente]] + passé simple'],
+  exos: [
+    { type: 'trous', q: 'Je lisais quand il est entré.', texte: '{Leía|Leí} [[cuando él]] {entró|entraba}.', aide: 'Ce qui durait, puis l’événement.', explique: '[[leía]] durait, [[entró]] interrompt.' },
+    { type: 'paires', q: 'Relie chaque mot au temps qu’il appelle.', paires: [['[[de repente]]', 'passé simple'], ['[[mientras]]', 'imparfait'], ['[[entonces]]', 'passé simple'], ['[[todos los días]]', 'imparfait']], aide: 'Événement ou durée ?', explique: '[[de repente]] et [[entonces]] font avancer l’action. [[mientras]] et [[todos los días]] disent une durée ou une habitude.' },
+    { type: 'choix', q: '[[Era invierno.]] À quoi sert cette phrase ?', choix: ['À planter le décor', 'À raconter une action', 'À donner un ordre'], bon: 0, aide: 'Rien ne se passe encore.', explique: 'L’imparfait [[era]] décrit la situation.' },
+    { type: 'choix', q: 'Écoute. Que s’est-il passé ?', choix: ['La lumière s’est éteinte pendant le dîner.', 'Ils ont dîné dehors.', 'Ils ont éteint la télé.'], bon: 0, ecoute: 'Mientras cenábamos, se fue la luz.', aide: 'se fue la luz.', explique: '[[se fue la luz]] : il y a eu une coupure de courant. [[mientras cenábamos]] : pendant que nous dînions.' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue au bon temps : [[De repente, el perro]] … ([[empezar]]) [[a ladrar.]]', bon: 'empezó', aide: 'de repente : un événement.', explique: 'Événement : passé simple, [[empezó]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue au bon temps : [[Cuando yo]] … ([[ser]]) [[pequeño, vivía en Lima.]]', bon: 'era', aide: 'On décrit une époque.', explique: 'Époque passée : imparfait, [[era]].' },
+    { type: 'trous', q: 'Une nuit étrange.', texte: '{Hacía|Hizo} [[frío y la calle]] {estaba|estuvo} [[vacía. Entonces]] {vi|veía} [[una luz.]]', aide: 'Deux phrases de décor, puis l’événement.', explique: '[[hacía]] et [[estaba]] décrivent, [[vi]] est l’événement.' },
+    { type: 'ordre', q: 'Remets l’histoire dans l’ordre.', bon: ['Era de noche.', 'De repente, oí un ruido.', 'Abrí la puerta.', 'Era mi gato.'], aide: 'Le décor d’abord, l’explication à la fin.', explique: 'Décor, événement, réaction, explication.' },
+  ],
+};

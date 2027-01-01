@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Utiliser le subjonctif après un souhait, une demande ou « cuando ».',
+  tuto: [
+    { t: 'Vouloir, demander', texte: 'Après [[querer que, pedir que, decir que]] (demander de), [[prefiero que]] : subjonctif.',
+      schema: exemples(['[[Quiero que me ayudes.]] Je veux que tu m’aides.', '[[Me pide que venga.]] Il me demande de venir.'], 'es'),
+      dit: 'Je veux que tu m’aides. [[Quiero que me ayudes.]] Maman me demande de ranger : [[Mi madre me pide que ordene mi cuarto.]] En français, demander de, puis infinitif. En espagnol : [[pedir que]] et le subjonctif !' },
+    { t: 'Même personne ou non ?', texte: 'Une seule personne : **infinitif**. [[Quiero salir.]]\n\nDeux personnes : [[que]] + **subjonctif**. [[Quiero que salgas.]]',
+      schema: tableau([['Une personne', 'Deux personnes'], ['[[Quiero ir.]]', '[[Quiero que vayas.]]'], ['[[Espero ganar.]]', '[[Espero que ganes.]]']], 'es'),
+      dit: 'Regarde qui agit. Je veux sortir : c’est moi et moi, donc l’infinitif. [[Quiero salir.]] Je veux que tu sortes : c’est moi, puis toi. [[Quiero que salgas.]]' },
+    { t: 'Espérer, aimer', texte: '[[Espero que…]], [[Ojalá…]], [[Me gusta que…]], [[Es importante que…]] : subjonctif.\n\nEn français, « j’espère que » prend l’indicatif, pas en espagnol !',
+      schema: exemples(['[[Espero que vengas.]] J’espère que tu viendras.', '[[¡Ojalá haga sol!]] Pourvu qu’il fasse beau !'], 'es'),
+      dit: 'Attention à [[espero que.]] En français : j’espère que tu viendras. En espagnol, le subjonctif : [[espero que vengas.]] Et le plus joli : [[¡Ojalá haga sol!]] Pourvu qu’il fasse beau !' },
+    { t: 'Quand je serai grand', texte: '[[cuando]] + action **à venir** : subjonctif, là où le français met le futur.',
+      schema: exemples(['[[Cuando sea mayor, viajaré.]] Quand je serai grand, je voyagerai.'], 'es'),
+      dit: 'Un grand piège. Quand je serai grand. En espagnol : [[cuando sea mayor.]] Après [[cuando]], si l’action n’a pas encore eu lieu, on met le subjonctif, jamais le futur. [[Cuando llegues, llámame.]] Quand tu arriveras, appelle-moi.' },
+    { t: 'Croire', texte: '[[Creo que]] + **indicatif**. [[No creo que]] + **subjonctif**.',
+      schema: exemples(['[[Creo que viene.]] Je crois qu’il vient.', '[[No creo que venga.]] Je ne crois pas qu’il vienne.'], 'es'),
+      dit: 'Dernier cas. Si je crois, c’est sûr pour moi : indicatif. [[Creo que viene.]] Si je ne crois pas, c’est douteux : subjonctif. [[No creo que venga.]]' },
+  ],
+  retenir: ['[[querer que, pedir que, esperar que, ojalá]] + subjonctif', 'Une seule personne : infinitif. [[Quiero salir.]]', '[[cuando]] + action à venir : subjonctif. [[Cuando sea mayor…]]', '[[creo que]] + indicatif, [[no creo que]] + subjonctif'],
+  exos: [
+    { type: 'trous', q: 'Je veux que tu viennes.', texte: '[[Quiero que]] {vengas|vienes}.', aide: 'Deux personnes : moi et toi.', explique: '[[querer que]] + subjonctif.' },
+    { type: 'trous', q: 'Je veux venir.', texte: '[[Quiero]] {venir|que venga}.', aide: 'Une seule personne.', explique: 'Même personne : infinitif.' },
+    { type: 'paires', q: 'Relie chaque début au mode qui suit.', paires: [['[[Creo que]]', 'indicatif'], ['[[No creo que]]', 'subjonctif'], ['[[Ojalá]]', 'subjonctif'], ['[[Es verdad que]]', 'indicatif']], aide: 'Est-ce sûr, ou non ?', explique: 'Ce qui est affirmé : indicatif. Le doute et le souhait : subjonctif.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec [[ser]] : [[Cuando]] … [[mayor, seré médico.]] (quand je serai)', bon: 'sea', aide: 'Une action à venir après cuando.', explique: '[[cuando]] + avenir : subjonctif, [[sea]].' },
+    { type: 'choix', q: 'Écoute. Que demande le professeur ?', choix: ['Que nous parlions en espagnol', 'Que nous chantions', 'Que nous sortions'], bon: 0, ecoute: 'El profesor quiere que hablemos en español.', aide: 'hablemos.', explique: '[[quiere que hablemos]] : il veut que nous parlions.' },
+    { type: 'trous', q: 'Un souhait pour demain.', texte: '[[Espero que mañana]] {haga|hace} [[sol y que]] {podamos|podemos} [[salir.]]', aide: 'esperar que : subjonctif en espagnol.', explique: '[[espero que]] + subjonctif : [[haga, podamos]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ma mère me demande de mettre la table. »', bon: ['Mi madre', 'me pide', 'que', 'ponga', 'la mesa.'], pieges: ['poner'], aide: 'pedir que + subjonctif.', explique: '[[Me pide que ponga la mesa.]]' },
+    { type: 'trous', q: 'Quand tu arriveras…', texte: '[[Cuando]] {llegues|llegarás}[[, te]] {contaré|cuente} [[todo.]]', aide: 'Après cuando, pas de futur. Mais dans l’autre partie, si.', explique: '[[cuando llegues]] au subjonctif, [[te contaré]] au futur.' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Conjuguer au futur et parler de l’avenir.',
+  tuto: [
+    { t: 'L’infinitif reste entier', texte: 'Au futur, on **garde tout l’infinitif** et on ajoute **-é, -ás, -á, -emos, -éis, -án**.',
+      schema: tableau([['', 'hablar'], ['je', '[[hablaré]]'], ['tu', '[[hablarás]]'], ['il, elle', '[[hablará]]'], ['nous', '[[hablaremos]]'], ['vous', '[[hablaréis]]'], ['ils, elles', '[[hablarán]]']], 'es'),
+      dit: 'Le futur espagnol est généreux : on ne coupe rien. On garde l’infinitif et on ajoute la fin. [[Hablar : hablaré. Comer : comeré. Vivir : viviré.]] Les mêmes terminaisons pour les trois familles !' },
+    { t: 'Les accents', texte: 'Un accent partout, **sauf à « nous »** : [[hablaremos]].',
+      dit: 'Il y a un accent à toutes les personnes, sauf une : [[hablaremos]], nous parlerons. Appuie toujours sur la fin : [[hablaré, hablarás, hablará.]]' },
+    { t: 'Les radicaux irréguliers', texte: 'Les terminaisons ne changent pas, seul le début change.',
+      schema: tableau([['Infinitif', 'Futur (je)'], ['[[tener]]', '[[tendré]]'], ['[[salir]]', '[[saldré]]'], ['[[venir]]', '[[vendré]]'], ['[[hacer]]', '[[haré]]'], ['[[decir]]', '[[diré]]'], ['[[poder]]', '[[podré]]']], 'es'),
+      dit: 'Douze verbes environ changent de début. [[Tener, tendré. Salir, saldré. Poner, pondré. Venir, vendré. Hacer, haré. Decir, diré. Poder, podré. Querer, querré. Saber, sabré.]] Et [[hay]] devient [[habrá]], il y aura.' },
+    { t: 'Parler de l’avenir', texte: '[[dentro de diez años]] : dans dix ans. [[en el futuro]]. [[el año que viene]] : l’année prochaine.\n\n[[habrá]] : il y aura.',
+      schema: exemples(['[[Dentro de diez años viviré en Madrid.]]', '[[Habrá robots en casa.]] Il y aura des robots à la maison.'], 'es'),
+      dit: '[[Dentro de diez años, viviré en Madrid.]] Dans dix ans, je vivrai à Madrid. Attention, « dans dix ans » se dit [[dentro de]], pas [[en.]] [[En el futuro habrá robots en casa.]]' },
+    { t: 'Avec si', texte: '[[si]] + **présent**, puis **futur**, comme en français.',
+      schema: exemples(['[[Si hace sol, iremos a la playa.]]'], 'es'),
+      dit: 'Une condition ? Comme en français : si, avec le présent, puis le futur. [[Si hace sol, iremos a la playa.]] S’il fait beau, nous irons à la plage.' },
+  ],
+  retenir: ['Infinitif + **-é, -ás, -á, -emos, -éis, -án**', '[[tendré, saldré, pondré, vendré, haré, diré, podré, querré, sabré, habrá]]', '[[dentro de diez años]] : dans dix ans', '[[si]] + présent, futur'],
+  exos: [
+    { type: 'saisie', clavier: 'texte', q: 'Mets au futur : [[Yo]] … ([[viajar]]) [[mucho.]]', bon: 'viajaré', aide: 'Infinitif entier, plus la fin.', explique: '[[viajar]] + -é : [[viajaré]].' },
+    { type: 'paires', q: 'Relie chaque infinitif à son futur.', paires: [['[[hacer]]', '[[haré]]'], ['[[tener]]', '[[tendré]]'], ['[[decir]]', '[[diré]]'], ['[[salir]]', '[[saldré]]']], aide: 'Un d apparaît dans deux d’entre eux.', explique: '[[haré, tendré, diré, saldré]].' },
+    { type: 'trous', q: 'Nous mangerons.', texte: '{comeremos|comerémos}', aide: 'Une seule personne se passe d’accent.', explique: 'Pas d’accent à « nous » : [[comeremos]].' },
+    { type: 'choix', q: 'Écoute. Quand ira-t-elle au Pérou ?', choix: ['L’année prochaine', 'Dans dix ans', 'Cette année'], bon: 0, ecoute: 'El año que viene iré a Perú.', aide: 'el año que viene.', explique: '[[el año que viene]] : l’année prochaine.' },
+    { type: 'trous', q: 'Dans vingt ans.', texte: '{Dentro de|En de} [[veinte años]] {habrá|hay} [[coches sin conductor.]]', aide: 'Dans : pour un délai. Et il y aura.', explique: '[[dentro de]] + durée, [[habrá]] : il y aura.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au futur : [[Mis padres]] … ([[venir]]) [[el domingo.]]', bon: 'vendrán', aide: 'Le radical est vendr-. N’oublie pas l’accent.', explique: '[[vendr-]] + -án.' },
+    { type: 'trous', q: 'Une condition.', texte: '[[Si]] {tengo|tendré} [[tiempo,]] {haré|hago} [[una tarta mañana.]]', aide: 'Après si, comme en français.', explique: '[[si]] + présent, puis futur.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Un jour, tu pourras le faire. »', bon: ['Un día', 'podrás', 'hacerlo.'], pieges: ['poderás'], aide: 'Le radical de poder est irrégulier.', explique: '[[podrás]], sans e. Et [[lo]] se colle à l’infinitif.' },
+  ],
+};

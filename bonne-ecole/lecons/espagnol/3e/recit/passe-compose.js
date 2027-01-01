@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Former et employer le passé composé.',
+  tuto: [
+    { t: 'Un seul auxiliaire', texte: 'En français, deux auxiliaires : avoir et être. En espagnol, **un seul** : [[haber]].\n\n[[he, has, ha, hemos, habéis, han]]',
+      schema: exemples(['[[He comido.]] J’ai mangé.', '[[He ido al cine.]] Je suis allé au cinéma.'], 'es'),
+      dit: 'En français, on hésite : j’ai mangé, je suis allé. En espagnol, c’est toujours le même auxiliaire, [[haber. He, has, ha, hemos, habéis, han.]] [[He comido]], j’ai mangé. [[He ido]], je suis allé.' },
+    { t: 'Le participe passé', texte: '**-ar** devient **-ado**. **-er** et **-ir** deviennent **-ido**.\n\nIl ne s’accorde **jamais** avec [[haber]].',
+      schema: tableau([['Infinitif', 'Participe'], ['[[hablar]]', '[[hablado]]'], ['[[comer]]', '[[comido]]'], ['[[vivir]]', '[[vivido]]']], 'es'),
+      dit: '[[Hablar, hablado. Comer, comido. Vivir, vivido.]] Et il ne s’accorde jamais ! [[Ana ha llegado]], Ana est arrivée. [[Ellas han llegado]], elles sont arrivées. Toujours pareil.' },
+    { t: 'Les irréguliers', texte: 'À apprendre par cœur.',
+      schema: tableau([['Infinitif', 'Participe'], ['[[hacer]]', '[[hecho]]'], ['[[ver]]', '[[visto]]'], ['[[decir]]', '[[dicho]]'], ['[[escribir]]', '[[escrito]]'], ['[[poner]]', '[[puesto]]'], ['[[volver]]', '[[vuelto]]']], 'es'),
+      dit: 'Quelques-uns sont irréguliers. [[Hacer, hecho. Ver, visto. Decir, dicho. Escribir, escrito. Poner, puesto. Volver, vuelto. Abrir, abierto. Romper, roto.]] Répète-les !' },
+    { t: 'On ne les sépare pas', texte: 'Rien entre [[haber]] et le participe.\n\nJ’ai **beaucoup** mangé : [[He comido mucho.]]\n\nJe l’ai vu : [[Lo he visto.]]',
+      schema: exemples(['[[He comido mucho.]] J’ai beaucoup mangé.', '[[Lo he visto.]] Je l’ai vu.'], 'es'),
+      dit: 'En français, on dit : j’ai beaucoup mangé. En espagnol, rien ne se glisse au milieu ! [[He comido mucho.]] Et les pronoms vont devant : [[Lo he visto]], je l’ai vu.' },
+    { t: 'Quand l’employer ?', texte: 'Quand le moment **n’est pas fini** : [[hoy, esta semana, este año]], ou avec [[ya]] (déjà), [[todavía no]] (pas encore).\n\nQuand il est **fini** : passé simple, avec [[ayer]], [[en 2020]].',
+      schema: tableau([['Encore en cours', 'Terminé'], ['[[Hoy he comido aquí.]]', '[[Ayer comí aquí.]]'], ['[[Este año he viajado.]]', '[[En 2020 viajé.]]']], 'es'),
+      dit: 'Si la période continue encore, c’est le passé composé. [[Hoy he trabajado mucho.]] Aujourd’hui, j’ai beaucoup travaillé. Si elle est finie, c’est le passé simple. [[Ayer trabajé mucho.]] En Amérique latine, on préfère souvent le passé simple partout.' },
+  ],
+  retenir: ['[[he, has, ha, hemos, habéis, han]] + participe invariable', '**-ado**, **-ido**, et [[hecho, visto, dicho, escrito, puesto, vuelto]]', 'Rien entre [[haber]] et le participe.', '[[hoy]] + passé composé, [[ayer]] + passé simple'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque infinitif à son participe.', paires: [['[[hacer]]', '[[hecho]]'], ['[[ver]]', '[[visto]]'], ['[[escribir]]', '[[escrito]]'], ['[[decir]]', '[[dicho]]'], ['[[comer]]', '[[comido]]']], aide: 'Un seul est régulier.', explique: '[[hecho, visto, escrito, dicho]] sont irréguliers.' },
+    { type: 'trous', q: 'Elles sont arrivées.', texte: '[[Ellas]] {han|son} {llegado|llegadas}.', aide: 'Un seul auxiliaire, et pas d’accord.', explique: '[[haber]] + participe invariable.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec [[haber]] : [[Nosotros]] … [[visto la película.]]', bon: 'hemos', aide: 'he, has, ha, …', explique: '[[hemos visto]] : nous avons vu.' },
+    { type: 'choix', q: 'Comment dire « J’ai bien dormi » ?', choix: ['[[He dormido bien.]]', '[[He bien dormido.]]', '[[Soy dormido bien.]]'], bon: 0, aide: 'Rien entre les deux mots.', explique: 'On ne sépare jamais [[haber]] du participe.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le participe de [[poner]] : [[¿Dónde has]] … [[las llaves?]]', bon: 'puesto', aide: 'Il est irrégulier.', explique: '[[poner]] : [[puesto]].' },
+    { type: 'trous', q: 'Aujourd’hui ou hier ?', texte: '[[Hoy]] {he comido|comí} [[en casa, pero ayer]] {comí|he comido} [[fuera.]]', aide: 'hoy n’est pas fini.', explique: '[[hoy]] + passé composé, [[ayer]] + passé simple.' },
+    { type: 'choix', q: 'Écoute. Qu’est-ce qui est vrai ?', choix: ['Elle n’a pas encore fini.', 'Elle a déjà fini.', 'Elle ne veut pas finir.'], bon: 0, ecoute: 'Todavía no he terminado los deberes.', aide: 'todavía no.', explique: '[[todavía no]] : pas encore.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je l’ai beaucoup cherché. »', bon: ['Lo', 'he', 'buscado', 'mucho.'], pieges: ['soy'], aide: 'Le pronom, l’auxiliaire, le participe.', explique: '[[Lo he buscado mucho.]]' },
+  ],
+};
