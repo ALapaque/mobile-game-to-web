@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Former le conditionnel et exprimer un souhait, une politesse, une condition.',
+  tuto: [
+    { t: 'Et si… ?', texte: 'Le **conditionnel** parle de ce qui est imaginé, souhaité ou demandé poliment.',
+      schema: exemples(['Si j’avais des ailes, je ==volerais==.', 'Je ==voudrais== un thé, s’il vous plaît.']),
+      dit: 'Si j’avais des ailes, je volerais. Je n’ai pas d’ailes, mais j’imagine. Je voudrais un thé, s’il vous plaît : c’est plus poli que je veux. Ce temps qui rêve et qui est bien élevé, c’est le conditionnel.' },
+    { t: 'Un mélange de deux temps', texte: 'Radical du **futur** + terminaisons de l’**imparfait**.',
+      schema: tableau([['Futur', 'Conditionnel'], ['je chante**rai**', 'je chante**rais**'], ['il se**ra**', 'il se**rait**'], ['nous i**rons**', 'nous i**rions**']]),
+      dit: 'Pour le fabriquer, mélange deux temps que tu connais. Le radical du futur, et les terminaisons de l’imparfait. Je chanterai, je chanterais. Il sera, il serait. Nous irons, nous irions.' },
+    { t: 'Ses terminaisons', texte: '==rais, rais, rait, rions, riez, raient==\nLes irréguliers sont les mêmes qu’au futur.',
+      schema: exemples(['je serais, tu aurais, il ferait', 'nous pourrions, vous viendriez, ils verraient']),
+      dit: 'Les terminaisons : rais, rais, rait, rions, riez, raient. Tu connais déjà les irréguliers, puisque ce sont ceux du futur : je serais, tu aurais, il ferait, nous pourrions.' },
+    { t: '-rai ou -rais ?', texte: 'Change de personne : mets **nous**.',
+      schema: tableau([['Phrase', 'Avec « nous »', 'On écrit'], ['Demain, je partir…', 'nous partirons', 'partir**ai**'], ['Si je pouvais, je partir…', 'nous partirions', 'partir**ais**']]),
+      dit: 'Je partirai, ou je partirais ? On entend presque la même chose. L’astuce : remplace je par nous. Demain, nous partirons : c’est le futur, sans s. Si nous pouvions, nous partirions : c’est le conditionnel, avec un s.' },
+    { t: 'Jamais après « si »', texte: '*Si* + imparfait, puis conditionnel. On ne dit **pas** « si j’aurais ».',
+      schema: exemples(['Si j’==étais== riche, j’==achèterais== une île.']),
+      dit: 'Une règle d’or, pour finir. Les si n’aiment pas les rais ! On dit : si j’étais riche, j’achèterais une île. Jamais : si je serais. L’imparfait après si, le conditionnel dans l’autre partie. À toi !' },
+  ],
+  retenir: ['Radical du **futur** + terminaisons de l’**imparfait**.', '*-rai* ou *-rais* ? Remplace par **nous**.', '*Si* + **imparfait**, puis **conditionnel** : *si j’avais… je ferais…*'],
+  exos: [
+    { type: 'saisie', clavier: 'texte', q: 'Mets au conditionnel : « tu (aimer) ». Écris seulement le verbe.', bon: 'aimerais', aide: 'Futur : tu aimeras.', explique: 'aime- + rais = **aimerais**.' },
+    { type: 'choix', q: 'Quelle demande est la plus polie ?', choix: ['Pourriez-vous m’aider ?', 'Vous pouvez m’aider ?', 'Aidez-moi.', 'Vous m’aidez ?'], bon: 0, aide: 'Cherche le conditionnel.', explique: '« Pourriez » est au conditionnel : il adoucit la demande.' },
+    { type: 'paires', q: 'Relie le futur au conditionnel.', paires: [['je serai', 'je serais'], ['nous irons', 'nous irions'], ['ils auront', 'ils auraient'], ['il fera', 'il ferait']], aide: 'Le radical ne bouge pas.', explique: 'Seule la terminaison change : celle de l’imparfait.' },
+    { type: 'trous', q: 'Mets « si » d’accord.', texte: 'Si j’{avais|aurais} un bateau, je {ferais|faisais} le tour du monde.', aide: 'Les « si » n’aiment pas les « rais ».', explique: 'Si + imparfait, puis conditionnel.' },
+    { type: 'trous', q: 'Fais le test avec « nous ».', texte: 'Demain, je {finirai|finirais} ce livre. À ta place, je {finirais|finirai} celui-ci.', aide: 'Demain, nous finirons. À ta place, nous finirions.', explique: 'Le premier est une certitude (futur), le second est imaginé (conditionnel).' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au conditionnel : « nous (pouvoir) ». Écris seulement le verbe.', bon: 'pourrions', aide: 'Nous pourrons, avec deux « r ».', explique: 'pour- + rions = **pourrions**.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['Si tu venais, je serais content.', 'Si tu viendrais, je serais content.', 'Si tu venais, je serai content.', 'Si tu viendras, je suis content.'], bon: 0, aide: 'Imparfait après « si ».', explique: '« venais » est à l’imparfait, « serais » au conditionnel.' },
+    { type: 'ordre', q: 'Construis une phrase de rêve.', bon: ['Si', 'les chats', 'parlaient,', 'ils', 'raconteraient', 'leurs secrets.'], pieges: ['parleraient'], aide: 'Quel temps juste après « si » ?', explique: '*parlaient* (imparfait) après « si », *raconteraient* (conditionnel) ensuite.' },
+  ],
+};

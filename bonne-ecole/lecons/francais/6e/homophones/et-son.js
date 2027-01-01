@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Distinguer le verbe être des petits mots qui lui ressemblent.',
+  tuto: [
+    { t: 'Le verbe être se déguise', texte: 'Deux paires de mots, un même test : essayer le verbe **être** à l’imparfait.',
+      schema: exemples(['Il ==est== tard ==et== j’ai sommeil.', '==Son== père et ==son== frère ==sont== là.']),
+      dit: 'Il est tard et j’ai sommeil. Son père et son frère sont là. À l’oral, aucun problème. À l’écrit, c’est le verbe être qui se cache. Un seul test va tout régler : mettre à l’imparfait.' },
+    { t: 'est : le verbe être', texte: 'On peut dire **était**.',
+      schema: exemples(['La soupe ==est== chaude. → *était chaude* : ça marche.', 'Elle ==est== partie. → *était partie* : ça marche.']),
+      dit: 'Le mot est, e s t, c’est le verbe être. Remplace par était. La soupe était chaude : ça marche. Elle était partie : ça marche aussi. On écrit donc e s t.' },
+    { t: 'et : il ajoute', texte: 'On peut dire **et puis**.\n*Et* est une conjonction de coordination.',
+      schema: exemples(['du sel ==et== du poivre → *et puis du poivre*', 'Il rit ==et== il pleure.']),
+      dit: 'Et, e t, sert à ajouter. On peut dire : et puis. Du sel et puis du poivre. Il rit et puis il pleure. Et si tu essaies avec était : du sel était du poivre ? Impossible !' },
+    { t: 'sont : le verbe être au pluriel', texte: 'On peut dire **étaient**.',
+      schema: exemples(['Les rues ==sont== vides. → *étaient vides*']),
+      dit: 'Même chose au pluriel. Sont, avec un t, c’est le verbe être. Les rues étaient vides : ça marche. On écrit s o n t.' },
+    { t: 'son : un déterminant', texte: '*Son* est suivi d’un **nom**. On peut dire **mon** ou **ton**.',
+      schema: tableau([['Le mot', 'Le test'], ['est', 'était'], ['et', 'et puis'], ['sont', 'étaient'], ['son', 'mon']]),
+      dit: 'Son, sans t, est un déterminant, devant un nom. Il range son vélo. On peut dire : mon vélo. Voilà tes quatre tests : était, et puis, étaient, mon. À toi !' },
+  ],
+  retenir: ['**est** = était. **et** = et puis.', '**sont** = étaient. **son** = mon, ton.'],
+  exos: [
+    { type: 'trous', q: 'Choisis.', texte: 'Le ciel {est|et} bleu {et|est} la mer {est|et} calme.', aide: 'Était, ou et puis ?', explique: 'était bleu, et puis, était calme.' },
+    { type: 'trous', q: 'Choisis.', texte: '{Son|Sont} chien et {son|sont} chat {sont|son} amis.', aide: 'Mon, ou étaient ?', explique: '*mon* chien, *mon* chat, *étaient* amis.' },
+    { type: 'paires', q: 'Relie chaque mot à son test.', paires: [['est', 'était'], ['et', 'et puis'], ['sont', 'étaient'], ['son', 'mon']], aide: 'Lesquels viennent du verbe être ?', explique: 'Un mot, un test : c’est la méthode la plus sûre.' },
+    { type: 'choix', q: 'Quelle est la classe de « son » dans « son livre » ?', choix: ['déterminant', 'verbe', 'pronom', 'préposition'], bon: 0, aide: 'Il est placé devant un nom.', explique: '*son* est un déterminant possessif.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Elle est fatiguée et elle dort.', 'Elle et fatiguée est elle dort.', 'Elle est fatiguée est elle dort.', 'Elle et fatiguée et elle dort.'], bon: 0, aide: 'Fais deux fois le test.', explique: '*était* fatiguée, *et puis* elle dort.' },
+    { type: 'trous', q: 'Plus difficile.', texte: 'Où {sont|son} passés mes gants ? Il {est|et} parti avec {son|sont} sac {et|est} les miens.', aide: 'Étaient passés, était parti.', explique: '« sont » et « est » sont ici des auxiliaires du passé composé.' },
+    { type: 'choix', q: '« Les oiseaux … partis, … nid est vide. » Quels mots manquent ?', choix: ['sont, leur', 'son, leur', 'sont, sont', 'son, son'], bon: 0, aide: 'Étaient partis… À qui est le nid ?', explique: '*étaient* partis : **sont**. Le nid appartient à plusieurs oiseaux : **leur**.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le mot qui manque : « Le boulanger … sa femme ouvrent à six heures. »', bon: 'et', aide: 'Ils sont deux.', explique: '*et puis* sa femme : **et**.' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Compter les propositions et dire comment elles sont reliées.',
+  tuto: [
+    { t: 'Compter les verbes', texte: 'Pour analyser une phrase, repère les **verbes conjugués**.',
+      schema: exemples(['Le vent ==souffle==. → un verbe', 'Le vent ==souffle== et les volets ==claquent==. → deux verbes']),
+      dit: 'Premier réflexe : compte les verbes conjugués. Le vent souffle : un verbe. Le vent souffle et les volets claquent : deux verbes. Attention, un infinitif, comme souffler, n’est pas conjugué. On ne le compte pas.' },
+    { t: 'La proposition', texte: 'Une **proposition** est un groupe de mots organisé autour d’un **verbe conjugué**.\n\nUne seule proposition : **phrase simple**. Plusieurs : **phrase complexe**.',
+      dit: 'Autour de chaque verbe conjugué, il y a une proposition. Une seule proposition, c’est une phrase simple. Plusieurs propositions, c’est une phrase complexe. Attention : simple ne veut pas dire courte ! Une phrase simple peut être très longue.' },
+    { t: 'Relier : juxtaposer, coordonner', texte: '**Juxtaposition** : une virgule, un point-virgule ou deux-points.\n**Coordination** : *mais, ou, et, donc, or, ni, car*.',
+      schema: exemples(['Il pleut==,== je reste au chaud.', 'Il pleut, ==donc== je reste au chaud.']),
+      dit: 'Comment coller deux propositions ? On peut mettre un simple signe de ponctuation : il pleut, je reste au chaud. C’est la juxtaposition. On peut mettre mais, ou, et, donc, or, ni, car : il pleut, donc je reste au chaud. C’est la coordination.' },
+    { t: 'Subordonner', texte: '**Subordination** : une proposition dépend de l’autre. La **subordonnée** commence par un mot comme *que, quand, parce que, si, qui*.\n*Je reste au chaud* : principale. *Parce qu’il pleut* : subordonnée.',
+      schema: exemples(['Je reste au chaud ==parce qu’==il pleut.']),
+      dit: 'Troisième façon : la subordination. Je reste au chaud parce qu’il pleut. Parce qu’il pleut ne peut pas vivre tout seul. Il dépend de la proposition principale, je reste au chaud. C’est une proposition subordonnée.' },
+    { t: 'La méthode', texte: 'Souligne les verbes conjugués, sépare les propositions, puis regarde ce qui les relie.',
+      schema: tableau([['Ce qui relie', 'On parle de'], [', ; :', 'juxtaposition'], ['mais, ou, et, donc, or, ni, car', 'coordination'], ['que, quand, si, parce que, qui', 'subordination']]),
+      dit: 'Résumons la méthode. Un : trouve les verbes conjugués. Deux : sépare les propositions. Trois : regarde la colle. Un signe de ponctuation, c’est la juxtaposition. Mais, ou, et, donc, or, ni, car : la coordination. Que, quand, si, parce que : la subordination. À toi !' },
+  ],
+  retenir: ['Un verbe conjugué = une **proposition**.', 'Une proposition : phrase **simple**. Plusieurs : phrase **complexe**.', 'Trois liens : **juxtaposition, coordination, subordination**.'],
+  exos: [
+    { type: 'saisie', q: 'Combien de propositions dans : « Quand la cloche sonne, les élèves rangent leurs affaires et ils sortent. » ?', bon: 3, aide: 'Compte les verbes conjugués.', explique: 'sonne, rangent, sortent : trois verbes conjugués, trois propositions.' },
+    { type: 'choix', q: 'Quelle phrase est simple ?', choix: ['Ce matin, dans la cour, trois chats dorment au soleil.', 'Il rit et elle chante.', 'Je sais que tu mens.', 'Il dort, je lis.'], bon: 0, aide: 'Simple ne veut pas dire courte.', explique: 'Un seul verbe conjugué, « dorment » : c’est une phrase simple, même si elle est longue.' },
+    { type: 'paires', q: 'Relie chaque phrase à son lien.', paires: [['Il tombe, il se relève.', 'juxtaposition'], ['Il tombe, mais il se relève.', 'coordination'], ['Il rit quand il tombe.', 'subordination']], aide: 'Regarde le mot ou le signe entre les deux verbes.', explique: 'Une virgule, la conjonction « mais », la conjonction « quand ».' },
+    { type: 'choix', q: 'Dans « Je crois que tu as raison », quelle est la subordonnée ?', choix: ['que tu as raison', 'Je crois', 'tu as', 'raison'], bon: 0, aide: 'Elle commence par un mot subordonnant.', explique: '« que tu as raison » dépend de « Je crois » et commence par « que ».' },
+    { type: 'trous', q: 'Choisis le mot qui subordonne.', texte: 'Nous sortirons {si|donc} le soleil revient. Je souris {parce que|car} tu es là.', aide: 'Il ne doit pas faire partie de « mais, ou, et, donc, or, ni, car ».', explique: '« si » et « parce que » introduisent une subordonnée. « donc » et « car » coordonnent.' },
+    { type: 'choix', q: 'Vrai ou faux : « Je veux apprendre à nager » est une phrase complexe.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Combien de verbes sont conjugués ?', explique: 'Seul « veux » est conjugué. « apprendre » et « nager » sont à l’infinitif : la phrase est simple.' },
+    { type: 'ordre', q: 'Construis une phrase complexe par subordination.', bon: ['Mon frère', 'dort encore', 'parce qu’', 'il est', 'fatigué.'], pieges: ['et'], aide: 'Le mot de trop coordonne.', explique: '« parce qu’il est fatigué » dépend de « Mon frère dort encore ».' },
+    { type: 'choix', q: '« La nuit tombe ; les étoiles s’allument, et le silence s’installe. » Comment les trois propositions sont-elles reliées ?', choix: ['Juxtaposition, puis coordination', 'Coordination, puis subordination', 'Juxtaposition partout', 'Subordination partout'], bon: 0, aide: 'Regarde le point-virgule, puis « et ».', explique: 'Un point-virgule juxtapose, « et » coordonne.' },
+  ],
+};

@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Conjuguer les verbes des 1er et 2e groupes sans se tromper de terminaison.',
+  tuto: [
+    { t: 'Radical + terminaison', texte: 'Un verbe conjugué a deux parties : le **radical**, qui porte le sens, et la **terminaison**, qui change avec la personne.\nL’infinitif en **-er** (sauf *aller*) : 1er groupe. L’infinitif en **-ir**, avec *nous …issons* : 2e groupe.',
+      schema: exemples(['je chant==e==, nous chant==ons==']),
+      dit: 'Un verbe conjugué, c’est comme un petit train. La locomotive, c’est le radical, qui porte le sens. Le wagon, c’est la terminaison, qui change avec la personne. Je chante, nous chantons. Les verbes en e r forment le premier groupe, sauf aller. Les verbes comme finir, nous finissons, forment le deuxième.' },
+    { t: 'Le 1er groupe', texte: 'Terminaisons : ==e, es, e, ons, ez, ent==.',
+      schema: tableau([['Personne', 'chanter'], ['je', 'chant**e**'], ['tu', 'chant**es**'], ['il, elle, on', 'chant**e**'], ['nous', 'chant**ons**'], ['vous', 'chant**ez**'], ['ils, elles', 'chant**ent**']]),
+      dit: 'Les terminaisons du premier groupe : e, e s, e, o n s, e z, e n t. Écoute : je chante, tu chantes, il chante, ils chantent. On entend quatre fois la même chose, mais cela ne s’écrit pas pareil ! Avec tu, toujours un s.' },
+    { t: 'Le 2e groupe', texte: 'Terminaisons : ==is, is, it, issons, issez, issent==.',
+      schema: tableau([['Personne', 'finir'], ['je', 'fin**is**'], ['tu', 'fin**is**'], ['il, elle, on', 'fin**it**'], ['nous', 'fin**issons**'], ['vous', 'fin**issez**'], ['ils, elles', 'fin**issent**']]),
+      dit: 'Au deuxième groupe : je finis, tu finis, il finit, nous finissons, vous finissez, ils finissent. Entends-tu le double s au pluriel ? C’est la marque du deuxième groupe. Grandir, choisir, réussir, rougir se conjuguent pareil.' },
+    { t: 'Les radicaux qui bougent', texte: 'Le son doit rester le même, alors l’écriture s’adapte.',
+      schema: tableau([['Verbes', 'Exemple'], ['en -ger', 'nous mang**e**ons'], ['en -cer', 'nous lan**ç**ons'], ['en -yer', 'je netto**i**e, nous nettoyons'], ['appeler, jeter', 'j’appe**ll**e, je je**tt**e'], ['acheter, lever', 'j’ach**è**te, je l**è**ve']]),
+      dit: 'Certains verbes changent un peu leur radical, pour garder le bon son. Nous mangeons, avec un e. Nous lançons, avec une cédille. Je nettoie, mais nous nettoyons. J’appelle prend deux l, nous appelons un seul. J’achète prend un accent grave.' },
+    { t: 'Le piège des verbes en -ier, -uer, -ouer', texte: 'Je **crie**, tu **cries**, il **crie** : on n’entend pas le **e**, mais il est là.\n\nCe sont des verbes en **-er** : *oublier, jouer, continuer, copier*.',
+      dit: 'Dernier piège : crier, oublier, jouer, continuer. On dit : il crie, et l’on n’entend pas de e. Pourtant il faut l’écrire, car l’infinitif finit par e r. Avant d’écrire, demande-toi toujours : quel est l’infinitif ? À toi !' },
+  ],
+  retenir: ['1er groupe : **e, es, e, ons, ez, ent**.', '2e groupe : **is, is, it, issons, issez, issent**.', 'Avant d’écrire, cherche l’**infinitif** : *il crie* (crier), *il finit* (finir).'],
+  exos: [
+    { type: 'trous', q: 'Choisis la terminaison.', texte: 'Tu {regardes|regarde} la mer et ils {regardent|regarde} le ciel.', aide: 'Avec « tu », une lettre ne manque jamais.', explique: '« tu » : -es. « ils » : -ent.' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue au présent : « nous (choisir) ». Écris seulement le verbe.', bon: 'choisissons', aide: '2e groupe : on entend « iss ».', explique: 'nous chois**issons**, comme *nous finissons*.' },
+    { type: 'choix', q: 'Quel verbe est du 2e groupe ?', choix: ['réussir', 'partir', 'venir', 'dormir'], bon: 0, aide: 'Essaie avec « nous » : …issons ?', explique: '*nous réussissons*, mais *nous partons, nous venons, nous dormons*.' },
+    { type: 'trous', q: 'Regarde l’infinitif.', texte: 'Il {oublie|oublit} son sac. Elle {rougit|rougie} de joie.', aide: 'Oublier ou oublir ? Rougir ou rougier ?', explique: '*Oublier* est en -er : il oublie. *Rougir* est du 2e groupe : elle rougit.' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue au présent : « nous (manger) ». Écris seulement le verbe.', bon: 'mangeons', aide: 'Le « g » doit garder le son « j ».', explique: 'Devant « o », il faut un **e** : mang**e**ons.' },
+    { type: 'paires', q: 'Relie chaque sujet à son verbe.', paires: [['Je', 'grandis'], ['Léa', 'grandit'], ['Mes cousins', 'grandissent'], ['Vous', 'grandissez']], aide: 'Grandir : 2e groupe.', explique: 'is, it, issent, issez.' },
+    { type: 'choix', q: 'Quelle forme est correcte ?', choix: ['nous lançons', 'nous lancons', 'nous lanceons', 'nous lanssons'], bon: 0, aide: 'Devant « o », le « c » a besoin d’aide.', explique: 'La **cédille** garde le son « s » devant a, o, u.' },
+    { type: 'trous', q: 'Attention aux radicaux.', texte: 'J’{appelle|appele} le chien, nous {appelons|appellons} le chat, tu {achètes|achetes} du lait.', aide: 'Deux « l » seulement quand le « e » s’entend « è ».', explique: 'j’appe**ll**e, mais nous appe**l**ons. *Acheter* prend un accent grave : tu achètes.' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue au présent : « Mes voisins (jouer) aux cartes. » Écris seulement le verbe.', bon: 'jouent', aide: 'L’infinitif est en -er, le sujet au pluriel.', explique: 'ils jou**ent** : on n’entend pas la terminaison, mais elle est là.' },
+  ],
+};

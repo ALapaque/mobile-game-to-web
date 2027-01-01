@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Repérer les compléments de lieu, de temps, de manière, de cause.',
+  tuto: [
+    { t: 'Les circonstances de l’action', texte: 'Quand ? Où ? Comment ? Les **compléments circonstanciels** (CC) répondent à ces questions.',
+      schema: exemples(['Chaque matin, au parc, elle court ==en silence==.']),
+      dit: 'Elle court. C’est une phrase complète. Mais on peut ajouter des détails. Chaque matin, au parc, elle court en silence. Quand ? Où ? Comment ? Ces détails s’appellent des compléments circonstanciels : ils donnent les circonstances de l’action.' },
+    { t: 'On peut les déplacer', texte: 'Le plus souvent, on peut **déplacer** ou **supprimer** un CC.',
+      schema: exemples(['==Le soir==, les chauves-souris sortent.', 'Les chauves-souris sortent ==le soir==.', 'Les chauves-souris sortent.']),
+      dit: 'Comment les reconnaître ? Ils sont mobiles. Le soir, les chauves-souris sortent. Les chauves-souris sortent le soir. Et si je l’enlève, la phrase tient toujours : les chauves-souris sortent. Mobile et facultatif : voilà le complément circonstanciel.' },
+    { t: 'Lieu, temps, manière, cause', texte: 'Pose la bonne question pour trouver de quelle circonstance il s’agit.',
+      schema: tableau([['CC', 'Question', 'Exemple'], ['lieu', 'où ?', 'dans la grotte'], ['temps', 'quand ? combien de temps ?', 'pendant une heure'], ['manière', 'comment ?', 'avec soin'], ['cause', 'pourquoi ?', 'à cause du froid']]),
+      dit: 'Il en existe plusieurs sortes. Le lieu, où ? Dans la grotte. Le temps, quand ? Pendant une heure. La manière, comment ? Avec soin. La cause, pourquoi ? À cause du froid.' },
+    { t: 'De quoi sont-ils faits ?', texte: 'Un CC peut tenir en un seul mot ou contenir un verbe.',
+      schema: exemples(['==hier== → adverbe', '==dans la rue== → groupe avec préposition', '==ce matin== → groupe nominal', '==quand il pleut== → proposition subordonnée']),
+      dit: 'Ils peuvent prendre plusieurs formes. Un adverbe : hier. Un groupe avec une préposition : dans la rue. Un groupe nominal : ce matin. Et même une proposition entière : quand il pleut.' },
+    { t: 'CC ou complément d’objet ?', texte: '*Le soir, il mange* : possible. *La soupe, il mange* : impossible.',
+      schema: exemples(['Il mange ==le soir==. → CC de temps', 'Il mange ==la soupe==. → COD']),
+      dit: 'Compare. Il mange le soir. Il mange la soupe. Le soir peut passer devant : le soir, il mange. C’est un complément circonstanciel. La soupe, il mange ? Cela ne se dit pas. C’est un complément d’objet. À toi !' },
+  ],
+  retenir: ['Un **CC** donne les circonstances : lieu, temps, manière, cause…', 'Le plus souvent, on peut le **déplacer** et le **supprimer**.', '*Il mange le soir* (CC), *il mange la soupe* (COD).'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque groupe à sa circonstance.', paires: [['sous le pont', 'lieu'], ['à minuit', 'temps'], ['avec douceur', 'manière'], ['à cause du bruit', 'cause']], aide: 'Où ? Quand ? Comment ? Pourquoi ?', explique: 'Poser la bonne question suffit presque toujours.' },
+    { type: 'choix', q: 'Quel groupe est un CC dans « Les loups hurlent pendant la nuit » ?', choix: ['pendant la nuit', 'Les loups', 'hurlent'], bon: 0, aide: 'Quel groupe peux-tu supprimer ?', explique: '« Les loups hurlent » tient debout sans lui. C’est un CC de temps.' },
+    { type: 'choix', q: '« Elle a rougi de honte. » Quelle circonstance est-ce ?', choix: ['la cause', 'le lieu', 'le temps'], bon: 0, aide: 'Pourquoi a-t-elle rougi ?', explique: 'Elle a rougi parce qu’elle avait honte : c’est un CC de cause.' },
+    { type: 'trous', q: 'Complète avec le bon type.', texte: '« Demain » est un CC de {temps|lieu}. « Ici » est un CC de {lieu|temps}.', aide: 'Quand ? Où ?', explique: 'Un adverbe seul peut être un complément circonstanciel.' },
+    { type: 'ordre', q: 'Place le CC de temps au début, le CC de lieu à la fin.', bon: ['Chaque été,', 'nous campons', 'au bord du lac.'], aide: 'Commence par « quand ».', explique: '« Chaque été » : temps. « au bord du lac » : lieu.' },
+    { type: 'choix', q: 'Dans quelle phrase « la nuit » est-il un CC de temps ?', choix: ['Le hibou chasse la nuit.', 'Le peintre dessine la nuit étoilée.', 'La nuit tombe.', 'J’aime la nuit.'], bon: 0, aide: 'Dans laquelle peux-tu le mettre en tête de phrase ?', explique: '« La nuit, le hibou chasse. » Ailleurs, c’est un COD ou un sujet.' },
+    { type: 'saisie', q: 'Combien de compléments circonstanciels dans : « Hier, dans le grenier, Jade a ouvert doucement le coffre. » ?', bon: 3, aide: 'Quand ? Où ? Comment ? Et « le coffre » ?', explique: 'Hier (temps), dans le grenier (lieu), doucement (manière). « le coffre » est COD.' },
+    { type: 'choix', q: 'Quel CC de manière convient : « Il referma la porte … » ?', choix: ['sans bruit', 'à l’aube', 'dans le couloir', 'à cause du vent'], bon: 0, aide: 'Comment ?', explique: '« sans bruit » dit la manière. Les autres disent le temps, le lieu, la cause.' },
+  ],
+};

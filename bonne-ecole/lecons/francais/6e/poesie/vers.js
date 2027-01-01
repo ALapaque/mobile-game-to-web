@@ -1,0 +1,32 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Décrire un poème avec les bons mots et compter les syllabes.',
+  tuto: [
+    { t: 'À quoi ressemble un poème ?', texte: 'Un **vers** est une ligne de poème. Une **strophe** est un groupe de vers, séparé des autres par un blanc.',
+      schema: tableau([['Strophe', 'Nombre de vers'], ['distique', '2'], ['tercet', '3'], ['quatrain', '4']]),
+      dit: 'Un poème se reconnaît souvent d’un coup d’œil : on va à la ligne avant la fin. Chaque ligne s’appelle un vers. Un groupe de vers s’appelle une strophe. Deux vers, c’est un distique. Trois vers, un tercet. Quatre vers, un quatrain.' },
+    { t: 'Les rimes', texte: 'Une **rime**, c’est le retour du même son à la fin de deux vers.',
+      schema: tableau([['Disposition', 'Nom'], ['A A B B', 'rimes suivies (ou plates)'], ['A B A B', 'rimes croisées'], ['A B B A', 'rimes embrassées']]),
+      dit: 'La rime, c’est le même son qui revient à la fin des vers. On donne une lettre à chaque son. A A B B : ce sont des rimes suivies. A B A B : des rimes croisées. A B B A : des rimes embrassées, parce que les deux A serrent les deux B dans leurs bras.' },
+    { t: 'Compter les syllabes', texte: 'Le **e** ne se compte pas à la fin d’un vers, ni devant une voyelle. Il se compte devant une consonne.\n\n*De / main / dès / l’au / b(e) à / l’heu / r(e) où / blan / chit / la / cam / pagn(e)* : ==12 syllabes==.\n\n(Victor Hugo, *Les Contemplations*)',
+      dit: 'Pour mesurer un vers, on compte ses syllabes. Attention au e. À la fin du vers, il ne compte pas. Devant une voyelle, non plus. Devant une consonne, il compte ! Compte avec moi ce vers de Victor Hugo : Demain, dès l’aube, à l’heure où blanchit la campagne. Douze syllabes !' },
+    { t: 'Les noms des vers', texte: 'Un vers porte un nom selon son nombre de syllabes.',
+      schema: tableau([['Syllabes', 'Nom du vers'], ['8', 'octosyllabe'], ['10', 'décasyllabe'], ['12', 'alexandrin']]),
+      dit: 'Un vers de huit syllabes s’appelle un octosyllabe, comme la pieuvre, l’octopus, avec ses huit bras. Dix syllabes : un décasyllabe. Douze syllabes : un alexandrin. C’est le grand vers de la poésie et du théâtre français.' },
+    { t: 'Les sons qui chantent', texte: 'La répétition d’une **consonne** est une **allitération**. La répétition d’une **voyelle** est une **assonance**.\nUn poème peut aussi se passer de rimes : ce sont des **vers libres**.',
+      schema: exemples(['==S==ous le ==s==oleil, le ==s==able ==s==iffle.']),
+      dit: 'Enfin, écoute les sons. Sous le soleil, le sable siffle. Tu entends tous ces s ? Quand une consonne se répète, c’est une allitération. Quand c’est une voyelle, c’est une assonance. Et un poème peut très bien ne pas rimer : on parle alors de vers libres.' },
+  ],
+  retenir: ['**Vers** : une ligne. **Strophe** : un groupe de vers.', 'AABB suivies, ABAB croisées, ABBA embrassées.', 'Le **e** final d’un vers ne se compte pas.', '**12** syllabes : un **alexandrin**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa définition.', paires: [['vers', 'une ligne de poème'], ['strophe', 'un groupe de vers'], ['rime', 'même son en fin de vers'], ['quatrain', 'strophe de quatre vers']], aide: 'Du plus petit au plus grand : vers, strophe, poème.', explique: 'Ce sont les mots de base pour décrire un poème.' },
+    { type: 'choix', q: 'Les mots de fin de vers sont : *jour, nuit, amour, bruit*. Quelles rimes sont-ce ?', choix: ['Rimes croisées (ABAB)', 'Rimes suivies (AABB)', 'Rimes embrassées (ABBA)'], bon: 0, aide: 'Donne la lettre A au son « our ».', explique: 'jour (A), nuit (B), amour (A), bruit (B) : les sons alternent, les rimes sont croisées.' },
+    { type: 'saisie', q: 'Combien de syllabes dans un alexandrin ?', bon: 12, aide: 'Autant que d’heures sur une horloge.', explique: 'L’alexandrin compte douze syllabes.' },
+    { type: 'choix', q: 'Les mots de fin sont : *rose, matin, chemin, pose*. Quelles rimes sont-ce ?', choix: ['Rimes embrassées (ABBA)', 'Rimes croisées (ABAB)', 'Rimes suivies (AABB)'], bon: 0, aide: 'Le premier mot rime avec le dernier.', explique: 'rose (A), matin (B), chemin (B), pose (A) : les A entourent les B.' },
+    { type: 'saisie', q: 'Compte les syllabes de ce vers : « Le vent du nord chante dans l’arbre ».', bon: 8, aide: 'Le « e » de « chante » est devant une consonne : il compte. Celui de « arbre » finit le vers : il ne compte pas.', explique: 'Le / vent / du / nord / chan / te / dans / l’arbr(e) : huit syllabes, un octosyllabe.' },
+    { type: 'choix', q: '« Pour qui sont ces serpents qui sifflent sur vos têtes ? » (Racine, *Andromaque*) Que fait entendre ce vers ?', choix: ['Une allitération en « s »', 'Une assonance en « o »', 'Une rime', 'Un vers libre'], bon: 0, aide: 'Dis-le à voix haute. Quel son siffle ?', explique: 'Le son « s » revient cinq fois : on croit entendre les serpents.' },
+    { type: 'ordre', q: 'Remets ce vers de Victor Hugo dans l’ordre.', bon: ['Demain,', 'dès l’aube,', 'à l’heure', 'où blanchit', 'la campagne,'], aide: 'On commence par le moment, du plus large au plus précis.', explique: 'C’est le premier vers d’un poème des *Contemplations* : un alexandrin.' },
+    { type: 'trous', q: 'Complète la fiche.', texte: 'Une strophe de trois vers est un {tercet|quatrain}. Un vers de huit syllabes est un {octosyllabe|alexandrin}.', aide: '« Octo » veut dire huit.', explique: 'Tercet : trois vers. Octosyllabe : huit syllabes, comme « octogone », huit côtés.' },
+    { type: 'choix', q: 'Vrai ou faux : Un poème sans rimes n’est pas un poème.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Repense aux vers libres.', explique: 'Images, rythme et sonorités suffisent : il existe beaucoup de poèmes en vers libres ou même en prose.' },
+  ],
+};

@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Démonter un mot pour deviner son sens.',
+  tuto: [
+    { t: 'Un mot se démonte', texte: '**Préfixe** + **radical** + **suffixe**.\n\nLe radical porte le sens principal. Les autres morceaux le modifient. Le mot obtenu est un **mot dérivé**.',
+      schema: exemples(['==im== · ==mange== · ==able==']),
+      dit: 'Un mot, c’est parfois comme un jeu de construction. Immangeable : im, mange, able. Au centre, le radical, qui porte le sens. Devant, le préfixe. Derrière, le suffixe. Si tu sais démonter un mot, tu peux deviner son sens, même sans dictionnaire.' },
+    { t: 'Le préfixe change le sens', texte: 'Il se place **devant** le radical et ne change pas la classe du mot.',
+      schema: tableau([['Préfixe', 'Sens', 'Exemple'], ['re-', 'à nouveau', 'refaire'], ['in-, im-, ir-, il-', 'contraire', 'invisible'], ['dé-, dés-', 'contraire', 'défaire'], ['pré-', 'avant', 'prévoir'], ['sur-', 'au-dessus', 'survoler']]),
+      dit: 'Le préfixe se place devant. Il change le sens, mais pas la classe du mot. Refaire, c’est faire à nouveau. Invisible, qu’on ne voit pas. Défaire, le contraire de faire. Prévoir, voir avant. Survoler, voler au-dessus.' },
+    { t: 'Le suffixe change la classe', texte: 'Il se place **derrière** le radical.',
+      schema: tableau([['Suffixe', 'Ce qu’il fabrique', 'Exemple'], ['-eur, -euse', 'celui qui fait', 'danseur'], ['-able, -ible', 'qu’on peut', 'lavable'], ['-ment', 'un adverbe', 'doucement'], ['-ette', 'plus petit', 'maisonnette'], ['-tion, -age', 'l’action', 'création']]),
+      dit: 'Le suffixe se place derrière, et il change souvent la classe du mot. Danser est un verbe, danseur est un nom. Laver, lavable : qu’on peut laver. Douce, doucement : voici un adverbe. Et une maisonnette est une petite maison.' },
+    { t: 'Les familles de mots', texte: 'Une **famille** réunit les mots de même radical et de sens lié.\nAttention : *terrible* n’est pas de la famille, il parle de peur !',
+      schema: exemples(['==terr==e, ==terr==ain, en==terr==er, ==terr==estre, sou==terr==ain']),
+      dit: 'Les mots qui partagent un radical et une idée forment une famille. Terre, terrain, enterrer, terrestre, souterrain. Mais méfie-toi des faux cousins : terrible n’a rien à voir avec la terre, il parle de peur.' },
+    { t: 'Une aide pour l’orthographe', texte: 'La famille aide à trouver une **lettre muette**.\nOn écrit aussi **im-** devant *m, b, p* : *impossible*.',
+      schema: exemples(['gran==d== → grandir', 'cham==p== → champêtre', 'ven==t== → venteux']),
+      dit: 'Et voici le plus utile. La famille révèle les lettres muettes ! Grand prend un d, car on dit grandir. Vent prend un t, car on dit venteux. Et devant m, b, p, le préfixe in devient im : impossible. À toi !' },
+  ],
+  retenir: ['**Préfixe** devant, **suffixe** derrière, **radical** au centre.', 'Le suffixe change souvent la **classe** du mot.', 'La **famille** aide à trouver les lettres muettes : *grand, grandir*.'],
+  exos: [
+    { type: 'choix', q: 'Quel est le radical de « relaver » ?', choix: ['lav', 're', 'er', 'rel'], bon: 0, aide: 'Que reste-t-il sans préfixe ni terminaison ?', explique: 're + **lav** + er : laver à nouveau.' },
+    { type: 'paires', q: 'Relie chaque préfixe à son sens.', paires: [['re-', 'à nouveau'], ['in-', 'contraire'], ['pré-', 'avant'], ['sur-', 'au-dessus']], aide: 'Refaire, invisible, prévoir, survoler.', explique: 'Connaître quelques préfixes aide à comprendre des centaines de mots.' },
+    { type: 'choix', q: 'Que signifie « incassable » ?', choix: ['Qu’on ne peut pas casser', 'Qu’on casse souvent', 'Qui casse tout', 'Déjà cassé'], bon: 0, aide: 'in + cass + able.', explique: 'in- (contraire) + casser + -able (qu’on peut).' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le contraire de « possible » avec un préfixe.', bon: 'impossible', aide: 'Devant « p », in- change.', explique: 'in- devient **im-** devant m, b, p.' },
+    { type: 'choix', q: 'Quel mot n’est pas de la famille de « dent » ?', choix: ['accident', 'dentiste', 'dentaire', 'dentifrice'], bon: 0, aide: 'Lequel ne parle pas de dents ?', explique: '*accident* contient les mêmes lettres, mais pas le même sens.' },
+    { type: 'saisie', clavier: 'texte', q: 'Quel nom de la personne qui danse se forme avec le suffixe -eur ?', bon: 'danseur', aide: 'dans + eur.', explique: '*danser* (verbe) devient **danseur** (nom).' },
+    { type: 'trous', q: 'Trouve la lettre muette grâce à la famille.', texte: 'Un plan {haut|hau} (hauteur), un {saut|saud} (sauter), un pas {lent|len} (lenteur).', aide: 'La famille fait entendre la lettre.', explique: 'hau**t**eur, sau**t**er, len**t**eur : la lettre cachée s’entend.' },
+    { type: 'ordre', q: 'Construis le mot qui veut dire « qu’on ne peut pas porter, insupportable ».', bon: ['in', 'sup', 'port', 'able'], pieges: ['ment'], aide: 'Le contraire d’abord.', explique: 'in- (contraire) + supporter + -able : **insupportable**.' },
+    { type: 'trous', q: 'Quel suffixe ?', texte: 'Une petite fille : une {fillette|fillage}. L’action de laver : le {lavage|laveur}.', aide: 'Petit, ou action ?', explique: '-ette rend plus petit, -age nomme l’action. Le *laveur*, lui, est celui qui lave.' },
+  ],
+};
