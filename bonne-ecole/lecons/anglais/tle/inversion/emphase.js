@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Donner du relief : inversion, do emphatique, phrases clivées.',
+  tuto: [
+    { t: 'Pourquoi bousculer l’ordre ?', texte: 'L’ordre anglais est strict : sujet, verbe, complément. Le ==renverser== attire donc tout de suite l’attention.',
+      schema: exemples(['Ordre normal : [[I have never seen such a mess.]]', 'Ordre renversé : [[Never have I seen such a mess.]]']),
+      dit: 'En anglais, chaque mot a sa place attitrée. Alors, quand on en déplace un, tout le monde se retourne. [[I have never seen such a mess]] : constat. [[Never have I seen such a mess!]] Là, on entend la mère de famille les mains sur les hanches. L’inversion, c’est un projecteur.' },
+    { t: 'Never, rarely, not only', texte: 'Un adverbe **négatif** ou **restrictif** en tête : on inverse comme dans une **question**.',
+      schema: tableau([['En tête', 'La suite'], ['[[Never…]]', '[[have I felt so proud.]]'], ['[[Rarely…]]', '[[do we hear such a voice.]]'], ['[[Not only…]]', '[[did she win, but she also broke the record.]]'], ['[[Only then…]]', '[[did I understand.]]']]),
+      dit: 'La recette : le mot négatif d’abord, puis l’ordre d’une question. Auxiliaire, sujet, verbe. [[Rarely do we hear such a voice.]] D’où sort ce [[do]] ? De la question, tout simplement : [[do we hear]]. Et le duo star des bonnes copies : [[Not only did she win, but she also broke the record.]] Non seulement elle a gagné, mais en plus elle a battu le record.' },
+    { t: 'Had she known', texte: 'Dans une hypothèse, on peut supprimer **if** et inverser. C’est très soigné.',
+      schema: tableau([['Avec if', 'Sans if'], ['[[If she had known…]]', '[[Had she known…]]'], ['[[If I were you…]]', '[[Were I you…]]'], ['[[If you should need help…]]', '[[Should you need help…]]']]),
+      dit: '[[If she had known]], si elle avait su. Retire [[if]], échange les deux premiers mots : [[Had she known.]] Même sens, avec un chapeau et des gants. Tu croiseras souvent [[Should you need help]] dans les mails d’hôtels et d’administrations : si jamais vous avez besoin d’aide.' },
+    { t: 'Do, le petit surligneur', texte: 'Dans une phrase **affirmative**, [[do]], [[does]] ou [[did]] insiste.',
+      schema: exemples(['[[I **do** like your hat. J’aime **vraiment** ton chapeau.]]', '[[He **did** call! **Si**, il a bien appelé !]]']),
+      dit: '[[I like your hat]], j’aime ton chapeau, peut-être par politesse. [[I do like your hat]] : si si, vraiment. À l’oral, appuie sur [[do]]. Et derrière, le verbe est à la base verbale : [[He did call]], jamais [[he did called]]. Le passé est déjà dans [[did]].' },
+    { t: 'C’est… qui, ce que… c’est', texte: 'On isole un élément pour le mettre en vitrine.',
+      schema: tableau([['Structure', 'Exemple'], ['[[It is… that / who]]', '[[It was Maya who found the key.]]'], ['[[What… is]]', '[[What I need is a holiday.]]']]),
+      dit: '[[It was Maya who found the key]] : c’est Maya, pas un autre, qui a trouvé la clé. [[What I need is a holiday]] : ce qu’il me faut, c’est des vacances. Tu vois que le français fait pareil. Un conseil : une ou deux phrases de ce genre par copie. Si tout est surligné, plus rien ne l’est.' },
+  ],
+  retenir: ['Négatif en tête : [[Never have I…]], ordre d’une **question**.', '[[Not only did…, but… also]]', '[[Had she known]] = [[If she had known]].', '[[do / does / did]] + base verbale : insister.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque phrase à son équivalent.', paires: [['[[Had I known…]]', '[[If I had known…]]'], ['[[Were I rich…]]', '[[If I were rich…]]'], ['[[Should you call…]]', '[[If you should call…]]'], ['[[Had we waited…]]', '[[If we had waited…]]']], aide: 'On remet if et on redresse l’ordre.', explique: 'L’inversion remplace [[if]] : même sens, registre plus soigné.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Jamais je n’ai vu un tel désordre. »', bon: ['Never', 'have', 'I', 'seen', 'such', 'a mess.'], pieges: ['did, has'], aide: 'Après never en tête, l’ordre d’une question.', explique: '[[Never]] + auxiliaire + sujet + participe passé.' },
+    { type: 'choix', q: 'Insiste : « Si, il a appelé ! »', choix: ['[[He did call!]]', '[[He did called!]]', '[[He does called!]]', '[[Did he call!]]'], bon: 0, aide: 'Le passé ne se marque qu’une fois.', explique: '[[did]] porte le passé, le verbe reste à la base verbale.' },
+    { type: 'trous', q: 'Mets en valeur.', texte: '[[Not only]] {did he|he did} [[lose his keys, but he]] {also lost|did lost} [[his phone. Only then]] {did he|he} [[understand why the cat was laughing.]]', aide: 'L’ordre d’une question, puis l’ordre normal.', explique: '[[Not only]] et [[Only then]] en tête provoquent l’inversion. Après [[but]], l’ordre redevient normal.' },
+    { type: 'choix', q: 'Écoute. Sur quoi insiste-t-on ?', ecoute: 'It was the neighbour who called the police.', choix: ['Sur la personne qui a appelé', 'Sur l’heure de l’appel', 'Sur la police', 'Sur le téléphone'], bon: 0, aide: 'It was… who : c’est… qui.', explique: 'La phrase clivée isole le sujet : c’est **le voisin**, et personne d’autre.' },
+    { type: 'saisie', clavier: 'texte', q: 'Réécris sans *if*, en un mot : *If you should need help, call me.* … [[you need help, call me.]]', bon: 'should', aide: 'C’est le modal qui passe devant.', explique: '[[Should you need help]] : si jamais tu as besoin d’aide.' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[Rarely we see such courage.]]', '[[Rarely do we see such courage.]]', '[[We rarely see such courage.]]', '[[Never have we seen such courage.]]'], bon: 0, aide: 'rarely est en tête.', explique: 'Adverbe restrictif en tête : inversion obligatoire, [[Rarely do we see]].' },
+    { type: 'choix', q: 'Had she taken the train, she would have been on time. A-t-elle pris le train ?', choix: ['Non', 'Oui', 'On ne sait pas'], bon: 0, aide: 'Remets un if au début.', explique: '[[If she had taken the train]] : irréel du passé. Elle ne l’a pas pris.' },
+    { type: 'trous', q: 'Le discours du capitaine.', texte: '[[Never]] {have I|I have} [[been so proud. Not only]] {did you|you did} [[win, but you played with joy. What I]] {remember|do remembered} [[most is your smile.]] {Had|If} [[you given up, we would have lost.]]', aide: 'Quatre projecteurs.', explique: '[[Never have I]], [[Not only did you]]. [[What I remember]] + [[is]]. [[Had you given up]] remplace [[If you had given up]].' },
+  ],
+};
