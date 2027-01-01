@@ -1,0 +1,29 @@
+import { tableau } from '../../../../js/schemas.js';
+import { fleche, molecule } from '../../_outils.js';
+const fl = (d, a, b, c, e) => `<path class="rouge" style="fill:none;stroke-width:3" d="${d}"/>` + fleche(a, b, c, e, { i: a });
+export default {
+  but: 'Comprendre le rôle d’un catalyseur et lire un mécanisme réactionnel.',
+  tuto: [
+    { t: 'Le catalyseur', texte: 'Un **catalyseur** **accélère** une réaction sans apparaître dans son équation : il est consommé puis **régénéré**.\n\nIl ne change ==pas l’état final==, seulement la durée.',
+      schema: tableau([['Catalyse', 'Exemple'], ['homogène (même phase)', 'ions en solution'], ['hétérogène', 'pot catalytique, platine'], ['enzymatique', 'catalase, digestion']]),
+      dit: 'Un catalyseur accélère la réaction sans être consommé au total. Il participe, puis il est rendu. Comme un passeur, qui fait traverser la rivière et revient. Il ne change pas le point d’arrivée, il fait juste gagner du temps. Dans ton corps, ce sont les enzymes.' },
+    { t: 'Des actes élémentaires', texte: 'L’équation ne montre que le bilan. Au niveau microscopique, la réaction se fait en plusieurs **actes élémentaires** : c’est le **mécanisme**.\n\nUn **intermédiaire réactionnel** est **formé** puis **consommé**. Un **catalyseur** est **consommé** puis **formé**.',
+      dit: 'L’équation raconte le début et la fin, pas le film. Le mécanisme détaille les étapes, appelées actes élémentaires. Dans ce film, un intermédiaire réactionnel apparaît, puis disparaît. Un catalyseur, lui, disparaît, puis réapparaît. Ne les confonds pas !' },
+    { t: 'Chocs efficaces', texte: 'Pour réagir, les entités doivent se **rencontrer** avec assez d’**énergie** et dans la **bonne orientation** : c’est un choc **efficace**.\n\nChauffer : chocs plus fréquents et plus énergiques. Concentrer : chocs plus fréquents.',
+      dit: 'Deux molécules qui se cognent ne réagissent pas toujours. Il faut assez d’énergie, et la bonne orientation. On parle de choc efficace. Cela explique les facteurs cinétiques : en chauffant, les chocs sont plus nombreux et plus violents.' },
+    { t: 'Les flèches courbes', texte: 'Une **flèche courbe** montre le déplacement d’un **doublet d’électrons** : elle part d’un site **donneur** et va vers un site **accepteur**.\n\n**Donneur** : doublet non liant, charge −, liaison multiple. **Accepteur** : atome δ+ ou charge +.',
+      schema: molecule([['O', 70, 90, [-90, 90, 180]], ['H', 110, 90], ['C', 215, 90], ['Cl', 275, 90]], [[0, 1], [2, 3]], 'Une flèche courbe part du doublet de l’oxygène de HO⁻ et va vers le carbone lié au chlore', '0 0 320 150', fl('M74 66C110 15 180 20 208 66', 200, 52, 210, 72) + '<text x="44" y="70">−</text><text x="212" y="122">δ+</text><text x="278" y="122">δ−</text>'),
+      dit: 'Pour dessiner ce qui se passe, on utilise des flèches courbes. Elles montrent un doublet d’électrons qui se déplace. Elles partent toujours des électrons, le site donneur, et vont vers le site accepteur, pauvre en électrons. Ici, l’ion H O moins attaque le carbone, appauvri par le chlore. À toi !' },
+  ],
+  retenir: ['Un **catalyseur** accélère sans changer l’état final ; il est régénéré.', '**Intermédiaire** : formé puis consommé. **Catalyseur** : consommé puis régénéré.', 'Flèche courbe : du **donneur** d’électrons vers l’**accepteur**.', 'Un choc **efficace** demande énergie et bonne orientation.'],
+  exos: [
+    { type: 'choix', q: 'Un catalyseur modifie :', choix: ['la durée de la réaction', 'l’état final', 'l’équation de la réaction', 'la masse de produit maximale'], bon: 0, aide: 'Le point d’arrivée est le même.', explique: 'Il accélère, sans changer le résultat.' },
+    { type: 'paires', q: 'Étape 1 : A + X → AX. Étape 2 : AX + B → AB + X. Quel est le rôle de chacun ?', paires: [['X', 'catalyseur'], ['AX', 'intermédiaire'], ['AB', 'produit'], ['B', 'réactif']], aide: 'X est consommé, puis rendu.', explique: 'AX est formé puis consommé. Bilan : A + B → AB.' },
+    { type: 'paires', q: 'Quel type de catalyse ?', paires: [['platine solide et gaz', 'hétérogène'], ['ions fer dans une solution', 'homogène'], ['amylase de la salive', 'enzymatique']], aide: 'Même phase ou non ?', explique: 'L’amylase est une enzyme ; le platine solide et les gaz sont dans deux phases.' },
+    { type: 'choix', q: 'Une flèche courbe part toujours :', choix: ['d’un doublet d’électrons', 'd’un proton', 'd’un atome δ+', 'd’une charge positive'], bon: 0, aide: 'Qu’est-ce qui se déplace ?', explique: 'Elle représente le mouvement d’un doublet, du donneur vers l’accepteur.' },
+    { type: 'choix', q: 'Lequel est un site **accepteur** d’électrons ?', choix: ['le C de la liaison C‑Cl', 'le doublet non liant de l’azote', 'l’ion $\\ch{HO^-}$', 'une double liaison C=C'], bon: 0, aide: 'Le chlore attire les électrons à lui.', explique: 'Ce carbone est δ+ : il manque d’électrons.' },
+    { type: 'choix', q: 'Pourquoi réduire un solide en poudre accélère-t-il la réaction ?', choix: ['La surface de contact augmente', 'La température augmente', 'La masse augmente', 'Le solide devient liquide'], bon: 0, aide: 'Où ont lieu les chocs ?', explique: 'Plus de surface : plus de chocs efficaces possibles. C’est essentiel en catalyse hétérogène.' },
+    { type: 'trous', q: 'Complète.', texte: 'Un intermédiaire est {formé|consommé} puis {consommé|formé}. Il {n’apparaît pas|apparaît} dans l’équation bilan.', aide: 'Il naît et meurt pendant la réaction.', explique: 'Formé dans un acte, consommé dans un suivant : il disparaît du bilan.' },
+    { type: 'choix', q: 'Avec un catalyseur, $x_f$ vaut 0,080 mol en 2 min. Sans catalyseur, après un temps très long, $x_f$ vaut :', choix: ['0,080 mol', 'moins de 0,080 mol', 'plus de 0,080 mol', '0 mol'], bon: 0, aide: 'L’état final ne change pas.', explique: 'Le catalyseur permet seulement d’y arriver plus vite.' },
+  ],
+};

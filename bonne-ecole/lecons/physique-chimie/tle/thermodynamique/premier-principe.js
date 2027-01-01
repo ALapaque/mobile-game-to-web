@@ -1,0 +1,27 @@
+import { n } from '../../_outils.js';
+export default {
+  but: 'Faire un bilan d’énergie avec le travail et le transfert thermique.',
+  tuto: [
+    { t: 'L’énergie interne', texte: 'L’**énergie interne** $U$ est la somme des énergies **microscopiques** : agitation et interactions de toutes les entités.\n\nPour un système **incompressible** (solide, liquide) :\n\n$\\Delta U = C \\times \\Delta T = m \\times c \\times \\Delta T$',
+      dit: 'Un verre d’eau posé sur la table semble ne pas avoir d’énergie. Mais ses molécules s’agitent sans cesse : c’est son énergie interne. Quand sa température monte, son énergie interne augmente : masse, fois capacité thermique massique, fois variation de température.' },
+    { t: 'Deux façons d’échanger', texte: '**Travail** $W$ : échange **ordonné** (on comprime, on remue, courant électrique).\n\n**Transfert thermique** $Q$ : échange **désordonné**, du corps **chaud** vers le corps **froid**.',
+      dit: 'Un système peut recevoir de l’énergie de deux façons. Par travail : on le comprime, on le frotte, on y fait passer un courant. Ou par transfert thermique, au contact d’un corps plus chaud. Pour te réchauffer les mains, tu peux les frotter, c’est du travail, ou les approcher du feu, c’est un transfert thermique.' },
+    { t: 'Le premier principe', texte: 'Pour un système **fermé**, immobile :\n\n$\\Delta U = W + Q$\n\n**Convention** : énergie **reçue**, signe **+**. Énergie **cédée**, signe **−**.',
+      dit: 'Le premier principe de la thermodynamique, c’est la conservation de l’énergie. La variation d’énergie interne est la somme du travail et du transfert thermique. Ce que le système reçoit est positif, ce qu’il cède est négatif. Comme un compte en banque !' },
+    { t: 'Chauffer de l’eau', texte: '$c_{eau} = 4180 \\text{ J/(kg·K)}$\n\n1,5 kg d’eau, de 20 à 80 °C :\n\n$\\Delta U = 1,5 \\times 4180 \\times 60 = 376 200 \\text{ J}$\n\nUne variation en °C ou en K, c’est le **même** nombre.',
+      dit: 'Chauffons un kilo et demi d’eau de vingt à quatre-vingts degrés. Un virgule cinq, fois quatre mille cent quatre-vingts, fois soixante : environ trois cent soixante-seize mille joules. Pour une variation, pas besoin de convertir en kelvins : l’écart est le même.' },
+    { t: 'Un mélange', texte: 'Deux corps en contact, **isolés** de l’extérieur : $Q_1 + Q_2 = 0$. Ce que l’un cède, l’autre le reçoit.\n\n1 kg d’eau à 80 °C + 3 kg à 20 °C : $\\frac{1 \\times 80 + 3 \\times 20}{1 + 3} = 35 \\text{ °C}$.',
+      dit: 'Si tu mélanges de l’eau chaude et de l’eau froide dans un récipient isolé, l’énergie cédée par l’une est reçue par l’autre. La température finale est une moyenne, pondérée par les masses. Ici : trente-cinq degrés. À toi !' },
+  ],
+  retenir: ['$\\Delta U = W + Q$ pour un système fermé immobile.', 'Reçu : **+**. Cédé : **−**.', 'Incompressible : $\\Delta U = m \\times c \\times \\Delta T$', 'Système isolé : la somme des transferts est **nulle**.'],
+  exos: [
+    { type: 'paires', q: 'Travail ou transfert thermique ?', paires: [['comprimer un gaz', 'travail'], ['poser une casserole sur le feu', 'transfert thermique'], ['courant électrique reçu', 'travail']], aide: 'Ordonné ou désordonné ?', explique: 'Le transfert thermique vient d’une différence de température.' },
+    h => { const W = h.un([200, 500, 300]), Q = h.un([100, 150, 250]); return { type: 'saisie', q: `Un gaz reçoit un travail de ${W} J et **cède** ${Q} J par transfert thermique. Calcule $\\Delta U$.`, unite: 'J', bon: W - Q, aide: 'Cédé : signe moins.', explique: `$${W} - ${Q} = ${W - Q}$ J.` }; },
+    h => { const m = h.un([1, 2, 0.5]), d = h.un([10, 20, 50]); return { type: 'saisie', q: `Quelle énergie faut-il pour chauffer ${n(m)} kg d’eau de ${d} °C ? ($c = 4180$ J/(kg·K))`, unite: 'J', bon: n(m * 4180 * d), aide: '$m \\times c \\times \\Delta T$.', explique: `$${n(m)} \\times 4180 \\times ${d} = ${n(m * 4180 * d)}$ J.` }; },
+    { type: 'choix', q: 'Un transfert thermique spontané se fait toujours :', choix: ['du chaud vers le froid', 'du froid vers le chaud', 'du grand vers le petit', 'du bas vers le haut'], bon: 0, aide: 'Un café chaud sur la table...', explique: 'Un réfrigérateur fait l’inverse, mais il consomme pour cela du travail électrique.' },
+    { type: 'choix', q: 'Une température passe de 20 °C à 50 °C. Sa variation en kelvins est :', choix: ['30 K', '303 K', '323 K', '243 K'], bon: 0, aide: 'C’est un écart.', explique: '$323 - 293 = 30$ K : le même nombre qu’en °C.' },
+    h => { const [m1, t1, m2, t2, r] = h.un([[1, 60, 1, 20, 40], [1, 90, 2, 30, 50], [2, 70, 3, 20, 40]]); return { type: 'saisie', q: `On mélange ${m1} kg d’eau à ${t1} °C et ${m2} kg à ${t2} °C, sans perte. Quelle est la température finale ?`, unite: '°C', bon: r, aide: 'Moyenne pondérée par les masses.', explique: `$\\frac{${m1} \\times ${t1} + ${m2} \\times ${t2}}{${m1} + ${m2}} = ${r}$ °C.` }; },
+    { type: 'saisie', q: 'Une résistance de 418 W chauffe 1,0 kg d’eau isolée pendant 100 s. De combien de degrés l’eau se réchauffe-t-elle ? ($c = 4180$)', unite: '°C', bon: 10, aide: 'Énergie = puissance × durée.', explique: '$418 \\times 100 = 41 800$ J, puis $\\frac{41 800}{1,0 \\times 4180} = 10$ °C.' },
+    { type: 'choix', q: 'Un système revient exactement à son état initial après un cycle. Alors :', choix: ['$\\Delta U = 0$', '$W = 0$ et $Q = 0$', '$U = 0$', '$Q = W$'], bon: 0, aide: 'U ne dépend que de l’état.', explique: 'Même état, même énergie interne. Donc $W = -Q$ : c’est le principe des moteurs.' },
+  ],
+};

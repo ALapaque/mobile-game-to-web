@@ -1,0 +1,29 @@
+import { tableau } from '../../../../js/schemas.js';
+import { n } from '../../_outils.js';
+export default {
+  but: 'Classer une réaction, améliorer une synthèse et comprendre une protection.',
+  tuto: [
+    { t: 'De nouvelles familles', texte: 'Cinq groupes de plus à reconnaître.',
+      schema: tableau([['Famille', 'Groupe'], ['ester', '-COO-C'], ['amine', '-NH₂'], ['amide', '-CO-NH-'], ['halogénoalcane', '-Cl, -Br'], ['alcène', 'C=C']]),
+      dit: 'Le catalogue s’agrandit. Les esters, qui sentent souvent le fruit. Les amines, avec un azote. Les amides, où l’azote est collé à un C double O : on en trouve dans les protéines et le paracétamol. Les halogénoalcanes, avec du chlore ou du brome. Et les alcènes, avec une double liaison.' },
+    { t: 'Trois types de réactions', texte: '**Substitution** : un groupe en **remplace** un autre. $\\ch{CH3Cl} + \\ch{HO^-} \\to \\ch{CH3OH} + \\ch{Cl^-}$\n\n**Addition** : des atomes s’**ajoutent** sur une double liaison. $\\ch{C2H4} + \\ch{H2} \\to \\ch{C2H6}$\n\n**Élimination** : une petite molécule **part**. $\\ch{C2H6O} \\to \\ch{C2H4} + \\ch{H2O}$',
+      dit: 'On classe les réactions d’après leur bilan. Substitution : un groupe prend la place d’un autre, comme un remplaçant au foot. Addition : deux molécules n’en font plus qu’une, et une double liaison disparaît. Élimination : le contraire, une petite molécule s’en va, et une double liaison apparaît. On parle aussi d’oxydoréduction et d’acide-base.' },
+    { t: 'Améliorer le rendement', texte: 'Pour un **équilibre** comme l’estérification :\n\nmettre un réactif en **excès** ;\n\n**éliminer un produit** au fur et à mesure (par distillation).\n\nPour aller plus **vite** : chauffer, ou ajouter un **catalyseur**. ==Plus vite n’est pas plus loin !==',
+      dit: 'Beaucoup de synthèses sont des équilibres. Comment obtenir plus de produit ? On ajoute un réactif en excès, ou on retire un produit dès qu’il se forme. Dans les deux cas, le quotient de réaction reste inférieur à K, et la réaction continue. Chauffer ou catalyser fait gagner du temps, pas du rendement.' },
+    { t: 'Protéger, déprotéger', texte: 'Une molécule **polyfonctionnelle** a plusieurs groupes qui pourraient réagir.\n\nOn **protège** celui qu’on veut garder, on fait réagir l’autre, puis on **déprotège**.\n\nUn réactif **chimiosélectif** n’attaque qu’un seul groupe, sans protection.',
+      dit: 'Parfois, une molécule a deux groupes sensibles, et on ne veut en transformer qu’un. On protège l’autre, comme on met du ruban adhésif sur une fenêtre avant de peindre le mur. On fait la réaction, puis on retire la protection. Cela ajoute deux étapes, donc des pertes. Un réactif qui choisit tout seul est préférable.' },
+    { t: 'Le rendement global', texte: 'Pour des étapes **successives**, on **multiplie** les rendements.\n\nTrois étapes à 80 % : $0,80 \\times 0,80 \\times 0,80 = 0,512$, soit **51 %**.\n\n**Chimie verte** : moins d’étapes, moins de déchets, solvants moins toxiques, catalyseurs.',
+      dit: 'Attention aux longues synthèses. Avec trois étapes à quatre-vingts pour cent, il ne reste que cinquante et un pour cent. Voilà pourquoi la chimie verte cherche à réduire le nombre d’étapes, les déchets et les solvants dangereux. À toi !' },
+  ],
+  retenir: ['**Substitution** : remplacer. **Addition** : ajouter. **Élimination** : retirer.', 'Meilleur rendement : réactif en **excès** ou **produit retiré**.', 'Catalyseur et chauffage : plus **vite**, pas plus loin.', 'Rendement global : **produit** des rendements.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque groupe à sa famille.', paires: [['-COO-', 'ester'], ['-NH₂', 'amine'], ['-CO-NH-', 'amide'], ['C=C', 'alcène']], aide: 'L’amide contient C=O et N.', explique: 'Ne confonds pas amine (N seul) et amide (N lié à C=O).' },
+    { type: 'choix', q: '$\\ch{C2H4} + \\ch{HBr} \\to \\ch{C2H5Br}$ est une :', choix: ['addition', 'substitution', 'élimination', 'combustion'], bon: 0, aide: 'Deux molécules en donnent une.', explique: 'H et Br s’ajoutent sur la double liaison C=C.' },
+    { type: 'choix', q: '$\\ch{C2H5Br} + \\ch{HO^-} \\to \\ch{C2H5OH} + \\ch{Br^-}$ est une :', choix: ['substitution', 'addition', 'élimination', 'oxydation'], bon: 0, aide: 'OH prend la place de Br.', explique: 'Un groupe en remplace un autre.' },
+    { type: 'choix', q: 'Comment augmenter le rendement d’une estérification ?', choix: ['Mettre l’alcool en excès', 'Ajouter un catalyseur', 'Attendre plus longtemps après l’équilibre', 'Diminuer les quantités des deux réactifs'], bon: 0, aide: 'Il faut déplacer l’équilibre.', explique: 'L’excès diminue $Q_r$ : la réaction va plus loin. Le catalyseur ne change que la durée.' },
+    h => { const a = h.un([80, 90, 50]), b = h.un([50, 60, 70]); return { type: 'saisie', q: `Une synthèse a deux étapes, de rendements ${a} % et ${b} %. Quel est le rendement global ?`, unite: '%', bon: n(a * b / 100), aide: 'Multiplie.', explique: `$${n(a / 100)} \\times ${n(b / 100)} = ${n(a * b / 10000)}$, soit ${n(a * b / 100)} %.` }; },
+    { type: 'ordre', q: 'Range les étapes d’une synthèse avec protection.', bon: ['protéger', 'faire réagir l’autre groupe', 'déprotéger'], aide: 'Le ruban adhésif avant la peinture.', explique: 'Le groupe protégé est intact à la fin.' },
+    { type: 'choix', q: 'L’ester formé par l’acide éthanoïque et l’éthanol est :', choix: ['l’éthanoate d’éthyle', 'l’éthanal', 'l’acide butanoïque', 'l’éthanamide'], bon: 0, aide: '-oate d’...-yle.', explique: 'Le nom vient de l’acide (éthanoate) puis de l’alcool (éthyle).' },
+    { type: 'choix', q: 'Une voie en 3 étapes à 90 % ou une voie en 1 étape à 70 % : quel est le meilleur rendement ?', choix: ['3 étapes : 73 %', '1 étape : 70 %', 'Elles sont égales', '3 étapes : 270 %'], bon: 0, aide: '$0,90^3$.', explique: '$0,90^3 = 0,729$, soit 73 %. Mais 3 étapes coûtent plus de temps, de solvant et de déchets.' },
+  ],
+};
