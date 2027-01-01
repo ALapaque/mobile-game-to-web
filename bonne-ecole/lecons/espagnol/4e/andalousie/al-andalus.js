@@ -1,0 +1,30 @@
+import { frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre le passé musulman de l’Andalousie.',
+  tuto: [
+    { t: 'Le sud de l’Espagne', texte: 'L’Andalousie est une grande région du sud. Sa capitale est **Séville**. Autres villes : **Grenade**, **Cordoue**, **Cadix**, **Malaga**.',
+      schema: tableau([['En espagnol', 'En français'], ['[[Sevilla]]', 'Séville'], ['[[Granada]]', 'Grenade'], ['[[Córdoba]]', 'Cordoue'], ['[[Cádiz]]', 'Cadix']], 'es'),
+      dit: 'Bienvenue en Andalousie, tout au sud de l’Espagne. Sa capitale est Séville, [[Sevilla.]] On y trouve aussi [[Granada]], [[Córdoba]], [[Cádiz]] et [[Málaga.]]' },
+    { t: 'Près de huit siècles', texte: 'En **711**, des armées musulmanes venues d’Afrique du Nord conquièrent presque toute la péninsule. Le territoire musulman s’appelle **al-Ándalus**.',
+      schema: frise([['711', 'Début de la conquête musulmane.'], ['929', 'Le califat de **Cordoue**.'], ['1492', 'Prise de **Grenade** par les Rois catholiques.']]),
+      dit: 'En sept cent onze, des musulmans venus d’Afrique du Nord traversent la mer. Ils fondent al-Ándalus. Peu à peu, les royaumes chrétiens du nord avancent : c’est la Reconquête. Elle se termine en mille quatre cent quatre-vingt-douze.' },
+    { t: 'Trois monuments', texte: '**Cordoue** : la grande mosquée, [[la Mezquita]], et sa forêt de colonnes.\n\n**Grenade** : le palais de [[la Alhambra]].\n\n**Séville** : [[la Giralda]], ancien minaret devenu clocher.',
+      dit: 'À Cordoue, entre dans [[la Mezquita]] : plus de huit cents colonnes et des arcs rouges et blancs ! À Grenade, visite le palais de [[la Alhambra]], et ses jardins. À Séville, lève les yeux vers [[la Giralda]] : c’était un minaret, c’est maintenant un clocher.' },
+    { t: 'Des mots arabes', texte: 'Des milliers de mots espagnols viennent de l’arabe. Beaucoup commencent par **al-** ou **a-**.',
+      schema: tableau([['Espagnol', 'Français'], ['[[la almohada]]', 'l’oreiller'], ['[[el aceite]]', 'l’huile'], ['[[el azúcar]]', 'le sucre'], ['[[la aldea]]', 'le hameau']], 'es'),
+      dit: 'L’arabe a laissé des milliers de mots. [[Almohada]], oreiller. [[Azúcar]], sucre. [[Aceite]], huile. [[Naranja]], orange. Et même [[ojalá]], qui veut dire pourvu que !' },
+    { t: 'Vivre côte à côte', texte: 'Musulmans, chrétiens et juifs ont longtemps vécu dans les mêmes villes, avec des périodes d’échanges et des périodes de conflits.\n\nEn **1492**, les juifs qui refusent de se convertir sont expulsés.',
+      dit: 'Trois religions ont cohabité, [[convivir]] en espagnol. Savants et traducteurs ont échangé leurs connaissances. Mais il y a eu aussi des guerres et des persécutions. En mille quatre cent quatre-vingt-douze, les juifs qui refusent de devenir chrétiens sont chassés.' },
+  ],
+  retenir: ['**711 à 1492** : présence musulmane, al-Ándalus.', 'Cordoue : [[la Mezquita]]. Grenade : [[la Alhambra]]. Séville : [[la Giralda]].', 'Mots venus de l’arabe : [[almohada, azúcar, aceite]].'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque ville à son monument.', paires: [['[[Granada]]', '[[la Alhambra]]'], ['[[Córdoba]]', '[[la Mezquita]]'], ['[[Sevilla]]', '[[la Giralda]]']], aide: 'Mezquita : la grande mosquée.', explique: 'Grenade et l’Alhambra, Cordoue et sa mosquée, Séville et la Giralda.' },
+    { type: 'choix', q: 'Quelle est la capitale de l’Andalousie ?', choix: ['Séville', 'Grenade', 'Madrid'], bon: 0, aide: 'La Giralda s’y trouve.', explique: 'Séville est la capitale de la région.' },
+    { type: 'saisie', q: 'En quelle année les Rois catholiques prennent-ils Grenade ?', bon: 1492, aide: 'La même année que Colomb en Amérique.', explique: '1492 : Grenade tombe le 2 janvier.' },
+    { type: 'choix', q: 'Écoute. Quelle ville cette personne visite-t-elle ?', choix: ['Cordoue', 'Grenade', 'Séville'], bon: 0, ecoute: 'Mañana visito la Mezquita de Córdoba.', aide: 'La ville de la Mezquita.', explique: '[[Córdoba]] : Cordoue.' },
+    { type: 'choix', q: 'Lequel de ces mots vient de l’arabe ?', choix: ['[[almohada]]', '[[ventana]]', '[[mesa]]'], bon: 0, aide: 'Regarde le début du mot.', explique: '[[almohada]], oreiller. Les deux autres viennent du latin.' },
+    { type: 'ordre', q: 'Remets dans l’ordre du temps.', bon: ['Conquista musulmana', 'Califato de Córdoba', 'Toma de Granada'], aide: '711, 929, 1492.', explique: '711, puis 929, puis 1492.' },
+    { type: 'trous', q: 'La Giralda.', texte: '[[La Giralda]] {era|estaba} [[un minarete y ahora]] {es|está} [[una torre de la catedral.]]', aide: 'On dit ce que c’est, pas où c’est.', explique: 'On définit ce qu’est le monument : [[ser]], au passé puis au présent.' },
+    { type: 'choix', q: 'Quelle phrase résume le mieux al-Ándalus ?', choix: ['Trois religions y ont vécu, entre échanges et conflits.', 'On n’y parlait que latin.', 'Il n’a duré que cinquante ans.'], bon: 0, aide: 'Relis la dernière page du cours.', explique: 'Chrétiens, juifs et musulmans y ont vécu pendant des siècles, en paix ou en conflit selon les époques.' },
+  ],
+};

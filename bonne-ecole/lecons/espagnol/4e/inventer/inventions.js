@@ -1,0 +1,30 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Présenter une invention et son utilité.',
+  tuto: [
+    { t: 'À quoi ça sert ?', texte: '[[Sirve para…]] : ça sert à… + infinitif.\n\n[[Es un objeto que…]] : c’est un objet qui…',
+      schema: exemples(['[[Sirve para limpiar.]] Ça sert à nettoyer.', '[[Es un objeto que vuela.]] C’est un objet qui vole.'], 'es'),
+      dit: 'Pour présenter un objet, dis à quoi il sert. [[Sirve para limpiar el suelo.]] Ça sert à nettoyer le sol. Alors, tu devines ?' },
+    { t: 'Des inventions d’Espagne', texte: 'Le **Chupa Chups**, sucette d’Enric Bernat (1958). La **serpillière à manche**, [[la fregona]], de Manuel Jalón (1956). L’**autogire**, ancêtre de l’hélicoptère, de Juan de la Cierva (1923).',
+      schema: frise([['1888', 'Isaac Peral met à l’eau un **sous-marin** électrique.'], ['1923', 'Premier vol de l’**autogire**.'], ['1956', '[[la fregona]]'], ['1958', 'le **Chupa Chups**']]),
+      dit: 'Sais-tu que la sucette Chupa Chups est espagnole ? Et que le peintre Salvador Dalí a dessiné son logo ? La serpillière à manche, [[la fregona]], est espagnole aussi. Et l’autogire, l’ancêtre de l’hélicoptère, a volé en Espagne en mille neuf cent vingt-trois.' },
+    { t: 'Et d’Amérique latine', texte: 'Le Mexicain **Guillermo González Camarena** dépose en 1940 un brevet de **télévision en couleurs**.',
+      dit: 'De l’autre côté de l’océan, un jeune Mexicain de vingt-trois ans, Guillermo González Camarena, invente un système de télévision en couleurs. On est en mille neuf cent quarante !' },
+    { t: 'Décrire un objet', texte: '[[grande, pequeño]] : grand, petit. [[ligero, pesado]] : léger, lourd. [[útil, inútil]] : utile, inutile. [[de madera, de plástico, de metal]] : en bois, en plastique, en métal.',
+      schema: tableau([['Mot', 'Contraire'], ['[[ligero]]', '[[pesado]]'], ['[[útil]]', '[[inútil]]'], ['[[barato]]', '[[caro]]']], 'es'),
+      dit: 'Pour décrire la matière, l’espagnol utilise [[de.]] [[Una silla de madera]], une chaise en bois. Pour les qualités : [[útil]], utile. [[Ligero]], léger. [[Pesado]], lourd.' },
+    { t: 'Imaginer demain', texte: '[[En el futuro habrá…]] : dans le futur, il y aura…\n\n[[un robot que…]] : un robot qui…',
+      dit: 'À toi d’inventer ! [[En el futuro habrá un robot que hará los deberes.]] Dans le futur, il y aura un robot qui fera les devoirs. On peut rêver !' },
+  ],
+  retenir: ['[[Sirve para]] + infinitif : ça sert à…', '[[de madera, de metal]] : la matière se dit avec [[de]].', '[[ligero]] et [[pesado]], [[útil]] et [[inútil]], [[barato]] et [[caro]].'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à son contraire.', paires: [['[[ligero]]', '[[pesado]]'], ['[[barato]]', '[[caro]]'], ['[[grande]]', '[[pequeño]]'], ['[[útil]]', '[[inútil]]']], aide: 'pesado : pense à peser.', explique: 'Léger et lourd, bon marché et cher, grand et petit, utile et inutile.' },
+    { type: 'trous', q: 'À quoi sert-il ?', texte: '[[Un lápiz sirve]] {para|por} {escribir|escribe}.', aide: 'Le but, puis un infinitif.', explique: '[[servir para]] + infinitif.' },
+    { type: 'choix', q: 'Écoute la devinette. Quel est cet objet ?', choix: ['Un parapluie', 'Des lunettes', 'Une lampe'], bon: 0, ecoute: 'Sirve para protegerse de la lluvia.', aide: 'lluvia : la pluie.', explique: '[[Sirve para protegerse de la lluvia]] : cela sert à se protéger de la pluie.' },
+    { type: 'choix', q: 'Qu’est-ce que [[una fregona]] ?', choix: ['Une serpillière à manche', 'Une sucette', 'Un hélicoptère'], bon: 0, aide: 'Elle sert à laver le sol.', explique: '[[la fregona]] de Manuel Jalón, en 1956.' },
+    { type: 'trous', q: 'La matière.', texte: '[[una mesa]] {de|en} [[madera y una botella]] {de|en} [[plástico]]', aide: 'En français on dit « en », mais en espagnol…', explique: 'La matière se dit avec [[de]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « C’est un objet qui sert à couper. »', bon: ['Es', 'un objeto', 'que', 'sirve', 'para', 'cortar.'], pieges: ['quien'], aide: 'Un objet qui : que.', explique: '[[Es un objeto que sirve para cortar.]] Pour relier, c’est [[que]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le contraire de [[caro]].', bon: 'barato', aide: 'Bon marché.', explique: '[[barato]] : bon marché. [[caro]] : cher.' },
+    { type: 'choix', q: 'Lis : [[Es pequeño y ligero. Sirve para hacer fotos, llamar y escuchar música.]] Quel est cet objet ?', choix: ['Un téléphone', 'Un appareil photo', 'Une radio'], bon: 0, aide: 'llamar : appeler.', explique: 'Faire des photos, **appeler** et écouter de la musique : un téléphone, [[un móvil]].' },
+  ],
+};

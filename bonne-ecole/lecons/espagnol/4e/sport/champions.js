@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de sport, d’exploits et de valeurs.',
+  tuto: [
+    { t: 'Faire du sport', texte: '[[hacer deporte]] : faire du sport. [[jugar al fútbol]] : jouer au foot. [[nadar]] : nager. [[correr]] : courir. [[montar en bici]] : faire du vélo.',
+      schema: exemples(['[[Juego al baloncesto.]] Je joue au basket.', '[[Monto en bici.]] Je fais du vélo.'], 'es'),
+      dit: 'Quel sport fais-tu ? Pour un jeu de balle, on dit [[jugar al]] : [[juego al baloncesto.]] Je joue au basket. Sinon : [[nado]], je nage. [[Corro]], je cours. [[Monto en bici]], je fais du vélo.' },
+    { t: 'Gagner, perdre', texte: '[[ganar]] : gagner. [[perder]] : perdre. [[entrenar]] : s’entraîner. [[el equipo]] : l’équipe. [[el partido]] : le match. [[la medalla]] : la médaille.',
+      schema: tableau([['Espagnol', 'Français'], ['[[el equipo]]', 'l’équipe'], ['[[el partido]]', 'le match'], ['[[ganar]]', 'gagner'], ['[[perder]]', 'perdre']], 'es'),
+      dit: 'Dans un match, [[un partido]], on peut [[ganar]] ou [[perder.]] Pour progresser, il faut [[entrenar.]] Et on joue avec son [[equipo]], son équipe.' },
+    { t: 'Trois exploits espagnols', texte: '**Rafael Nadal** : 14 titres à Roland-Garros.\n\n**La Roja** : l’équipe d’Espagne de football, championne du monde chez les hommes en 2010 et chez les femmes en 2023.\n\n**Teresa Perales** : nageuse en fauteuil, 28 médailles paralympiques.',
+      dit: 'Trois exploits à connaître. Rafael Nadal a gagné quatorze fois Roland-Garros. L’équipe féminine de foot, [[la Roja]], est championne du monde en deux mille vingt-trois. Et Teresa Perales, nageuse en fauteuil roulant, a gagné vingt-huit médailles aux Jeux paralympiques !' },
+    { t: 'Les valeurs', texte: '[[el respeto]] : le respect. [[el esfuerzo]] : l’effort. [[el compañerismo]] : la camaraderie. [[la igualdad]] : l’égalité. [[el juego limpio]] : le fair-play.',
+      schema: exemples(['[[Hay que respetar al rival.]] Il faut respecter l’adversaire.'], 'es'),
+      dit: 'Le sport, ce n’est pas que gagner. C’est [[el respeto]], le respect. [[El esfuerzo]], l’effort. [[El compañerismo]], l’esprit d’équipe. Et [[el juego limpio]], mot à mot le jeu propre : c’est le fair-play.' },
+    { t: 'Un sport pour tous', texte: '[[El deporte es para todos.]]\n\n[[sin discriminación]] : sans discrimination. [[adaptado]] : adapté.',
+      dit: 'Un sport pour tous : [[un deporte para todos.]] Il existe des sports adaptés, comme le basket en fauteuil, [[el baloncesto en silla de ruedas.]] Et toi, qu’est-ce que le sport t’apporte ?' },
+  ],
+  retenir: ['[[jugar al]] + sport de balle, sinon un verbe : [[nadar, correr]].', '[[ganar]] et [[perder]], [[el equipo]], [[el partido]].', '[[el juego limpio]] : le fair-play.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[el equipo]]', 'l’équipe'], ['[[el partido]]', 'le match'], ['[[ganar]]', 'gagner'], ['[[el esfuerzo]]', 'l’effort']], aide: 'partido est un faux ami.', explique: '[[equipo]] équipe, [[partido]] match, [[ganar]] gagner, [[esfuerzo]] effort.' },
+    { type: 'trous', q: 'Je joue au basket.', texte: '{Juego|Jugo} {al|el} [[baloncesto.]]', aide: 'Verbe à diphtongue, et on dit jouer à.', explique: '[[jugar]] fait [[juego]], et se construit avec [[a]] : [[al baloncesto]].' },
+    { type: 'choix', q: 'Écoute. Quel est le résultat ?', choix: ['Son équipe a gagné le match.', 'Son équipe a perdu le match.', 'Le match est annulé.'], bon: 0, ecoute: 'Mi equipo ganó el partido.', aide: 'ganó vient de ganar.', explique: '[[Mi equipo ganó el partido]] : mon équipe a gagné le match.' },
+    { type: 'choix', q: 'Que veut dire [[el juego limpio]] ?', choix: ['Le fair-play', 'Le match nul', 'Le vestiaire'], bon: 0, aide: 'limpio : propre.', explique: 'Mot à mot « le jeu propre » : jouer en respectant les règles.' },
+    { type: 'choix', q: 'Qui est Teresa Perales ?', choix: ['Une nageuse paralympique', 'Une joueuse de tennis', 'Une footballeuse'], bon: 0, aide: 'Elle a 28 médailles.', explique: 'Elle est l’une des nageuses les plus médaillées de l’histoire des Jeux paralympiques.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il faut respecter l’adversaire. »', bon: ['Hay que', 'respetar', 'al', 'rival.'], pieges: ['el'], aide: 'Devant une personne, un a s’ajoute.', explique: '[[Hay que respetar al rival.]] Devant une personne, on met [[a]], et [[a]] + [[el]] = [[al]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le contraire de [[ganar]].', bon: 'perder', aide: 'Il ressemble au français.', explique: '[[ganar]] gagner, [[perder]] perdre.' },
+    { type: 'choix', q: 'Lis : [[Corro tres veces por semana porque me ayuda a dormir mejor.]] Pourquoi court cette personne ?', choix: ['Pour mieux dormir', 'Pour gagner une course', 'Pour voir ses amis'], bon: 0, aide: 'dormir mejor.', explique: '[[me ayuda a dormir mejor]] : cela m’aide à mieux dormir.' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comparer deux choses ou deux personnes.',
+  tuto: [
+    { t: 'Plus… que', texte: '[[más]] + adjectif + [[que]] : plus… que.\n\n[[menos]] + adjectif + [[que]] : moins… que.',
+      schema: exemples(['[[Luis es más alto que Ana.]] Luis est plus grand qu’Ana.', '[[El tren es menos caro que el avión.]]'], 'es'),
+      dit: 'Plus grand que : [[más alto que.]] Moins cher que : [[menos caro que.]] C’est la même construction que le français.' },
+    { t: 'Aussi… que', texte: '[[tan]] + adjectif + [[como]] : aussi… que.\n\nAttention, c’est [[como]], pas [[que]] !',
+      schema: exemples(['[[Ana es tan rápida como Luis.]] Ana est aussi rapide que Luis.'], 'es'),
+      dit: 'Pour l’égalité, tout change. Aussi grand que : [[tan alto como.]] On n’emploie pas [[que]], mais [[como.]] [[Ana es tan rápida como Luis.]]' },
+    { t: 'Autant de… que', texte: '[[tanto, tanta, tantos, tantas]] + nom + [[como]] : autant de… que.\n\nIl s’accorde avec le nom.',
+      schema: tableau([['Nom', 'Autant de… que'], ['masculin', '[[tanto trabajo como]]'], ['féminin', '[[tanta hambre como]]'], ['masculin pluriel', '[[tantos libros como]]'], ['féminin pluriel', '[[tantas ideas como]]']], 'es'),
+      dit: 'Avec un nom, on dit autant de : [[tanto.]] Il s’accorde. [[Tengo tantos libros como tú.]] J’ai autant de livres que toi. [[Tengo tantas ideas como tú.]] J’ai autant d’idées que toi.' },
+    { t: 'Meilleur, pire', texte: '[[bueno]] : [[mejor]]. [[malo]] : [[peor]].\n\n[[mayor]] : plus âgé. [[menor]] : plus jeune.',
+      schema: exemples(['[[Este libro es mejor.]] Ce livre est meilleur.', '[[mi hermano mayor]] mon grand frère'], 'es'),
+      dit: 'Quatre irréguliers. [[Mejor]], meilleur. [[Peor]], pire. [[Mayor]], plus âgé : [[mi hermano mayor]], mon grand frère. [[Menor]], plus jeune : [[mi hermana menor]], ma petite sœur.' },
+    { t: 'Le plus… de', texte: '[[el más alto de la clase]] : le plus grand de la classe.\n\n[[el barrio más bonito]] : on ne répète **pas** l’article.',
+      dit: 'Et pour le plus : [[Es el más alto de la clase.]] Avec un nom, le français répète l’article : le quartier le plus joli. L’espagnol, non : [[el barrio más bonito.]] À toi de comparer !' },
+  ],
+  retenir: ['[[más… que]], [[menos… que]], mais [[tan… como]].', '[[tanto, tanta, tantos, tantas]] + nom + [[como]]', '[[mejor, peor, mayor, menor]]', '[[el barrio más bonito]] : un seul article.'],
+  exos: [
+    { type: 'trous', q: 'Plus grand que.', texte: '[[Leo es]] {más|tan} [[alto]] {que|como} [[Hugo.]]', aide: 'Plus… que.', explique: '[[más… que]].' },
+    { type: 'trous', q: 'Aussi rapide que.', texte: '[[Leo es]] {tan|más} [[rápido]] {como|que} [[Hugo.]]', aide: 'L’égalité demande un autre mot que que.', explique: '[[tan… como]].' },
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[mejor]]', 'meilleur'], ['[[peor]]', 'pire'], ['[[mayor]]', 'plus âgé'], ['[[menor]]', 'plus jeune']], aide: 'menor contient men-, comme menos.', explique: 'Les quatre comparatifs irréguliers.' },
+    { type: 'choix', q: 'Écoute. Que dit-on du train ?', choix: ['Il est moins rapide que l’avion.', 'Il est plus rapide que l’avion.', 'Il est aussi rapide que l’avion.'], bon: 0, ecoute: 'El tren es menos rápido que el avión.', aide: 'menos.', explique: '[[menos rápido que]] : moins rapide que.' },
+    { type: 'trous', q: 'Autant de.', texte: '[[Tengo]] {tantas|tantos} [[primas]] {como|que} [[tú.]]', aide: 'primas est féminin pluriel.', explique: '[[tantas]] s’accorde avec [[primas]], et l’égalité se dit avec [[como]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « meilleur » : [[Mi bici es]] … [[que la tuya.]]', bon: 'mejor', aide: 'On ne dit pas más bueno.', explique: '[[mejor]] : meilleur, meilleure.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « C’est la ville la plus belle du pays. »', bon: ['Es', 'la', 'ciudad', 'más', 'bonita', 'del país.'], pieges: ['la'], aide: 'Un seul article !', explique: '[[Es la ciudad más bonita del país.]] On ne répète pas [[la]] devant [[más]].' },
+    { type: 'choix', q: 'Lis : [[Ana tiene 15 años, Leo tiene 13 y Sara tiene 15.]] Quelle phrase est vraie ?', choix: ['[[Sara tiene tantos años como Ana.]]', '[[Leo es mayor que Ana.]]', '[[Ana es menor que Leo.]]'], bon: 0, aide: '15, 13 et 15.', explique: 'Ana et Sara ont le même âge : [[tantos años como]]. Leo est le plus jeune.' },
+  ],
+};

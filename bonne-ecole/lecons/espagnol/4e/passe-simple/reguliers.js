@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Raconter une action passée avec les verbes réguliers.',
+  tuto: [
+    { t: 'Un temps de tous les jours', texte: 'En français, le passé simple est réservé aux livres. En espagnol, on l’emploie **tout le temps**, même à l’oral : [[Ayer comí paella.]]',
+      schema: exemples(['[[Ayer comí paella.]] Hier, j’ai mangé de la paella.'], 'es'),
+      dit: 'Ne te laisse pas tromper par le nom. En espagnol, le passé simple est un temps de tous les jours ! [[Ayer comí paella.]] Hier, j’ai mangé de la paella. Il raconte une action terminée.' },
+    { t: 'Les verbes en -ar', texte: '**-é, -aste, -ó, -amos, -asteis, -aron**',
+      schema: tableau([['', 'hablar'], ['je', '[[hablé]]'], ['tu', '[[hablaste]]'], ['il, elle', '[[habló]]'], ['nous', '[[hablamos]]'], ['vous', '[[hablasteis]]'], ['ils, elles', '[[hablaron]]']], 'es'),
+      dit: 'Pour [[hablar]] : [[hablé, hablaste, habló, hablamos, hablasteis, hablaron.]] Appuie bien sur la fin : [[hablé, habló.]]' },
+    { t: 'Les verbes en -er et -ir', texte: 'Une seule série pour les deux familles : **-í, -iste, -ió, -imos, -isteis, -ieron**',
+      schema: tableau([['', 'comer', 'vivir'], ['je', '[[comí]]', '[[viví]]'], ['tu', '[[comiste]]', '[[viviste]]'], ['il, elle', '[[comió]]', '[[vivió]]'], ['nous', '[[comimos]]', '[[vivimos]]'], ['vous', '[[comisteis]]', '[[vivisteis]]'], ['ils', '[[comieron]]', '[[vivieron]]']], 'es'),
+      dit: 'Bonne nouvelle : les deux autres familles sont identiques. [[Comí, comiste, comió, comimos, comisteis, comieron.]] Et [[viví, viviste, vivió, vivimos, vivisteis, vivieron.]]' },
+    { t: 'L’accent change tout', texte: '[[hablo]] : je parle. [[habló]] : il a parlé.\n\nL’accent écrit est donc **obligatoire**.',
+      schema: exemples(['[[Canto.]] Je chante.', '[[Cantó.]] Il a chanté.'], 'es'),
+      dit: 'Écoute la différence. [[Hablo]], je parle. [[Habló]], il a parlé. Un accent, et tout change : la personne, et le temps !' },
+    { t: 'Les mots du passé', texte: '[[ayer]] : hier. [[anoche]] : hier soir. [[la semana pasada]] : la semaine dernière. [[hace dos días]] : il y a deux jours. [[en 2024]].',
+      schema: exemples(['[[Anoche llovió.]] Hier soir, il a plu.', '[[Viajé hace dos días.]] J’ai voyagé il y a deux jours.'], 'es'),
+      dit: 'Ces mots annoncent le passé simple. [[Ayer]], hier. [[Anoche]], hier soir. [[La semana pasada]], la semaine dernière. [[Hace dos días]], il y a deux jours. À toi de raconter !' },
+  ],
+  retenir: ['-ar : **-é, -aste, -ó, -amos, -asteis, -aron**', '-er, -ir : **-í, -iste, -ió, -imos, -isteis, -ieron**', '[[hablo]] je parle, [[habló]] il a parlé.', '[[ayer, anoche, la semana pasada, hace dos días]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque forme à la personne.', paires: [['[[hablé]]', 'je'], ['[[hablaste]]', 'tu'], ['[[habló]]', 'il'], ['[[hablaron]]', 'ils']], aide: '-é, c’est moi.', explique: '-é je, -aste tu, -ó il, -aron ils.' },
+    { type: 'trous', q: 'Hier, j’ai mangé une pizza.', texte: '[[Ayer]] {comí|comió} [[una pizza.]]', aide: 'C’est moi.', explique: '-í : je. -ió : il ou elle.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passé simple : [[Ayer yo]] … ([[cantar]]).', bon: 'canté', aide: 'Famille -ar, je, avec un accent.', explique: '-ar, je : -é, donc [[canté]].' },
+    { type: 'choix', q: 'Écoute. Quand a-t-il plu ?', choix: ['Hier soir', 'Hier matin', 'La semaine dernière'], bon: 0, ecoute: 'Anoche llovió mucho.', aide: 'anoche contient noche.', explique: '[[anoche]] : hier soir.' },
+    { type: 'choix', q: '[[Bailó con su prima.]] Qui a dansé ?', choix: ['Lui ou elle', 'Moi', 'Toi'], bon: 0, aide: 'L’accent est sur le o.', explique: '[[bailo]] : je danse. [[bailó]] : il ou elle a dansé.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passé simple : [[La semana pasada ellos]] … ([[escribir]]) [[una carta.]]', bon: 'escribieron', aide: 'Famille -ir, ils.', explique: '-ir, ils : -ieron.' },
+    { type: 'trous', q: 'Une soirée.', texte: '[[Anoche mis amigos]] {cenaron|cenarán} [[en casa y nosotros]] {vimos|vemos} [[una película.]]', aide: 'Hier soir : tout est au passé.', explique: '[[cenaron]] : ils ont dîné. [[vimos]] : nous avons vu. [[vemos]] est au présent.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il y a deux ans, j’ai habité au Chili. »', bon: ['Hace', 'dos años', 'viví', 'en Chile.'], pieges: ['vivió'], aide: 'C’est moi.', explique: '[[Hace dos años viví en Chile.]]' },
+  ],
+};

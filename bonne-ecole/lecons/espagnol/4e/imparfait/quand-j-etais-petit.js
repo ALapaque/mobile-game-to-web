@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Décrire et raconter des habitudes au passé.',
+  tuto: [
+    { t: 'À quoi sert-il ?', texte: 'Comme en français : **décrire** au passé, et dire une **habitude** passée.',
+      schema: exemples(['[[La casa era grande.]] La maison était grande.', '[[Jugaba en la calle.]] Je jouais dans la rue.'], 'es'),
+      dit: 'L’imparfait espagnol s’emploie comme le nôtre. Pour décrire : [[La casa era grande.]] La maison était grande. Pour une habitude : [[Jugaba en la calle.]] Je jouais dans la rue.' },
+    { t: 'Les verbes en -ar', texte: '**-aba, -abas, -aba, -ábamos, -abais, -aban**',
+      schema: tableau([['', 'hablar'], ['je', '[[hablaba]]'], ['tu', '[[hablabas]]'], ['il, elle', '[[hablaba]]'], ['nous', '[[hablábamos]]'], ['vous', '[[hablabais]]'], ['ils, elles', '[[hablaban]]']], 'es'),
+      dit: 'Pour les verbes en a, r : [[hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban.]] Toujours avec un b !' },
+    { t: 'Les verbes en -er et -ir', texte: '**-ía, -ías, -ía, -íamos, -íais, -ían** : un accent sur **chaque** í.',
+      schema: tableau([['', 'comer', 'vivir'], ['je', '[[comía]]', '[[vivía]]'], ['tu', '[[comías]]', '[[vivías]]'], ['il, elle', '[[comía]]', '[[vivía]]'], ['nous', '[[comíamos]]', '[[vivíamos]]'], ['ils', '[[comían]]', '[[vivían]]']], 'es'),
+      dit: 'Pour les deux autres familles : [[comía, comías, comía, comíamos, comíais, comían.]] Et [[vivía, vivías, vivía.]] Mets toujours l’accent sur le i.' },
+    { t: 'Trois irréguliers seulement', texte: '[[ser]] : [[era, eras, era, éramos, erais, eran]]\n\n[[ir]] : [[iba, ibas, iba, íbamos, ibais, iban]]\n\n[[ver]] : [[veía, veías, veía…]]',
+      schema: exemples(['[[Cuando era pequeño…]] Quand j’étais petit…', '[[Iba a la playa.]] J’allais à la plage.'], 'es'),
+      dit: 'Il n’y a que trois irréguliers ! [[Ser : era, eras, era, éramos, erais, eran.]] [[Ir : iba, ibas, iba, íbamos, ibais, iban.]] Et [[ver : veía.]] C’est tout.' },
+    { t: 'Les mots de l’habitude', texte: '[[cuando era pequeño]] : quand j’étais petit. [[antes]] : avant. [[siempre]] : toujours. [[todos los veranos]] : tous les étés. [[a menudo]] : souvent.',
+      dit: 'Ces mots appellent l’imparfait. [[Antes]], avant. [[Siempre]], toujours. [[Todos los veranos]], tous les étés. [[Cuando era pequeña, iba a casa de mi abuela.]] Quand j’étais petite, j’allais chez ma grand-mère.' },
+  ],
+  retenir: ['-ar : **-aba, -abas, -aba, -ábamos, -abais, -aban**', '-er, -ir : **-ía, -ías, -ía, -íamos, -íais, -ían**', 'Trois irréguliers : [[era, iba, veía]].'],
+  exos: [
+    { type: 'trous', q: 'Je parlais.', texte: '{hablaba|hablé}', aide: 'Une habitude ou une description au passé.', explique: '[[hablaba]] : je parlais. [[hablé]] : j’ai parlé.' },
+    { type: 'paires', q: 'Relie chaque infinitif à l’imparfait.', paires: [['[[ser]]', '[[era]]'], ['[[ir]]', '[[iba]]'], ['[[ver]]', '[[veía]]'], ['[[comer]]', '[[comía]]']], aide: 'Trois sont irréguliers.', explique: '[[era, iba, veía]] sont irréguliers, [[comía]] est régulier.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets à l’imparfait : [[Yo]] … ([[vivir]]) [[en un pueblo.]]', bon: 'vivía', aide: 'N’oublie pas l’accent sur le i.', explique: '-ir, je : -ía.' },
+    { type: 'choix', q: 'Écoute. Que faisait-il tous les étés ?', choix: ['Il allait à la montagne.', 'Il va à la montagne.', 'Il ira à la montagne.'], bon: 0, ecoute: 'Todos los veranos iba a la montaña.', aide: 'iba : imparfait de ir.', explique: '[[iba]] : j’allais, il allait.' },
+    { type: 'trous', q: 'Une enfance.', texte: '[[Cuando]] {era|fue} [[pequeña,]] {tenía|tuvo} [[un perro que]] {se llamaba|se llamó} [[Rex.]]', aide: 'On décrit : tout est à l’imparfait.', explique: 'Description au passé : [[era, tenía, se llamaba]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets à l’imparfait : [[Nosotros]] … ([[jugar]]) [[al escondite.]]', bon: 'jugábamos', aide: 'Il y a un accent sur le a de -ábamos.', explique: '-ar, nous : -ábamos.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Avant, il n’y avait pas d’internet. »', bon: ['Antes', 'no', 'había', 'internet.'], pieges: ['hay'], aide: 'hay à l’imparfait.', explique: '[[hay]] devient [[había]] : il y avait.' },
+    { type: 'choix', q: 'Dans quelle phrase raconte-t-on une habitude ?', choix: ['[[Siempre comíamos a las dos.]]', '[[Ayer comimos a las dos.]]', '[[Mañana vamos a comer a las dos.]]'], bon: 0, aide: 'siempre.', explique: '[[siempre]] + imparfait : une habitude passée.' },
+  ],
+};

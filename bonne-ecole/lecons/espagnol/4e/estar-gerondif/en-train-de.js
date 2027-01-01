@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Dire ce qui est en train de se passer.',
+  tuto: [
+    { t: 'L’action en cours', texte: 'Être en train de : [[estar]] + **gérondif**.',
+      schema: exemples(['[[Estoy estudiando.]] Je suis en train d’étudier.', '[[Está lloviendo.]] Il est en train de pleuvoir.'], 'es'),
+      dit: 'Que fais-tu, là, maintenant ? [[Estoy estudiando.]] Je suis en train d’étudier. On utilise [[estar]] et un gérondif.' },
+    { t: 'Former le gérondif', texte: '**-ar** devient **-ando**. **-er** et **-ir** deviennent **-iendo**.',
+      schema: tableau([['Infinitif', 'Gérondif'], ['[[hablar]]', '[[hablando]]'], ['[[comer]]', '[[comiendo]]'], ['[[escribir]]', '[[escribiendo]]']], 'es'),
+      dit: 'Pour les verbes en a, r : [[ando.]] [[Hablar, hablando.]] Pour les deux autres familles : [[iendo.]] [[Comer, comiendo. Vivir, viviendo.]]' },
+    { t: 'Quelques irréguliers', texte: 'Entre deux voyelles, **i** devient **y** : [[leyendo, oyendo, cayendo]].\n\n[[dormir]] : [[durmiendo]]. [[pedir]] : [[pidiendo]]. [[decir]] : [[diciendo]]. [[ir]] : [[yendo]].',
+      schema: tableau([['Infinitif', 'Gérondif'], ['[[leer]]', '[[leyendo]]'], ['[[dormir]]', '[[durmiendo]]'], ['[[decir]]', '[[diciendo]]'], ['[[pedir]]', '[[pidiendo]]']], 'es'),
+      dit: 'Attention à quelques-uns. [[Leer]] donne [[leyendo]], avec un y. [[Dormir]] donne [[durmiendo.]] [[Decir]] donne [[diciendo.]]' },
+    { t: 'Conjuguer', texte: 'Seul [[estar]] se conjugue. Le gérondif ne change **jamais**.',
+      schema: exemples(['[[Ana está leyendo.]] Ana est en train de lire.', '[[Ana y Leo están leyendo.]] Ils sont en train de lire.'], 'es'),
+      dit: 'Seul [[estar]] change. [[Estoy comiendo, estás comiendo, está comiendo, estamos comiendo, estáis comiendo, están comiendo.]] Et au passé : [[estaba comiendo]], j’étais en train de manger.' },
+    { t: 'Avec un pronom', texte: 'Deux places possibles : [[Me estoy duchando]] ou [[Estoy duchándome]].\n\nCollé à la fin, le pronom fait apparaître un accent.',
+      dit: 'Le petit pronom a deux places. Devant : [[Me estoy duchando.]] Ou collé à la fin : [[Estoy duchándome.]] Les deux sont justes.' },
+  ],
+  retenir: ['[[estar]] + **-ando** (verbes en -ar) ou **-iendo** (-er, -ir).', 'Irréguliers : [[leyendo, durmiendo, diciendo, pidiendo]].', 'Le gérondif est invariable.'],
+  exos: [
+    { type: 'trous', q: 'Je suis en train de parler.', texte: '{Estoy|Soy} {hablando|hablar}.', aide: 'Quel verbe être ? Et quelle forme après ?', explique: '[[estar]] + gérondif.' },
+    { type: 'paires', q: 'Relie chaque infinitif à son gérondif.', paires: [['[[comer]]', '[[comiendo]]'], ['[[leer]]', '[[leyendo]]'], ['[[dormir]]', '[[durmiendo]]'], ['[[cantar]]', '[[cantando]]']], aide: 'Deux sont irréguliers.', explique: '[[leyendo]] avec y, [[durmiendo]] avec u.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le gérondif de [[escribir]].', bon: 'escribiendo', aide: 'Famille en -ir.', explique: '-ir donne -iendo.' },
+    { type: 'choix', q: 'Écoute. Que fait le bébé ?', choix: ['Il dort.', 'Il mange.', 'Il pleure.'], bon: 0, ecoute: 'El bebé está durmiendo.', aide: 'durmiendo vient de dormir.', explique: '[[está durmiendo]] : il est en train de dormir.' },
+    { type: 'trous', q: 'Plusieurs personnes.', texte: '[[Los niños]] {están|está} {jugando|jugandos} [[en el patio.]]', aide: 'estar s’accorde, pas le gérondif.', explique: '[[están]] au pluriel, [[jugando]] invariable.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le gérondif de [[leer]].', bon: 'leyendo', aide: 'Le i entre deux voyelles change.', explique: '[[leyendo]] : le i devient y.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Que fais-tu en ce moment ? »', bon: ['¿Qué', 'estás', 'haciendo', 'ahora?'], pieges: ['eres'], aide: 'Une action en cours.', explique: '[[¿Qué estás haciendo ahora?]]' },
+    { type: 'choix', q: 'Quelles phrases veulent dire « Je suis en train de me laver » ?', choix: ['[[Me estoy lavando. Estoy lavándome.]]', '[[Estoy me lavando. Me lavando estoy.]]', '[[Soy lavándome. Me soy lavando.]]'], bon: 0, aide: 'Devant estar, ou collé au gérondif.', explique: 'Le pronom se met devant [[estar]] ou collé à la fin du gérondif, jamais au milieu.' },
+  ],
+};
