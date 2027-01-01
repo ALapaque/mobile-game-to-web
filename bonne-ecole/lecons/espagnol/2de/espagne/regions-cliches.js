@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Dépasser les images toutes faites sur l’Espagne.',
+  tuto: [
+    { t: 'Un cliché, c’est quoi ?', texte: '[[un tópico]] : un cliché.\n\nSoleil, paella, flamenco, sieste… Chacun contient **une part** de vrai, mais aucun ne dit toute l’Espagne.',
+      schema: exemples(['[[Es un tópico.]] C’est un cliché.'], 'es'),
+      dit: 'Ferme les yeux et pense à l’Espagne. Soleil, flamenco, paella, sieste ? Ce sont des clichés, [[tópicos.]] Ils ne sont pas tout à fait faux, mais ils cachent un pays très divers.' },
+    { t: 'Dix-sept régions', texte: 'L’Espagne compte **17 communautés autonomes** et **deux villes autonomes** en Afrique du Nord : **Ceuta** et **Melilla**. Chaque région a son parlement.',
+      schema: tableau([['Région', 'Particularité'], ['Galice', 'pluie et galicien'], ['Pays basque', 'industrie et basque'], ['Canaries', 'îles près de l’Afrique'], ['Catalogne', 'Barcelone et catalan']], 'es'),
+      dit: 'L’Espagne a dix-sept communautés autonomes. Chacune a son gouvernement et décide, par exemple, de l’école ou de la santé. Et deux villes espagnoles se trouvent en Afrique : Ceuta et Melilla.' },
+    { t: 'Vrai ou faux ?', texte: 'La **paella** vient de la région de **Valence**. Le **flamenco** est surtout **andalou**. Il pleut beaucoup en **Galice**. La **sieste** n’est pas quotidienne pour la plupart des gens.',
+      dit: 'Vérifions. La paella ? Elle vient de Valence, pas de toute l’Espagne. Le flamenco ? Il est surtout andalou. Le soleil ? À Saint-Jacques-de-Compostelle, prends ton parapluie, [[el paraguas]] ! Et la sieste ? Beaucoup d’Espagnols travaillent tout simplement l’après-midi.' },
+    { t: 'Madrid', texte: 'Capitale depuis **1561**. Plus de trois millions d’habitants. Le musée du **Prado**, le parc du **Retiro**, et une vie nocturne célèbre.',
+      schema: exemples(['[[Madrid nunca duerme.]] Madrid ne dort jamais.'], 'es'),
+      dit: 'Madrid est la capitale depuis mille cinq cent soixante et un. C’est Philippe II qui l’a choisie. On y va pour le musée du Prado, le parc du Retiro, et pour sortir le soir, [[salir de noche.]] Après Franco, sa jeunesse a inventé [[la Movida]] : musique, cinéma et liberté.' },
+    { t: 'La mer, une richesse', texte: 'Environ **8 000 km** de côtes. La pêche, les ports, le tourisme, l’éolien.\n\nLa flotte de pêche espagnole est l’une des plus grandes d’Europe.',
+      dit: 'L’Espagne a près de huit mille kilomètres de côtes, îles comprises. [[La pesca]], la pêche, fait vivre la Galice. Les ports d’Algésiras et de Valence sont parmi les plus grands d’Europe. La mer nourrit, mais il faut la protéger.' },
+  ],
+  retenir: ['[[un tópico]] : un cliché.', '**17** communautés autonomes, plus Ceuta et Melilla.', 'Paella : Valence. Flamenco : Andalousie. Pluie : Galice.'],
+  exos: [
+    { type: 'choix', q: 'Que veut dire [[un tópico]] ?', choix: ['Un cliché', 'Un sujet tabou', 'Un lieu touristique'], bon: 0, aide: 'C’est une image toute faite.', explique: '[[un tópico]] : un lieu commun, un cliché.' },
+    { type: 'saisie', q: 'Combien l’Espagne a-t-elle de communautés autonomes ?', bon: 17, aide: 'Entre 15 et 20.', explique: '17, plus les deux villes autonomes de Ceuta et Melilla.' },
+    { type: 'paires', q: 'Relie chaque élément à sa région.', paires: [['la paella', 'Valence'], ['le flamenco', 'Andalousie'], ['la Sagrada Familia', 'Catalogne'], ['la pluie fréquente', 'Galice']], aide: 'Il pleut surtout au nord-ouest.', explique: 'Chaque image est liée à une région, pas à tout le pays.' },
+    { type: 'choix', q: 'Écoute. Que dit cette Espagnole ?', choix: ['Elle ne fait jamais la sieste.', 'Elle fait la sieste tous les jours.', 'Elle dort mal la nuit.'], bon: 0, ecoute: 'Soy española y nunca duermo la siesta.', aide: 'nunca : jamais.', explique: '[[nunca duermo la siesta]] : je ne fais jamais la sieste.' },
+    { type: 'trous', q: 'Nuancer.', texte: '[[No todos los españoles]] {bailan|bailen} [[flamenco,]] {aunque|porque} [[es muy famoso.]]', aide: 'Un fait. Puis : bien que.', explique: '[[aunque]] : bien que. Ici on énonce des faits, à l’indicatif.' },
+    { type: 'choix', q: 'Qu’est-ce que [[la Movida]] ?', choix: ['Un élan culturel après la dictature', 'Une danse andalouse', 'Une équipe de football'], bon: 0, aide: 'À Madrid, vers 1980.', explique: 'Un grand mouvement de liberté et de création, dont le cinéaste Pedro Almodóvar est issu.' },
+    { type: 'trous', q: 'Une comparaison.', texte: '[[En Galicia llueve]] {más|tan} [[que en Andalucía,]] {por eso|sin embargo} [[es tan verde.]]', aide: 'Plus que. Puis une conséquence.', explique: '[[más que]]. [[por eso]] : c’est pourquoi.' },
+    { type: 'choix', q: 'Lis : [[Mucha gente cree que en España siempre hace calor. En realidad, en Burgos nieva cada invierno.]] Que fait ce texte ?', choix: ['Il corrige un cliché.', 'Il annonce la météo.', 'Il critique les touristes.'], bon: 0, aide: 'En realidad : en réalité.', explique: 'Il oppose une idée reçue à un fait.' },
+  ],
+};

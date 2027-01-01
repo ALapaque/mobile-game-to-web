@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de la famille, de la transmission et de la solidarité.',
+  tuto: [
+    { t: 'Deux noms de famille', texte: 'Un Espagnol a **deux noms** : en général, le premier de son père, puis le premier de sa mère.\n\n[[Ana García López]] : [[García]] du père, [[López]] de la mère.',
+      schema: tableau([['Personne', 'Noms'], ['le père', '[[Luis García Ruiz]]'], ['la mère', '[[Eva López Gil]]'], ['la fille', '[[Ana García López]]']], 'es'),
+      dit: 'En Espagne, tout le monde a deux noms de famille, [[dos apellidos.]] Ana García López : García vient de son père, López de sa mère. Depuis l’an deux mille, les parents peuvent choisir l’ordre. Et quand une femme se marie, elle garde ses noms.' },
+    { t: 'Les liens', texte: '[[el nieto, la nieta]] : le petit-fils, la petite-fille. [[criar]] : élever. [[cuidar a]] : s’occuper de. [[heredar]] : hériter. [[transmitir]] : transmettre.',
+      schema: exemples(['[[Los abuelos cuidan a los nietos.]]', '[[Me crio mi abuela.]] C’est ma grand-mère qui m’a élevé.'], 'es'),
+      dit: 'Entre grands-parents et petits-enfants, on transmet. [[Mi abuela me transmitió sus recetas.]] Ma grand-mère m’a transmis ses recettes. [[Los abuelos cuidan a los nietos.]] Les grands-parents s’occupent des petits-enfants.' },
+    { t: 'Des familles très diverses', texte: '[[una familia numerosa]] : une famille nombreuse. [[monoparental]]. [[una pareja]] : un couple. [[divorciarse]] : divorcer. [[vivir juntos]] : vivre ensemble.\n\nL’Espagne autorise le mariage entre personnes de même sexe depuis **2005**.',
+      dit: 'La famille a changé. Il y a des familles nombreuses, monoparentales, recomposées. En deux mille cinq, l’Espagne a été l’un des premiers pays du monde à ouvrir le mariage aux couples de même sexe.' },
+    { t: 'Quitter le nid', texte: 'En Espagne, on quitte la maison de ses parents vers **30 ans** en moyenne, plus tard qu’en France. Cause principale : le **prix du logement** et les emplois précaires.',
+      schema: exemples(['[[Quiero independizarme.]] Je veux prendre mon indépendance.', '[[La vivienda es muy cara.]] Le logement est très cher.'], 'es'),
+      dit: '[[Independizarse]], c’est quitter ses parents pour vivre seul. En Espagne, cela arrive vers trente ans en moyenne. Pourquoi ? [[Por el precio de la vivienda]], à cause du prix du logement, [[y por los contratos temporales]], et à cause des contrats courts.' },
+    { t: 'Se rapprocher', texte: '[[aprender de los mayores]] : apprendre des anciens. [[la soledad]] : la solitude. [[compartir piso]] : partager un appartement.',
+      dit: 'Dans plusieurs villes, des étudiants habitent chez des personnes âgées. Ils partagent l’appartement et se tiennent compagnie. [[Así luchan contra la soledad.]] Ainsi, ils luttent contre la solitude. Une belle idée, non ?' },
+  ],
+  retenir: ['Deux noms : en général celui du père, puis celui de la mère.', '[[cuidar a, criar, heredar, transmitir]]', '[[independizarse]] : quitter le foyer de ses parents.'],
+  exos: [
+    { type: 'choix', q: 'Le père s’appelle Juan **Pérez** Soler, la mère Marta **Díaz** Vega. Quel est, le plus souvent, le nom de leur fils Leo ?', choix: ['Leo Pérez Díaz', 'Leo Soler Vega', 'Leo Pérez Soler'], bon: 0, aide: 'Le premier nom du père, puis le premier nom de la mère.', explique: 'Premier nom du père, Pérez, puis premier nom de la mère, Díaz.' },
+    { type: 'paires', q: 'Relie chaque verbe à sa traduction.', paires: [['[[criar]]', 'élever'], ['[[cuidar a]]', 's’occuper de'], ['[[heredar]]', 'hériter'], ['[[compartir]]', 'partager']], aide: 'heredar ressemble à hérédité.', explique: '[[criar]] élever, [[cuidar a]] s’occuper de, [[heredar]] hériter, [[compartir]] partager.' },
+    { type: 'trous', q: 'La cause du départ tardif.', texte: '[[Muchos jóvenes viven con sus padres]] {por|para} [[el precio de la]] {vivienda|vida}.', aide: 'La cause. Et il s’agit du logement.', explique: '[[por]] : à cause de. [[la vivienda]] : le logement.' },
+    { type: 'choix', q: 'Écoute. Qui a élevé cette personne ?', choix: ['Ses grands-parents', 'Sa tante', 'Ses parents'], bon: 0, ecoute: 'Me criaron mis abuelos en un pueblo.', aide: 'mis abuelos.', explique: '[[Me criaron mis abuelos]] : ce sont mes grands-parents qui m’ont élevé.' },
+    { type: 'trous', q: 'Le a de personne.', texte: '[[Cuido]] {a|de el} [[mi hermano mientras mis padres]] {trabajan|trabajen}.', aide: 'Devant une personne. Et mientras décrit un fait réel.', explique: '[[cuidar a]] devant une personne. [[mientras]] + indicatif pour un fait.' },
+    { type: 'choix', q: 'Lis : [[Carmen tiene 82 años y una habitación libre. Hugo estudia en Salamanca y busca alojamiento. Él hace la compra y ella le cuenta historias.]] Que font-ils ?', choix: ['Ils partagent un logement et s’entraident.', 'Carmen est la grand-mère de Hugo.', 'Hugo travaille pour une entreprise de ménage.'], bon: 0, aide: 'una habitación libre : une chambre libre.', explique: 'Hugo loge chez Carmen : il fait les courses, elle lui raconte des histoires.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « les petits-enfants » : [[los]] …', bon: 'nietos', aide: 'Cinq lettres et un s.', explique: '[[el nieto, la nieta, los nietos]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ma grand-mère m’a transmis l’amour de la cuisine. »', bon: ['Mi abuela', 'me', 'transmitió', 'el amor', 'por la cocina.'], pieges: ['transmití'], aide: 'Elle : troisième personne.', explique: '[[Mi abuela me transmitió el amor por la cocina.]] L’amour **de** quelque chose : [[el amor por]].' },
+  ],
+};

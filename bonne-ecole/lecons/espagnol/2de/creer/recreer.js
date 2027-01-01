@@ -1,0 +1,32 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre comment un artiste reprend une œuvre.',
+  tuto: [
+    { t: 'Reprendre n’est pas copier', texte: '[[inspirarse en]] : s’inspirer de. [[un homenaje]] : un hommage. [[una versión]] : une version. [[reinterpretar]] : réinterpréter. [[el original]].',
+      schema: exemples(['[[Se inspira en Velázquez.]] Il s’inspire de Velázquez.'], 'es'),
+      dit: 'Un artiste peut reprendre l’œuvre d’un autre. Il s’en inspire : [[se inspira en ella.]] Il lui rend hommage : [[le rinde homenaje.]] Ou il s’en moque, [[se burla de ella.]] Ce n’est pas copier, c’est répondre.' },
+    { t: 'Picasso et *Les Ménines*', texte: 'En **1957**, Picasso peint **58 toiles**, dont 45 d’après *Les Ménines*. Il déforme les visages, change les couleurs, remplace le grand chien par son teckel.',
+      schema: tableau([['1656', '1957'], ['Velázquez', 'Picasso'], ['couleurs sombres', 'gris ou couleurs vives'], ['visages réalistes', 'visages géométriques']], 'es'),
+      dit: 'En mille neuf cent cinquante-sept, Picasso s’enferme avec un tableau vieux de trois siècles. Il en tire des dizaines de versions. Les personnages deviennent des triangles, et le gros chien devient Lump, son teckel ! Elles sont au musée Picasso de Barcelone.' },
+    { t: 'Comparer deux œuvres', texte: '[[mientras que]] : tandis que. [[en cambio]] : en revanche. [[ambos, ambas]] : les deux. [[igual que]] : de même que.',
+      schema: exemples(['[[Ambos cuadros representan la misma escena.]]'], 'es'),
+      dit: 'Pour comparer : [[Ambos cuadros representan la misma escena.]] Les deux tableaux représentent la même scène. [[Mientras que Velázquez es realista, Picasso deforma.]] Tandis que Velázquez est réaliste, Picasso déforme.' },
+    { t: 'La mode aussi recrée', texte: '**Cristóbal Balenciaga** (1895-1972), couturier basque, s’inspire des tableaux de **Velázquez** et de **Zurbarán**, et des habits des toreros.',
+      schema: exemples(['[[El pasado inspira el presente.]]'], 'es'),
+      dit: 'La mode recrée aussi. Cristóbal Balenciaga est né dans un petit port du Pays basque, d’une mère couturière. En mille neuf cent trente-neuf, il crée une robe Infante, inspirée des Ménines. [[El pasado inspira el presente.]]' },
+    { t: 'Un mythe qui voyage', texte: '**Don Juan** naît en Espagne, chez **Tirso de Molina** (vers 1630). Molière, Mozart, puis le théâtre de **Zorrilla** (1844) le réinventent.',
+      schema: frise([['vers 1630', 'Tirso de Molina'], ['1665', 'Molière'], ['1787', 'Mozart'], ['1844', 'José Zorrilla']]),
+      dit: 'Don Juan, le séducteur, est né en Espagne, dans une pièce de Tirso de Molina. Puis Molière le reprend en France, et Mozart en fait un opéra. Chaque époque le change. À toi : quel personnage aimerais-tu réinventer ?' },
+  ],
+  retenir: ['[[inspirarse en]] : s’inspirer **de**.', '[[ambos]], [[mientras que]], [[en cambio]] : pour comparer.', 'Picasso réinvente *Les Ménines* en 1957.', 'Don Juan : de Tirso de Molina à Molière et Mozart.'],
+  exos: [
+    { type: 'trous', q: 'S’inspirer de.', texte: '[[Picasso se inspiró]] {en|de} [[un cuadro]] {de|en} [[Velázquez.]]', aide: 'La préposition n’est pas celle du français.', explique: '[[inspirarse en]], mais [[un cuadro de]] quelqu’un.' },
+    { type: 'paires', q: 'Relie chaque artiste à son domaine.', paires: [['Balenciaga', 'la mode'], ['Velázquez', 'la peinture'], ['Tirso de Molina', 'le théâtre']], aide: 'L’un d’eux crée des robes.', explique: 'Balenciaga est couturier, Velázquez peintre, Tirso de Molina auteur de théâtre.' },
+    { type: 'choix', q: 'Écoute. Que dit-on des deux tableaux ?', choix: ['Ils représentent la même scène.', 'Ils sont du même peintre.', 'Ils ont la même taille.'], bon: 0, ecoute: 'Ambos cuadros representan la misma escena.', aide: 'la misma escena.', explique: '[[la misma escena]] : la même scène.' },
+    { type: 'choix', q: 'Qui a créé le personnage de Don Juan ?', choix: ['Tirso de Molina', 'Molière', 'Mozart'], bon: 0, aide: 'Un auteur espagnol du 17e siècle.', explique: 'Tirso de Molina, vers 1630. Molière et Mozart l’ont repris.' },
+    { type: 'trous', q: 'Comparer.', texte: '[[El primero es realista,]] {mientras que|porque} [[el segundo]] {es|está} [[abstracto.]]', aide: 'Une opposition. Et un style, une caractéristique.', explique: '[[mientras que]] oppose. Une caractéristique se dit avec [[ser]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « les deux » : … [[obras son famosas.]]', bon: ['ambas', 'las dos'], aide: 'obras est féminin.', explique: '[[ambas obras]], ou [[las dos obras]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « C’est un hommage à un grand peintre. »', bon: ['Es', 'un homenaje', 'a', 'un gran', 'pintor.'], pieges: ['grande'], aide: 'grand, placé devant le nom, se raccourcit.', explique: 'Devant un nom singulier, [[grande]] devient [[gran]] : [[un gran pintor]].' },
+    { type: 'choix', q: 'Lis : [[La artista viste a la Gioconda con vaqueros y le pone un móvil en la mano. Quiere que pensemos en nuestra época.]] Quel est le but de l’artiste ?', choix: ['Faire réfléchir à notre époque', 'Vendre des jeans', 'Copier fidèlement le tableau'], bon: 0, aide: 'Quiere que pensemos.', explique: '[[quiere que pensemos en nuestra época]] : elle veut que nous réfléchissions à notre époque.' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Maîtriser les radicaux irréguliers et leurs emplois.',
+  tuto: [
+    { t: 'Un radical, deux temps', texte: 'Futur : **-é, -ás, -á, -emos, -éis, -án**.\n\nConditionnel : **-ía, -ías, -ía, -íamos, -íais, -ían**.\n\nTous deux s’ajoutent au même radical.',
+      schema: tableau([['Infinitif', 'Futur', 'Conditionnel'], ['[[hablar]]', '[[hablaré]]', '[[hablaría]]'], ['[[comer]]', '[[comeré]]', '[[comería]]']], 'es'),
+      dit: 'Futur et conditionnel sont frères. Même radical, l’infinitif entier, et deux séries de terminaisons. [[Hablaré, hablaría. Comeré, comería.]]' },
+    { t: 'Trois groupes d’irréguliers', texte: 'Le **e** tombe : [[podré, sabré, habré, querré, cabré]].\n\nUn **d** apparaît : [[tendré, pondré, saldré, vendré, valdré]].\n\nTout se contracte : [[haré, diré]].',
+      schema: tableau([['Le e tombe', 'Un d apparaît', 'Contraction'], ['[[podré]]', '[[tendré]]', '[[haré]]'], ['[[sabré]]', '[[saldré]]', '[[diré]]'], ['[[querré]]', '[[vendré]]', '']], 'es'),
+      dit: 'Range-les en trois groupes. Le e tombe : [[poder, podré. Saber, sabré. Querer, querré.]] Un d apparaît : [[tener, tendré. Salir, saldré. Venir, vendré.]] Et deux raccourcis : [[hacer, haré. Decir, diré.]]' },
+    { t: 'Le futur de supposition', texte: 'Le futur peut dire une **supposition sur le présent** : [[¿Dónde está Leo? Estará en casa.]] Il **doit être** chez lui.',
+      schema: exemples(['[[Serán las cinco.]] Il doit être cinq heures.', '[[Estará en casa.]] Il doit être chez lui.'], 'es'),
+      dit: 'Un emploi surprenant : le futur pour deviner. [[¿Qué hora es? Serán las cinco.]] Il doit être cinq heures. [[Estará en casa.]] Il doit être chez lui. Ce n’est pas l’avenir, c’est une supposition.' },
+    { t: 'Le conditionnel', texte: 'Politesse : [[¿Podría ayudarme?]]\n\nConseil : [[Deberías…]]\n\nFutur vu du passé : [[Dijo que vendría.]] Il a dit qu’il viendrait.',
+      schema: tableau([['Présent', 'Passé'], ['[[Dice que vendrá.]]', '[[Dijo que vendría.]]']], 'es'),
+      dit: 'Le conditionnel sert à être poli, à conseiller, et à raconter un futur vu du passé. [[Dice que vendrá]] : il dit qu’il viendra. [[Dijo que vendría]] : il a dit qu’il viendrait.' },
+    { t: 'Querer et deber', texte: 'Pour « je voudrais », on dit [[quisiera]] ou [[me gustaría]].\n\n[[Querría]] existe, mais il est plus rare.',
+      dit: 'Un détail utile. Pour je voudrais, dis plutôt [[quisiera]] ou [[me gustaría.]] [[Querría]] est correct, mais on l’entend moins. Et attention aux deux r de [[querré]] et de [[querría]] : ils roulent ! Avec un seul r, [[quería]] veut dire je voulais.' },
+  ],
+  retenir: ['Mêmes radicaux : [[podré, podría, tendré, tendría, haré, haría, diré, diría]]', 'Futur de supposition : [[Estará en casa.]] Il doit être chez lui.', '[[Dijo que vendría]] : futur vu du passé.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque infinitif à son futur.', paires: [['[[saber]]', '[[sabré]]'], ['[[venir]]', '[[vendré]]'], ['[[hacer]]', '[[haré]]'], ['[[querer]]', '[[querré]]'], ['[[salir]]', '[[saldré]]']], aide: 'Trois groupes : e qui tombe, d qui apparaît, contraction.', explique: '[[sabré, vendré, haré, querré, saldré]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au futur : [[Nosotros]] … ([[poner]]) [[la mesa.]]', bon: 'pondremos', aide: 'Un d apparaît. Pas d’accent à nous.', explique: '[[pondr-]] + -emos.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au conditionnel : [[Yo no]] … ([[saber]]) [[qué decir.]]', bon: 'sabría', aide: 'Le e tombe.', explique: '[[sabr-]] + -ía.' },
+    { type: 'choix', q: '[[¿Por qué no contesta? Estará durmiendo.]] Que veut dire la réponse ?', choix: ['Il doit être en train de dormir.', 'Il dormira plus tard.', 'Il a fini de dormir.'], bon: 0, aide: 'C’est une supposition.', explique: 'Futur de supposition : il doit être en train de dormir.' },
+    { type: 'trous', q: 'Présent et passé.', texte: '[[Ana dice que]] {vendrá|vendría} [[mañana. Ayer dijo que]] {vendría|vendrá} [[sola.]]', aide: 'Regarde le temps de decir.', explique: '[[dice]] + futur, [[dijo]] + conditionnel.' },
+    { type: 'choix', q: 'Écoute. Quelle heure est-il, à son avis ?', choix: ['Environ trois heures', 'Exactement deux heures', 'Treize heures trente'], bon: 0, ecoute: 'No tengo reloj. Serán las tres.', aide: 'serán : il doit être.', explique: '[[Serán las tres]] : il doit être trois heures.' },
+    { type: 'trous', q: 'Au téléphone.', texte: '[[Buenos días,]] {¿podría|¿podrá} [[usted decirme si]] {habrá|habrán} [[plazas libres en agosto?]]', aide: 'Politesse, puis « il y aura ».', explique: '[[podría]] : politesse. [[habrá]] : il y aura, toujours au singulier.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il m’a dit qu’il le ferait. »', bon: ['Me', 'dijo', 'que', 'lo', 'haría.'], pieges: ['hará'], aide: 'Un futur vu du passé.', explique: '[[Me dijo que lo haría.]]' },
+  ],
+};

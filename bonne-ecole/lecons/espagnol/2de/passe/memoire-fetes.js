@@ -1,0 +1,32 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Repères d’histoire d’Espagne, et fêtes héritées du passé.',
+  tuto: [
+    { t: 'Un pays de couches', texte: 'Ibères, **Romains**, Wisigoths, **musulmans**, chrétiens : chacun a laissé des traces.\n\n[[las huellas]] : les traces. [[el patrimonio]] : le patrimoine.',
+      schema: tableau([['Lieu', 'Héritage'], ['aqueduc de Ségovie', 'romain'], ['Alhambra de Grenade', 'musulman'], ['cathédrale de Burgos', 'chrétien']], 'es'),
+      dit: 'En Espagne, le passé se voit partout. À Ségovie, l’aqueduc est romain. À Cordoue, la mosquée est devenue cathédrale. [[Son huellas del pasado.]] Ce sont des traces du passé.' },
+    { t: 'Le 20e siècle', texte: 'Une république, une guerre civile, une longue dictature, puis la démocratie.',
+      schema: frise([['1931', 'La Seconde République.'], ['1936-1939', 'La **guerre civile**.'], ['1939-1975', 'La dictature de **Franco**.'], ['1978', 'La **Constitution** démocratique.']]),
+      dit: 'Le vingtième siècle est douloureux. En mille neuf cent trente et un, la République. En mille neuf cent trente-six, un coup d’État déclenche la guerre civile. Franco gagne et reste au pouvoir jusqu’à sa mort, en mille neuf cent soixante-quinze. Puis vient la démocratie.' },
+    { t: 'La Transition', texte: '[[la Transición]] : le passage de la dictature à la démocratie. Le roi **Juan Carlos I** nomme **Adolfo Suárez**, qui organise des élections libres en **1977**.',
+      schema: exemples(['[[Los españoles votaron en 1977.]] Les Espagnols ont voté en 1977.'], 'es'),
+      dit: 'Après la mort de Franco, tout pouvait mal tourner. Le roi Juan Carlos choisit pourtant la démocratie. En mille neuf cent soixante-dix-sept, les Espagnols votent librement pour la première fois depuis quarante et un ans. C’est [[la Transición.]]' },
+    { t: 'Des fêtes qui viennent de loin', texte: '[[las Fallas]] de **Valence**, en mars : on brûle d’immenses figures satiriques.\n\n[[la Semana Santa]], avant Pâques.\n\n[[los Sanfermines]] de **Pampelune**, en juillet.',
+      schema: tableau([['Fête', 'Ville'], ['[[las Fallas]]', '[[Valencia]]'], ['[[los Sanfermines]]', '[[Pamplona]]'], ['[[la Tomatina]]', '[[Buñol]]']], 'es'),
+      dit: 'Les fêtes aussi racontent le passé. À Valence, en mars, on construit des figures géantes et moqueuses, [[las Fallas]], puis on les brûle. À Pampelune, en juillet, on court devant les taureaux. Traditions à garder, ou à changer ? Le débat est vif.' },
+    { t: 'Garder ou oublier ?', texte: '[[recordar]] : se souvenir. [[olvidar]] : oublier. [[la memoria]] : la mémoire.\n\n[[Recordar algo]], mais [[acordarse de algo]].',
+      schema: exemples(['[[Recuerdo aquel día.]] Je me souviens de ce jour-là.', '[[Me acuerdo de aquel día.]] Je me souviens de ce jour-là.'], 'es'),
+      dit: 'Se souvenir a deux traductions. [[Recordar algo]], sans préposition. Ou [[acordarse de algo.]] [[Recuerdo aquel día. Me acuerdo de aquel día.]] C’est la même idée, pas la même construction.' },
+  ],
+  retenir: ['**1936-1939** guerre civile, **1939-1975** Franco, **1978** Constitution.', '[[la Transición]] : de la dictature à la démocratie.', '[[recordar algo]], mais [[acordarse de algo]].'],
+  exos: [
+    { type: 'ordre', q: 'Range dans l’ordre du temps.', bon: ['Segunda República', 'Guerra Civil', 'Dictadura de Franco', 'Constitución'], aide: '1931, 1936, 1939, 1978.', explique: '1931, puis 1936-1939, puis 1939-1975, puis 1978.' },
+    { type: 'saisie', q: 'En quelle année meurt Franco ?', bon: 1975, aide: 'Trois ans avant la Constitution.', explique: 'Il meurt le 20 novembre 1975.' },
+    { type: 'paires', q: 'Relie chaque fête à sa ville.', paires: [['[[las Fallas]]', '[[Valencia]]'], ['[[los Sanfermines]]', '[[Pamplona]]'], ['[[la Tomatina]]', '[[Buñol]]']], aide: 'La Tomatina a lieu près de Valence, mais pas dans la ville.', explique: 'Fallas à Valence, Sanfermines à Pampelune, Tomatina à Buñol.' },
+    { type: 'choix', q: 'Écoute. De quoi cette personne se souvient-elle ?', choix: ['Des premières élections', 'De la guerre', 'De son mariage'], bon: 0, ecoute: 'Mi abuelo recuerda las primeras elecciones.', aide: 'elecciones.', explique: '[[las primeras elecciones]] : les premières élections.' },
+    { type: 'trous', q: 'Se souvenir.', texte: '{Me acuerdo|Recuerdo} [[de mi infancia y]] {recuerdo|me acuerdo} [[a mi maestra.]]', aide: 'Un seul des deux se construit avec de.', explique: '[[acordarse de]], mais [[recordar]] sans [[de]].' },
+    { type: 'choix', q: 'Qu’est-ce que [[la Transición]] ?', choix: ['Le passage à la démocratie', 'La conquête de Grenade', 'La guerre civile'], bon: 0, aide: 'Après 1975.', explique: 'De la mort de Franco à la démocratie.' },
+    { type: 'trous', q: 'Une phrase d’histoire.', texte: '[[La guerra]] {estalló|estallaba} [[en 1936 y]] {duró|duraba} [[tres años. Muchos españoles]] {se exiliaron|se exilian}.', aide: 'Des événements datés et terminés.', explique: 'Passé simple pour les événements : [[estalló, duró, se exiliaron]].' },
+    { type: 'choix', q: 'Lis : [[Cada marzo, los vecinos construyen figuras enormes que critican a los políticos. El último día, las queman.]] De quelle fête parle-t-on ?', choix: ['[[las Fallas]]', '[[la Tomatina]]', '[[la Semana Santa]]'], bon: 0, aide: 'quemar : brûler.', explique: 'En mars, des figures satiriques que l’on brûle : les Fallas de Valence.' },
+  ],
+};

@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Utiliser « se », « lo + adjectif », « al + infinitif ».',
+  tuto: [
+    { t: 'Traduire « on »', texte: '[[se]] + verbe à la 3e personne : [[Se come tarde]], on mange tard.\n\nLe verbe s’accorde : [[Se venden pisos]], on vend des appartements.',
+      schema: exemples(['[[Se come tarde.]] On mange tard.', '[[Se venden pisos.]] On vend des appartements.'], 'es'),
+      dit: 'L’espagnol n’a pas de mot pour on. Il dit : [[se.]] [[En España se come tarde.]] En Espagne, on mange tard. Et si c’est pluriel, le verbe suit : [[se venden pisos]], on vend des appartements.' },
+    { t: 'D’autres façons', texte: 'On = les gens, sans moi : verbe à la **3e personne du pluriel**. [[Llaman a la puerta]], on frappe.\n\nOn = nous : [[vamos]].',
+      schema: exemples(['[[Llaman a la puerta.]] On frappe à la porte.', '[[Vamos al cine.]] On va au cinéma.'], 'es'),
+      dit: 'Parfois, on, ce sont des inconnus : [[Llaman a la puerta.]] On frappe à la porte. Et quand on veut dire nous, on dit nous ! [[Vamos al cine.]] On va au cinéma.' },
+    { t: 'Lo + adjectif', texte: '[[lo importante]] : **ce qui est** important. [[lo mejor]] : le mieux. [[lo bueno]] : ce qu’il y a de bien.\n\n[[lo que]] : ce qui, ce que.',
+      schema: exemples(['[[Lo importante es participar.]] L’important, c’est de participer.', '[[No entiendo lo que dices.]] Je ne comprends pas ce que tu dis.'], 'es'),
+      dit: 'Le petit mot [[lo]] transforme un adjectif en idée. [[Lo importante es participar.]] L’important, c’est de participer. [[Lo bueno es que hace sol.]] Ce qui est bien, c’est qu’il fait beau. Et [[lo que dices]] : ce que tu dis.' },
+    { t: 'Al + infinitif', texte: 'Au moment où : [[Al llegar, vi a Leo.]] **En arrivant**, j’ai vu Leo.',
+      schema: exemples(['[[Al salir, cierra la puerta.]] En sortant, ferme la porte.'], 'es'),
+      dit: 'Et pour deux actions en même temps : [[al]] et l’infinitif. [[Al llegar, vi a Leo.]] En arrivant, j’ai vu Leo. [[Al salir, cierra la puerta.]] En sortant, ferme la porte.' },
+    { t: 'Volver a, acabar de', texte: '[[volver a]] + infinitif : faire **à nouveau**. [[acabar de]] + infinitif : **venir de**. [[soler]] + infinitif : avoir l’**habitude** de.',
+      schema: tableau([['Espagnol', 'Français'], ['[[Vuelve a llover.]]', 'Il repleut.'], ['[[Acabo de comer.]]', 'Je viens de manger.'], ['[[Suelo leer.]]', 'Je lis d’habitude.']], 'es'),
+      dit: 'Trois tournures en cadeau. [[Vuelve a llover.]] Il pleut de nouveau. [[Acabo de comer.]] Je viens de manger. [[Suelo cenar tarde.]] J’ai l’habitude de dîner tard.' },
+  ],
+  retenir: ['On : [[se come tarde]], [[se venden pisos]], [[llaman a la puerta]].', '[[lo importante]] : ce qui est important. [[lo que]] : ce que.', '[[al llegar]] : en arrivant.', '[[volver a]] à nouveau, [[acabar de]] venir de, [[soler]] avoir l’habitude.'],
+  exos: [
+    { type: 'trous', q: 'On vend des voitures.', texte: '[[Se]] {venden|vende} [[coches.]]', aide: 'Le verbe s’accorde avec ce qu’on vend.', explique: '[[coches]] est au pluriel : [[se venden]].' },
+    { type: 'paires', q: 'Relie chaque tournure à sa traduction.', paires: [['[[acabar de]]', 'venir de'], ['[[volver a]]', 'faire à nouveau'], ['[[soler]]', 'avoir l’habitude de'], ['[[al llegar]]', 'en arrivant']], aide: 'acabar : finir.', explique: 'Ces tournures sont toutes suivies ou formées d’un infinitif.' },
+    { type: 'choix', q: 'Écoute. Que vient-elle de faire ?', choix: ['Elle vient d’arriver.', 'Elle est repartie.', 'Elle a l’habitude d’arriver tard.'], bon: 0, ecoute: 'Mi madre acaba de llegar.', aide: 'acaba de.', explique: '[[acaba de llegar]] : elle vient d’arriver.' },
+    { type: 'trous', q: 'L’important…', texte: '{Lo|El} [[importante es]] {lo que|que} [[haces.]]', aide: 'Une idée, pas un objet. Et « ce que ».', explique: '[[lo importante]] : ce qui est important. [[lo que]] : ce que.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « en voyant » : [[Al]] … [[la foto, sonrió.]]', bon: 'ver', aide: 'al + infinitif.', explique: '[[al ver]] : en voyant.' },
+    { type: 'saisie', clavier: 'texte', q: 'Conjugue [[soler]] : [[Mis abuelos]] … [[pasear por la tarde.]]', bon: 'suelen', aide: 'Ils, avec une diphtongue.', explique: '[[soler]] : [[suelen]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je ne recommencerai pas à fumer. »', bon: ['No', 'volveré', 'a', 'fumar.'], pieges: ['de'], aide: 'volver a + infinitif.', explique: '[[No volveré a fumar.]] Mot à mot : je ne refumerai pas.' },
+    { type: 'choix', q: 'Lis : [[En este pueblo se vive bien. Lo malo es que llaman a la puerta a todas horas.]] De quoi se plaint cette personne ?', choix: ['On frappe à sa porte sans arrêt.', 'On vit mal dans le village.', 'La porte est cassée.'], bon: 0, aide: 'Lo malo : ce qui est mauvais.', explique: '[[lo malo es que]] : l’ennui, c’est que. [[llaman a la puerta]] : on frappe.' },
+  ],
+};
