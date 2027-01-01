@@ -1,0 +1,32 @@
+import { tableau } from '../../../../js/schemas.js';
+import { circuit } from '../../_outils.js';
+const deux = circuit([['G'], ['L:L1'], ['L:L2']], 'Une pile et deux lampes, chacune dans sa boucle');
+export default {
+  but: 'Reconnaître un circuit en dérivation et éviter les dangers du courant.',
+  tuto: [
+    { t: 'À chacun sa boucle', texte: 'Chez toi, éteindre la cuisine n’éteint pas le salon. Les lampes sont montées **en dérivation** : chacune a **sa propre boucle** avec le générateur.',
+      schema: deux,
+      dit: 'Quand tu éteins la cuisine, le salon reste allumé. Heureusement ! C’est parce que les lampes de la maison sont montées en dérivation. Chaque lampe a sa propre boucle avec le générateur. Suis les deux chemins avec ton doigt.' },
+    { t: 'Nœuds et branches', texte: 'Un **nœud** est un point où se rejoignent au moins trois fils. Entre deux nœuds, on a une **branche**.\n\nLa branche du générateur est la branche **principale**, les autres sont des branches **dérivées**.',
+      dit: 'Un nœud, c’est un point où au moins trois fils se rejoignent : le courant s’y partage. Entre deux nœuds, on trouve une branche. Celle du générateur est la branche principale. Les autres s’appellent des branches dérivées.' },
+    { t: 'Chacun fait sa vie', texte: 'En dérivation, si une lampe grille, **les autres continuent**. Et chaque lampe brille comme si elle était **seule**.',
+      schema: tableau([['', 'Série', 'Dérivation'], ['Boucles', 'une', 'plusieurs'], ['Une lampe grille', 'tout s’éteint', 'les autres brillent'], ['On ajoute une lampe', 'elles brillent moins', 'rien ne change']]),
+      dit: 'En dérivation, une lampe qui grille n’empêche pas les autres de briller : leurs boucles sont intactes. Et chaque lampe brille comme si elle était seule. C’est pourquoi toutes les prises d’une maison sont en dérivation.' },
+    { t: 'Court-circuit et surintensité', texte: 'Un **court-circuit** : les deux bornes d’un dipôle sont reliées par un fil. Si c’est le générateur, le courant devient énorme et les fils **chauffent**.\n\nTrop d’appareils sur une multiprise : c’est une **surintensité**. Même danger : l’**incendie**.',
+      dit: 'Attention au court-circuit ! Si un simple fil relie les deux bornes du générateur, le courant devient énorme, et les fils chauffent. Autre danger : brancher trop d’appareils puissants sur une multiprise. Le courant total devient trop grand. Dans les deux cas, c’est le risque d’incendie.' },
+    { t: 'Les protections', texte: '**Fusible** ou **disjoncteur** : coupe le circuit si le courant est trop fort. Il protège **l’installation**.\n\n**Disjoncteur différentiel** et prise de **terre** : ils protègent **les personnes** de l’électrocution.',
+      dit: 'Heureusement, il y a des protections. Le fusible, ou le disjoncteur, coupe tout si le courant est trop fort : il protège l’installation du feu. Le disjoncteur différentiel, avec la prise de terre, protège les personnes. Il coupe le courant très vite s’il y a une fuite, avant l’électrocution. À toi !' },
+  ],
+  retenir: ['**Dérivation** : plusieurs boucles. Si une lampe grille, les autres brillent encore.', 'Un **nœud** relie au moins trois fils. Le courant s’y partage.', 'Un **court-circuit** ou une **surintensité** peut provoquer un incendie.', 'Le **disjoncteur** coupe le circuit en cas de danger.'],
+  exos: [
+    { type: 'choix', q: 'Ce circuit est :', schema: deux, choix: ['en dérivation', 'en série', 'ouvert'], bon: 0, aide: 'Combien de boucles contiennent la pile ?', explique: 'Il y a deux boucles : pile et L1, pile et L2.' },
+    { type: 'choix', q: 'On dévisse L1. Que fait L2 ?', schema: deux, choix: ['Elle brille comme avant', 'Elle s’éteint', 'Elle brille deux fois plus', 'Elle grille'], bon: 0, aide: 'La boucle de L2 est-elle coupée ?', explique: 'L2 a sa propre boucle avec la pile : rien ne change pour elle.' },
+    { type: 'paires', q: 'Série ou dérivation ?', paires: [['les lampes de la maison', 'dérivation'], ['l’interrupteur et sa lampe', 'série'], ['les prises d’une multiprise', 'dérivation'], ['une seule boucle', 'série']], aide: 'L’interrupteur doit couper la boucle de sa lampe.', explique: 'Les appareils de la maison sont indépendants : dérivation. L’interrupteur est dans la même boucle que sa lampe : série.' },
+    { type: 'trous', q: 'Complète.', texte: 'Un point où se rejoignent trois fils est un {nœud|dipôle}. La branche du générateur est la branche {principale|dérivée}.', aide: 'Comme un carrefour.', explique: 'Au nœud, le courant se partage entre les branches dérivées.' },
+    { type: 'choix', q: 'Pourquoi ne pas brancher un radiateur, un four et une bouilloire sur la même multiprise ?', choix: ['Le courant total devient trop grand et les fils chauffent', 'Ils fonctionneraient moins bien', 'Ils sont en série', 'La pile se viderait'], bon: 0, aide: 'Les courants s’ajoutent.', explique: 'En dérivation, les courants s’additionnent dans le câble de la multiprise : risque d’incendie.' },
+    { type: 'choix', q: 'Où faut-il placer l’interrupteur pour commander L2 toute seule ?', choix: ['Dans la branche de L2', 'Dans la branche de L1', 'Dans la branche de la pile', 'N’importe où'], bon: 0, aide: 'Il ne doit couper que la boucle de L2.', explique: 'Dans la branche de la pile, il éteindrait tout. Dans celle de L2, il ne coupe que L2.' },
+    { type: 'choix', q: 'Dans ce circuit, quelles lampes brillent ?', schema: circuit([['G'], ['O', 'L:L1'], ['L:L2']], 'Une pile, puis une branche avec un interrupteur ouvert et L1, puis une branche avec L2'), choix: ['L2 seulement', 'L1 seulement', 'Les deux', 'Aucune'], bon: 0, aide: 'Suis chaque boucle avec ton doigt.', explique: 'La branche de L1 est coupée par l’interrupteur ouvert. Celle de L2 est complète.' },
+    { type: 'paires', q: 'Qui protège quoi ?', paires: [['le fusible', 'les fils du feu'], ['le disjoncteur différentiel', 'les personnes'], ['l’isolant des fils', 'la main qui les touche']], aide: 'Le fusible fond si le courant est trop fort.', explique: 'Le fusible évite l’échauffement. Le différentiel détecte une fuite de courant vers la terre, par exemple à travers un corps.' },
+    { type: 'choix', q: 'Une personne est électrocutée et touche encore l’appareil. Que faire en premier ?', choix: ['Couper le courant au disjoncteur', 'La tirer par le bras', 'Lui donner de l’eau', 'Débrancher en touchant le fil abîmé'], bon: 0, aide: 'Son corps conduit le courant.', explique: 'Si tu la touches, tu es électrocuté aussi. On coupe le courant, puis on appelle le 15, le 18 ou le 112.' },
+  ],
+};
