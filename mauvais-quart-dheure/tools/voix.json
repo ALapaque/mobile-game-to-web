@@ -1,21 +1,68 @@
 {
-  "nom": "R",
-  "textes": "textes",
-  "jeu": [
-    ["^bienvenue", "vieille tante cruelle, lente, savoure chaque mot, menace sous le sourire"],
-    ["^c\\.", "confidence savoureuse, amusée, presque chuchotée, pause avant la chute"],
-    ["^m\\.", "sévère, précise, glaciale"],
-    ["^e\\.", "capricieuse, autoritaire, moqueuse"],
-    ["^o\\.(silence|regard)", "chuchotement menaçant, très lent"],
-    ["^o\\.", "ordre sec et soudain, claquant"],
-    ["^(coin|faux)\\.", "sèche, implacable, contente de punir"],
-    ["^(passe|ravie|cadeau)\\.", "faussement tendre, moqueuse"],
-    ["^(trouve|attend|rien|chien)\\.", "à voix basse, inquiétante, amusée"],
-    ["^(dix|cinq|une)\\.", "douce, gourmande, de plus en plus inquiétante"],
-    ["^(seuil|q)\\.?", "curieuse, lente, suspense"],
-    ["^perdu", "triomphante, lente, terrifiante et tendre"],
-    ["^gagne", "pincée, vexée, puis glaciale"],
-    ["", "vieille tante cruelle, ironique et menaçante"]
+ "nom": "M",
+ "textes": "textes",
+ "ombre": -7,
+ "lent": 0.92,
+ "pause": 0.45,
+ "jeu": [
+  [
+   "^bienvenue",
+   "très grave, très lent, calme et terrifiant, longs silences entre les phrases"
   ],
-  "dire": { "Amaury.": "Amori." }
+  [
+   "^c\\.",
+   "à voix basse, confidence horrible, lent, presque tendre"
+  ],
+  [
+   "^m\\.",
+   "grave, glacial, lent, chaque mot pèse"
+  ],
+  [
+   "^e\\.",
+   "menaçant, tout près de l'oreille, lent"
+  ],
+  [
+   "^o\\.(silence|regard)",
+   "chuchotement rauque, très lent, menaçant"
+  ],
+  [
+   "^o\\.",
+   "ordre brutal, rageur, grondant"
+  ],
+  [
+   "^(coin|faux)\\.",
+   "grondement de colère froide"
+  ],
+  [
+   "^(passe|ravie|cadeau)\\.",
+   "doux et malsain, souriant, très lent"
+  ],
+  [
+   "^(trouve|attend|rien|chien|sonne)\\.",
+   "murmure rauque, inquiétant, tout près"
+  ],
+  [
+   "^(dix|cinq|une)\\.",
+   "très lent, affamé, de plus en plus proche"
+  ],
+  [
+   "^(seuil|q)\\.?",
+   "à voix basse, lent, suspense terrible"
+  ],
+  [
+   "^perdu",
+   "triomphe sombre, très lent, terrifiant"
+  ],
+  [
+   "^gagne",
+   "haine contenue, grondant, glacial"
+  ],
+  [
+   "",
+   "voix grave, brisée, menaçante, très lente"
+  ]
+ ],
+ "dire": {
+  "Amaury.": "Amori."
+ }
 }

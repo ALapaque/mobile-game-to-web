@@ -1,86 +1,86 @@
-// Tout ce que dit Tante Hortense. Chaque texte est affiché et dit tel quel : après un changement, refaire la voix avec tools/voix.py.
-// Elle tutoie quand elle vise quelqu'un, et ne dit jamais « il » ni « elle » d'un joueur. Le prénom est une réplique à part, dite juste avant.
+// Tout ce que dit Monsieur Malemort. Chaque texte est affiché et dit tel quel : après un changement, refaire la voix avec tools/voix.py.
+// Il tutoie quand il vise quelqu'un, et n'accorde jamais rien avec un joueur : ni « il », ni « elle ». Le prénom est une réplique à part, dite juste avant.
 import { PRENOMS as LISTE, cle, prenom as cherche } from '../../entre-chien-et-loup/js/recits.js';
 export { cle };
 export const PRENOMS = LISTE;
 /** Clé de la réplique qui dit ce prénom, ou null. */
 export const prenom = cherche;
 
-/** Les confidences : elle les glisse au cours de la partie, et en redemande une à la porte. q = la question, r = [réponse affichée, ce qu'elle raconte]. */
+/** Les aveux : il les lâche au cours de la partie, et en redemande un à la porte. q = la question, r = [réponse affichée, ce qu'il raconte]. */
 export const CONFIDENCES = {
-  soupe: { q: 'À quoi était ma soupe ?', r: [['Aux orties', 'Ce soir, la soupe est aux orties. Vous en reprendrez.'], ['Aux boutons', 'Ce soir, la soupe est aux boutons. Des boutons de culotte. Mâchez bien.'], ['À la cire', 'Ce soir, la soupe est à la cire. Ça tapisse l’estomac.'], ['Au savon', 'Ce soir, la soupe est au savon. Vous en aviez besoin.']] },
-  mari: { q: 'Comment s’appelait mon premier mari ?', r: [['Anatole', 'Mon premier mari s’appelait Anatole. Il parlait à table, lui aussi.'], ['Gédéon', 'Mon premier mari s’appelait Gédéon. Il repose sous les hortensias. Ils sont magnifiques.'], ['Casimir', 'Mon premier mari s’appelait Casimir. On n’a jamais retrouvé ses chaussures.'], ['Théophile', 'Mon premier mari s’appelait Théophile. Il voulait partir avant le dessert.']] },
-  noces: { q: 'Qu’ai-je reçu pour mes noces ?', r: [['Une pelle', 'Pour mes noces, on m’a offert une pelle. Elle a beaucoup servi.'], ['Un corbeau', 'Pour mes noces, on m’a offert un corbeau. C’est le seul qui m’écoute encore.'], ['Une trompette', 'Pour mes noces, on m’a offert une trompette. Mon mari dormait trop.'], ['Un bocal', 'Pour mes noces, on m’a offert un bocal. Un grand bocal. Ne me demandez pas ce qu’il y a dedans.']] },
-  robe: { q: 'De quelle couleur était ma robe de mariée ?', r: [['Noire', 'Ma robe de mariée était noire. J’avais pris de l’avance.'], ['Verte', 'Ma robe de mariée était verte. Le vert porte malheur. Surtout à lui.'], ['Rouge', 'Ma robe de mariée était rouge. Enfin, elle l’est devenue.'], ['Grise', 'Ma robe de mariée était grise. Comme le gâteau.']] },
-  second: { q: 'Qu’est-ce qui a emporté mon second mari ?', r: [['Une arête', 'Mon second mari est mort d’une arête. Nous mangions pourtant du poulet.'], ['Un courant d’air', 'Mon second mari est mort d’un courant d’air. La fenêtre était très haute.'], ['Un fou rire', 'Mon second mari est mort d’un fou rire. Depuis, on ne rit plus à ma table.'], ['Un éclair au café', 'Mon second mari est mort d’un éclair au café. Le café était très fort.']] },
-  peur: { q: 'De quoi ai-je peur ?', r: [['Des pigeons', 'Une confidence. Je n’ai peur de rien. Sauf des pigeons.'], ['Des enfants', 'Une confidence. Je n’ai peur de rien. Sauf des enfants.'], ['Des clowns', 'Une confidence. Je n’ai peur de rien. Sauf des clowns.'], ['Des miroirs', 'Une confidence. Je n’ai peur de rien. Sauf des miroirs.']] },
+  bruit: { q: 'Qu’avez-vous entendu dans les murs ?', r: [['Des ongles', 'Ce bruit, dans les murs. Ce sont des ongles.'], ['Des dents', 'Ce bruit, dans les murs. Ce sont des dents.'], ['Des rires', 'Ce bruit, dans les murs. Ce sont des rires. Très vieux.'], ['Des prières', 'Ce bruit, dans les murs. Ce sont des prières. Personne ne les écoute.']] },
+  cave: { q: 'Qui est enfermé dans ma cave ?', r: [['Mon frère', 'Ne descendez pas à la cave. Mon frère y est encore. Il a faim.'], ['Le médecin', 'Ne descendez pas à la cave. Le médecin y est encore. Il voulait me soigner.'], ['Le prêtre', 'Ne descendez pas à la cave. Le prêtre y est encore. Il ne prie plus.'], ['Le facteur', 'Ne descendez pas à la cave. Le facteur y est encore. Il avait sonné. Comme vous.']] },
+  cire: { q: 'Avec quoi sont faites mes bougies ?', r: [['Des cheveux', 'Mes bougies ont une odeur. Ce sont les cheveux.'], ['Des os', 'Mes bougies ont une odeur. Ce sont les os.'], ['Des larmes', 'Mes bougies ont un goût de sel. Ce sont les larmes.'], ['Des invités', 'Vous aimez mes bougies ? Ce sont mes derniers invités.']] },
+  mort: { q: 'Comment suis-je mort ?', r: [['Brûlé', 'Je suis mort brûlé. Cela a duré toute une nuit.'], ['Noyé', 'Je suis mort noyé. On tenait ma tête.'], ['Emmuré', 'Je suis mort emmuré. J’ai gratté pendant neuf jours.'], ['Enterré vif', 'Je suis mort enterré. J’étais encore vivant.']] },
+  oeil: { q: 'Qui m’a pris mon œil ?', r: [['Ma mère', 'Il me manque un œil. Ma mère l’a gardé.'], ['Un corbeau', 'Il me manque un œil. Un corbeau me l’a pris. Je dormais.'], ['Un enfant', 'Il me manque un œil. Un enfant me l’a pris. Il est resté ici.'], ['Moi', 'Il me manque un œil. Je l’ai retiré moi-même. Il voyait trop de choses.']] },
+  lit: { q: 'Qu’y a-t-il sous votre lit ?', r: [['Ma main', 'Cette nuit, regardez sous votre lit. Vous y trouverez ma main.'], ['Une bougie', 'Cette nuit, regardez sous votre lit. Il y aura une bougie. Allumée.'], ['Vos cheveux', 'Cette nuit, regardez sous votre lit. Il y aura vos cheveux. Coupés.'], ['Une porte', 'Cette nuit, regardez sous votre lit. Il y aura une porte. Ne l’ouvrez pas.']] },
 };
 
-/** Les bonnes manières : elles valent jusqu'à la fin, et ne sont dites qu'une fois. c = le rappel, dans les règles de la partie finie. */
+/** Les interdits : ils valent jusqu'à la fin, et ne sont dits qu'une fois. */
 export const MANIERES = {
-  prie: 'À partir de maintenant, avant de lancer le dé, on dit : s’il vous plaît, ma tante. Je n’entends pas les autres.',
-  noms: 'À partir de maintenant, plus personne ne prononce un prénom. Les prénoms, c’est moi.',
-  dents: 'À partir de maintenant, je ne veux plus voir une seule dent. Riez si vous y tenez. Bouche fermée.',
-  coudes: 'À partir de maintenant, plus un coude sur la table. Je les compte.',
-  non: 'À partir de maintenant, le mot « non » est interdit dans cette maison.',
-  doigt: 'À partir de maintenant, on touche ma maison avec le petit doigt. Seulement le petit doigt.',
-  bas: 'À partir de maintenant, on chuchote. J’ai mal à la tête, et c’est de votre faute.',
+  prie: 'À partir de maintenant, avant de lancer le dé, on demande pardon. À voix haute. Vous savez pourquoi.',
+  noms: 'À partir de maintenant, plus personne ne prononce un prénom. Ceux que j’entends, je les garde.',
+  dents: 'À partir de maintenant, ne montrez plus vos dents. Je les veux toutes.',
+  coudes: 'À partir de maintenant, gardez les mains sur la table. Ce qui est dessous est à moi.',
+  non: 'À partir de maintenant, le mot « non » est interdit. On ne me l’a jamais dit deux fois.',
+  doigt: 'À partir de maintenant, on touche ma maison avec le petit doigt. C’est le seul que je vous laisserai.',
+  bas: 'À partir de maintenant, on chuchote. Les autres ont le sommeil léger.',
 };
 
 /** Les épreuves : une personne désignée, et la table juge. */
 export const EPREUVES = {
-  compliment: 'Dis-moi que je suis belle. Et mets-y du cœur.',
-  berceuse: 'Chante-moi quelque chose de doux. Je m’endors si mal.',
-  excuses: 'Excuse-toi. Tu sais très bien pourquoi.',
-  chien: 'Fais le chien. Barnabé s’ennuie.',
-  statue: 'Ne bouge plus. Pas un cil. Je te regarde.',
-  voisin: 'Imite la personne à ta gauche. Sans un mot. Je veux la reconnaître.',
-  histoire: 'Raconte-moi la pire bêtise de ton enfance. Et ne mens pas.',
-  merci: 'Remercie-moi pour ce délicieux repas. Debout.',
+  compliment: 'Regarde mon visage. Dis-moi ce que tu vois. Ne mens pas.',
+  berceuse: 'Chante-moi une berceuse. Doucement. Comme celle de ma mère.',
+  excuses: 'Demande pardon. À genoux, ou presque.',
+  chien: 'Pleure. Je veux t’entendre pleurer.',
+  statue: 'Ne bouge plus. Ne respire presque plus. Je suis juste derrière toi.',
+  voisin: 'Ferme les yeux. Tends la main devant toi. Attends que quelqu’un la prenne.',
+  histoire: 'Raconte-moi ta plus grande peur. Je m’en servirai.',
+  merci: 'Supplie-moi de te laisser partir.',
 };
-/** Les ordres à toute la table. Le dernier, ou le premier qui craque, va au coin. */
+/** Les ordres à toute la table. Le dernier, ou le premier qui craque, va face au mur. */
 export const ORDRES = {
-  silence: 'Silence. Le premier qui fait un bruit ira au coin.',
-  regard: 'Regardez-moi dans les yeux. Tous. Le premier qui détourne le regard ira au coin.',
-  bonsoir: 'Personne ne m’a dit bonsoir. Allez. Tous ensemble. Et avec le sourire.',
-  mains: 'Les mains sur la tête. Vite. Les dernières iront au coin.',
-  debout: 'Debout. Tout le monde. Le dernier assis ira au coin.',
-  vite: 'Touchez votre couleur. Vite. Je punirai la dernière main.',
+  silence: 'Plus un bruit. J’écoute vos cœurs. Le premier que j’entends est à moi.',
+  regard: 'Regardez-moi. Ne fermez pas les yeux. Le premier qui détourne le regard est à moi.',
+  bonsoir: 'Appelez-moi. Tous ensemble. Dites : Malemort. Plus fort.',
+  mains: 'Cachez vos yeux. Vite. Les derniers verront ce qui arrive.',
+  debout: 'Debout. Tous. Quelque chose vient de passer sous la table.',
+  vite: 'Touchez votre couleur. Vite. Je prends la dernière main.',
 };
 
 export const PHRASES = {
-  bienvenue: ['Entrez, mes trésors. Essuyez vos pieds. J’ai fait ranger vos affaires. Quelque part. Vous avez quinze minutes pour les retrouver. Ensuite, je ferme la porte. Pour toujours.', 'Vous voilà enfin. Asseyez-vous droit. Vos affaires sont dans la maison, un peu partout. Dans quinze minutes, on passe à table. Et de ma table, personne ne se lève.'],
-  bienvenueLong: ['Entrez, mes trésors. Essuyez vos pieds. J’ai fait ranger vos affaires. Quelque part. Vous avez vingt-cinq minutes pour les retrouver. Ensuite, je ferme la porte. Pour toujours.'],
-  toi: ['Toi. Oui, toi.', 'Toi, là. Ne te cache pas.'],
-  // Les affaires de la maison
-  chien: ['Barnabé. Va leur dire bonsoir.', 'Tiens. Barnabé a bougé. C’est curieux. Il est empaillé.', 'Écoutez. Ce sont les roulettes de Barnabé.'],
-  trop: ['Tu as beaucoup d’affaires, il me semble. Barnabé, reprends-lui quelque chose.', 'On fouille, on fouille, et on se croit malin. Rends-moi ça.'],
-  delation: ['Quelqu’un doit aller au coin. Choisis. Je te laisse ce plaisir.', 'Dénonce quelqu’un. N’importe qui. J’adore ça.'],
-  echange: ['Changez de place, tous les deux. Je n’aime pas comme c’est rangé.', 'Vous deux. Échangez vos places. Et sans vous parler.'],
-  cadeau: ['Toi, je t’aime bien. Regarde donc par ici.', 'Approche. Je vais t’aider. Les autres seront furieux.'],
-  noir: ['J’éteins. Les bougies coûtent cher.', 'Il fait bien trop clair, ici. Voilà. C’est mieux.'],
-  menage: ['J’ai fait un peu de ménage. Plus rien n’est à sa place.'],
-  porte: ['Cette pièce est fermée. Je vous ai assez vus dedans.', 'Clac. Une pièce de moins.'],
-  table: ['À table ! Tout le monde à la salle à manger. J’ai dit tout le monde.'],
-  sens: ['On tourne dans l’autre sens. Parce que j’en ai envie.'],
-  rien: ['Continuez. Je regarde.', 'Non, rien. Je voulais voir vos têtes.', 'Quelqu’un respire trop fort.', 'Vous étiez plus nombreux, tout à l’heure. Non ?'],
-  sonne: ['Qui a sonné ?', 'Vous m’avez appelée ?', 'On me sonne. Moi.'],
+  bienvenue: ['Ne vous retournez pas. Je suis déjà dans la pièce. J’ai pris vos affaires. Vous avez quinze minutes pour les retrouver. Ensuite, j’éteins la dernière bougie... Et je viens vous chercher.', 'Vous avez sonné. Il ne fallait pas. Personne ne sort d’ici sans ses affaires. Je les ai cachées. Dans quinze minutes, il fera noir. Et dans le noir, je n’ai plus besoin de marcher.'],
+  bienvenueLong: ['Ne vous retournez pas. Je suis déjà dans la pièce. J’ai pris vos affaires. Vous avez vingt-cinq minutes pour les retrouver. Ensuite, j’éteins la dernière bougie... Et je viens vous chercher.'],
+  toi: ['Toi. Ne regarde pas les autres. Toi.', 'Toi. Je te regarde depuis le début.'],
+  // Les choses de la maison
+  chien: ['Elle a bougé.', 'Ne la quittez pas des yeux. Trop tard.', 'Écoutez. Elle descend l’escalier.'],
+  trop: ['Tu vas presque sortir. Non. Elle arrive.', 'Tu te croyais tout près de la porte. Regarde derrière toi.'],
+  delation: ['J’en veux un. Choisis. Ou ce sera toi.', 'Donne-moi quelqu’un. Vite. Un nom.'],
+  echange: ['Changez de place, tous les deux. Je veux sentir la différence.', 'Vous deux. L’un à la place de l’autre. Maintenant.'],
+  cadeau: ['Toi, je vais t’aider. Tu me devras quelque chose.', 'Approche ton oreille. Plus près. Voilà où c’est.'],
+  noir: ['J’éteins. Comptez-vous. Recomptez-vous quand la lumière reviendra.', 'Dans le noir, nous sommes un de plus.'],
+  menage: ['Vous n’étiez pas seuls à fouiller. Tout a changé de place.'],
+  porte: ['Cette pièce est fermée. Quelqu’un est resté dedans.', 'N’approchez plus de cette porte. Ça gratte.'],
+  table: ['Venez. Tous. Dans la salle à manger. Il y a quelqu’un sous la table.'],
+  sens: ['Le temps repart à l’envers. Le tour aussi.'],
+  rien: ['Continuez. Je compte vos dents.', 'L’un de vous ne respire plus. Vous n’avez rien remarqué ?', 'Derrière toi. Oui. Toi qui viens de sourire.', 'Vous étiez plus nombreux, tout à l’heure.'],
+  sonne: ['On m’a appelé.', 'Il ne fallait pas sonner.', 'J’étais déjà là.'],
   // Les suites
-  coin: ['Au coin.', 'Au coin. Face au mur.', 'File au coin.', 'Au coin. Et réfléchis.'],
-  passe: ['Bien. Pour cette fois.', 'C’est presque de l’obéissance.', 'Soit. Je m’en souviendrai.'],
-  ravie: ['Oh. Tu me ferais presque rougir. Tiens, regarde.', 'Voilà qui est bien dit. Tu as droit à un indice.'],
-  triche: ['J’ai tout vu.', 'On n’écoute pas sa tante ?', 'Merci de me l’avoir signalé.'],
-  trouve: ['Repose ça.', 'C’est à moi, maintenant.', 'Je t’entends fouiller.', 'Tu ne partiras pas, tu sais.'],
-  attend: ['J’attends.', 'Vous dormez ?', 'Le temps passe, mes trésors.'],
+  coin: ['Face au mur.', 'Face au mur. Ne te retourne pas.', 'Contre le mur. Écoute-le respirer.', 'Je t’éteins.'],
+  passe: ['Bien. Je te garde pour la fin.', 'Ta peur sent bon.', 'Cette fois, je te laisse tes yeux.'],
+  ravie: ['Oui. Comme ça. Tu mérites un indice.', 'J’ai presque senti quelque chose. Regarde.'],
+  triche: ['J’ai tout vu.', 'Je ne pardonne pas deux fois.', 'Merci. On se trahit si vite.'],
+  trouve: ['C’est encore tiède.', 'Repose ça.', 'Je t’entends fouiller.', 'Je suis dans cette pièce.'],
+  attend: ['J’attends.', 'Ne vous arrêtez pas. Je me rapproche.', 'La cire coule.'],
   // La porte
-  seuil: ['Tu pars déjà ? Une question, d’abord. Voyons si tu m’écoutais.', 'Une minute. On ne quitte pas ma maison sans me répondre.'],
-  faux: ['Faux. Tu n’écoutes pas quand je parle. Au coin.', 'Non. Quelle déception. Au coin.'],
+  seuil: ['Ta main est déjà sur la poignée. La mienne aussi. Réponds.', 'Encore un pas et tu es dehors. Une question. Une seule.'],
+  faux: ['Faux. Tu restes avec moi.', 'Non. Ta bouche a menti. Face au mur.'],
   // L'heure
-  dix: ['Plus que dix minutes. Je commence à avoir faim.'],
-  cinq: ['Cinq minutes. Barnabé a faim aussi.'],
-  une: ['Une minute. Restez donc. Vos assiettes ont vos noms.'],
-  gagne: ['Juste. Alors va-t’en. Vite, avant que je change d’avis. Les autres, asseyez-vous. Le dîner est servi.', 'C’est exact. La porte est ouverte. Une chaise de moins. Les autres, à table. Nous avons toute la nuit.'],
-  perdu: ['C’est l’heure. La porte est fermée. Asseyez-vous, mes trésors. Le dîner ne finit jamais.', 'Trop tard. Vous allez être si bien ici. Souriez. Barnabé, viens. Ils restent.'],
+  dix: ['Dix minutes. Je me suis levé.'],
+  cinq: ['Cinq minutes. Je suis dans l’escalier.'],
+  une: ['Une minute. Je suis derrière la porte. Entendez-vous la poignée ?'],
+  gagne: ['Juste. Alors cours. Ne te retourne pas. Je garde tous les autres.', 'C’est exact. Sors. Ce soir, en fermant les yeux, tu me verras. Les autres sont à moi.'],
+  perdu: ['C’est l’heure. Regardez la dernière bougie. Regardez-la bien. Ne criez pas. Personne ne vous entendra.', 'Trop tard. Il fait noir, et je vous touche déjà. Vous allez rester. Votre cire sera si belle.'],
 };
 /** Toutes les répliques : { clé: texte }. */
 export function repliques() {

@@ -23,8 +23,8 @@ JEU = [(r'\.intro\.0', 'voix basse, en confidence, mystérieux'), (r'\.intro\.2'
   (r'^(vote|temps)\.', 'ferme, solennel'), (r'^estLoup\.', 'frisson, révélation'), (r'^fin', 'conteur, grandiose'), (r'', 'conteur, voix chaude, complice')]
 PAQUET = 6                                # les prénoms sont dits par paquets, puis découpés
 DIRE = {}                                 # ce que la voix lit de travers : texte affiché -> texte dit
-TEXTES = 'recits'
-if os.path.exists(ICI + '/tools/voix.json'): reglage = json.load(open(ICI + '/tools/voix.json')); NOM, TEXTES, JEU, DIRE = (reglage[k] for k in ('nom', 'textes', 'jeu', 'dire'))
+TEXTES, OMBRE, LENT, PAUSE = 'recits', 0, 1, 0                # OMBRE : la même voix, tant de demi-tons plus bas, glissée dessous ; LENT : ralenti sans changer la hauteur ; PAUSE : secondes ajoutées entre deux phrases (demandent pip install librosa)
+if os.path.exists(ICI + '/tools/voix.json'): reglage = json.load(open(ICI + '/tools/voix.json')); NOM, TEXTES, JEU, DIRE = (reglage[k] for k in ('nom', 'textes', 'jeu', 'dire')); OMBRE, LENT, PAUSE = (reglage.get(k, d) for k, d in (('ombre', 0), ('lent', 1), ('pause', 0)))
 textes = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import * as M from '{ICI}/js/{TEXTES}.js'; const {{ repliques, propre = t => t }} = M; console.log(JSON.stringify(Object.fromEntries(Object.entries(repliques()).map(([k, t]) => [k, [propre(t), /\\{{/.test(t)]]))))"]))
 PEINE = {k: 1 if v[1] else .1 for k, v in textes.items()}; textes = {k: v[0] for k, v in textes.items()}   # une phrase mal séparée ne gêne que si un son doit s'y glisser
 SR = 48000
@@ -76,7 +76,21 @@ def bords(x):
 def dit(texte, jeu, essai):
     torch.manual_seed(GRAINE + essai); t = DIRE.get(texte, texte).replace('’', "'")
     return bords(np.asarray(V.generate(text=f'({jeu}){t}', reference_wav_path=ICI + '/tools/timbre.flac', cfg_value=2.0, inference_timesteps=10, max_len=60 + len(t) * 2), dtype=np.float32))
+def etire(x, c):
+    """Ralentit la réplique et allonge ses silences. Rend aussi les coupes, déplacées d'autant."""
+    if LENT != 1: import librosa; x = librosa.effects.time_stretch(x, rate=LENT); c = [t / LENT for t in c]
+    if not PAUSE or not c: return x, [round(t, 2) for t in c]
+    b = [0, *(int(t * SR) for t in c), len(x)]; bouts = []
+    for i, (u, v) in enumerate(zip(b, b[1:])):
+        y = x[u:v].copy(); n = min(len(y) // 4, int(.03 * SR))
+        if i: y[:n] *= np.linspace(0, 1, n); bouts.append(np.zeros(int(PAUSE * SR), np.float32))
+        if i < len(c): y[-n:] *= np.linspace(1, 0, n)
+        bouts.append(y)
+    return np.concatenate(bouts), [round(t + PAUSE * (i + 1) - .1, 2) for i, t in enumerate(c)]
 def mp3(x):
+    if OMBRE:
+        import librosa
+        g = librosa.effects.pitch_shift(x, sr=SR, n_steps=OMBRE); f = np.fft.rfft(g); f *= 1 / (1 + (np.fft.rfftfreq(len(g), 1 / SR) / 1500) ** 4); g = np.fft.irfft(f, len(g)); d = int(.018 * SR); x = (x + .5 * np.concatenate([np.zeros(d), g])[:len(x)]).astype(np.float32)
     x = x / max(1e-6, np.sqrt((x[np.abs(x) > .02] ** 2).mean())) * .13; x = np.tanh(x * 1.1) / 1.1     # même force partout
     n = int(.012 * SR); x[:n] *= np.linspace(0, 1, n); x[-4 * n:] *= np.linspace(1, 0, 4 * n)
     return subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-ar', '24000', '-b:a', DEBIT, '-map_metadata', '-1', '-write_xing', '0', '-id3v2_version', '0', '-f', 'mp3', '-'], input=x.astype('<f4').tobytes(), capture_output=True, check=True).stdout
@@ -116,6 +130,7 @@ if __name__ == '__main__':
     def range_(l, seuil=9):
         for k, x, c, e, lu in l:
             if e > seuil: continue
+            x, c = etire(x, c)
             garde[k] = (mp3(x), round(len(x) / SR, 2), h(textes[k]), *([c] if c else []))
             if e > .12 or (len(phrases(textes[k])) > 1 and not c): print(f'  à réécouter {e:.2f} {k} : {textes[k]}  ->  {lu}  {c}', flush=True)
     charge(); lot = int(os.environ.get('LOT', 10 ** 6)); t0 = time.time(); fait = 0

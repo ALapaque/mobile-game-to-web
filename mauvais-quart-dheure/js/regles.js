@@ -10,7 +10,7 @@ const VOISINS = PIECES.map((_, i) => [...PASSAGES, ...ECHELLES].filter(l => l.in
 /** Les affaires confisquées. Moins on est, plus on joue souvent, donc plus il y en a à retrouver. Réglé avec tools/simuler.mjs. */
 export const AFFAIRES = ['chapeau', 'manteau', 'parapluie', 'valise', 'chaussures', 'gants'];
 export const combien = (n, minutes) => minutes > 15 ? n < 4 ? 6 : n < 6 ? 5 : 4 : n < 3 ? 5 : n < 4 ? 4 : 3;
-/** Le dé : un nombre de pas, ou la cloche (0), qui fait venir Tante Hortense. */
+/** Le dé : un nombre de pas, ou la cloche (0), qui fait venir Monsieur Malemort. */
 export const DE = [1, 2, 2, 3, 3, 0];
 export const DUREES = [15, 25];
 
@@ -45,15 +45,15 @@ export function suivant(p) {
 }
 export const auCoin = (p, i) => { p.coin[i] = true; };
 
-/* ---------- Barnabé ---------- */
-/** Il roule d'une pièce ou deux vers celui qui a le plus d'affaires, et en reprend une s'il l'attrape. */
+/* ---------- la Rampante (« barnabe » dans la sauvegarde) ---------- */
+/** Elle rampe d'une pièce ou deux vers celui qui a le plus d'affaires, et en reprend une si elle l'attrape. */
 export function roule(p, pas = 1 + Math.floor(Math.random() * 2)) {
   const riches = [...p.pions.keys()].filter(i => sur(p, i).length).sort((a, b) => sur(p, b).length - sur(p, a).length), but = riches.length ? p.pions[riches[0]] : pris(caches), chemin = [];
   for (let k = 0; k < pas && p.barnabe !== but; k++) { const l = VOISINS[p.barnabe].filter(v => v !== p.ferme && v !== ENTREE); if (!l.length) break; const d = Math.min(...l.map(v => loin(v, but))); p.barnabe = pris(l.filter(v => loin(v, but) === d)); chemin.push(p.barnabe); }
   return { chemin, vol: chemin.length ? mord(p) : null };
 }
 function loin(a, b) { const vu = new Set([a]); let f = [a], d = 0; while (!f.includes(b)) { f = f.flatMap(r => VOISINS[r]).filter(v => !vu.has(v)); f.forEach(v => vu.add(v)); if (!f.length) return 99; d++; } return d; }
-/** S'il y a quelqu'un d'équipé dans sa pièce, il lui reprend une affaire. */
+/** S'il y a quelqu'un d'équipé dans sa pièce, elle lui reprend une affaire. */
 export function mord(p, i = pris([...p.pions.keys()].filter(j => p.pions[j] === p.barnabe && sur(p, j).length)) ?? null) { if (i == null || !sur(p, i).length) return null; const o = pris(sur(p, i)); cache(p, o, p.pions[i]); return { i, a: o.a }; }
 
 /* ---------- ses interventions ---------- */
