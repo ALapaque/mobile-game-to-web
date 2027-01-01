@@ -1,0 +1,31 @@
+import { n, graphe } from '../../_outils.js';
+const osc = (T, a = 2, fin = 10, pas = 1) => graphe({ x: [0, fin, pas], y: [-3, 3, 1], nx: 'temps (ms)', ny: 'tension (V)', courbes: [[t => a * Math.sin(2 * Math.PI * t / T)]], alt: `Un signal périodique de période ${n(T)} ms` });
+export default {
+  but: 'Mesurer une période, calculer une fréquence et la vitesse du son.',
+  tuto: [
+    { t: 'Émettre un son', texte: 'Un objet **vibre** et met en vibration l’air autour. Une **caisse de résonance** (guitare, violon) **amplifie** le son.\n\nLe son se propage de proche en proche, dans la matière, à environ $340 \\text{ m/s}$ dans l’air.',
+      dit: 'Un son naît d’une vibration. La corde d’une guitare seule s’entend à peine. C’est la caisse de résonance qui fait vibrer beaucoup d’air, et qui amplifie le son. Il se propage ensuite de proche en proche, à environ trois cent quarante mètres par seconde.' },
+    { t: 'La période', texte: 'Un son musical est un signal **périodique** : le même motif se répète. La **période** $T$ est la durée d’**un motif**, en **secondes**.\n\nIci, un motif dure 5 ms : $T = 5 \\text{ ms}$.',
+      schema: osc(5),
+      dit: 'Avec un micro et un oscilloscope, on voit le son. Le même motif se répète : le signal est périodique. La période, grand T, c’est la durée d’un motif. Ici, je pars du début d’une vague, et je vais jusqu’au début de la suivante : cinq millisecondes.' },
+    { t: 'La fréquence', texte: '$f = \\frac{1}{T}$\n\n$f$ en **hertz** (Hz), $T$ en ==secondes==.\n\n$T = 5 \\text{ ms} = 0,005 \\text{ s}$, donc $f = \\frac{1}{0,005} = 200 \\text{ Hz}$.',
+      dit: 'La fréquence est l’inverse de la période : f égale un sur T. Attention, la période doit être en secondes. Cinq millisecondes, c’est zéro virgule zéro zéro cinq seconde. Un divisé par ce nombre : deux cents hertz. Pour être précis, on mesure plusieurs périodes, puis on divise.' },
+    { t: 'Hauteur, timbre, intensité', texte: '**Hauteur** : grave ou aigu, c’est la **fréquence**.\n\n**Timbre** : ce qui distingue un piano d’une flûte jouant la même note, c’est la **forme** du motif.\n\n**Intensité** : fort ou faible, c’est l’**amplitude**.',
+      schema: graphe({ x: [0, 10, 1], y: [-3, 3, 1], nx: 'temps (ms)', ny: 'même note, autre timbre', courbes: [[t => 1.4 * Math.sin(2 * Math.PI * t / 5) + .9 * Math.sin(4 * Math.PI * t / 5 + 1)]], alt: 'Un signal de période 5 ms mais de forme plus compliquée' }),
+      dit: 'Trois qualités d’un son. Sa hauteur, grave ou aiguë : c’est la fréquence. Son timbre : un piano et une flûte qui jouent la même note ont la même période, mais un motif de forme différente. Et son intensité, forte ou faible : c’est la hauteur de la courbe, l’amplitude.' },
+    { t: 'Les décibels', texte: 'Le **niveau sonore** $L$ se mesure en **dB**.\n\n==Deux sources identiques : + 3 dB==, et pas le double !\n\nDeux violons à 70 dB font 73 dB. Risque pour l’oreille à partir de **80 dB**, douleur vers 120 dB.',
+      dit: 'Le niveau sonore se mesure en décibels. Attention, les décibels ne s’additionnent pas comme des kilos ! Deux violons identiques à soixante-dix décibels ne font pas cent quarante, mais soixante-treize. Chaque doublement ajoute trois décibels. À partir de quatre-vingts, l’oreille est en danger. À toi !' },
+  ],
+  retenir: ['**Période** $T$ : durée d’un motif. **Fréquence** : $f = \\frac{1}{T}$, avec T en secondes.', 'Hauteur : fréquence. Timbre : forme du signal. Intensité : amplitude.', 'Doubler les sources ajoute **3 dB**.', 'Sons audibles : 20 Hz à 20 kHz. Vitesse dans l’air : environ **340 m/s**.'],
+  exos: [
+    h => { const T = h.un([2, 4, 5, 10]); return { type: 'saisie', q: 'Lis la période de ce signal.', schema: osc(T, 2, 20, 2), unite: 'ms', bon: T, aide: 'Mesure la durée d’un motif complet, montée et descente comprises.', explique: `Le motif se répète toutes les ${T} ms.` }; },
+    h => { const T = h.un([2, 4, 5, 10, 20]); return { type: 'saisie', q: `Un son a une période de ${T} ms. Calcule sa fréquence.`, unite: 'Hz', bon: 1000 / T, aide: `${T} ms = ${n(T / 1000)} s.`, explique: `$f = \\frac{1}{${n(T / 1000)}} = ${1000 / T}$ Hz.` }; },
+    { type: 'paires', q: 'Relie.', paires: [['hauteur', 'fréquence'], ['timbre', 'forme du signal'], ['intensité', 'amplitude']], aide: 'Grave ou aigu : hauteur.', explique: 'La fréquence fait la hauteur, la forme fait le timbre, l’amplitude fait l’intensité.' },
+    { type: 'choix', q: 'Une moto produit 80 dB. Deux motos identiques produisent :', choix: ['83 dB', '160 dB', '80 dB', '90 dB'], bon: 0, aide: 'Doubler ajoute...', explique: 'Doubler le nombre de sources ajoute 3 dB : $80 + 3 = 83$ dB.' },
+    h => { const k = h.un([4, 5, 8]), T = h.un([2, 2.5, 5]); return { type: 'saisie', q: `${k} périodes durent ${n(k * T)} ms. Calcule la fréquence.`, unite: 'Hz', bon: 1000 / T, aide: 'Trouve d’abord une seule période.', explique: `$T = \\frac{${n(k * T)}}{${k}} = ${n(T)}$ ms, donc $f = \\frac{1}{${n(T / 1000)}} = ${1000 / T}$ Hz.` }; },
+    { type: 'choix', q: 'Un piano et un violon jouent le même la 440. Leurs signaux ont :', choix: ['la même période, des formes différentes', 'la même forme, des périodes différentes', 'tout en commun', 'rien en commun'], bon: 0, aide: 'Même note : même hauteur.', explique: 'Même hauteur : même fréquence, donc même période. C’est le timbre qui change.' },
+    h => { const d = h.un([1.7, 3.4, 0.85]); return { type: 'saisie', q: `Deux micros distants de ${n(d)} m reçoivent un clap avec ${n(d / .34)} ms d’écart. Calcule la vitesse du son.`, unite: 'm/s', bon: 340, aide: 'Convertis les ms en s.', explique: `$v = \\frac{${n(d)}}{${n(d / 340)}} = 340$ m/s.` }; },
+    h => { const f = h.un([250, 500, 50, 1000]); return { type: 'saisie', q: `Un son a une fréquence de ${n(f)} Hz. Calcule sa période **en ms**.`, unite: 'ms', bon: n(1000 / f), aide: '$T = \\frac{1}{f}$, en secondes, puis convertis.', explique: `$T = \\frac{1}{${n(f)}} = ${n(1 / f)}$ s, soit ${n(1000 / f)} ms.` }; },
+    { type: 'choix', q: 'Huit machines identiques font 94 dB ensemble. Une seule machine fait :', choix: ['85 dB', '91 dB', '11,75 dB', '86 dB'], bon: 0, aide: '8, c’est 2 × 2 × 2 : trois doublements.', explique: '$94 - 3 \\times 3 = 85$ dB.' },
+  ],
+};

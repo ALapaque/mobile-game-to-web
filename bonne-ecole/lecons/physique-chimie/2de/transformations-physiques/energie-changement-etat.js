@@ -1,0 +1,31 @@
+import { tableau } from '../../../../js/schemas.js';
+import { n } from '../../_outils.js';
+export default {
+  but: 'Décrire un changement d’état à l’échelle microscopique et calculer l’énergie échangée.',
+  tuto: [
+    { t: 'Physique, chimique, nucléaire', texte: 'Trois sortes de transformations :\n\n**physique** : les espèces restent les mêmes ;\n\n**chimique** : les éléments restent les mêmes, les molécules changent ;\n\n**nucléaire** : les éléments eux-mêmes changent.',
+      dit: 'Il y a trois sortes de transformations. Physique : l’espèce reste la même, seul l’état change, comme un glaçon qui fond. Chimique : les molécules changent, mais les éléments restent. Nucléaire : même les éléments changent !' },
+    { t: 'Les six passages', texte: 'En plus de la fusion, de la vaporisation et de leurs inverses : solide → gaz est la **sublimation**, gaz → solide la **condensation solide** (le givre).',
+      schema: tableau([['Le système reçoit de l’énergie', 'Il en cède'], ['fusion', 'solidification'], ['vaporisation', 'liquéfaction'], ['sublimation', 'condensation solide']]),
+      dit: 'Tu connais la fusion, la vaporisation, la solidification et la liquéfaction. Ajoute la sublimation : un solide devient directement un gaz, comme la neige carbonique. Et l’inverse, la condensation solide, qui forme le givre.' },
+    { t: 'Endothermique, exothermique', texte: 'Pour séparer des molécules, il faut **fournir** de l’énergie : la fusion, la vaporisation, la sublimation sont **endothermiques** ($Q > 0$).\n\nDans l’autre sens, le système **cède** de l’énergie : **exothermique** ($Q < 0$).',
+      dit: 'Dans un solide, les molécules se tiennent entre elles. Pour les séparer, il faut fournir de l’énergie. La fusion est donc endothermique : elle prend de la chaleur autour d’elle. C’est ainsi qu’un glaçon refroidit ta boisson. Dans l’autre sens, la transformation est exothermique : elle libère de la chaleur.' },
+    { t: 'Calculer Q', texte: '$Q = m \\times L$\n\n$L$ : **énergie massique** de changement d’état, en J/kg. C’est l’énergie nécessaire pour **1 kg**.',
+      schema: tableau([['Pour l’eau', 'L'], ['fusion', '$3,3 \\times 10^{5}$ J/kg'], ['vaporisation', '$2,3 \\times 10^{6}$ J/kg']]),
+      dit: 'L’énergie échangée est égale à la masse, multipliée par grand L, l’énergie massique de changement d’état. Pour faire fondre un kilogramme de glace, il faut trois cent trente mille joules. Pour vaporiser un kilogramme d’eau, sept fois plus !' },
+    { t: 'Exemple', texte: 'Faire fondre 200 g de glace :\n\n$m = 0,200 \\text{ kg}$\n\n$Q = 0,200 \\times 3,3 \\times 10^{5} = 6,6 \\times 10^{4} \\text{ J}$\n\nLa transpiration utilise cela : en s’évaporant, l’eau **prend** de l’énergie à la peau et la refroidit.',
+      dit: 'Exemple : deux cents grammes de glace. En kilogrammes, zéro virgule deux. Fois trois cent trente mille : soixante-six mille joules. Et la transpiration ? En s’évaporant, la sueur prend de l’énergie à ta peau, et te rafraîchit. À toi !' },
+  ],
+  retenir: ['Transformation **physique** : mêmes espèces. **Chimique** : mêmes éléments. **Nucléaire** : éléments modifiés.', 'Fusion, vaporisation, sublimation : **endothermiques**. Les inverses : **exothermiques**.', '$Q = m \\times L$, avec $m$ en **kg** et $L$ en J/kg.'],
+  exos: [
+    { type: 'paires', q: 'Quelle transformation ?', paires: [['un glaçon fond', 'physique'], ['le bois brûle', 'chimique'], ['le Soleil brille', 'nucléaire'], ['le givre se forme', 'physique']], aide: 'Les espèces changent-elles ? Et les éléments ?', explique: 'Glaçon et givre : toujours de l’eau. Bois : de nouvelles molécules. Soleil : de nouveaux noyaux.' },
+    { type: 'paires', q: 'Endothermique ou exothermique ?', paires: [['fusion', 'endothermique'], ['liquéfaction', 'exothermique'], ['sublimation', 'endothermique'], ['solidification', 'exothermique']], aide: 'Faut-il chauffer pour que cela se produise ?', explique: 'On fournit de l’énergie pour écarter les molécules. Elles en libèrent en se rapprochant.' },
+    h => { const m = h.un([0.1, 0.5, 2, 3]); return { type: 'saisie', q: `Quelle énergie, en kJ, pour faire fondre ${n(m)} kg de glace ? (L = 330 kJ/kg)`, unite: 'kJ', bon: n(330 * m), aide: '$Q = m \\times L$.', explique: `$Q = ${n(m)} \\times 330 = ${n(330 * m)}$ kJ.` }; },
+    { type: 'choix', q: 'Pourquoi la transpiration rafraîchit-elle ?', choix: ['L’évaporation prend de l’énergie à la peau', 'L’eau de la sueur est froide', 'L’évaporation libère de la chaleur', 'La sueur isole la peau'], bon: 0, aide: 'La vaporisation est endothermique.', explique: 'Pour passer à l’état gazeux, l’eau a besoin d’énergie : elle la prend à la peau.' },
+    { type: 'choix', q: 'L’eau de fonte d’un glacier et la glace contiennent :', choix: ['les mêmes molécules, organisées autrement', 'des molécules différentes', 'des atomes différents', 'des noyaux différents'], bon: 0, aide: 'C’est une transformation physique.', explique: 'L’espèce chimique est la même : $\\ch{H2O}$.' },
+    h => { const m = h.un([50, 200, 500]); return { type: 'saisie', q: `Quelle énergie, en kJ, pour vaporiser ${m} **g** d’eau déjà à 100 °C ? (L = 2 300 kJ/kg)`, unite: 'kJ', bon: n(2.3 * m), aide: `${m} g = ${n(m / 1000)} kg.`, explique: `$Q = ${n(m / 1000)} \\times 2300 = ${n(2.3 * m)}$ kJ.` }; },
+    h => { const Q = h.un([660, 990, 165]); return { type: 'saisie', q: `On fournit ${Q} kJ à de la glace à 0 °C. Quelle masse de glace fond ? (L = 330 kJ/kg)`, unite: 'kg', bon: n(Q / 330), aide: '$m = \\frac{Q}{L}$.', explique: `$m = \\frac{${Q}}{330} = ${n(Q / 330)}$ kg.` }; },
+    { type: 'choix', q: 'Par nuit de gel, on arrose parfois les arbres fruitiers. L’eau gèle sur les bourgeons et les protège, car :', choix: ['en se solidifiant, l’eau cède de l’énergie', 'la glace est chaude', 'la solidification est endothermique', 'l’eau empêche le vent'], bon: 0, aide: 'Sens de l’échange pendant la solidification ?', explique: 'La solidification est exothermique : tant que l’eau gèle, le bourgeon reste près de 0 °C.' },
+    { type: 'choix', q: 'Une boisson de 250 g cède 16,5 kJ à des glaçons à 0 °C. Quelle masse de glace fond ? (L = 330 kJ/kg)', choix: ['50 g', '5 g', '20 g', '500 g'], bon: 0, aide: 'La masse de la boisson ne sert à rien ici.', explique: '$m = \\frac{16,5}{330} = 0,050$ kg, soit 50 g.' },
+  ],
+};
