@@ -18,12 +18,14 @@ export function enfantPropre(e) {
     liens: (Array.isArray(e.liens) ? e.liens : []).filter(l => CODE.test(l?.code)).slice(0, 4).map(l => ({ code: l.code, le: num(l.le) })),
   };
 }
+/** L'adresse et les clés d'un rappel (rappel.js). */
+export const pushPropre = p => objet(p) && /^https:\/\//.test(p.u) && p.u.length < 1000 && ['p', 'a', 'k', 'd'].every(c => /^[\w-]{10,120}$/.test(p[c])) ? { u: p.u, p: p.p, a: p.a, k: p.k, d: p.d } : null;
 function lit() {
   let d; try { d = JSON.parse(localStorage.getItem(CLE)); } catch { } if (!objet(d)) d = {};
   const enfants = (Array.isArray(d.enfants) ? d.enfants : []).map(enfantPropre).filter(Boolean).slice(0, 12);
   return {
-    v: 1, enfants, moi: enfants.some(e => e.id === d.moi) ? d.moi : null, voix: d.voix !== false, sons: d.sons !== false,
-    suivis: (Array.isArray(d.suivis) ? d.suivis : []).filter(s => CODE.test(s?.code)).slice(0, 12).map(s => ({ code: s.code, le: num(s.le), vu: num(s.vu), enfant: enfantPropre(s.enfant), ici: null })),
+    v: 1, enfants, moi: enfants.some(e => e.id === d.moi) ? d.moi : null, voix: d.voix !== false, sons: d.sons !== false, push: pushPropre(d.push), sansRappel: !!d.sansRappel,
+    suivis: (Array.isArray(d.suivis) ? d.suivis : []).filter(s => CODE.test(s?.code)).slice(0, 12).map(s => ({ code: s.code, le: num(s.le), vu: num(s.vu), enfant: enfantPropre(s.enfant), push: pushPropre(s.push), rappel: num(s.rappel), ici: null })),
   };
 }
 export let S = lit();

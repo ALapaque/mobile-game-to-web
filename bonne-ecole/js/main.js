@@ -5,6 +5,7 @@ import { riche, paragraphes, nu } from './texte.js';
 import { pose, tire } from './exos.js';
 import * as voix from './voix.js';
 import * as suivi from './suivi.js';
+import * as rappel from './rappel.js';
 import { DESSINS, I } from './dessins.js';
 import { pince, coquille, TENUES } from './pince.js';
 import { trace, etoiles, LARGE } from './parcours.js';
@@ -37,7 +38,7 @@ function fiche(e, apres) {
   const d = document.createElement('dialog'), teinte = e ? e.couleur : S.enfants.length % 6; let sur = false;
   d.innerHTML = `<form method="dialog"><h2>${e ? 'Ma fiche' : 'Ajouter un enfant'}</h2><label>Prénom<input name="nom" maxlength="20" autocomplete="off" required value="${e ? ech(e.nom) : ''}"></label><label>Classe<select name="classe">${choixClasse(e?.classe || '6e')}</select></label>
     <fieldset class="teintes"><legend>Ton crabe</legend>${[0, 1, 2, 3, 4, 5].map(k => `<label><input type="radio" name="couleur" value="${k}" aria-label="Couleur ${k + 1}"${k === teinte ? ' checked' : ''}>${pince({ couleur: k })}</label>`).join('')}</fieldset>
-    ${e ? `<label class="coche2"><input type="checkbox" name="sons"${S.sons ? ' checked' : ''}>Sons et vibrations</label><div class="liens"><h3>Qui suit mon travail ?</h3>${e.liens.length ? e.liens.map((l, i) => `<p>Un parent, depuis le ${new Date(l.le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} <button type="button" data-coupe="${i}" class="lien">Arrêter</button></p>`).join('') : '<p>Personne, à part ce téléphone.</p>'}<button type="button" data-code class="lien">J’ai un code de parent</button></div>` : ''}
+    ${e ? `<label class="coche2"><input type="checkbox" name="sons"${S.sons ? ' checked' : ''}>Sons et vibrations</label><div class="liens"><h3>Qui suit mon travail ?</h3>${e.liens.length ? e.liens.map((l, i) => `<p>Un parent, depuis le ${new Date(l.le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ')} <button type="button" data-coupe="${i}" class="lien">Arrêter</button></p>`).join('') : '<p>Personne, à part ce téléphone.</p>'}${e.liens.length ? `<p>${{ actif: 'Tu reçois les rappels de tes parents.', installer: 'Pour recevoir leurs rappels, installe d’abord l’app sur l’écran d’accueil et ouvre-la de là.', refuse: 'Les rappels sont bloqués. Autorise les notifications de l’app dans les réglages du téléphone.', non: '' }[rappel.etat()] ?? '<button type="button" data-rappel class="lien">Recevoir leurs rappels</button>'}</p>` : ''}<button type="button" data-code class="lien">J’ai un code de parent</button></div>` : ''}
     <button type="submit" class="gros">${e ? 'Enregistrer' : 'Ajouter'}</button><button type="button" data-non class="lien">Annuler</button>${e ? '<button type="button" data-ote class="lien rouge">Retirer cet enfant du téléphone</button>' : ''}</form>`;
   d.onclose = () => d.remove(); d.querySelector('form').onsubmit = ev => {
     ev.preventDefault(); const f = new FormData(ev.target), nom = f.get('nom').trim(); if (!nom) return;
@@ -46,11 +47,15 @@ function fiche(e, apres) {
   d.onclick = ev => {
     const t = ev.target; if (t === d || t.closest('[data-non]')) d.close();
     if (t.closest('[data-code]')) { d.close(); va('code'); }
-    const c = t.closest('[data-coupe]'); if (c) { const [l] = e.liens.splice(+c.dataset.coupe, 1); garde(); suivi.arrete(l.code); c.parentNode.textContent = 'Suivi arrêté.'; }
+    const c = t.closest('[data-coupe]'); if (c) { const [l] = e.liens.splice(+c.dataset.coupe, 1); garde(); suivi.arrete(l.code); c.parentNode.textContent = 'Suivi arrêté.'; rappel.change().then(() => S.enfants.forEach(x => suivi.publie(x))); }
+    const q = t.closest('[data-rappel]'); if (q) accepteRappels(r => { q.parentNode.textContent = r; });
     const o = t.closest('[data-ote]'); if (o) { if (!sur) { sur = true; o.textContent = `Effacer toute la progression de ${e.nom} ?`; return; } e.liens.forEach(l => suivi.arrete(l.code)); S.enfants.splice(S.enfants.indexOf(e), 1); S.moi = null; garde(); d.close(); va(''); }
   };
   document.body.append(d); d.showModal(); if (e) document.activeElement.blur();
 }
+
+/** L'enfant accepte les notifications. dit : affiche le résultat en une phrase. */
+function accepteRappels(dit) { rappel.active().then(r => { S.enfants.forEach(x => suivi.publie(x)); dit(r === 'actif' ? 'C’est fait : tes parents peuvent t’envoyer un rappel.' : 'Les notifications ne sont pas autorisées.'); }, () => dit('Ça n’a pas marché. Vérifie le réseau, puis réessaie.')); }
 
 /* ---------- le bureau ---------- */
 /** La prochaine étape, toutes matières confondues : la leçon commencée en dernier, sinon la matière la moins avancée. */
@@ -64,10 +69,13 @@ function bureau() {
   ecran('ardoise', `${haut('#/', ech(e.nom), `<span class="compte" aria-label="${pl(e.coq, 'coquillage')}">${coquille()}${e.coq}</span><button type="button" id="fiche" class="rond" aria-label="Ma fiche">${I.fiche}</button>`)}
     <main class="large"><div class="plage0">${crabe(e, reste > 0 ? 'content' : 'joie')}<div class="bulle"><b>${reste > 0 ? n ? `Encore ${pl(reste, 'étape')}` : 'Trois étapes aujourd’hui' : 'Journée gagnée !'}</b>${reste > 0 ? n ? 'et ta journée est gagnée.' : 'et ta journée est gagnée. Une étape dure trois minutes.' : 'Tu peux t’arrêter là, ou continuer pour le plaisir.'}${trois(n)}</div></div>
     ${p ? `<a class="reprendre" data-m="${p.M.id}" href="#/lecon/${p.l.id}/${p.k}"><small>${p.M.nom} · ${ETAPES[p.k].nom}</small><b>${p.l.titre}</b><span>Étape ${p.k + 1} sur 3</span>${I.lire}</a>` : ''}
+    ${e.liens.length && !S.sansRappel && ['possible', 'installer'].includes(rappel.etat()) ? `<section class="carte rappels"><h2>Les rappels de tes parents</h2><p role="status">${rappel.etat() === 'installer' ? 'Installe l’app sur l’écran d’accueil (Partager, puis « Sur l’écran d’accueil ») pour les recevoir.' : 'Une notification arrive quand ils te proposent une leçon.'}</p><div>${rappel.etat() === 'installer' ? '' : '<button type="button" id="rappels" class="gros">Les recevoir</button>'}<button type="button" id="sans" class="lien">${rappel.etat() === 'installer' ? 'J’ai compris' : 'Non merci'}</button></div></section>` : ''}
     <div class="cahiers">${MATIERES.map(M => { const a = avance(e, M, e.classe); return `<a class="couverture" data-m="${M.id}" href="#/parcours/${M.id}/${e.classe}"><b>${M.nom}</b>${DESSINS[M.id]}<small>${a.sur ? a.n === a.sur ? 'Tout est fait' : `${a.n} sur ${pl(a.sur, 'étape')}` : 'Bientôt'}</small>${a.sur ? jauge(a.n, a.sur) : ''}</a>`; }).join('')}</div>
     <section class="carte"><h2>Ma semaine<span>${s ? `Série : ${pl(s, 'jour')}` : ''}</span></h2><div class="jours7">${semaine7(e).map(j => `<span class="${j.auj ? 'auj' : ''}" aria-label="${j.nom} : ${pl(j.n, 'étape')}">${coquille(j.n > 0)}${j.nom}</span>`).join('')}</div><p>Deux jours de repos ne cassent pas la série.</p></section>
     <a class="carte tenue" href="#/tenues">${pince({ couleur: e.couleur, tenue: T ? T.id : e.tenue })}<span><b>${T ? T.nom : 'Toutes les tenues'}</b>${T ? `Encore ${pl(T.prix - e.coq, 'coquillage')}${jauge(e.coq, T.prix)}` : 'Ta garde-robe est complète.'}</span>${I.suite}</a></main>`);
   $('#fiche').onclick = () => fiche(e, bureau);
+  if ($('#rappels')) $('#rappels').onclick = () => accepteRappels(t => { const p = $('.rappels p'); if (p) { p.textContent = t; $('.rappels div').remove(); } });
+  if ($('#sans')) $('#sans').onclick = () => { S.sansRappel = true; garde(); $('.rappels').remove(); };
 }
 function tenues() {
   const e = moi(); if (!e) return va('');
@@ -94,7 +102,7 @@ function parcours(mid, c) {
   };
 }
 /** Une petite feuille qui monte du bas. Elle se ferme en touchant à côté. */
-function feuille(html, m = '') { const d = document.createElement('dialog'); d.className = 'feuille'; d.dataset.m = m; d.innerHTML = `${html}<form method="dialog"><button class="lien">Fermer</button></form>`; d.onclick = ev => { if (ev.target === d) d.close(); }; d.onclose = () => d.remove(); document.body.append(d); d.showModal(); }
+function feuille(html, m = '') { const d = document.createElement('dialog'); d.className = 'feuille'; d.dataset.m = m; d.innerHTML = `${html}<form method="dialog"><button class="lien">Fermer</button></form>`; d.onclick = ev => { if (ev.target === d) d.close(); }; d.onclose = () => d.remove(); document.body.append(d); d.showModal(); return d; }
 
 /* ---------- une étape ---------- */
 async function ouvreLecon(id, k) {
@@ -198,18 +206,29 @@ function inviter(code) {
   $('#annule').onclick = () => { S.suivis.splice(S.suivis.indexOf(s), 1); garde(); suivi.arrete(code); va('parent'); };
   veille([s], r => { if (r) location.replace('#/suivi/' + code); }, 4000);
 }
+const PAUSE = 600000;   // dix minutes entre deux rappels
 /** Le carnet d'un enfant, vu par le parent. s : le lien de suivi, absent si l'enfant travaille sur ce téléphone. */
 function carnet(e, s) {
   const etapes = Object.entries(e.etapes).filter(([j]) => j > jour(new Date(Date.now() - 7 * 864e5))).reduce((s, [, n]) => s + n, 0), J = semaine(e), max = Math.max(20, ...J.map(j => j.min)), tot = J.reduce((a, j) => a + j.min, 0), nl = l => lecon(l)?.titre || 'Une leçon', nm = l => matiere(l.split('/')[0])?.nom || '', revoir = Object.entries(e.faits).filter(([id, f]) => f.essais && f.mieux < 75 && lecon(id)).sort((a, b) => b[1].le - a[1].le).slice(0, 5);
   const ici = s?.ici && Date.now() - s.vu < 180000 ? s.ici : null;
   ecran('cahier carnet', `${haut('#/parent', ech(e.nom))}<main class="page"><p class="marge">${NOM_CLASSE[e.classe]}${s ? ` · Nouvelles reçues ${quand(s.vu)}` : ''}</p>
     ${ici ? `<p class="direct"><i class="point"></i><span><b>En ce moment</b>${nl(ici.l)}, ${ici.q === 'exos' ? `exercice ${ici.n} sur ${ici.sur}` : 'en train de lire le cours'}</span></p>` : ''}
+    ${s ? s.push ? `<button type="button" id="rappel" class="gros"${Date.now() - s.rappel < PAUSE ? ' disabled>Rappel envoyé' : '>Envoyer un rappel'}</button><p role="status" class="petit" id="dit"></p>` : `<p class="petit">Pour lui envoyer des rappels, ${ech(e.nom)} doit toucher « Les recevoir » dans Bonne École, sur son téléphone.</p>` : ''}
     <h2>Ces 7 derniers jours</h2><p class="bilan7"><b>${duree(tot)}</b> de travail, <b>${pl(etapes, 'étape')}</b></p>
     <ol class="semaine" aria-label="Minutes de travail par jour">${J.map(j => `<li class="${j.auj ? 'auj' : ''}"><span>${j.min || ''}</span><i style="height:${j.min / max * 90}px"></i><small>${j.nom}</small></li>`).join('')}</ol>
     ${revoir.length ? `<h2>À revoir ensemble</h2><ul class="lignes">${revoir.map(([id, f]) => `<li data-m="${id.split('/')[0]}"><b>${nl(id)}</b><span>${nm(id)}, ${f.mieux} % au mieux</span>${f.rate.length ? `<small>Questions ratées :${f.rate.map(q => `<br>${ech(q)}`).join('')}</small>` : ''}</li>`).join('')}</ul>` : ''}
     <h2>Dernières étapes</h2>${e.journal.length ? `<ul class="lignes">${e.journal.slice(0, 12).map(j => `<li data-m="${j.l.split('/')[0]}"><b>${nl(j.l)}</b><span>${nm(j.l)}, ${quand(j.t)}</span>${j.q === 'exos' ? `<em class="main">${j.bon}/${j.sur}</em>` : '<em>cours lu</em>'}</li>`).join('')}</ul>` : '<p>Rien pour l’instant.</p>'}
     <h2>Par matière</h2><ul class="lignes">${MATIERES.map(M => { const a = avance(e, M, e.classe); return `<li data-m="${M.id}"><b>${M.nom}</b><span>${a.sur ? `${a.n} sur ${pl(a.sur, 'étape')}` : 'Leçons à venir'}</span>${a.sur ? jauge(a.n, a.sur) : ''}</li>`; }).join('')}</ul>
     ${s ? `<h2>Nouveau téléphone ?</h2><p>Sur le nouveau téléphone de ${ech(e.nom)}, tape ce code dans « J’ai un code de parent » : toute la progression revient.</p><p class="code">${suivi.joli(s.code)}</p>` : ''}${s ? '<button type="button" id="stop" class="lien rouge">Arrêter de suivre cet enfant</button>' : ''}</main>`);
+  if ($('#rappel')) $('#rappel').onclick = () => {
+    const d = feuille(`<h2>Que proposer à ${ech(e.nom)} ?</h2><div class="sujets"><button type="button" data-s="">Une leçon au choix</button>${MATIERES.map(M => `<button type="button" data-s="${M.id}" data-m="${M.id}">${M.nom}</button>`).join('')}</div>`);
+    d.addEventListener('click', async ev => {
+      const b = ev.target.closest('[data-s]'); if (!b) return; d.close(); const B = $('#rappel'), m = b.dataset.s; B.disabled = true; B.textContent = 'Envoi…';
+      const r = await rappel.envoie(s.push, { t: `${e.nom}, une petite leçon ?`, b: m ? `Ton parent te propose : ${matiere(m).nom}. Trois minutes suffisent.` : 'Ton parent te propose une étape. Trois minutes suffisent.', e: e.id, m });
+      if (r === 'envoye') s.rappel = Date.now(); if (r === 'perdu') s.push = null; garde(); const N = $('#rappel'), D = $('#dit'); if (!N || !D) return;
+      N.textContent = r === 'envoye' ? 'Rappel envoyé' : 'Envoyer un rappel'; N.disabled = r !== 'reseau'; D.textContent = r === 'envoye' ? 'Tu pourras en envoyer un autre dans dix minutes.' : r === 'perdu' ? `${e.nom} ne reçoit plus les rappels. Il faut les réactiver sur son téléphone.` : 'Le rappel n’est pas parti. Vérifie le réseau, puis réessaie.';
+    });
+  };
   let sur = false; if (s) $('#stop').onclick = ev => { if (!sur) { sur = true; ev.currentTarget.textContent = 'Arrêter et effacer son carnet de ce téléphone ?'; return; } S.suivis.splice(S.suivis.indexOf(s), 1); garde(); suivi.arrete(s.code); va('parent'); };
 }
 function suivre(code) { const s = S.suivis.find(x => x.code === code); if (!s?.enfant) return va('parent'); carnet(s.enfant, s); veille([s], (neuf, [r]) => { if (neuf) { const y = scrollY; carnet(s.enfant, s); scrollTo(0, y); } if (r === 'arrete' && !$('#fini')) $('.marge').insertAdjacentHTML('afterend', '<p id="fini" class="direct">Ton enfant a arrêté le partage. Tu gardes ici les dernières nouvelles reçues.</p>'); }, 8000); }
@@ -239,11 +258,13 @@ function route() {
   const h = decodeURIComponent(location.hash); if (h.startsWith('#suivi=')) { history.replaceState(null, '', '#/rejoindre'); return code(h); }
   const [a, ...r] = h.replace(/^#\/?/, '').split('/');
   if (a === 'bureau') bureau(); else if (a === 'tenues') tenues(); else if (a === 'parcours') parcours(r[0], r[1]); else if (a === 'lecon') ouvreLecon(r.slice(0, 4).join('/'), r[4]); else if (a === 'parent') parent(); else if (a === 'inviter') inviter(r[0]); else if (a === 'suivi') suivre(r[0]);
-  else if (a === 'ici') { const e = S.enfants.find(x => x.id === r[0]); e ? carnet(e) : va('parent'); } else if (a === 'code') code(); else accueil();
+  else if (a === 'ici') { const e = S.enfants.find(x => x.id === r[0]); e ? carnet(e) : va('parent'); } else if (a === 'code') code();
+  else if (a === 'rappel') { const e = S.enfants.find(x => x.id === r[0]); if (e) { S.moi = e.id; garde(); } location.replace(!e ? '#/' : matiere(r[1]) ? `#/parcours/${r[1]}/${e.classe}` : '#/bureau'); } else accueil();
 }
 addEventListener('hashchange', route);
 addEventListener('ecole:relu', () => { if (!$('.avance')) route(); });
 for (const e of S.enfants) suivi.publie(e, null);   // à l'ouverture, le parent retrouve un carnet à jour même si le serveur l'avait oublié
+rappel.verifie().then(c => { if (c) S.enfants.forEach(e => suivi.publie(e)); });
 speechSynthesis?.getVoices?.();
 route(); document.getElementById('load')?.remove();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => { });

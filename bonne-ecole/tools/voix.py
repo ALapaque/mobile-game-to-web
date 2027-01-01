@@ -80,7 +80,7 @@ def bouts(t):
 def dit(l, t):
     mieux = None
     for essai in range(4):
-        torch.manual_seed(7 + essai); d = t.replace('’', "'"); d += '' if re.search(r'[.!?:,]$', d) else '.'
+        torch.manual_seed(7 + essai); d = re.sub(r'^[^\w«¿¡(]+', '', t).replace('’', "'"); d += '' if re.search(r'[.!?:,]$', d) else '.'
         x = bords(np.asarray(V.generate(text=f'({TON[l]}){d}', reference_wav_path=f'{ICI}/tools/timbre-{l}.flac', cfg_value=2.0, inference_timesteps=10, max_len=60 + len(d) * 2), dtype=np.float32))
         if not len(x): continue
         lu = entend(x, l); e = ecart(t, lu, l) + max(0, len(x) / SR / (len(t) * .1 + 1.2) - 1)   # une fin qui traîne compte comme une faute
