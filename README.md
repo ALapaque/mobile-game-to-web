@@ -15,6 +15,7 @@ Des jeux pour mobile, jouables dans le navigateur, installables en PWA et utilis
 | [`patate-chaude/`](patate-chaude/README.md) | Patate Chaude : la bombe à se passer, de 2 à 12 joueurs sur un téléphone |
 | [`entre-chien-et-loup/`](entre-chien-et-loup/README.md) | Entre Chien et Loup : loups-garous de 5 à 16 joueurs sur un téléphone, avec un narrateur |
 | [`loup-y-es-tu/`](loup-y-es-tu/README.md) | Loup y es-tu ? : loups-garous de 5 à 16 joueurs, chacun sur son téléphone avec un code |
+| [`bonne-ecole/`](bonne-ecole/README.md) | Bonne École : cours et exercices de la 6ème à la terminale, plusieurs enfants, suivi par un parent |
 | [`mauvais-quart-dheure/`](mauvais-quart-dheure/README.md) | Mauvais Quart d’Heure : plateau contre la montre et un maître de maison terrifiant en 3D, de 2 à 8 joueurs sur un téléphone |
 | [`taupe-secret/`](taupe-secret/README.md) | Taupe Secret : jeu de l'espion, de 3 à 12 joueurs sur un téléphone |
 | [`portrait-crache/`](portrait-crache/README.md) | Portrait Craché : « qui de nous ferait ça ? », votes secrets de 3 à 12 joueurs sur un téléphone |
@@ -80,4 +81,4 @@ Scores gardés d'une partie à l'autre (jeux entre amis) : `js/scores.js` fourni
 
 Liste à réordonner au doigt : `js/glisser.js`.
 
-Catégories (`data-rayon`) : `tete` casse-tête, `mots` mots et calcul, `action` action et sport, `musique`, `casino` cartes et mises fictives, `amis` à plusieurs, `detente`. Un jeu peut en avoir deux, séparées par une espace (`casino amis`). Sans catégorie, il n'apparaît que dans « Tous les jeux ». Une catégorie de plus est un bouton de plus dans `#rayons`, sa couleur dans `css/accueil.css` et son dessin dans `RAYONS` de `js/accueil.js`.
+Catégories (`data-rayon`) : `tete` casse-tête, `mots` mots et calcul, `action` action et sport, `musique`, `casino` cartes et mises fictives, `amis` à plusieurs, `detente`, `ecole` (une seule affiche, que la case ouvre tout de suite). Un jeu peut en avoir deux, séparées par une espace (`casino amis`). Sans catégorie, il n'apparaît que dans « Tous les jeux ». Une catégorie de plus est un bouton de plus dans `#rayons`, sa couleur dans `css/accueil.css` et son dessin dans `RAYONS` de `js/accueil.js`.

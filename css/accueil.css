@@ -387,6 +387,15 @@ b{display:inline-block;margin-top:5px;padding:12px 20px 11px;border-radius:14px;
 #portraits p{font-size:17px}
 #portraits b{background:#ffd22e;color:#1a1440;font-weight:800}
 @media (min-width:760px){#portraits{padding-bottom:30px!important}}
+@font-face{font-family:Playwrite;font-weight:100 400;src:url(../bonne-ecole/fonts/playwrite-fr.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Atkinson;font-weight:200 800;src:url(../bonne-ecole/fonts/atkinson.woff2) format("woff2");font-display:swap}
+#ecole{background:#22313c;color:#f4f7f5;padding:0 18px max(24px,calc(env(safe-area-inset-bottom) + 8px));font-family:Atkinson,"Trebuchet MS",sans-serif;font-weight:600}
+#ecole:not(:last-child){padding-bottom:calc(var(--slant) + 16px)}
+#pupitre{position:absolute;inset:0 0 max(46%,196px);z-index:-1}#pupitre .lever{inset:0}#pupitre .lever svg{display:block;height:100%}
+#ecole h2{font-family:Playwrite,cursive;font-weight:400;font-size:clamp(29px,8.600vw,44px);line-height:1.700}
+#ecole p{font-size:18px}
+#ecole b{background:#ffd23f;color:#1b2530;font-weight:800}
+@media (min-width:760px){#ecole{padding-bottom:30px!important}}
 /* Le décor qui se lève au défilement */
 /* Sur un petit écran, le texte prend plus de place : le décor monte d'autant */
 .lever{position:absolute;inset:0 0 max(0px,calc((var(--texte,183px) - .45*(var(--haut) + var(--slant)))*1.700));z-index:-1;perspective:800px;pointer-events:none}
@@ -420,9 +429,9 @@ main a:not(.vu) #facade .home i{background:#1a2c44;box-shadow:0 0 0 3px var(--f)
 #rayons .dessin>*{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);background-repeat:no-repeat}
 #rayons [data-va=reprendre] svg,#rayons [data-va=tous] svg{height:72%;bottom:12%;fill:currentColor;fill-rule:evenodd}
 @keyframes leve{from{transform:scale(1,0)}}
-[data-va=tete]{--c:#5cabf2}[data-va=mots]{--c:#ff9dbb}[data-va=action]{--c:#ff8f43}[data-va=musique]{--c:#a78fff}[data-va=casino]{--c:#41bf78}[data-va=amis]{--c:#ffcf3d}[data-va=detente]{--c:#86e0d0}
-/* Sans partie commencée, il n'y a que huit cases : la dernière prend la place libre */
-#rayons [data-va=reprendre][hidden]+button{grid-column:span 2}
+[data-va=tete]{--c:#5cabf2}[data-va=mots]{--c:#ff9dbb}[data-va=action]{--c:#ff8f43}[data-va=musique]{--c:#a78fff}[data-va=casino]{--c:#41bf78}[data-va=amis]{--c:#ffcf3d}[data-va=detente]{--c:#86e0d0}[data-va=ecole]{--c:#f2f5f3}
+/* Avec des parties commencées, il y a dix cases : la dernière prend toute la ligne */
+#rayons [data-va=reprendre]:not([hidden])+button{grid-column:1/-1}
 /* Le dernier jeu ouvert, en une grande case au-dessus des catégories */
 main[data-montre=menu]{--haut:262px;flex:none;width:calc(100% - 24px);max-width:876px;margin:2px auto 0;border-radius:22px;overflow:hidden}
 main[data-montre=menu] a{border-radius:22px}

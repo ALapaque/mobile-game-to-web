@@ -1,7 +1,7 @@
 // node tapis-volant/tools/serveur.mjs [port]   Sert le site et les parties à code en local, comme en ligne.
 import http from 'node:http'; import { createReadStream, statSync } from 'node:fs'; import { extname, join, normalize } from 'node:path'; import { fileURLToPath } from 'node:url';
-import table from '../../api/table.js'; import loup from '../../api/loup.js';
-const API = u => u.startsWith('/api/table') ? table : u.startsWith('/api/loup') ? loup : null;
+import table from '../../api/table.js'; import loup from '../../api/loup.js'; import suivi from '../../api/suivi.js';
+const API = u => u.startsWith('/api/table') ? table : u.startsWith('/api/loup') ? loup : u.startsWith('/api/suivi') ? suivi : null;
 const ROOT = fileURLToPath(new URL('../../', import.meta.url)), T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.txt': 'text/plain', '.md': 'text/plain' };
 const s = http.createServer((q, r) => { let p = join(ROOT, normalize(decodeURIComponent(q.url.split('?')[0]))); try { if (API(q.url)) return API(q.url).emit('request', q, r); if (statSync(p).isDirectory()) p = join(p, 'index.html'); statSync(p); r.writeHead(200, { 'content-type': T[extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); createReadStream(p).pipe(r); } catch { r.writeHead(404); r.end(); } });
 s.on('upgrade', (q, k, h) => API(q.url) ? API(q.url).emit('upgrade', q, k, h) : k.destroy()); s.listen(+process.argv[2] || 8090, () => console.log('prêt'));

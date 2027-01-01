@@ -3,7 +3,7 @@
   "outputDirectory": ".",
   "git": { "deploymentEnabled": { "**": false, "production": true } },
   "regions": ["cdg1"],
-  "functions": { "api/table.js": { "maxDuration": 300 }, "api/loup.js": { "maxDuration": 300 } },
+  "functions": { "api/table.js": { "maxDuration": 300 }, "api/loup.js": { "maxDuration": 300 }, "api/suivi.js": { "maxDuration": 15 } },
   "trailingSlash": true,
   "headers": [
     { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },

@@ -1,0 +1,19 @@
+// node bonne-ecole/tools/verifier.mjs [matière[/classe]]   Vérifie le plan et les leçons. À lancer après toute nouvelle leçon ; sort en erreur au moindre défaut.
+import { existsSync, readdirSync, statSync, readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
+import { MATIERES, CLASSES, lecons } from '../programme/index.js'; import { defauts, tire, compare } from '../js/exos.js'; import { riche } from '../js/texte.js'; import { morceaux } from '../js/voix.js'; import { suite } from '../js/hasard.js';
+const R = fileURLToPath(new URL('../', import.meta.url)), filtre = process.argv[2] || ''; let fautes = 0, n = 0, ex = 0, dites = 0; const faute = (ou, t) => { fautes++; console.log(`✗ ${ou} : ${t}`); }, connues = new Set();
+const equilibre = (ou, t) => { const s = String(t ?? ''); if (!s.trim()) return faute(ou, 'texte vide'); if ((s.match(/\$/g) || []).length % 2) faute(ou, '$ non fermé : ' + s.slice(0, 50)); if ((s.match(/\[\[/g) || []).length !== (s.match(/\]\]/g) || []).length) faute(ou, '[[ non fermé : ' + s.slice(0, 50)); const h = riche(s); if (/\*\*|==/.test(h.replace(/<math>.*?<\/math>/g, ''))) faute(ou, 'mise en forme non fermée : ' + s.slice(0, 50)); if (/<mtext>\\/.test(h)) faute(ou, 'commande de formule inconnue : ' + s.slice(0, 60)); if (/[—–]/.test(s)) faute(ou, 'tiret long : ' + s.slice(0, 50)); };
+for (const M of MATIERES) for (const c of CLASSES) {
+  const P = M.plan[c], ids = P.parties.flatMap(q => q.chapitres); if (new Set(ids.map(x => x.id)).size !== ids.length) faute(`${M.id}/${c}`, 'deux chapitres ont le même id'); for (const ch of ids) if (!/^[a-z0-9-]+$/.test(ch.id) || !ch.titre || !ch.notions) faute(`${M.id}/${c}/${ch.id}`, 'chapitre mal écrit');
+  for (const k in M.lecons) if (k.startsWith(c + '/') && !ids.some(x => x.id === k.slice(c.length + 1))) faute(M.id, 'leçon rangée dans un chapitre inconnu : ' + k);
+  for (const l of lecons(M, c)) {
+    connues.add(l.id + '.js'); if (!l.id.startsWith(filtre)) continue; n++; const f = `${R}lecons/${l.id}.js`; if (!existsSync(f)) { faute(l.id, 'fichier absent'); continue; }
+    const D = (await import(f)).default; if (!(l.min >= 3 && l.min <= 30)) faute(l.id, 'durée étrange'); equilibre(l.id + ' but', D.but);
+    if (!(D.tuto?.length >= 3)) faute(l.id, 'au moins trois pages de cours'); if (!(D.retenir?.length)) faute(l.id, '« retenir » manque'); if (!(D.exos?.length >= 6)) faute(l.id, 'au moins six exercices');
+    D.tuto?.forEach((s, i) => { equilibre(`${l.id} page ${i + 1}`, s.texte); if (!s.t) faute(l.id, `page ${i + 1} sans titre`); if (!s.dit) faute(l.id, `page ${i + 1} : « dit » manque`); else { if (/[$*=]|\\/.test(s.dit)) faute(l.id, `page ${i + 1} : « dit » doit être du texte parlé, sans signe`); if (!morceaux(s.dit).length) faute(l.id, `page ${i + 1} : rien à dire`); dites += s.dit.split(/\s+/).length; } });
+    D.retenir?.forEach((t, i) => equilibre(`${l.id} retenir ${i + 1}`, t));
+    D.exos?.forEach((x, i) => { for (let g = 0; g < (typeof x === 'function' ? 60 : 1); g++) { const o = tire(x, suite(g * 977 + i)), ou = `${l.id} exercice ${i + 1}`, d = defauts(o); for (const t of d) faute(ou, t); if (o.q) equilibre(ou, o.q); equilibre(ou, o.explique); if (o.aide) equilibre(ou, o.aide); for (const t of o.choix || []) equilibre(ou, t); if (o.type === 'saisie' && !d.length && compare([o.bon].flat()[0], o.bon, o.clavier) !== 'bon') faute(ou, 'la bonne réponse est refusée'); if (d.length) break; } ex++; });
+  }
+}
+(function marche(d) { for (const f of readdirSync(R + 'lecons/' + d)) { const p = d + f; if (statSync(R + 'lecons/' + p).isDirectory()) marche(p + '/'); else if (p.endsWith('.js') && !connues.has(p)) faute(p, 'leçon absente du plan (LECONS dans programme/)'); } })('');
+console.log(`${n} leçon${n > 1 ? 's' : ''}, ${ex} exercices, environ ${Math.round(dites / 150)} min de voix, ${fautes} défaut${fautes > 1 ? 's' : ''}`); process.exit(fautes ? 1 : 0);
