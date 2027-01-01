@@ -78,4 +78,6 @@ Ouvrir ensuite http://localhost:8080. Ne pas lancer `tools/version.mjs` dans le 
 
 Scores gardés d'une partie à l'autre (jeux entre amis) : `js/scores.js` fournit le bouton qui les remet à zéro, sur l'écran de fin, dans la liste des joueurs et dans les réglages.
 
+Liste à réordonner au doigt : `js/glisser.js`.
+
 Catégories (`data-rayon`) : `tete` casse-tête, `mots` mots et calcul, `action` action et sport, `musique`, `casino` cartes et mises fictives, `amis` à plusieurs, `detente`. Un jeu peut en avoir deux, séparées par une espace (`casino amis`). Sans catégorie, il n'apparaît que dans « Tous les jeux ». Une catégorie de plus est un bouton de plus dans `#rayons`, sa couleur dans `css/accueil.css` et son dessin dans `RAYONS` de `js/accueil.js`.

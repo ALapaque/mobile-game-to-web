@@ -4,6 +4,8 @@ import { save, persist } from './save.js';
 import { maison, portrait, vignette, dessin, COEUR } from './dessins.js';
 import * as V from './narrateur.js';
 import { scores } from '../../js/scores.js';
+import { glisser, deplace, POIGNEE } from '../../js/glisser.js';
+import { fiche, son, texte as prise, HAUT } from './prenoms.js';
 
 const $ = id => document.getElementById(id), ecran = $('ecran'), ECRITS = repliques(), SCENES = Object.fromEntries(Object.entries(ECRITS).map(([k, t]) => [k, scene(t)])), TEXTES = Object.fromEntries(Object.entries(ECRITS).map(([k, t]) => [k, propre(t)]));
 
@@ -81,7 +83,7 @@ async function dis(k, qui = null, cible = $('texte')) {
   const nomme = () => { if (qui != null && cible) cible.insertAdjacentHTML('beforeend', ` <strong>${N(qui)}</strong>`); };
   if (save.humain) { nomme(); if (qui == null) await suite('Suite'); if (v !== vue) return new Promise(() => { }); return; }
   parle = true; muet = 0;
-  try { await V.dit(k, lecture(k, cible)); if (v !== vue) return new Promise(() => { }); if (qui != null) { V.joue('roulement', 0, .7); await attends(1500); nomme(); const n = prenom(nom(qui)); await V.dit(V.duree(n) ? n : 'inconnu.0'); } }
+  try { await V.dit(k, lecture(k, cible)); if (v !== vue) return new Promise(() => { }); if (qui != null) { V.joue('roulement', 0, .7); await attends(1500); nomme(); const s = son(prise(nom(qui))), n = prenom(nom(qui)); if (s) await V.cite(s); else await V.dit(V.duree(n) ? n : 'inconnu.0'); } }
   catch { if (v === vue) await attends(1200 + t.length * 60); nomme(); }   // voix perdue en route : le texte reste le temps d'être lu
   if (v !== vue) return new Promise(() => { }); parle = false;
 }
@@ -109,8 +111,8 @@ function accueil() {
 const interrupteur = (cle, titre, texte, dessus = '') => `<label class="choix">${dessus}<span><b>${titre}</b><small>${texte}</small></span><input type="checkbox" data-r="${cle}"></label>`;
 function village(garde) {
   accueilli = false; if (!garde) { V.ambiance(); V.musique(); } const y = garde ? ecran.querySelector('.defile')?.scrollTop : 0, n = save.joueurs.length, simples = n - save.loups - save.speciaux.length;
-  montre(`<h2 class="titre2">Le village</h2><div class="defile"><ul class="liste">${save.joueurs.map((j, i) => `<li><button class="toit" data-a="look" data-v="${i}" aria-label="Changer la maison de ${N(i)}">${logis(j.k)}</button><input data-nom="${i}" maxlength="12" value="${html(j.nom)}" placeholder="Joueur ${i + 1}" aria-label="Nom du joueur ${i + 1}" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="next">${n > R.MIN ? `<button class="ote" data-a="ote" data-v="${i}" aria-label="Retirer ${N(i)}">×</button>` : ''}</li>`).join('')}</ul>
-${n < R.MAX ? '<button class="ajout" data-a="ajoute">Ajouter un joueur</button>' : ''}${raz.bouton(true)}<p class="note">Le narrateur appelle par leur nom ceux qui ont mis leur prénom.</p>
+  montre(`<h2 class="titre2">Le village</h2><div class="defile"><ul class="liste">${save.joueurs.map((j, i) => `<li>${POIGNEE}<button class="toit" data-a="look" data-v="${i}" aria-label="Changer la maison de ${N(i)}">${logis(j.k)}</button><input data-nom="${i}" maxlength="12" value="${html(j.nom)}" placeholder="Joueur ${i + 1}" aria-label="Nom du joueur ${i + 1}" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="next"><button class="ecoute${prise(j.nom) ? ' moi' : ''}" data-a="ecoute" data-v="${i}" aria-label="Écouter le prénom de ${N(i)}" ${j.nom.trim() ? '' : 'hidden'}>${HAUT}</button>${n > R.MIN ? `<button class="ote" data-a="ote" data-v="${i}" aria-label="Retirer ${N(i)}">×</button>` : ''}</li>`).join('')}</ul>
+${n < R.MAX ? '<button class="ajout" data-a="ajoute">Ajouter un joueur</button>' : ''}${raz.bouton(true)}<p class="note">Le narrateur appelle chacun par son prénom. Touche le haut-parleur pour l’écouter ou l’enregistrer au micro.</p>
 <h3>Les rôles</h3><div class="carte"><div class="choix">${vignette('loup')}<span><b>Loups-garous</b><small>Ils dévorent quelqu’un chaque nuit</small></span><div class="pas"><button data-a="moins" aria-label="Un loup de moins" ${save.loups > 1 ? '' : 'disabled'}>−</button><span>${save.loups}</span><button data-a="plus" aria-label="Un loup de plus" ${save.loups < R.maxLoups(n) && save.loups + save.speciaux.length < n ? '' : 'disabled'}>+</button></div></div>
 ${[['voyante', 'Regarde une carte par nuit'], ['berger', 'Son chien protège une maison'], ['herboriste', 'Un remède et un poison'], ['braconnier', 'Tire en partant'], ['fou', 'Gagne s’il se fait chasser']].map(([r, t]) => interrupteur('s.' + r, R.ROLES[r][0], t, vignette(r))).join('')}
 <div class="choix">${vignette('villageois')}<span><b>Villageois</b><small>Tous les autres joueurs</small></span><strong>${simples}</strong></div></div>
@@ -305,6 +307,7 @@ const ACTES = {
   reprendre: async () => { accueilli = false; veille(); if (!save.humain) { await V.reveille(); if (!await V.charge()) return aller(P().phase === 'cartes' ? 'cartes' : 'place'); } const p = P(); if (p.phase === 'nuit' || p.phase === 'conte') return pret(); ECRANS[p.phase](); },
   village: () => { save.partie = null; persist(); village(); },
   look: v => { const j = save.joueurs[v], l = libres(); if (l.length) { j.k = l.find(k => k > j.k) ?? l[0]; persist(); village(true); } },
+  ecoute: v => { V.musique(); fiche(nom(v), { change: () => village(true) }); },
   ote: v => { save.joueurs.splice(v, 1); regler(); village(true); },
   ajoute: () => { save.joueurs.push({ nom: '', k: libres()[0] ?? 0, v: 0 }); regler(); village(true); const e = ecran.querySelector('.liste li:last-child input'); e.focus(); e.scrollIntoView({ block: 'center' }); },
   moins: () => { save.auto = false; save.loups--; regler(); village(true); }, plus: () => { save.auto = false; save.loups++; regler(); village(true); },
@@ -322,9 +325,10 @@ const ACTES = {
 /** Après un rechargement en pleine nuit : on laisse le temps de fermer les yeux. */
 function pret() { montre('<div class="haut"><h1>L’histoire attend</h1><p>Reposez le téléphone au milieu. Le narrateur reprend où il s’était arrêté.</p></div><div class="bas"><button class="gros" data-a="yeux">Reprendre</button></div>', 'soir'); lieu('toits'); etats('eveil'); decor(VIDE); }
 ecran.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; V.reveille(); V.joue('touche'); ACTES[b.dataset.a](b.dataset.v, b); });
-ecran.addEventListener('input', e => { const i = e.target.dataset.nom; if (i != null) { save.joueurs[i].nom = e.target.value; persist(); $('alerte').hidden = true; } });
+ecran.addEventListener('input', e => { const i = e.target.dataset.nom; if (i != null) { save.joueurs[i].nom = e.target.value; persist(); $('alerte').hidden = true; const b = e.target.nextElementSibling; b.hidden = !e.target.value.trim(); b.classList.toggle('moi', !!prise(e.target.value)); } });
 ecran.addEventListener('change', e => { const k = e.target.dataset.r; if (!k) return; if (k.startsWith('s.')) { const r = k.slice(2); save.auto = false; save.speciaux = R.SPECIAUX.filter(x => x === r ? e.target.checked : save.speciaux.includes(x)); regler(); village(true); } else { save[k] = e.target.checked; persist(); } });
 ecran.addEventListener('keydown', e => { const i = e.target.dataset?.nom; if (i != null && e.key === 'Enter') { e.preventDefault(); const s = ecran.querySelector(`[data-nom="${+i + 1}"]`); s ? s.focus() : e.target.blur(); } });
+glisser(ecran, (de, vers) => { if (de === vers) return; save.joueurs = deplace(save.joueurs, de, vers); persist(); V.joue('touche'); village(true); });
 const dlg = $('reglages'); $('roles').innerHTML = Object.entries(R.ROLES).map(([r, [t, d]]) => `<li>${vignette(r)}<div><b>${t}</b><small>${d}</small></div></li>`).join('') + `<li>${COEUR}<div><b>Les amoureux</b><small>Si l’un part, l’autre aussi. Un loup et une autre âme amoureux gagnent à deux, s’ils restent les derniers.</small></div></li>`;
 $('ouvrir').onclick = () => { $('arreter').hidden = !P() || P().phase === 'fin' || accueilli; $('son').checked = save.son; raz.peindre(); dlg.showModal(); dormir(); dlg.scrollTop = 0; if (raconte()) { enPause = true; V.endors(); } };
 dlg.addEventListener('close', () => { dormir(); if (enPause && $('pause').hidden && !document.hidden) $('reprendre').onclick(); });

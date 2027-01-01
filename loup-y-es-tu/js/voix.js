@@ -1,5 +1,6 @@
 // La voix du conteur et les bruits, comme dans Entre Chien et Loup, avec deux différences : les enregistrements viennent des deux jeux,
 // et un seul téléphone parle. Les autres restent muets, mais affichent le texte au même rythme grâce aux durées.
+import { tampon } from '../../entre-chien-et-loup/js/prenoms.js';
 import { scene, toutes } from './recits.js';
 const ICI = new Set(['corne', 'sifflet']), AILLEURS = '../entre-chien-et-loup/';
 const VOL = { vent: .5, grillons: .35, feu: .4, chouette: .45, chouette2: .45, hurle: .6, coq: .5, tir: .9, corbeau: .5, roulement: .6, page: .5, tambour: .8, cloche: .6, volet: .5, porte: .6, touche: .35, gagne: .6,
@@ -79,6 +80,11 @@ export async function dit(cle, { phrase, silences = {}, fait, depuis = 0 } = {})
     let t = depuis + ac.currentTime - t0, i = 0; for (; i < fins.length; i++) { const d = fins[i] - (i ? fins[i - 1] : 0), p = silences[i] || 0; if (t < d) return passe(i, 0, t); t -= d; if (t < p && i < fins.length - 1) return passe(i + 1, ac.currentTime + p - t); t -= p; }
     baisse(false); ok();
   });
+}
+/** Dit un prénom enregistré au micro. */
+export async function cite(x) {
+  if (muet || !ac) return; const b = tampon(ac, x); tais(); baisse(true);
+  return new Promise(ok => { const s = parole = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.value = 1.9; s.connect(g); g.connect(ac.destination); s.start(); attente(b.duration + .05, s, () => { parole = null; baisse(false); ok(); }); });
 }
 /** Attend sur l'horloge du son, qui s'arrête avec lui. */
 function attente(s, qui, f) { const fin = ac.currentTime + s, t = () => { if (parole !== qui) return; ac.currentTime >= fin ? f() : setTimeout(t, 60); }; t(); }

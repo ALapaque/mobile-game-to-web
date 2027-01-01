@@ -5,6 +5,7 @@ const LETTRES = 'BCDFGHJKLMNPQRSTVWXZ', TTL = 7200, MORT = 14000, CASES = 3, MAX
 export const hasard = (n, abc = 'abcdefghijklmnopqrstuvwxyz0123456789') => [...crypto.getRandomValues(new Uint32Array(n))].map(x => abc[x % abc.length]).join('');
 const jeton = s => typeof s === 'string' && /^[a-z0-9]{12,40}$/.test(s) ? s : null;
 
+import { createHash } from 'node:crypto';
 export class Salon {
   /** table : les règles du jeu (creer, entrer, partir, presence, agir, suite, vue). cle : ce qui sépare ses parties de celles des autres jeux dans le cache. vitesse : accélère les essais. cache : { get(cle), set(cle, valeur, secondes) }, partagé entre les instances. */
   constructor({ table, cle = 'tv:', cache, moi = hasard(12), now = Date.now, vitesse = 1 }) { Object.assign(this, { table, cle, cache, moi, now, vitesse, parties: new Map(), endormies: new Map() }); }
@@ -32,6 +33,9 @@ export class Salon {
       } else { const code = String(m.code || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); R = await this.trouver(code); if (!R) return this.dire(c, { t: 'erreur', k: 'inconnue', m: 'Aucune table avec ce code.' }); }
       R.gens.set(c, nom); c.R = R; if (R.hote) { if (!this.table.entrer(R.S, j, ...nom, this.now())) { R.gens.delete(c); c.R = null; return this.dire(c, { t: 'erreur', k: 'pleine', m: 'Cette table est complète.' }); } this.bouge(R); } else { this.bouge(R); await this.transmettre(R); }
     } else if (c.R && m.t === 'agir') { const R = c.R; if (R.hote) { if (this.table.agir(R.S, c.j, m.m, this.now())) this.bouge(R); else this.voir(R, c); } else { R.actes.push({ q: ++R.q, t: this.now(), j: c.j, m: m.m }); R.actes = R.actes.slice(-12); await this.transmettre(R); } }
+    else if (c.R && m.t === 'son' && this.table.SONS) {   // un prénom enregistré au micro : rangé à part, sous son empreinte, pour ne pas alourdir la partie
+      if (typeof m.d !== 'string' || m.d.length > 49000 || !/^[A-Za-z0-9+/]{400,}={0,2}$/.test(m.d)) return; const k = createHash('sha256').update(m.d).digest('hex').slice(0, 16); await this.ecrire(`${this.cle}${c.R.code}:s:${k}`, m.d); this.dire(c, { t: 'son', k, recu: true });
+    } else if (c.R && m.t === 'ecoute' && this.table.SONS && /^[0-9a-f]{16}$/.test(m.k)) this.dire(c, { t: 'son', k: m.k, d: await this.lire(`${this.cle}${c.R.code}:s:${m.k}`) || null });
     else if (c.R && m.t === 'partir') { const R = c.R; if (R.hote) { this.table.partir(R.S, c.j, this.now()); } else { R.actes.push({ q: ++R.q, t: this.now(), j: c.j, partir: 1 }); await this.transmettre(R); } R.gens.delete(c); c.R = null; if (R.hote) this.bouge(R); this.vide(R); }
   }
   quitter(c) { const R = c.R; if (!R) return; c.R = null; R.gens.delete(c); if (R.hote && ![...R.gens.keys()].some(d => d.j === c.j)) { this.table.presence(R.S, c.j, false, this.now()); this.bouge(R); } else if (!R.hote) this.transmettre(R); return this.vide(R); }

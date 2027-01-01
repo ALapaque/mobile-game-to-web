@@ -20,9 +20,13 @@ Personne ne ferme les yeux. La nuit, tous les téléphones posent une question a
 
 Les règles, les dessins, le village en 3D, la feuille de style, les polices, les bruits et la voix des anciennes histoires sont pris directement dans `entre-chien-et-loup/` : ne pas y renommer de fichier sans vérifier ce jeu.
 
+Le lien d'invitation (`?code=ABCD`) fait entrer tout de suite ; un nouveau venu écrit seulement son prénom. `images/invitation.jpg` est l'aperçu du lien dans les messageries : il n'est pas dans `sw.js`, car le jeu ne l'affiche jamais.
+
 ## Le serveur
 
 `api/loup.js` ouvre `/api/loup/`. Les connexions, les coupures et la sauvegarde des parties sont gérées par `api/_salon.js`, partagé avec Tapis Volant. Le serveur envoie pour chaque étape des repères `[ms, geste, …]` et le temps déjà écoulé : un téléphone qui revient retrouve la scène en cours. La carte des autres et leurs réponses ne sont jamais envoyées. En revanche, l'étape du matin contient d'avance les noms des disparus : quelqu'un qui fouillerait les messages du réseau gagnerait quelques secondes.
+
+Un prénom enregistré au micro (`entre-chien-et-loup/js/prenoms.js`) part vers le serveur, qui le range dans son cache sous son empreinte, le temps de la partie. Seul le téléphone du conteur va le chercher.
 
 ## Vérifier
 

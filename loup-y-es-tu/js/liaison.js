@@ -11,7 +11,7 @@ export class Ligne {
     let ws; try { ws = this.ws = new WebSocket(new URL('../api/loup/', location.href).href.replace(/^http/, 'ws')); } catch { return this.coupe(); }
     const trop = setTimeout(() => { if (ws.readyState !== 1) { ws.close(); if (this.ws === ws) this.coupe(); } }, 9000);
     ws.onopen = () => { clearTimeout(trop); if (this.ws !== ws) return ws.close(); this.dit({ t: this.code ? 'entrer' : 'creer', code: this.code, id: this.id, nom: this.nom, av: this.av }); };
-    ws.onmessage = e => { if (this.ws !== ws || this.fini) return; this.vu = Date.now(); let m; try { m = JSON.parse(e.data); } catch { return; } if (m.t === 'vue') { this.essais = 0; this.code = m.v.code; this.etat(true); this.vue(m.v); } else if (m.t === 'erreur') { if (m.k) this.partir(); this.erreur(m.k); } };
+    ws.onmessage = e => { if (this.ws !== ws || this.fini) return; this.vu = Date.now(); let m; try { m = JSON.parse(e.data); } catch { return; } if (m.t === 'vue') { this.essais = 0; this.code = m.v.code; this.etat(true); this.vue(m.v); } else if (m.t === 'son') this.son?.(m); else if (m.t === 'erreur') { if (m.k) this.partir(); this.erreur(m.k); } };
     ws.onclose = () => { clearTimeout(trop); if (this.ws === ws) this.coupe(); };
   }
   coupe() { this.ws = null; if (this.fini) return; this.etat(false, ++this.essais); if (!document.hidden) this.m = setTimeout(() => this.ouvre(), Math.min(8000, 300 * 2 ** this.essais)); }

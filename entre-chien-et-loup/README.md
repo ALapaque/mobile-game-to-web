@@ -7,6 +7,7 @@ Un jeu de loups-garous de 5 à 16 joueurs, sur un seul téléphone. Il distribue
 | `js/regles.js` | Rôles, ordre de la nuit, morts, victoire |
 | `js/recits.js` | Les histoires, toutes les phrases du narrateur et les prénoms qu'il sait dire |
 | `js/narrateur.js` | Lecture de la voix, bruitages, ambiance |
+| `js/prenoms.js` | La fiche d'un prénom : l'écouter, l'enregistrer au micro. Gardé sous la clé `prenoms-dits.v1`, commune avec Loup y es-tu |
 | `js/dessins.js` | Maisons, cartes, décor des histoires |
 | `js/village.js` | Le village en 3D : ciel, lumière, météo, caméra, boucle d'affichage |
 | `js/batir.js` | Les maisons, les cinq lieux, la forêt et le loup en 3D |
