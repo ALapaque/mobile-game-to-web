@@ -66,6 +66,7 @@ def charge():
     if os.path.exists(MODELE + '/dit.onnx'):              # facultatif : le décodeur exporté avec torch.onnx.export, trois fois plus rapide et même résultat
         import onnxruntime as o; so = o.SessionOptions(); so.intra_op_num_threads = os.cpu_count(); S = o.InferenceSession(MODELE + '/dit.onnx', so); noms = {i.name for i in S.get_inputs()}
         V.tts_model.feat_decoder.estimator.forward = lambda *a: torch.from_numpy(S.run(None, {n: v.numpy() for n, v in zip(['x', 'mu', 't', 'cond', 'dt'], a) if n in noms})[0])
+        for q in V.tts_model.feat_decoder.estimator.parameters(): q.data = q.data.new_empty(0)      # ses poids ne servent plus : un giga de mémoire rendu
     R = s.OfflineRecognizer.from_whisper(encoder=w + 'encoder.int8.onnx', decoder=w + 'decoder.int8.onnx', tokens=w + 'tokens.txt', language='fr', num_threads=4) if WHISPER else None
 def entend(x):
     if not R: return ''
