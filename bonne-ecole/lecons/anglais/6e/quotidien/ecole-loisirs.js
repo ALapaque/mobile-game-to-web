@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de ses matières, de ses jours de classe et de ce qu’on aime faire.',
+  tuto: [
+    { t: 'Les matières', texte: '[[My favourite subject is…]] : ma matière préférée est… Les langues prennent une **majuscule**.',
+      schema: tableau([['En anglais', 'En français'], ['[[maths]]', 'les maths'], ['[[science]]', 'les sciences'], ['[[PE]]', 'l’EPS'], ['[[history]]', 'l’histoire'], ['[[French]]', 'le français']]),
+      dit: 'Une matière, à l’école, c’est [[a subject]]. Il y a [[maths]], [[science]], [[history]]. Le sport, c’est [[P E]], deux lettres. Et si on te demande ta matière préférée, tu réponds : [[My favourite subject is science.]]' },
+    { t: 'Les jours de la semaine', texte: 'Ils prennent toujours une ==majuscule==. Devant un jour, on met ==[[on]]==.',
+      schema: exemples(['[[Monday, Tuesday, Wednesday]]', '[[Thursday, Friday]]', '[[Saturday, Sunday]]', '[[I have PE on Mondays.]]']),
+      dit: 'Écoute les jours. [[Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.]] À l’écrit, ils ont toujours une majuscule. Et devant un jour, on dit [[on]]. [[I have PE on Mondays.]] J’ai sport le lundi.' },
+    { t: 'L’école au Royaume-Uni', texte: 'Beaucoup d’élèves portent un **uniforme** ([[uniform]]). La journée commence vers 9 h et finit vers 15 h 30.\n\nÀ onze ans, on entre à la [[secondary school]], en [[Year 7]].',
+      dit: 'Au Royaume-Uni, à onze ans, on entre en [[Year seven]], à la [[secondary school]]. C’est l’équivalent de ta sixième. Beaucoup d’élèves portent un uniforme, souvent avec une cravate. Et la journée finit vers trois heures et demie. Ensuite, place aux clubs !' },
+    { t: 'Aimer faire quelque chose', texte: 'Après [[like]], [[love]] et [[hate]], le verbe prend ==-ing==.',
+      schema: exemples(['[[I like swimming.]]', '[[I love playing chess.]]', '[[I hate getting up early.]]']),
+      dit: 'Pour dire ce que tu aimes faire, mets un verbe en i, n, g. [[I like swimming]] : j’aime nager. [[I love playing chess]] : j’adore jouer aux échecs. [[I hate getting up early]] : je déteste me lever tôt. Qui ne déteste pas ça ?' },
+    { t: 'Play, go ou do ?', texte: '[[play]] + jeu ou sport de balle. [[go]] + activité en -ing. [[do]] + les autres.',
+      schema: tableau([['play', 'go', 'do'], ['[[football]]', '[[swimming]]', '[[judo]]'], ['[[chess]]', '[[skiing]]', '[[yoga]]']]),
+      dit: 'Dernier point. On dit [[play]] avec les sports de balle et les jeux : [[play football, play chess]]. On dit [[go]] avec les activités en i, n, g : [[go swimming]]. Et on dit [[do]] avec les sports de combat et la gymnastique : [[do judo]].' },
+  ],
+  retenir: ['Les **jours** et les **langues** prennent une majuscule. Devant un jour : [[on Monday]].', '[[like]], [[love]], [[hate]] + verbe en **-ing**.', '[[play football]], [[go swimming]], [[do judo]].'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque jour à sa traduction.', paires: [['[[Tuesday]]', 'mardi'], ['[[Thursday]]', 'jeudi'], ['[[Wednesday]]', 'mercredi'], ['[[Sunday]]', 'dimanche'], ['[[Friday]]', 'vendredi']], aide: 'Tuesday et Thursday se ressemblent : Tu, comme two, le deuxième jour.', explique: '[[Tuesday]] est mardi, [[Thursday]] jeudi. Ne les confonds pas !' },
+    { type: 'trous', q: 'Choisis le petit mot.', texte: '[[I have maths]] {on|in|at} [[Tuesdays]] {at|on|in} [[ten o’clock.]]', aide: 'Un jour, puis une heure.', explique: '*on* devant un jour, *at* devant une heure.' },
+    { type: 'choix', q: 'Comment dit-on « J’aime lire » ?', choix: ['[[I like reading.]]', '[[I like read.]]', '[[I likes reading.]]'], bon: 0, aide: 'Après like, le verbe change de forme.', explique: '[[like]] + verbe en -ing : [[I like reading]].' },
+    { type: 'trous', q: 'Play, go ou do ?', texte: '[[We]] {play|go|do} [[basketball, we]] {go|play|do} [[swimming and we]] {do|play|go} [[judo.]]', aide: 'Un ballon, une activité en -ing, un sport de combat.', explique: '[[play basketball]], [[go swimming]], [[do judo]].' },
+    { type: 'choix', q: 'Écoute. Quelle est sa matière préférée ?', ecoute: 'My favourite subject is history.', choix: ['L’histoire', 'Les sciences', 'Le sport', 'La géographie'], bon: 0, aide: 'Le mot ressemble au français.', explique: '[[history]] : l’histoire.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Elle adore jouer aux échecs. »', bon: ['She', 'loves', 'playing', 'chess.'], pieges: ['play'], aide: 'Après love, quelle forme prend le verbe ?', explique: '*she* demande *loves*, puis le verbe en -ing : [[playing chess]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le verbe à la bonne forme : [[I hate]] … [[up early.]] (*get*)', bon: 'getting', aide: 'Le t double.', explique: '[[hate]] + -ing. *get* double son t : [[getting]].' },
+    { type: 'choix', q: 'Au Royaume-Uni, comment s’appelle la classe des élèves de onze ans qui entrent à la [[secondary school]] ?', choix: ['[[Year 7]]', '[[Year 6]]', '[[Year 11]]', '[[Form 1]]'], bon: 0, aide: 'Ils ont commencé à compter à cinq ans, avec Year 1.', explique: 'La *secondary school* commence en [[Year 7]], l’équivalent de la 6ème.' },
+    { type: 'choix', q: 'Quelle phrase est bien écrite ?', choix: ['[[I have French on Mondays.]]', '[[I have french on Mondays.]]', '[[I have French on mondays.]]', '[[I have French in Mondays.]]'], bon: 0, aide: 'Deux majuscules et un petit mot à vérifier.', explique: 'Majuscule aux langues et aux jours, et *on* devant un jour.' },
+    { type: 'trous', q: 'Le mail de Priya.', texte: '[[I]] {go|goes} [[to school in Leeds. I like]] {drawing|draw} [[but I]] {don’t like|doesn’t like} {doing|do} [[homework]] {on|at} [[Sundays!]]', aide: 'I, puis des verbes après like.', explique: 'Avec *I*, pas de -s et *don’t*. Après *like*, -ing. *on* devant un jour.' },
+  ],
+};

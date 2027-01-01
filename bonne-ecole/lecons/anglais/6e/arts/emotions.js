@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Dire ce que l’on ressent et donner son avis sur une œuvre.',
+  tuto: [
+    { t: 'Dire ce qu’on ressent', texte: 'On utilise ==be== ou ==feel== + adjectif.',
+      schema: tableau([['En anglais', 'En français'], ['[[happy]]', 'heureux'], ['[[sad]]', 'triste'], ['[[angry]]', 'en colère'], ['[[scared]]', 'effrayé'], ['[[excited]]', 'tout content, impatient']]),
+      dit: 'Comment te sens-tu ? [[How do you feel?]] Tu peux répondre avec être, ou avec [[feel]], se sentir. [[I’m happy. I feel sad.]] [[Angry]], en colère. [[Scared]], effrayé. Et [[excited]], c’est quand on est impatient et tout content, avant un anniversaire par exemple.' },
+    { t: 'Encore un piège : faim et peur', texte: 'En français, on **a** faim et on **a** peur. En anglais, on ==est== affamé, on ==est== effrayé.',
+      schema: exemples(['[[I’m hungry.]]', '[[I’m thirsty.]]', '[[I’m cold.]]', '[[I’m scared.]]']),
+      dit: 'Tu te souviens de l’âge ? Même chose ici. J’ai faim : [[I’m hungry.]] J’ai soif : [[I’m thirsty.]] J’ai froid : [[I’m cold.]] J’ai peur : [[I’m scared.]] Toujours avec être, jamais avec avoir.' },
+    { t: 'Du plus au moins', texte: 'Classe tes goûts, de l’amour à la détestation.',
+      schema: tableau([['En anglais', 'En français'], ['[[I love it!]]', 'J’adore !'], ['[[I like it.]]', 'J’aime bien.'], ['[[It’s OK.]]', 'Ça va.'], ['[[I don’t like it.]]', 'Je n’aime pas.'], ['[[I hate it!]]', 'Je déteste !']]),
+      dit: 'Pour donner ton avis, il y a toute une échelle. [[I love it!]] J’adore ! [[I like it.]] J’aime bien. [[It’s OK.]] Ça va. [[I don’t like it.]] Je n’aime pas. Et tout en bas : [[I hate it!]] Remarque le petit [[it]] à la fin : en anglais, on ne l’oublie jamais.' },
+    { t: 'Dire pourquoi', texte: '[[Why?]] Pourquoi ? [[Because]]… Parce que…\n\nDes adjectifs pour une œuvre : [[beautiful]], [[funny]], [[boring]] (ennuyeux), [[strange]] (bizarre).',
+      schema: exemples(['[[I like this song because it’s funny.]]', '[[I don’t like this film because it’s boring.]]']),
+      dit: 'Un avis sans raison, c’est un peu court. Ajoute [[because]], parce que. [[I like this song because it’s funny.]] J’aime cette chanson parce qu’elle est drôle. [[It’s beautiful]], c’est beau. [[It’s boring]], c’est ennuyeux.' },
+    { t: 'Ce que l’art me fait', texte: '[[This painting makes me happy]] : ce tableau **me rend** heureux.',
+      schema: exemples(['[[This music makes me sad.]]', '[[This mask makes me laugh.]]']),
+      dit: 'Et pour finir, une belle phrase à garder. [[This music makes me happy]] : cette musique me rend heureux. [[This mask makes me laugh]] : ce masque me fait rire. Change juste le dernier mot, et tu peux parler de n’importe quelle œuvre.' },
+  ],
+  retenir: ['Émotion : **be** ou **feel** + adjectif. [[I’m scared]], [[I’m hungry]].', 'On dit [[I like it]], jamais *I like* tout seul.', '[[because]] donne la raison. [[It makes me happy]] : ça me rend heureux.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque émotion à une situation.', paires: [['[[scared]]', 'un bruit dans le noir'], ['[[happy]]', 'un beau cadeau'], ['[[angry]]', 'on a pris ton goûter'], ['[[bored]]', 'rien à faire']], aide: 'Bored vient du même mot que boring.', explique: '[[bored]] : qui s’ennuie. [[boring]] : qui est ennuyeux.' },
+    { type: 'choix', q: 'Comment dit-on « J’ai faim » ?', choix: ['[[I’m hungry.]]', '[[I have hungry.]]', '[[I’m angry.]]', '[[I have hunger.]]'], bon: 0, aide: 'Avec être. Et attention à un mot qui ressemble.', explique: '[[hungry]], affamé. [[angry]], en colère. Une lettre change tout !' },
+    { type: 'trous', q: 'Complète.', texte: '[[I love this song]] {because|why} [[it]] {makes|make} [[me happy.]]', aide: 'La raison, puis le verbe avec it.', explique: '[[because]], parce que. *it* demande le -s : *makes*.' },
+    { type: 'choix', q: 'Écoute. Que pense cette personne du film ?', ecoute: 'I don’t like this film. It’s boring.', choix: ['Il est ennuyeux.', 'Il est drôle.', 'Il fait peur.', 'Il est triste.'], bon: 0, aide: 'Le dernier mot donne la raison.', explique: '[[boring]] : ennuyeux.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Cette musique me rend triste. »', bon: ['This', 'music', 'makes', 'me', 'sad.'], pieges: ['I'], aide: 'Me rend : le verbe d’abord, puis la personne.', explique: '[[makes me]] + adjectif. Après le verbe, *I* devient *me*.' },
+    { type: 'choix', q: 'Ton ami te montre un dessin et tu aimes bien. Que dis-tu ?', choix: ['[[I like it!]]', '[[I like!]]', '[[I’m like it!]]', '[[I likes it!]]'], bon: 0, aide: 'Il manque souvent un petit mot aux Français.', explique: 'On doit dire **ce** qu’on aime : [[I like it]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris l’adjectif : « J’ai soif. » [[I’m]] …', bon: 'thirsty', aide: 'Il commence par th et finit par y.', explique: '[[thirsty]], assoiffé, avec *be*.' },
+    { type: 'trous', q: 'Un avis complet.', texte: '[[I]] {don’t like|not like} [[this painting. It’s]] {strange|stranger} [[and I]] {feel|feels} [[scared. Why?]] {Because|Why} [[it has got ten eyes!]]', aide: 'Avec I, quelle négation ?', explique: '*don’t like*, puis l’adjectif *strange*, *I feel* sans -s, et la réponse avec *because*.' },
+    { type: 'ordre', q: 'Écoute, puis remets la phrase dans l’ordre.', ecoute: 'I feel excited because it’s my birthday.', bon: ['I', 'feel', 'excited', 'because', 'it’s', 'my', 'birthday.'], aide: 'L’émotion d’abord, la raison ensuite.', explique: '[[feel]] + adjectif, puis [[because]] et la raison.' },
+  ],
+};

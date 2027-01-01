@@ -1,0 +1,33 @@
+import { tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Former le pluriel des noms, même les plus étranges.',
+  tuto: [
+    { t: 'Un simple -s', texte: 'La plupart du temps, on ajoute ==-s==, et on l’**entend** !',
+      schema: tableau([['Un', 'Plusieurs'], ['[[a dog]]', '[[two dogs]]'], ['[[a book]]', '[[three books]]'], ['[[an apple]]', '[[five apples]]']]),
+      dit: 'Pour le pluriel, on ajoute un s. Jusque-là, rien de nouveau. Mais en anglais, ce s se prononce. [[One dog, two dogs. One book, three books.]] En français, c’est l’article qui nous prévient. En anglais, c’est le s.' },
+    { t: 'Quand il faut -es', texte: 'Après **-s, -sh, -ch, -x**, on ajoute ==-es== : on gagne une syllabe.',
+      schema: tableau([['Un', 'Plusieurs'], ['[[a bus]]', '[[two buses]]'], ['[[a watch]]', '[[two watches]]'], ['[[a box]]', '[[two boxes]]']]),
+      dit: 'Après certains sons, le s tout seul serait impossible à prononcer. Essaie de dire bus, avec un s de plus ! On ajoute donc e, s. [[One bus, two buses. One watch, two watches. One box, two boxes.]]' },
+    { t: 'Y et f', texte: 'Consonne + **-y** devient ==-ies==. Souvent, **-f** ou **-fe** devient ==-ves==.',
+      schema: tableau([['Un', 'Plusieurs'], ['[[a baby]]', '[[two babies]]'], ['[[a boy]]', '[[two boys]]'], ['[[a wolf]]', '[[two wolves]]'], ['[[a knife]]', '[[two knives]]']]),
+      dit: 'Le y se transforme après une consonne : [[one baby, two babies]]. Mais pas après une voyelle : [[one boy, two boys]]. C’est la même règle que pour les verbes. Et le f devient souvent un v : [[one wolf, two wolves. One knife, two knives.]]' },
+    { t: 'Les rebelles', texte: 'Ceux-là n’ont **pas de -s**. Il faut les apprendre.',
+      schema: tableau([['Un', 'Plusieurs'], ['[[a man]]', '[[two men]]'], ['[[a woman]]', '[[two women]]'], ['[[a child]]', '[[two children]]'], ['[[a foot]]', '[[two feet]]'], ['[[a tooth]]', '[[two teeth]]'], ['[[a mouse]]', '[[two mice]]']]),
+      dit: 'Et voici les rebelles, qui refusent le s. [[One man, two men. One woman, two women. One child, two children. One foot, two feet. One tooth, two teeth. One mouse, two mice.]] Ce sont des mots très anciens, et très utiles. Répète-les comme une comptine.' },
+    { t: 'This, that, these, those', texte: 'Pour montrer. Près de moi : [[this]], [[these]]. Plus loin : [[that]], [[those]].',
+      schema: tableau([['Où ?', 'Un seul', 'Plusieurs'], ['Ici', '[[this book]]', '[[these books]]'], ['Là-bas', '[[that book]]', '[[those books]]']]),
+      dit: 'Pour montrer quelque chose tout près, [[this book]], ce livre-ci. S’il y en a plusieurs, [[these books]]. Plus loin : [[that book]], ce livre-là, et [[those books]]. Près ou loin, un ou plusieurs : quatre mots, et c’est tout.' },
+  ],
+  retenir: ['Pluriel : **-s**, qui se prononce. Après -s, -sh, -ch, -x : **-es**.', '[[baby]], [[babies]]. [[wolf]], [[wolves]].', '[[men]], [[women]], [[children]], [[feet]], [[teeth]], [[mice]] : sans -s.', '[[this]], [[these]] : ici. [[that]], [[those]] : là-bas.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à son pluriel.', paires: [['[[child]]', '[[children]]'], ['[[foot]]', '[[feet]]'], ['[[man]]', '[[men]]'], ['[[mouse]]', '[[mice]]']], aide: 'Quatre rebelles sans -s.', explique: 'Ces pluriels viennent du vieil anglais : on les apprend par cœur.' },
+    { type: 'trous', q: 'Choisis le bon pluriel.', texte: '[[Two]] {buses|buss} [[and three]] {taxis|taxies} [[are waiting.]]', aide: 'Après -s, il faut une syllabe de plus.', explique: '[[bus]], [[buses]]. [[taxi]] finit par -i, pas par -y : un simple -s.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le pluriel de [[baby]].', bon: 'babies', aide: 'Consonne + y.', explique: 'Le *y* devient *ies* : [[babies]].' },
+    { type: 'choix', q: 'Écoute. Combien de femmes y a-t-il ?', ecoute: 'These women are teachers.', choix: ['Plusieurs', 'Une seule', 'On ne sait pas'], bon: 0, aide: 'these, et women qui se dit « wi-min ».', explique: '[[this woman]], une seule. [[these women]], plusieurs : on entend le changement au début du mot.' },
+    { type: 'choix', q: 'Quelle phrase est correcte ?', choix: ['[[I brush my teeth.]]', '[[I brush my tooths.]]', '[[I brush my teeths.]]', '[[I brush my tooth’s.]]'], bon: 0, aide: 'Une dent, des dents : pas de -s.', explique: '[[tooth]] devient [[teeth]].' },
+    { type: 'trous', q: 'This ou these ?', texte: '{These|This} [[shoes are new but]] {this|these} [[T-shirt is old.]]', aide: 'Des chaussures, un tee-shirt.', explique: 'Pluriel : *these*. Singulier : *this*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Les enfants ont peur des loups. »', bon: ['The', 'children', 'are', 'scared of', 'wolves.'], pieges: ['childs', 'wolfs'], aide: 'Deux mots en trop : ils n’existent pas.', explique: '[[children]] et [[wolves]] : deux pluriels à connaître. Et peur se dit avec *be*.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris au pluriel : [[one knife, two]] …', bon: 'knives', aide: 'Que devient le f ?', explique: 'Le *f* devient *v* : [[knives]].' },
+    { type: 'trous', q: 'La liste du zoo.', texte: '[[We have got four]] {monkeys|monkies}[[, two]] {foxes|foxs}[[, six white]] {mice|mouses} [[and one]] {child|children} [[lost near the lions.]]', aide: 'Voyelle + y, puis un x, puis un rebelle.', explique: '[[monkey]] a une voyelle devant le y : -s. [[fox]] : -es. [[mouse]] : [[mice]]. Un seul enfant : [[child]].' },
+  ],
+};

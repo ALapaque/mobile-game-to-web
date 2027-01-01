@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre et raconter une petite histoire au passé.',
+  tuto: [
+    { t: 'Les mots magiques', texte: 'Un conte commence par ==[[Once upon a time]]== et finit par ==[[They lived happily ever after]]==.',
+      schema: exemples(['[[Once upon a time, there was a little dragon.]]', '[[They lived happily ever after.]]']),
+      dit: 'Tous les contes anglais s’ouvrent avec la même formule. [[Once upon a time]], il était une fois. [[Once upon a time, there was a little dragon.]] Et à la fin : [[They lived happily ever after]], ils vécurent heureux pour toujours.' },
+    { t: 'Les personnages', texte: 'Au pluriel, attention : [[wolf]] devient [[wolves]].',
+      schema: tableau([['En anglais', 'En français'], ['[[a witch]]', 'une sorcière'], ['[[a wizard]]', 'un magicien'], ['[[a knight]]', 'un chevalier'], ['[[a giant]]', 'un géant'], ['[[a wolf]]', 'un loup']]),
+      dit: 'Qui rencontre-t-on dans les contes ? [[A witch]], une sorcière. [[A wizard]], un magicien. [[A knight]], un chevalier : le k du début ne se prononce pas ! Écoute : [[knight]]. Et bien sûr [[a giant]], un géant, et [[a wolf]], un loup.' },
+    { t: 'Situer l’histoire', texte: 'Pour décrire au passé, *is* devient ==[[was]]==, *are* devient ==[[were]]==. « Il y avait » : [[there was]], [[there were]].',
+      schema: exemples(['[[The king was old.]]', '[[The forest was dark.]]', '[[There were three bears.]]']),
+      dit: 'Un conte se raconte au passé. [[Is]] devient [[was]]. [[The king was old]] : le roi était vieux. [[Are]] devient [[were]]. [[There were three bears]] : il y avait trois ours.' },
+    { t: 'Ce qui arrive', texte: 'Pour les actions, le verbe se met au passé. Souvent avec ==-ed==, mais les plus courants changent de forme.',
+      schema: tableau([['Le verbe', 'Au passé'], ['[[live]]', '[[lived]]'], ['[[open]]', '[[opened]]'], ['[[go]]', '[[went]]'], ['[[see]]', '[[saw]]'], ['[[find]]', '[[found]]']]),
+      dit: 'Puis l’action arrive. Beaucoup de verbes prennent e, d : [[she opened the door]], elle ouvrit la porte. D’autres changent complètement. [[Go]] devient [[went]] : [[he went into the forest]]. [[See]] devient [[saw]] : [[he saw a light]]. Et [[find]] devient [[found]] : il trouva.' },
+    { t: 'Relier les étapes', texte: 'Quatre mots pour guider ton lecteur.',
+      schema: tableau([['En anglais', 'En français'], ['[[first]]', 'd’abord'], ['[[then]]', 'ensuite'], ['[[suddenly]]', 'soudain'], ['[[finally]]', 'finalement']]),
+      dit: 'Pour que ton histoire avance, relie les étapes. [[First]], d’abord. [[Then]], ensuite. [[Suddenly]], soudain : c’est là que le lecteur sursaute. Et [[finally]], pour finir. [[Suddenly, the dragon opened one eye!]]' },
+  ],
+  retenir: ['[[Once upon a time, there was]]… : il était une fois…', '[[is]] devient [[was]], [[are]] devient [[were]].', '[[First]], [[then]], [[suddenly]], [[finally]] relient les étapes.'],
+  exos: [
+    { type: 'choix', q: 'Comment commence un conte en anglais ?', choix: ['[[Once upon a time…]]', '[[One time there is…]]', '[[It was one time…]]', '[[Happily ever after…]]'], bon: 0, aide: 'Une formule toute faite, qu’on ne traduit pas mot à mot.', explique: '[[Once upon a time]] ouvre le conte, [[happily ever after]] le ferme.' },
+    { type: 'paires', q: 'Relie chaque personnage à sa traduction.', paires: [['[[witch]]', 'sorcière'], ['[[wizard]]', 'magicien'], ['[[knight]]', 'chevalier'], ['[[wolf]]', 'loup'], ['[[giant]]', 'géant']], aide: 'Wizard est le masculin de witch.', explique: 'Dans [[knight]], le k et le gh sont muets : il se dit comme [[night]], la nuit.' },
+    { type: 'trous', q: 'Situe l’histoire.', texte: '[[Once upon a time, there]] {was|were} [[a queen. Her two sons]] {were|was} [[very brave.]]', aide: 'Une reine, deux fils.', explique: 'Une seule personne : *was*. Deux fils : *were*.' },
+    { type: 'choix', q: 'Écoute. Que se passe-t-il ?', ecoute: 'Suddenly, the knight saw a dragon.', choix: ['Soudain, le chevalier voit un dragon.', 'Finalement, le chevalier tue le dragon.', 'D’abord, le dragon voit le chevalier.'], bon: 0, aide: 'Le premier mot annonce une surprise.', explique: '[[suddenly]], soudain. [[saw]] est le passé de [[see]], voir.' },
+    { type: 'paires', q: 'Relie chaque verbe à sa forme du passé.', paires: [['[[go]]', '[[went]]'], ['[[see]]', '[[saw]]'], ['[[find]]', '[[found]]'], ['[[open]]', '[[opened]]']], aide: 'Un seul prend -ed.', explique: '*open* est régulier. Les trois autres changent de forme : il faut les apprendre.' },
+    { type: 'ordre', q: 'Remets l’histoire dans l’ordre.', bon: ['First, she left home.', 'Then she walked for hours.', 'Suddenly, she saw a castle.', 'Finally, she went in.'], aide: 'Cherche first, then, suddenly et finally.', explique: '[[first]], [[then]], [[suddenly]], [[finally]] : les mots de liaison donnent l’ordre du récit.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le verbe au passé : [[The prince]] … [[into the cave.]] (*go*)', bon: 'went', aide: 'Il ne prend pas -ed.', explique: '*go* est irrégulier : [[went]].' },
+    { type: 'trous', q: 'Le petit dragon.', texte: '[[Flame]] {was|were} [[a small dragon. He]] {lived|lives} [[in a cave. One day, he]] {found|find} [[a magic book.]]', aide: 'Toute l’histoire est au passé.', explique: '*is* devient *was*, *live* devient *lived*, *find* devient *found*.' },
+    { type: 'choix', q: 'Comment traduire [[They lived happily ever after]] ?', choix: ['Ils vécurent heureux pour toujours.', 'Ils vivaient heureux autrefois.', 'Ils sont partis après la fête.'], bon: 0, aide: 'C’est la dernière phrase du conte.', explique: '[[happily]], avec bonheur. [[ever after]], pour toujours ensuite.' },
+  ],
+};
