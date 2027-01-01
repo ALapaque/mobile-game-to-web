@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Construire un devoir argumenté au brevet.',
+  tuto: [
+    { t: 'Une question, une réponse organisée', texte: 'On attend un **avis justifié**, avec des **arguments** et des **exemples** tirés de tes lectures, de ta culture et de ton expérience.',
+      schema: exemples(['Pensez-vous que voyager soit nécessaire pour se former ?']),
+      dit: 'Le sujet de réflexion te pose une question. Pensez-vous que voyager soit nécessaire pour se former ? Il n’y a pas de bonne réponse cachée. On juge ta façon de réfléchir, d’organiser, de prouver. Alors, prends position, mais justifie.' },
+    { t: 'Comprendre le sujet', texte: '- Souligne les **mots-clés** : *voyager, nécessaire, se former*.\n- **Définis-les** : voyager, c’est partir loin… ou aussi lire ?\n- Repère la **forme** : *pensez-vous que* (les deux côtés), *pourquoi* (un seul côté), *dans quelle mesure*.',
+      dit: 'Souligne les mots importants, et interroge-les. Nécessaire, ce n’est pas utile : c’est indispensable. Voyager : faut-il vraiment partir ? La forme de la question compte aussi. Pensez-vous que : tu peux examiner les deux côtés. Pourquoi : on te demande seulement des raisons.' },
+    { t: 'Deux plans possibles', texte: 'Garde l’argument le plus **fort** pour la fin.',
+      schema: tableau([['Plan', 'Quand ?'], ['**thématique** : deux ou trois raisons', 'sujet en *pourquoi*'], ['**oui, mais** : certes… cependant…', '*pensez-vous que*']]),
+      dit: 'Deux plans suffisent. Le plan thématique aligne deux ou trois raisons : parfait pour un sujet en pourquoi. Le plan oui, mais, reconnaît une idée, puis la dépasse : parfait pour pensez-vous que. Dans les deux cas, termine par ton argument le plus fort.' },
+    { t: 'Introduction et conclusion', texte: '**Introduction** : amener le sujet, poser la **question**, annoncer le **plan**.\n\n**Conclusion** : répondre clairement, puis **ouvrir** si tu as une idée.\n\nPas de titres, pas de tirets : des **paragraphes**.',
+      dit: 'L’introduction fait trois choses. Elle amène le sujet, avec un constat. Elle pose la question. Elle annonce le chemin. La conclusion répond, nettement. Et n’écris pas de titres ni de listes : on attend des phrases et des paragraphes, avec un alinéa.' },
+    { t: 'Des exemples qui comptent', texte: 'Un exemple **précis** : une œuvre, un personnage, et **ce qu’il prouve**.\nÀ éviter : *« Par exemple, dans les films, on voyage. »*',
+      schema: exemples(['Ulysse, dans *L’Odyssée*, apprend la patience au fil de ses dix ans d’errance : le voyage l’a transformé.']),
+      dit: 'Fais une réserve d’exemples. Ulysse, Yvain, Mathilde de La Parure, Antigone, Zola et Dreyfus. Chacun peut servir à plusieurs sujets. Un bon exemple donne le titre, le personnage, et surtout ce qu’il prouve. Sinon, ce n’est qu’une décoration. À toi !' },
+  ],
+  retenir: ['Souligne et **définis** les mots-clés du sujet.', '**Intro** : sujet, question, plan. **Conclusion** : réponse.', 'Un paragraphe = **argument + explication + exemple précis**.', 'Plan **thématique** ou **certes… cependant**.'],
+  exos: [
+    { type: 'choix', q: '« Pourquoi lit-on des romans ? » Quel plan choisis-tu ?', choix: ['Deux ou trois raisons', 'Certes oui, mais non', 'L’histoire du roman', 'Un récit'], bon: 0, aide: 'La question attend des raisons.', explique: 'Le sujet ne demande pas si l’on a raison de lire, mais pourquoi on lit.' },
+    { type: 'ordre', q: 'Remets l’introduction dans l’ordre.', bon: ['Chaque année, des millions de jeunes partent étudier ailleurs.', 'Mais faut-il voyager pour se former ?', 'Nous verrons que le voyage est précieux,', 'puis qu’il n’est pas le seul chemin.'], aide: 'Constat, question, plan.', explique: 'On va du général à l’annonce du devoir.' },
+    { type: 'paires', q: 'Relie chaque exemple à un thème.', paires: [['Antigone', 'désobéir à une loi'], ['*Frankenstein*', 'les dangers du progrès'], ['*J’accuse*', 'l’engagement'], ['Ulysse', 'le voyage']], aide: 'Revois les chapitres de l’année.', explique: 'Ta réserve d’exemples vient des œuvres étudiées en classe.' },
+    { type: 'choix', q: 'Quel exemple est le plus convaincant pour « la science peut être dangereuse » ?', choix: ['Dans *Frankenstein*, le savant abandonne sa créature, qui devient meurtrière.', 'Dans les livres, il y a des savants.', 'La science, c’est compliqué.', 'Mon oncle aime les sciences.'], bon: 0, aide: 'Œuvre, personnage, preuve.', explique: 'L’exemple est précis et lié à l’argument.' },
+    { type: 'trous', q: 'Complète avec les connecteurs.', texte: '{Certes|Par exemple}, lire isole un moment. {Cependant|Car}, le lecteur rencontre mille vies. {Ainsi|Pourtant}, il comprend mieux les autres.', aide: 'Concéder, opposer, conclure.', explique: '*Certes… Cependant… Ainsi* : un raisonnement complet en trois phrases.' },
+    { type: 'choix', q: 'Dans « Le sport est-il *indispensable* à l’école ? », quel est le mot à définir en priorité ?', choix: ['indispensable', 'Le', 'est-il', 'à'], bon: 0, aide: 'Lequel contient tout le débat ?', explique: '*Indispensable* n’est pas *utile* : toute la réflexion se joue là.' },
+    { type: 'choix', q: 'Quelle phrase convient pour conclure ?', choix: ['Voyager forme donc l’esprit, à condition de savoir regarder.', 'Voilà, j’ai fini.', 'Je ne sais pas trop quoi penser.', 'D’abord, il faut voyager.'], bon: 0, aide: 'Elle doit répondre à la question.', explique: 'La conclusion répond nettement, avec une nuance.' },
+    { type: 'choix', q: 'Vrai ou faux : Au brevet, on peut rédiger la réflexion sous forme de liste à tirets.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Qu’attend-on dans un devoir ?', explique: 'On attend des paragraphes rédigés et reliés par des connecteurs.' },
+  ],
+};

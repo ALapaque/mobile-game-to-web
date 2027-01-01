@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Nommer et former les dix temps de l’indicatif.',
+  tuto: [
+    { t: 'Dix temps, cinq couples', texte: 'À chaque temps simple, son temps composé.\nL’auxiliaire est au temps simple d’en face.',
+      schema: tableau([['Simple', 'Composé'], ['présent : je pars', 'passé composé : je suis parti'], ['imparfait : je partais', 'plus-que-parfait : j’étais parti'], ['passé simple : je partis', 'passé antérieur : je fus parti'], ['futur : je partirai', 'futur antérieur : je serai parti'], ['conditionnel : je partirais', 'cond. passé : je serais parti']]),
+      dit: 'L’indicatif a dix temps, rangés en cinq couples. Présent et passé composé. Imparfait et plus-que-parfait. Passé simple et passé antérieur. Futur et futur antérieur. Conditionnel présent et conditionnel passé. Pour le temps composé, conjugue l’auxiliaire au temps simple du couple.' },
+    { t: 'Reconnaître un temps composé', texte: 'Regarde **l’auxiliaire**.',
+      schema: exemples(['il ==avait== mangé → imparfait → **plus-que-parfait**', 'il ==aura== mangé → futur → **futur antérieur**', 'il ==eut== mangé → passé simple → **passé antérieur**']),
+      dit: 'Il avait mangé : avait est à l’imparfait, donc plus-que-parfait. Il aura mangé : aura est au futur, donc futur antérieur. Il eut mangé : eut est au passé simple, donc passé antérieur. L’auxiliaire te donne toujours la réponse.' },
+    { t: 'Les terminaisons qui trahissent', texte: 'Change de personne pour entendre la différence.',
+      schema: tableau([['Son', 'Écriture'], ['-ai / -ais', 'je chantai (passé simple) / je chantais (imparfait)'], ['-rai / -rais', 'futur / conditionnel'], ['-it / -ît', 'il finit (indicatif) / qu’il finît (subj. imparfait)']]),
+      dit: 'Trois confusions fréquentes. Je chantai et je chantais : pense il chanta, ou il chantait. Je viendrai et je viendrais : pense nous viendrons, ou nous viendrions. Et l’accent circonflexe de qu’il finît signale un vieux temps littéraire, le subjonctif imparfait.' },
+    { t: 'Le passé simple, personne par personne', texte: 'Accent circonflexe avec *nous* et *vous*.',
+      schema: tableau([['il, elle', 'nous', 'ils, elles'], ['chant**a**', 'chant**âmes**', 'chant**èrent**'], ['pr**it**', 'pr**îmes**', 'pr**irent**'], ['p**ut**', 'p**ûmes**', 'p**urent**'], ['t**int**', 't**înmes**', 't**inrent**']]),
+      dit: 'Révisons le passé simple. Quatre séries : a, i, u, in. Il chanta, il prit, il put, il tint. Ils chantèrent, ils prirent, ils purent, ils tinrent. Avec nous et vous, un accent circonflexe : nous chantâmes, vous prîtes. Ne confonds jamais avec le participe : il prit, il a pris.' },
+    { t: 'Les verbes qui font tomber', texte: 'À apprendre un par un, sans se presser.',
+      schema: tableau([['Verbe', 'Piège'], ['résoudre', 'il résou**t**, résol**u**'], ['conclure', 'il conclu**t**, il conclu**ra** (pas de *e*)'], ['acquérir', 'il acqu**iert**, il acqu**err**a'], ['envoyer', 'il env**err**a'], ['cueillir', 'il cueill**e**ra']]),
+      dit: 'Quelques verbes redoutables. Conclure fait il conclura, sans e. Acquérir fait il acquiert, et il acquerra, avec deux r. Envoyer fait il enverra, comme voir. Cueillir fait il cueillera, avec un e. Note-les sur une fiche, et relis-la la veille du brevet. À toi !' },
+  ],
+  retenir: ['Dix temps, **cinq couples** simple / composé.', 'Le temps de l’**auxiliaire** donne le nom du temps composé.', '*-ai* ou *-ais* : change de **personne**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque forme à son temps.', paires: [['j’aurai lu', 'futur antérieur'], ['j’avais lu', 'plus-que-parfait'], ['j’eus lu', 'passé antérieur'], ['j’aurais lu', 'conditionnel passé']], aide: 'Regarde l’auxiliaire.', explique: '*aurai* : futur. *avais* : imparfait. *eus* : passé simple. *aurais* : conditionnel.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au futur simple : « il (envoyer) ». Écris seulement le verbe.', bon: 'enverra', aide: 'Comme « voir ».', explique: '*envoyer* : il **enverra**, avec deux « r ».' },
+    { type: 'trous', q: 'Fais le test avec « il » ou « nous ».', texte: 'Hier, je {trouvai|trouvais} une bague. Demain, je la {rendrai|rendrais}.', aide: 'Il trouva. Nous rendrons.', explique: 'Action unique passée : passé simple. Action à venir certaine : futur.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au passé simple : « ils (pouvoir) ». Écris seulement le verbe.', bon: 'purent', aide: 'Série en « u ».', explique: 'il put, ils **purent**.' },
+    { type: 'choix', q: 'Quelle forme est au passé antérieur ?', choix: ['dès qu’il fut sorti', 'quand il sera sorti', 'parce qu’il est sorti', 's’il était sorti'], bon: 0, aide: 'L’auxiliaire au passé simple.', explique: '*fut* est le passé simple d’être.' },
+    { type: 'choix', q: 'Quelle forme est correcte ?', choix: ['il conclura', 'il concluera', 'il concluerait', 'il conclueras'], bon: 0, aide: 'L’infinitif est « conclure ».', explique: '*conclure* n’est pas un verbe en -er : pas de « e ».' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets au plus-que-parfait : « nous (venir) » → « nous … venus ». Écris l’auxiliaire.', bon: 'étions', aide: 'Être, à l’imparfait.', explique: 'nous **étions** venus.' },
+    { type: 'trous', q: 'Passé simple ou participe ?', texte: 'Il {mit|mis} son casque. Il a {mis|mit} son casque. Elle {voulut|voulu} partir.', aide: 'Y a-t-il un auxiliaire ?', explique: 'Passé simple avec « t ». Participe après l’auxiliaire : *mis*.' },
+    { type: 'choix', q: '« Quand tu … tes devoirs, tu sortiras. » Quel temps convient ?', choix: ['auras fini', 'avais fini', 'eus fini', 'finissais'], bon: 0, aide: 'Action terminée avant un futur.', explique: 'Le **futur antérieur** marque l’antériorité par rapport au futur.' },
+  ],
+};

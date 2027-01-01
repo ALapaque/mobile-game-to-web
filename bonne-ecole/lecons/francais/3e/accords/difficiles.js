@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Réussir les accords qui piègent à la dictée.',
+  tuto: [
+    { t: 'Relire avec un plan', texte: 'À la dictée, relis **trois fois**, avec un seul objectif chaque fois :\n\n1. les **verbes** et leurs sujets ;\n2. les **noms** et leurs adjectifs ;\n3. les **participes** en *-é, -i, -u* et les infinitifs en *-er*.',
+      dit: 'Une dictée se gagne à la relecture. Trois passages, trois objectifs. D’abord, chaque verbe : où est son sujet ? Ensuite, chaque nom : quels adjectifs l’accompagnent ? Enfin, les participes et les infinitifs. Une seule chose à la fois, sinon on ne voit rien.' },
+    { t: '-é, -er, -ez, -ait', texte: 'Remplace par un verbe du 3e groupe : **vendre**.',
+      schema: tableau([['On peut dire', 'On écrit'], ['vendre', '-er'], ['vendu', '-é (et accord)'], ['vendez', '-ez'], ['vendait', '-ait']]),
+      dit: 'La confusion la plus fréquente : é, e r, e z, a i t. Remplace par vendre. Il faut vendre : il faut marcher, e r. J’ai vendu : j’ai marché, é. Il vendait : il marchait, a i t. Ce test règle la plupart des fautes de dictée.' },
+    { t: 'Le sujet qui trompe', texte: 'Cherche toujours **qui fait** l’action.',
+      schema: exemples(['La **foule** des voyageurs ==attend==.', 'C’est **moi** qui ==suis== en retard.', '**Peu** de gens le ==savent==.', 'Les fleurs, il **les** ==arrose==.']),
+      dit: 'Révise les sujets trompeurs. La foule des voyageurs attend : le noyau est la foule. C’est moi qui suis : qui reprend moi. Peu de gens le savent : pluriel, car on pense aux gens. Il les arrose : les est complément, pas sujet.' },
+    { t: 'Tout et même', texte: 'De petits mots capricieux.',
+      schema: tableau([['Mot', 'Accord'], ['*tous* les jours, *toutes* les nuits', 'déterminant : accord'], ['*tout* étonné', 'adverbe : invariable'], ['*toute* surprise, *toutes* petites', 'adverbe, mais accord devant un féminin à **consonne**'], ['les *mêmes* idées', 'adjectif : accord'], ['*même* les enfants rient', 'adverbe : invariable']]),
+      dit: 'Quelques mots capricieux. Tout, déterminant, s’accorde : toutes les nuits. Tout, adverbe, veut dire tout à fait, et reste invariable. Sauf devant un adjectif féminin qui commence par une consonne : toute surprise, toutes petites. Même, au sens de aussi, est invariable : même les enfants rient.' },
+    { t: 'Nombres et couleurs', texte: '- **Vingt** et **cent** prennent *s* s’ils sont multipliés et en fin de nombre : *quatre-vingts*, *deux cents*, mais *deux cent trois*. **Mille** : jamais.\n- Couleur venue d’un **nom** : invariable, *des yeux marron*. Sauf *rose, mauve, pourpre*.\n- Couleur **composée** : invariable, *des robes bleu clair*.',
+      dit: 'Enfin, nombres et couleurs. Quatre-vingts prend un s, mais pas quatre-vingt-trois. Mille ne change jamais. Pour les couleurs : des yeux bleus, mais des yeux marron, car le marron est d’abord un fruit. Et des robes bleu clair : deux mots pour une couleur, invariable. À toi !' },
+  ],
+  retenir: ['Relire en **trois passages** : verbes, noms, participes.', '*-er* ou *-é* ? Remplace par **vendre / vendu**.', '*Des yeux **marron***, *des robes **bleu clair***, *deux **cents***, *deux **cent** trois*.'],
+  exos: [
+    { type: 'trous', q: 'Fais le test avec « vendre ».', texte: 'Il a {décidé|décider} de {rentrer|rentré} pour se {reposer|reposé}.', aide: 'vendu, vendre, vendre.', explique: '*Il a vendu* : participe. *de vendre*, *pour vendre* : infinitifs.' },
+    { type: 'trous', q: 'Accorde les couleurs.', texte: 'Des volets {verts|vert}, des nappes {orange|oranges}, des rideaux {bleu foncé|bleus foncés}.', aide: 'Adjectif simple, fruit, couleur composée.', explique: '*vert* s’accorde. *orange* vient d’un nom. *bleu foncé* est composé.' },
+    { type: 'choix', q: 'Quelle écriture est correcte ?', choix: ['trois cent vingt', 'trois cents vingt', 'trois cent vingts', 'trois cents vingts'], bon: 0, aide: '« cent » est-il à la fin ?', explique: '*cent* est suivi d’un autre nombre, *vingt* n’est pas multiplié.' },
+    { type: 'saisie', clavier: 'texte', q: '« C’est toi qui (avoir) les clés. » Écris le verbe au présent.', bon: 'as', aide: 'Tu…', explique: '*qui* reprend *toi* : tu **as**.' },
+    { type: 'trous', q: 'Choisis.', texte: 'Elles sont {tout|toutes} émues et {toutes|tout} pâles. {Même|Mêmes} les adultes pleurent.', aide: 'Voyelle, consonne, adverbe.', explique: '*émues* commence par une voyelle : *tout*. *pâles* par une consonne : *toutes*. *même* = aussi.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Les lettres qu’il nous a envoyées sont arrivées.', 'Les lettres qu’il nous a envoyé sont arrivées.', 'Les lettres qu’il nous a envoyés sont arrivées.', 'Les lettres qu’il nous a envoyées sont arrivés.'], bon: 0, aide: 'Deux participes : avoir, puis être.', explique: 'COD « que » avant : *envoyées*. Avec être : *arrivées*.' },
+    { type: 'paires', q: 'Relie chaque groupe à sa règle.', paires: [['des yeux marron', 'couleur venue d’un nom'], ['quatre-vingts ans', 'vingt multiplié'], ['deux mille ans', 'toujours invariable']], aide: 'Le marron est un fruit.', explique: 'Trois règles à relire la veille de la dictée.' },
+    { type: 'choix', q: '« Le bruit des vagues qui … la côte … le village. »', choix: ['frappent, réveille', 'frappe, réveille', 'frappent, réveillent', 'frappe, réveillent'], bon: 0, aide: 'Qui frappe ? Qu’est-ce qui réveille ?', explique: '*les vagues* frappent, *le bruit* réveille.' },
+    { type: 'trous', q: 'Petit texte de dictée.', texte: 'Les soldats {épuisés|épuiser} avaient {marché|marchés} toute la nuit, {portant|portants} leurs {blessés|blesser}.', aide: 'Adjectif, avoir sans COD, participe présent, nom.', explique: '*épuisés* s’accorde, *marché* non (avoir, pas de COD avant), *portant* est invariable.' },
+  ],
+};

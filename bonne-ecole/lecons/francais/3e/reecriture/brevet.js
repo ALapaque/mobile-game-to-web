@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Transformer un texte sans oublier une seule modification.',
+  tuto: [
+    { t: 'L’exercice', texte: 'Au brevet, on te donne deux ou trois phrases à **réécrire** en changeant une **personne**, un **temps**, un **genre** ou un **nombre**.\n\nChaque forme modifiée rapporte des points : il y en a **cinq ou dix**.',
+      dit: 'La réécriture, c’est des points presque offerts, si tu es méthodique. On te donne quelques phrases, et on te demande de changer une chose : la personne, le temps, le genre ou le nombre. Cinq ou dix formes sont à modifier. Il ne faut pas en oublier, ni en inventer.' },
+    { t: 'La réaction en chaîne', texte: 'Un changement en entraîne d’autres.\nDéterminant, adjectif, verbe, pronom, possessif…',
+      schema: exemples(['==Le vieil== homme ==est assis==. ==Il== ferme ==ses== yeux ==fatigués==.', '==Les vieux== hommes ==sont assis==. ==Ils ferment leurs== yeux fatigués.']),
+      dit: 'Pense à des dominos. Le vieil homme devient les vieux hommes. Alors le verbe change, le participe aussi, le pronom il devient ils, ses devient leurs. Mais fatigués ne bouge pas : les yeux étaient déjà au pluriel. Suis la chaîne, et arrête-toi au bon endroit.' },
+    { t: 'Changer de personne', texte: 'De *il* à *je* : surveille trois familles de mots.',
+      schema: tableau([['Mot', 'il', 'je'], ['verbe', 'il marchait', 'je marchais'], ['pronom', 'il **se** lève', 'je **me** lève'], ['possessif', '**son** sac', '**mon** sac']]),
+      dit: 'Pour passer de il à je, trois familles à surveiller. Les verbes, bien sûr. Les pronoms compléments : il se lève, je me lève. Les possessifs : son sac, mon sac. Ce sont les pronoms et les possessifs qu’on oublie le plus souvent.' },
+    { t: 'Changer de temps', texte: 'Regarde la forme de **chaque** verbe.\nUn temps composé **reste composé** : on change l’auxiliaire.',
+      schema: exemples(['Il ==a pris== son sac et il ==part==. → imparfait', 'Il ==avait pris== son sac et il ==partait==.']),
+      dit: 'Pour changer de temps, souligne chaque verbe conjugué. Si c’est un temps composé, on change seulement l’auxiliaire : il a pris devient il avait pris. Les infinitifs et les participes ne bougent pas.' },
+    { t: 'Les quatre gestes', texte: '1. **Souligner** ce qui doit changer.\n2. **Recopier** tout le passage, sans faute.\n3. **Modifier** au fur et à mesure.\n4. **Relire** en comparant mot à mot avec l’original.\n\nUne faute de copie coûte des points.',
+      dit: 'Quatre gestes. Souligne d’abord tout ce qui va changer. Recopie le passage en entier, soigneusement : une erreur de copie fait perdre des points. Modifie. Puis relis en comparant mot à mot avec l’original. Compte tes changements : si tu n’en as que trois, cherche encore ! À toi.' },
+  ],
+  retenir: ['Un changement en entraîne d’autres : **déterminant, adjectif, verbe, pronom, possessif**.', 'Un temps **composé** reste composé.', 'Recopie **tout**, sans erreur, puis **compare** mot à mot.'],
+  exos: [
+    { type: 'trous', q: 'Mets au pluriel : « Ce petit chien aboie. »', texte: '{Ces|Ses|Ce} {petits|petit} chiens {aboient|aboie}.', aide: 'Déterminant démonstratif, adjectif, verbe.', explique: '*Ce* devient *Ces*, puis l’adjectif et le verbe suivent.' },
+    { type: 'trous', q: 'Passe de « il » à « je » : « Il se souvenait de son enfance. »', texte: 'Je {me|se} {souvenais|souvenait} de {mon|son} enfance.', aide: 'Trois mots changent.', explique: 'Le pronom, le verbe et le possessif.' },
+    { type: 'choix', q: 'Mets au féminin : « Un inconnu, fatigué, s’est arrêté. »', choix: ['Une inconnue, fatiguée, s’est arrêtée.', 'Une inconnue, fatigué, s’est arrêtée.', 'Une inconnue, fatiguée, s’est arrêté.', 'Une inconnu, fatiguée, s’est arrêtée.'], bon: 0, aide: 'Quatre modifications.', explique: '*Une, inconnue, fatiguée, arrêtée* : avec être, le participe s’accorde.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets à l’imparfait : « Elle a compris. » → « Elle … compris. »', bon: 'avait', aide: 'Le temps composé reste composé.', explique: '*a compris* devient **avait** *compris* (plus-que-parfait).' },
+    { type: 'choix', q: 'Remplace « Julien » par « Julien et Marc » : « Julien ferme ses yeux. Il pense à sa mère. »', choix: ['Ils ferment leurs yeux. Ils pensent à leur mère.', 'Ils ferment ses yeux. Ils pensent à sa mère.', 'Ils ferment leurs yeux. Ils pensent à sa mère.', 'Ils ferment leurs yeux. Ils pensent à leurs mère.'], bon: 0, aide: 'Plusieurs possesseurs. (Ils sont frères.)', explique: '*ses* devient *leurs*, *sa* devient *leur* : une seule mère pour les deux frères.' },
+    { type: 'ordre', q: 'Remets la méthode dans l’ordre.', bon: ['Souligner ce qui change', 'Recopier en modifiant', 'Comparer avec l’original', 'Compter les changements'], aide: 'On prépare avant d’écrire.', explique: 'Compter à la fin permet de repérer un oubli.' },
+    { type: 'trous', q: 'Mets au passé simple : « Il prend la lampe et descend. Elles le suivent. »', texte: 'Il {prit|prenait} la lampe et {descendit|descenda}. Elles le {suivirent|suivèrent}.', aide: 'Série en « i » pour les trois verbes.', explique: '*prendre, descendre, suivre* : -it, -irent.' },
+    { type: 'saisie', q: 'Combien de mots changent si l’on met « Mon frère » au pluriel dans : « Mon frère est parti avec son chien. » ? (« Mes frères… », un seul chien pour tous)', bon: 5, aide: 'Compte aussi le déterminant et le nom du sujet.', explique: '*Mes, frères, sont, partis, leur* : cinq mots.' },
+    { type: 'choix', q: '« J’étais ravie de mon voyage. » Qui parle, et que faut-il en déduire pour la réécriture ?', choix: ['Une femme : « Elle était ravie de son voyage. »', 'Un homme : « Il était ravie de son voyage. »', 'On ne sait pas : « On était ravi. »', 'Une femme : « Elle était ravi de mon voyage. »'], bon: 0, aide: 'Regarde l’accord de l’adjectif.', explique: '*ravie* est au féminin : le « je » est une femme, donc *elle* et *son*.' },
+  ],
+};

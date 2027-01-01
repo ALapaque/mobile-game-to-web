@@ -1,0 +1,30 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Identifier les grandes figures et expliquer leur effet.',
+  tuto: [
+    { t: 'Quatre grandes familles', texte: 'Ranger les figures aide à les retenir.',
+      schema: tableau([['Famille', 'Figures'], ['ressemblance', 'comparaison, métaphore, personnification'], ['insistance', 'anaphore, gradation, hyperbole, accumulation'], ['opposition', 'antithèse, oxymore'], ['atténuation', 'litote, euphémisme']]),
+      dit: 'Des dizaines de figures existent, mais quelques-unes suffisent. Range-les en familles. La ressemblance : comparaison, métaphore, personnification. L’insistance : anaphore, gradation, hyperbole, accumulation. L’opposition : antithèse, oxymore. L’atténuation : litote, euphémisme.' },
+    { t: 'La métaphore filée', texte: 'Une métaphore **prolongée** sur plusieurs mots.',
+      schema: exemples(['La ville était une ==forêt== : les tours y ==poussaient== serrées, et l’on se perdait sous leurs ==branches== de verre.']),
+      dit: 'Une métaphore peut s’étirer sur plusieurs lignes. La ville était une forêt : les tours y poussaient serrées, et l’on se perdait sous leurs branches de verre. Forêt, poussaient, branches. On dit que la métaphore est filée, comme un fil qu’on déroule.' },
+    { t: 'Litote ou euphémisme ?', texte: '**Litote** : dire moins pour suggérer **plus**. *Ce n’est pas bête* = c’est très intelligent.\n\n**Euphémisme** : **adoucir** une réalité pénible. *Il nous a quittés* = il est mort.',
+      dit: 'Deux figures d’atténuation. La litote dit moins pour faire entendre plus : ce n’est pas bête veut dire que c’est très malin. L’euphémisme adoucit une réalité pénible : il nous a quittés, pour il est mort. L’une renforce, l’autre adoucit.' },
+    { t: 'D’autres figures utiles', texte: 'Quatre noms qui impressionnent, pour quatre idées simples.',
+      schema: tableau([['Figure', 'Exemple'], ['métonymie', 'boire **un verre** (le contenu)'], ['périphrase', '**l’astre du jour** (le soleil)'], ['parallélisme', 'Il rit, elle chante.'], ['chiasme (AB/BA)', 'Il faut **manger** pour **vivre**, et non **vivre** pour **manger**.']]),
+      dit: 'Encore quatre. La métonymie remplace un mot par un autre qui lui est lié : boire un verre. La périphrase remplace un mot par une expression : l’astre du jour. Le parallélisme répète une construction. Le chiasme la croise : il faut manger pour vivre, et non vivre pour manger.' },
+    { t: 'L’effet, toujours l’effet', texte: 'À éviter : « L’auteur utilise une métaphore **pour faire joli**. »\n\nPréfère : « Cette métaphore de la forêt montre que la ville **égare et écrase** ceux qui y vivent. »',
+      dit: 'Et n’oublie jamais l’effet. Pour faire joli : zéro point. Cette métaphore de la forêt montre que la ville égare et écrase ceux qui y vivent : voilà une réponse. Une figure est un outil, demande-toi ce qu’elle fabrique. À toi !' },
+  ],
+  retenir: ['Ressemblance, insistance, opposition, atténuation : **quatre familles**.', '**Litote** : moins pour plus. **Euphémisme** : adoucir.', '**Métaphore filée** : prolongée. **Chiasme** : AB / BA.', 'Nomme, puis explique l’**effet**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque exemple à sa figure.', paires: [['un clair-obscur', 'oxymore'], ['Il s’est éteint.', 'euphémisme'], ['la Ville lumière', 'périphrase'], ['Je meurs de faim !', 'hyperbole']], aide: 'Contraires, douceur, détour, exagération.', explique: 'Beaucoup de figures vivent dans la langue de tous les jours.' },
+    { type: 'choix', q: '« La mer, ce troupeau blanc, broutait les falaises. » Quelle figure ?', choix: ['Une métaphore filée', 'Une comparaison', 'Une litote', 'Un chiasme'], bon: 0, aide: '*troupeau*, puis *broutait*…', explique: 'L’image du troupeau se prolonge dans le verbe : elle est filée.' },
+    { type: 'trous', q: 'Litote ou euphémisme ?', texte: '« Ce n’est pas mauvais ! » (délicieux) : {litote|euphémisme}. « Une longue maladie » (un cancer) : {euphémisme|litote}.', aide: 'Renforcer, ou adoucir ?', explique: 'La litote suggère plus, l’euphémisme atténue une réalité douloureuse.' },
+    { type: 'choix', q: '« Toute la salle applaudit. » Quelle figure ?', choix: ['Métonymie', 'Hyperbole', 'Oxymore', 'Anaphore'], bon: 0, aide: 'Qui applaudit vraiment ?', explique: 'Le lieu désigne les gens qui s’y trouvent.' },
+    { type: 'choix', q: 'Laquelle est un chiasme ?', choix: ['Il aimait la mer, la mer le détestait, lui.', 'Il aimait la mer et la montagne.', 'Il aimait, il criait, il pleurait.', 'Il aimait comme un fou.'], bon: 0, aide: 'Cherche un croisement.', explique: '*il… la mer / la mer… le* : les termes se croisent en miroir.' },
+    { type: 'ordre', q: 'Construis une gradation montante.', bon: ['un souffle,', 'un vent,', 'une tempête,', 'un ouragan'], aide: 'Du plus faible au plus fort.', explique: 'L’intensité augmente à chaque mot.' },
+    { type: 'choix', q: 'Quelle explication est la meilleure pour « un soleil noir » ?', choix: ['Cet oxymore montre un monde où même la lumière est désespérée.', 'C’est un oxymore.', 'L’auteur veut faire beau.', 'Le soleil est noir parce qu’il fait nuit.'], bon: 0, aide: 'Nommer ne suffit pas.', explique: 'La figure est nommée **et** son effet expliqué.' },
+    { type: 'saisie', clavier: 'texte', q: 'Quelle figure remplace un mot par une expression : « le roi des animaux » pour « le lion » ?', bon: ['la périphrase', 'périphrase', 'une périphrase'], aide: '*péri-* veut dire « autour ».', explique: 'La **périphrase** tourne autour du mot, et ajoute une image.' },
+  ],
+};

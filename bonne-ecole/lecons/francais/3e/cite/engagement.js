@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre comment une œuvre défend une cause.',
+  tuto: [
+    { t: 'Prendre la parole, prendre parti', texte: 'Un écrivain **engagé** met son œuvre au service d’une **cause** : la liberté, la justice, la paix. Il prend des **risques** : censure, exil, prison.',
+      dit: 'Certains écrivains ne veulent pas seulement raconter, ils veulent agir. Ils défendent une cause : la justice, la liberté, la paix. On dit qu’ils sont engagés. C’est un choix courageux. Victor Hugo a passé près de vingt ans en exil pour avoir combattu Napoléon trois.' },
+    { t: 'Hugo et le travail des enfants', texte: '***Melancholia***, dans *Les Contemplations* (1856). Ils vont à l’**usine**.',
+      schema: exemples(['Où vont tous ces enfants dont pas un seul ne rit ?', 'Ces doux êtres pensifs que la fièvre maigrit ?', 'Ces filles de huit ans qu’on voit cheminer seules ?']),
+      dit: 'Écoute Victor Hugo. Où vont tous ces enfants dont pas un seul ne rit ? Ces doux êtres pensifs que la fièvre maigrit ? Ces filles de huit ans qu’on voit cheminer seules ? Ils vont travailler quinze heures par jour à l’usine. Trois questions, pour que personne ne puisse détourner les yeux.' },
+    { t: 'Convaincre et persuader', texte: '**Convaincre** : s’adresser à la **raison**. **Persuader** : toucher les **émotions**.\nHugo **persuade** : il nous fait voir et souffrir.',
+      schema: tableau([['Convaincre', 'Persuader'], ['arguments, chiffres', 'images fortes'], ['connecteurs logiques', 'questions rhétoriques'], ['exemples précis', 'apostrophes, anaphores']]),
+      dit: 'Deux chemins pour gagner les esprits. Convaincre, c’est parler à la raison, avec des arguments et des faits. Persuader, c’est toucher le cœur, avec des images, des questions, des répétitions. Hugo, ici, persuade. Les meilleurs textes engagés font les deux.' },
+    { t: '« J’accuse… ! »', texte: 'En **1898**, **Émile Zola** publie dans le journal *L’Aurore* une lettre ouverte au président. Il défend le capitaine **Dreyfus**, condamné à tort.\n\n*J’accuse* revient en tête de phrase : une **anaphore** qui frappe comme un marteau.',
+      dit: 'En mille huit cent quatre-vingt-dix-huit, un capitaine juif, Alfred Dreyfus, est condamné pour une trahison qu’il n’a pas commise. Zola publie une lettre en première page d’un journal. Il répète : j’accuse, j’accuse, et il nomme les responsables. Il sera condamné et devra fuir à Londres. Mais Dreyfus sera finalement réhabilité.' },
+    { t: 'La poésie comme arme', texte: 'Sous l’Occupation (1940-1944), des poètes **résistants** comme **Robert Desnos** ou **Paul Éluard** publient en secret, sous des **pseudonymes**.\n\nLes mots redonnent du **courage**, quand les journaux mentent.',
+      dit: 'Pendant l’Occupation, écrire est dangereux. Des poètes comme Robert Desnos et Paul Éluard publient clandestinement, sous de faux noms. Un poème de quelques lignes se recopie, se cache, s’apprend par cœur. Desnos sera arrêté et mourra en déportation. Les mots aussi peuvent être une arme. À toi !' },
+  ],
+  retenir: ['Écrivain **engagé** : il défend une cause et prend des risques.', '**Convaincre** : la raison. **Persuader** : les émotions.', '**Zola**, *J’accuse* (1898) : pour Dreyfus.', '**Question rhétorique** : question qui n’attend pas de réponse.'],
+  exos: [
+    { type: 'choix', q: 'Qu’est-ce qu’un écrivain engagé ?', choix: ['Il met son œuvre au service d’une cause', 'Il a signé un contrat', 'Il écrit très vite', 'Il ne parle que de lui'], bon: 0, aide: 'Pense à Hugo et à Zola.', explique: 'L’engagement est un choix, souvent risqué.' },
+    { type: 'trous', q: 'Convaincre ou persuader ?', texte: '« 300 enfants blessés en un an » : {convaincre|persuader}. « N’entendez-vous pas leurs pleurs ? » : {persuader|convaincre}.', aide: 'Raison, ou émotion ?', explique: 'Un chiffre parle à la raison, une question émouvante touche le cœur.' },
+    { type: 'choix', q: '« Où vont tous ces enfants dont pas un seul ne rit ? » Quel procédé ?', choix: ['Une question rhétorique', 'Une litote', 'Un oxymore', 'Une comparaison'], bon: 0, aide: 'Hugo attend-il une réponse ?', explique: 'Il connaît la réponse : la question oblige le lecteur à regarder la réalité.' },
+    { type: 'paires', q: 'Relie chaque écrivain à son combat.', paires: [['Zola', 'la défense de Dreyfus'], ['Hugo', 'le travail des enfants'], ['Desnos', 'la Résistance']], aide: 'Trois époques, trois causes.', explique: 'Hugo a aussi combattu la peine de mort et la misère.' },
+    { type: 'choix', q: 'Quel est l’effet de l’anaphore « J’accuse » ?', choix: ['Elle martèle l’accusation', 'Elle fait rire', 'Elle cache le coupable', 'Elle raconte une histoire'], bon: 0, aide: 'Lis-la à voix haute, plusieurs fois.', explique: 'La répétition donne de la force et rend chaque accusation plus nette.' },
+    { type: 'ordre', q: 'Remets l’affaire dans l’ordre.', bon: ['Dreyfus est condamné à tort', 'Zola publie *J’accuse*', 'Zola est condamné et s’exile', 'Dreyfus est réhabilité'], aide: 'La lettre vient après la condamnation.', explique: 'Condamnation en 1894, lettre en 1898, réhabilitation en 1906.' },
+    { type: 'choix', q: 'Pourquoi des poètes publient-ils sous un faux nom pendant l’Occupation ?', choix: ['Pour se protéger de la répression', 'Par modestie', 'Pour gagner plus d’argent', 'Par jeu'], bon: 0, aide: 'Que risquaient-ils ?', explique: 'L’arrestation et la déportation menaçaient les résistants.' },
+    { type: 'choix', q: 'Quel groupe de mots fait appel à l’émotion dans : « Ces doux êtres pensifs que la fièvre maigrit » ?', choix: ['doux êtres', 'que', 'Ces', 'maigrit que'], bon: 0, aide: 'Quels mots attendrissent ?', explique: '*doux* et *êtres* soulignent la fragilité : le lecteur ressent de la compassion.' },
+    { type: 'choix', q: 'Vrai ou faux : Un texte engagé peut à la fois convaincre et persuader.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 0, aide: 'Pense aux meilleurs discours.', explique: 'Arguments et émotions se renforcent.' },
+  ],
+};

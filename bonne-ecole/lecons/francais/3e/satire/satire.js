@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître l’ironie et comprendre la cible d’une satire.',
+  tuto: [
+    { t: 'Critiquer en faisant rire', texte: 'La **satire** se moque des défauts d’une personne, d’un groupe ou d’une société, pour les **dénoncer**.\n\nElle existe partout : fable, comédie, roman, dessin de presse, sketch.',
+      dit: 'Se moquer, mais pour dire quelque chose. La satire fait rire d’un défaut, d’un groupe, d’un pouvoir, et ce rire est une critique. Tu la trouves chez Molière, chez La Fontaine, dans les dessins de presse et dans les spectacles d’humour.' },
+    { t: 'La Bruyère et Gnathon', texte: '***Les Caractères*** (1688). À table, Gnathon prend tous les plats et se croit seul. Ce portrait vise, derrière un homme, **tous les égoïstes**.',
+      schema: exemples(['Gnathon ne vit que pour soi, et tous les hommes ensemble sont à son égard comme s’ils n’étaient point.']),
+      dit: 'Au dix-septième siècle, La Bruyère écrit Les Caractères, une galerie de portraits. Voici Gnathon : il ne vit que pour lui, et les autres n’existent pas. Il mange salement, prend tout, dérange tout le monde. À travers lui, La Bruyère vise tous les égoïstes, et il y en avait à la cour.' },
+    { t: 'L’ironie', texte: '**Ironie** : dire le **contraire** de ce qu’on pense, en le faisant **comprendre**.\n**Voltaire**, *Candide* (1759). Il décrit une bataille, donc une **boucherie**.',
+      schema: exemples(['Rien n’était si beau, si leste, si brillant, si bien ordonné que les deux armées.']),
+      dit: 'L’arme favorite de la satire, c’est l’ironie. Dire le contraire de ce qu’on pense, en le laissant deviner. Dans Candide, Voltaire décrit une bataille : rien n’était si beau, si leste, si brillant. Beau, une bataille ? Quelques lignes plus loin, il compte les morts par milliers. Voilà l’ironie.' },
+    { t: 'Les outils', texte: 'La moquerie a ses procédés.',
+      schema: tableau([['Procédé', 'Exemple'], ['caricature', 'un trait **grossi** à l’extrême'], ['ironie', 'Bravo, quelle réussite !'], ['accumulation', 'il crie, il pousse, il mange, il rote'], ['parodie', 'imiter pour se moquer'], ['faux naïf', 'un étranger s’étonne de nos usages']]),
+      dit: 'Les outils de la satire. La caricature grossit un trait. L’ironie dit l’inverse. L’accumulation empile les défauts. La parodie imite pour se moquer. Et le faux naïf : on fait parler un étranger, qui s’étonne de nos habitudes. Montesquieu l’a fait avec les Lettres persanes.' },
+    { t: 'Repérer l’ironie', texte: 'Trois indices : un **décalage** avec la réalité, une **exagération** suspecte, des mots **trop élogieux**.\n\nPuis demande-toi : **qui** est visé ? **quel défaut** ? **que défend l’auteur** ?',
+      dit: 'L’ironie est un piège : si tu la rates, tu comprends tout à l’envers. Cherche un décalage avec la réalité, une exagération, des compliments excessifs. Ensuite, pose trois questions. Qui est visé ? Quel défaut ? Et quelle valeur l’auteur défend-il en creux ? À toi !' },
+  ],
+  retenir: ['**Satire** : se moquer pour dénoncer.', '**Ironie** : dire le contraire de ce qu’on pense, en le faisant comprendre.', 'Outils : **caricature, accumulation, parodie, regard naïf**.', 'Toujours chercher la **cible** et la **valeur défendue**.'],
+  exos: [
+    { type: 'choix', q: '« Il pleut dans ma tente : quelles vacances de rêve ! » Quel procédé ?', choix: ['L’ironie', 'La litote', 'Une métaphore', 'Une définition'], bon: 0, aide: 'Le pense-t-il vraiment ?', explique: 'Le décalage entre la situation et l’éloge révèle l’ironie.' },
+    { type: 'paires', q: 'Relie chaque auteur à son œuvre.', paires: [['La Bruyère', '*Les Caractères*'], ['Voltaire', '*Candide*'], ['Montesquieu', '*Lettres persanes*']], aide: 'Qui fait voyager un jeune homme naïf ?', explique: 'Trois auteurs des XVIIe et XVIIIe siècles qui critiquent leur société.' },
+    { type: 'choix', q: 'Que dénonce Voltaire en disant la bataille « si belle » ?', choix: ['L’horreur de la guerre', 'La mauvaise météo', 'Le manque de soldats', 'La lenteur des armées'], bon: 0, aide: 'Que voit-on vraiment sur un champ de bataille ?', explique: 'L’éloge est ironique : plus il est beau, plus l’horreur qui suit choque.' },
+    { type: 'choix', q: 'À travers Gnathon, qui La Bruyère vise-t-il ?', choix: ['Tous les égoïstes', 'Un cuisinier', 'Les enfants', 'Les Grecs'], bon: 0, aide: 'Un « caractère » représente un type humain.', explique: 'Le personnage est un type : le portrait vaut pour tous ceux qui lui ressemblent.' },
+    { type: 'trous', q: 'Nomme l’outil.', texte: 'Un nez long comme un fleuve : {caricature|parodie}. « Il crie, tempête, rage, hurle » : {accumulation|litote}.', aide: 'Grossir, ou empiler ?', explique: 'La caricature exagère un trait, l’accumulation entasse les termes.' },
+    { type: 'choix', q: 'Dans les *Lettres persanes*, des Persans visitent Paris et s’étonnent. Quel est l’intérêt ?', choix: ['Faire voir nos usages comme étranges', 'Apprendre le persan', 'Décrire la Perse', 'Faire peur'], bon: 0, aide: 'Que voit un étranger que nous ne voyons plus ?', explique: 'Le regard naïf révèle ce que l’habitude nous cache.' },
+    { type: 'choix', q: 'Vrai ou faux : L’ironie consiste à mentir pour tromper le lecteur.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Veut-on que le lecteur comprenne ?', explique: 'L’ironie laisse des indices : elle veut être comprise. Le mensonge, lui, se cache.' },
+    { type: 'ordre', q: 'Construis une analyse complète.', bon: ['L’auteur', 'écrit « quel génie ! »', 'mais l’homme a tout raté :', 'cette ironie', 'dénonce', 'sa vanité.'], aide: 'Citation, décalage, procédé, cible.', explique: 'On cite, on montre le décalage, on nomme, on dit ce qui est visé.' },
+    { type: 'choix', q: 'Quel titre de dessin de presse est satirique ?', choix: ['« Embouteillage : enfin le temps de lire ! »', '« Embouteillage sur l’A6 »', '« Dix kilomètres de bouchon »', '« Travaux jusqu’à lundi »'], bon: 0, aide: 'Cherche le faux enthousiasme.', explique: 'L’éloge absurde de l’embouteillage en fait ressortir le ridicule.' },
+  ],
+};

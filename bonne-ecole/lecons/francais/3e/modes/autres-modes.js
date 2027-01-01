@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Reconnaître infinitif, participe, gérondif et subjonctif passé.',
+  tuto: [
+    { t: 'Personnels ou impersonnels', texte: 'Un mode **personnel** se conjugue avec des personnes : indicatif, subjonctif, impératif.\n\nUn mode **impersonnel** ne varie pas selon la personne : **infinitif, participe, gérondif**.',
+      dit: 'Les modes se rangent en deux camps. Les modes personnels changent avec je, tu, il : indicatif, subjonctif, impératif. Les modes impersonnels ne changent pas avec la personne : infinitif, participe, gérondif.' },
+    { t: 'L’infinitif', texte: 'Présent : *partir*. Passé : *être parti*.\n\nIl joue souvent le rôle d’un **nom**.',
+      schema: exemples(['==Lire== me repose. → sujet', 'J’aime ==lire==. → COD', '==Ne pas courir==. → ordre']),
+      dit: 'L’infinitif est le nom du verbe. Il peut être sujet : lire me repose. Complément : j’aime lire. Et même donner un ordre : ne pas courir. Il a un présent, partir, et un passé, être parti.' },
+    { t: 'Participe présent, gérondif', texte: 'Tous deux sont **invariables** : *des chiens aboyant dans la nuit*.',
+      schema: tableau([['Forme', 'Exemple', 'Rôle'], ['participe présent', 'un chien **aboyant**', 'comme un adjectif'], ['gérondif', 'il entre **en aboyant**', 'comme un adverbe']]),
+      dit: 'Le participe présent se termine par a n t. Il complète un nom : un chien aboyant. Le gérondif, c’est en, plus cette forme : il entre en aboyant. Il complète un verbe. Ni l’un ni l’autre ne s’accordent.' },
+    { t: 'Participe ou adjectif ?', texte: 'Test : peut-on mettre **très** ? Oui : adjectif.',
+      schema: exemples(['des enfants ==obéissant== à leur père → participe, invariable', 'des enfants très ==obéissants== → adjectif, accordé']),
+      dit: 'Le piège. Des enfants obéissant à leur père : le mot a un complément, c’est un participe, invariable. Des enfants très obéissants : on peut mettre très, c’est un adjectif, il s’accorde. Parfois l’orthographe change aussi : fatiguant le participe, fatigant l’adjectif.' },
+    { t: 'Le subjonctif passé', texte: 'Auxiliaire au **subjonctif présent** + participe passé.\nL’action est **déjà accomplie**.',
+      schema: exemples(['Je suis content que tu ==aies réussi==.', 'Je regrette qu’elle ==soit partie==.']),
+      dit: 'Enfin, le subjonctif passé. L’auxiliaire au subjonctif, plus le participe. Je suis content que tu aies réussi. Je regrette qu’elle soit partie. On l’emploie quand l’action est déjà terminée. Attention à l’orthographe : que j’aie, que tu aies, qu’il ait. À toi !' },
+  ],
+  retenir: ['Modes **impersonnels** : infinitif, participe, gérondif.', '**Participe présent** invariable ; **adjectif** : accepte *très* et s’accorde.', '**Subjonctif passé** : *que tu aies fini, qu’il soit venu*.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque forme à son mode.', paires: [['en marchant', 'gérondif'], ['marchant', 'participe présent'], ['avoir marché', 'infinitif passé'], ['que j’aie marché', 'subjonctif passé']], aide: 'Cherche « en », « que », l’auxiliaire.', explique: 'Seul le subjonctif change avec la personne.' },
+    { type: 'trous', q: 'Accorde ou non.', texte: 'Des histoires {amusantes|amusant}. Des clowns {amusant|amusants} la foule.', aide: 'Peut-on mettre « très » ? Y a-t-il un COD ?', explique: '*très amusantes* : adjectif. *amusant la foule* : participe avec un COD.' },
+    { type: 'choix', q: 'Quel est le rôle de « Mentir » dans « Mentir est inutile » ?', choix: ['Sujet', 'COD', 'Attribut', 'CC'], bon: 0, aide: 'Qu’est-ce qui est inutile ?', explique: 'L’infinitif joue le rôle d’un nom.' },
+    { type: 'saisie', clavier: 'texte', q: '« Je doute qu’il (finir) déjà. » → « Je doute qu’il … déjà fini. » Écris l’auxiliaire.', bon: 'ait', aide: 'Avoir au subjonctif.', explique: 'qu’il **ait** *fini* : subjonctif passé.' },
+    { type: 'choix', q: 'Quelle phrase contient un gérondif ?', choix: ['Il apprend en jouant.', 'Il joue dehors.', 'Un enfant jouant seul.', 'Il aime jouer.'], bon: 0, aide: 'en + …ant.', explique: '*en jouant* est un CC de manière ou de moyen.' },
+    { type: 'choix', q: 'Quelle phrase est sans faute ?', choix: ['Je crains qu’ils soient partis.', 'Je crains qu’ils sont partis.', 'Je crains qu’ils soient parti.', 'Je crains qu’ils soyent partis.'], bon: 0, aide: 'Auxiliaire, puis accord.', explique: 'Subjonctif *soient*, et accord avec « ils ».' },
+    { type: 'trous', q: 'Lequel ?', texte: 'Un travail {fatigant|fatiguant}. En se {fatiguant|fatigant} moins, il dure plus.', aide: 'Adjectif ou gérondif ?', explique: 'L’adjectif s’écrit *fatigant*, le participe garde le « u » du verbe *fatiguer*.' },
+    { type: 'ordre', q: 'Construis une phrase avec un infinitif passé.', bon: ['Après', 'avoir dîné,', 'ils', 'se promenèrent.'], pieges: ['ayant', 'en'], aide: '« Après » + infinitif passé.', explique: '*Après avoir dîné* : l’action est terminée avant l’autre.' },
+  ],
+};

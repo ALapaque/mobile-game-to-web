@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Définir l’autobiographie et analyser le double « je ».',
+  tuto: [
+    { t: 'Auteur = narrateur = personnage', texte: 'Une **autobiographie** est le récit qu’une personne réelle fait de **sa propre vie**.\n\nLe mot se démonte : *auto* (soi-même), *bio* (vie), *graphie* (écriture).\n\n**Auteur, narrateur et personnage** principal sont la même personne.',
+      dit: 'Auto, soi-même. Bio, la vie. Graphie, l’écriture. Une autobiographie, c’est écrire sa propre vie. Celui qui signe le livre, celui qui raconte et celui qu’on voit agir sont une seule et même personne. C’est le critère essentiel.' },
+    { t: 'Le pacte autobiographique', texte: 'L’auteur **promet** au lecteur d’être sincère.\n**Rousseau**, début des *Confessions* (publiées à partir de 1782). Il veut montrer « un homme dans toute la vérité de la nature ».',
+      schema: exemples(['Je forme une entreprise qui n’eut jamais d’exemple…']),
+      dit: 'Au début de ses Confessions, Jean-Jacques Rousseau promet de tout dire, le bon comme le mauvais. Il veut montrer un homme dans toute la vérité de la nature. Cette promesse de sincérité s’appelle le pacte autobiographique. Le lecteur, en échange, accepte de le croire.' },
+    { t: 'Deux « je » en un', texte: 'Un adulte raconte l’enfant qu’il a été.\nL’adulte **commente**, regrette, s’amuse : c’est le **recul**.',
+      schema: tableau([['Le « je » qui vit', 'Le « je » qui raconte'], ['l’enfant, autrefois', 'l’adulte, aujourd’hui'], ['imparfait, passé simple', 'présent'], ['J’avais peur du grenier.', 'J’en souris maintenant.']]),
+      dit: 'Quand un adulte raconte son enfance, il y a deux je. Celui d’autrefois, qui avait peur du grenier. Et celui d’aujourd’hui, qui en sourit. Regarde les temps : le passé pour l’enfant, le présent pour l’adulte qui commente. Tout l’intérêt est dans cette distance.' },
+    { t: 'Des genres voisins', texte: 'Chaque genre choisit sa distance avec la vérité.',
+      schema: tableau([['Genre', 'Particularité'], ['journal intime', 'écrit **au jour le jour**'], ['mémoires', 'une vie mêlée à l’**Histoire**'], ['roman autobiographique', 'vie **transformée** en fiction'], ['autoportrait', 'on se **décrit**, sans raconter']]),
+      dit: 'Ne confonds pas avec ses voisins. Le journal intime s’écrit au jour le jour, sans connaître la suite. Les mémoires racontent une vie liée à la grande Histoire. Le roman autobiographique s’inspire d’une vie, mais il invente. L’autoportrait décrit sans raconter.' },
+    { t: 'La mémoire est-elle fiable ?', texte: 'On **oublie**, on **embellit**, on **choisit**. Même sincère, l’autobiographe **reconstruit** son passé.\n\nPourquoi écrire, alors ? Se comprendre, témoigner, se justifier, garder une trace.',
+      dit: 'Peut-on tout dire, et le dire exactement ? Non. La mémoire oublie, embellit, mélange. Et l’auteur choisit ce qu’il raconte. L’autobiographie est donc une reconstruction. Mais elle répond à un besoin profond : se comprendre, témoigner, laisser une trace. À toi !' },
+  ],
+  retenir: ['**Autobiographie** : auteur = narrateur = personnage.', '**Pacte** : promesse de sincérité faite au lecteur.', 'Deux « je » : celui qui **a vécu**, celui qui **raconte**.', 'La mémoire **reconstruit** : sincère ne veut pas dire exact.'],
+  exos: [
+    { type: 'choix', q: 'Quel est le critère de l’autobiographie ?', choix: ['Auteur, narrateur et personnage sont la même personne', 'Le récit est au passé', 'Il y a un « je »', 'L’histoire est triste'], bon: 0, aide: 'Un roman peut aussi dire « je ».', explique: 'Le « je » ne suffit pas : il faut que ce soit celui de l’auteur réel.' },
+    { type: 'paires', q: 'Relie chaque genre à sa particularité.', paires: [['journal intime', 'au jour le jour'], ['mémoires', 'liés à l’Histoire'], ['autoportrait', 'description de soi']], aide: 'Lequel porte une date en haut de chaque page ?', explique: 'Ces genres forment l’**écriture de soi**.' },
+    { type: 'trous', q: 'Qui parle ?', texte: '« Je tremblais devant le maître » : le « je » {de l’enfant|de l’adulte}. « Aujourd’hui, je le comprends » : le « je » {de l’adulte|de l’enfant}.', aide: 'Regarde les temps.', explique: 'L’imparfait montre l’enfant qui vit la scène, le présent l’adulte qui la juge.' },
+    { type: 'choix', q: 'Qu’est-ce que le pacte autobiographique ?', choix: ['Une promesse de sincérité faite au lecteur', 'Un contrat avec l’éditeur', 'Un secret de famille', 'Une règle de conjugaison'], bon: 0, aide: 'Que promet Rousseau ?', explique: 'L’auteur s’engage à dire vrai, le lecteur accepte de le croire.' },
+    { type: 'choix', q: 'Un romancier raconte à la première personne la vie d’un pirate imaginaire. Est-ce une autobiographie ?', choix: ['Non, l’auteur n’est pas le personnage', 'Oui, il y a un « je »', 'Oui, c’est un récit de vie', 'Non, car c’est au passé'], bon: 0, aide: 'Le pirate a-t-il écrit le livre ?', explique: 'C’est un roman à la première personne : le « je » est fictif.' },
+    { type: 'choix', q: '« J’étais, je l’avoue, un enfant insupportable. » Que montre « je l’avoue » ?', choix: ['Le recul de l’adulte', 'La peur de l’enfant', 'Un mensonge', 'Un dialogue'], bon: 0, aide: 'À quel temps est ce verbe ?', explique: 'Le présent signale le « je » qui raconte et juge son passé.' },
+    { type: 'choix', q: 'Vrai ou faux : Une autobiographie sincère est toujours exacte.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Que fait la mémoire ?', explique: 'On peut être sincère et se tromper : la mémoire oublie et transforme.' },
+    { type: 'ordre', q: 'Remets ce passage dans l’ordre, du souvenir au commentaire.', bon: ['J’avais six ans.', 'Je cassai le vase de ma grand-mère.', 'J’accusai le chat.', 'Je rougis encore en l’écrivant.'], aide: 'Le présent de l’adulte vient à la fin.', explique: 'Situation, événement, conséquence, puis regard de l’adulte.' },
+    { type: 'choix', q: 'Pourquoi un survivant d’une guerre écrit-il ses souvenirs ?', choix: ['Surtout pour témoigner', 'Surtout pour se vanter', 'Surtout pour divertir', 'Surtout pour inventer'], bon: 0, aide: 'Que risque-t-on d’oublier ?', explique: 'Le témoignage transmet une expérience pour que les autres sachent et se souviennent.' },
+  ],
+};
