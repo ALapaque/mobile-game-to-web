@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-heure="soir">
+<div id="load" hidden></div><canvas id="scene" aria-hidden="true"></canvas>
 <div id="decor" aria-hidden="true"><i id="etoiles"></i><i id="astre"></i>
   <svg class="colline" viewBox="0 0 400 300" preserveAspectRatio="none"><path class="c1" d="M0 80L46 58 90 74 150 30 206 66 262 40 330 78 400 46V300H0Z"/></svg><svg id="ombre" viewBox="0 0 120 150"><path d="M30 148C8 148 0 130 12 114 13 128 21 135 32 131 28 112 36 95 49 81 59 70 63 58 63 47L54 33 71 37C78 32 84 25 88 14L95 1 99 4 97 17 106 10 108 14 97 31C92 41 93 51 97 62 103 77 103 91 99 105L103 141 113 148H93L87 112C85 122 81 131 79 138L86 148Z"/></svg><div id="loin"></div>
   <svg class="colline" viewBox="0 0 400 300" preserveAspectRatio="none"><path class="c2" d="M0 150C80 110 170 120 240 142S350 140 400 118V300H0Z"/></svg><div id="pres"></div>
@@ -40,6 +41,7 @@
   <p>Ceux qui ont quitté la partie se taisent, mais peuvent garder les yeux ouverts.</p>
   <h2>Les rôles</h2>
   <ul id="roles"></ul>
+  <label>Village en 3D <input type="checkbox" id="trois"></label>
   <label>Bruitages <input type="checkbox" id="son"></label>
   <small>La voix du narrateur est une voix de synthèse. Monte le son du téléphone pour bien l’entendre.</small>
   <button id="arreter" class="lien">Arrêter cette partie</button>
