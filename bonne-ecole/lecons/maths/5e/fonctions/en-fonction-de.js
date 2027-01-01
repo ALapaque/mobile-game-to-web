@@ -1,0 +1,30 @@
+import { tableau } from '../../../../js/schemas.js';
+import { repere, fig, poly2 } from '../../_outils.js';
+const pts = [[0, 0], [1, 40], [2, 70], [3, 70], [4, 100], [6, 0]], lin = t => { for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) { const [a, b] = [pts[i - 1], pts[i]]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); } return 0; };
+const balade = repere({ x: [0, 6], y: [0, 100], px: 1, py: 20, h: 230, courbes: [[lin, 'rouge']], nx: 'heures', ny: 'km' }, 'La distance à la maison pendant une sortie en voiture de 6 heures');
+export default {
+  but: 'Exprimer une grandeur en fonction d’une autre avec un tableau, une formule ou un graphique.',
+  tuto: [
+    { t: 'L’une dépend de l’autre', texte: 'Le prix dépend du nombre de places. La taille dépend de l’âge. L’aire d’un carré dépend de son côté.\n\nOn dit : « l’aire du carré **en fonction de** son côté ».', schema: tableau([['Je choisis…', 'J’obtiens…'], ['le côté du carré', 'son aire'], ['la durée du trajet', 'la distance'], ['l’heure', 'la température']]),
+      dit: 'Dans la vie, beaucoup de choses dépendent d’autres choses. Le prix dépend du nombre de places. La température dépend de l’heure. En maths, on dit : en fonction de. L’aire du carré, en fonction de son côté. Je choisis l’un, et j’obtiens l’autre.' },
+    { t: 'Un tableau', texte: 'L’aire d’un carré en fonction de son côté :', schema: tableau([['Côté (cm)', '1', '2', '3', '4', '5'], ['Aire (cm²)', '1', '4', '9', '16', '25']]),
+      dit: 'Premier moyen de montrer cette dépendance : un tableau. À chaque côté, une seule aire. C’est précis, mais il manque toutes les valeurs entre deux colonnes.' },
+    { t: 'Une formule', texte: 'Si $c$ est le côté, l’aire est $c^2$. La formule donne l’aire pour **n’importe quel** côté, même 2,5 : $2,5^2 = 6,25$.\n\nUn taxi : 3 € au départ, puis 2 € par km. Pour $x$ km, le prix est $3 + 2x$.',
+      dit: 'Deuxième moyen : une formule. Avec elle, tu peux calculer pour n’importe quelle valeur. Le taxi prend trois euros au départ, puis deux euros par kilomètre. Pour x kilomètres, le prix est trois plus deux x. Une petite ligne, et tous les trajets du monde !' },
+    { t: 'Un graphique', texte: 'Le graphique montre tout **d’un coup d’œil**. Voici la distance à la maison pendant une sortie en voiture.\n\nDe 2 h à 3 h, la courbe est **plate** : la voiture est arrêtée. À 4 h, on est à 100 km, puis on rentre.', schema: balade,
+      dit: 'Troisième moyen : un graphique. Il raconte toute l’histoire en un coup d’œil. La courbe monte : on s’éloigne de la maison. Elle est plate : on s’arrête pour pique-niquer. Elle redescend : on rentre. Plus elle est raide, plus on va vite.' },
+    { t: 'Lire dans les deux sens', texte: '**De l’horizontal au vertical** : à 1 h, on est à 40 km.\n\n**Du vertical à l’horizontal** : à quels moments est-on à 50 km ? On trace une ligne à 50 : elle coupe la courbe **deux fois**, à l’aller et au retour.',
+      dit: 'On peut lire dans les deux sens. À une heure, où est-on ? Une seule réponse : quarante kilomètres. Mais à quel moment est-on à cinquante kilomètres ? Là, il y a deux réponses : une fois à l’aller, et une fois au retour !' },
+  ],
+  retenir: ['« $A$ en fonction de $x$ » : je choisis $x$, et j’obtiens $A$.', 'Trois façons de le montrer : un **tableau**, une **formule**, un **graphique**.', 'Sur un graphique : on lit $x$ sur l’axe horizontal et le résultat sur l’axe vertical.'],
+  exos: [
+    { type: 'saisie', q: 'À quelle distance de la maison est-on après **2 heures** ?', schema: balade, unite: 'km', bon: 70, aide: 'Pars de 2 sur l’axe du bas, monte jusqu’à la courbe.', explique: 'Au-dessus de 2, la courbe est à mi-chemin entre 60 et 80 : 70 km.' },
+    { type: 'choix', q: 'Que se passe-t-il entre 2 h et 3 h ?', schema: balade, choix: ['La voiture est arrêtée', 'La voiture roule sur du plat', 'La voiture rentre à la maison'], bon: 0, aide: 'La distance change-t-elle ?', explique: 'La distance reste à 70 km : la voiture ne bouge pas.' },
+    h => { const x = h.entier(4, 15); return { type: 'saisie', q: `Un taxi coûte $3 + 2x$ euros pour $x$ kilomètres. Quel est le prix pour ${x} km ?`, unite: '€', bon: 3 + 2 * x, aide: `Remplace $x$ par ${x}.`, explique: `3 + 2 × ${x} = ${3 + 2 * x} €.` }; },
+    { type: 'choix', q: 'Une piscine coûte 20 € d’abonnement, puis 3 € par entrée. Quel est le prix en fonction du nombre $x$ d’entrées ?', choix: ['$20 + 3x$', '$23x$', '$20x + 3$', '$3 + 20 + x$'], bon: 0, aide: 'L’abonnement se paie une seule fois.', explique: '3 € pour chaque entrée, soit $3x$, et 20 € une fois.' },
+    { type: 'choix', q: 'Quelle formule correspond à ce tableau ?', schema: tableau([['x', '1', '2', '3', '4'], ['Résultat', '5', '7', '9', '11']]), choix: ['$2x + 3$', '$5x$', '$x + 4$', '$x^2 + 4$'], bon: 0, aide: 'Teste chaque formule sur **toutes** les colonnes.', explique: 'Pour 1 : 5. Pour 2 : 7. Pour 3 : 9. Pour 4 : 11. Les autres échouent dès la deuxième colonne.' },
+    { type: 'saisie', q: 'Le périmètre de ce rectangle dépend de $x$. Combien vaut-il quand $x = 4$ ?', schema: fig(300, 150, poly2([[50, 25], [250, 25], [250, 115], [50, 115]], { cotes: ['x + 5', 'x'] }), 'Un rectangle de largeur x et de longueur x + 5'), unite: 'cm', bon: 26, aide: 'La longueur vaut alors 9.', explique: '2 × (9 + 4) = 26. En fonction de $x$ : $4x + 10$.' },
+    { type: 'saisie', q: 'Combien de kilomètres la voiture a-t-elle parcourus **en tout**, aller et retour ?', schema: balade, unite: 'km', bon: 200, aide: 'Elle va jusqu’au point le plus haut, puis revient à 0.', explique: '100 km à l’aller et 100 km au retour.' },
+    { type: 'choix', q: 'On remplit un vase étroit en bas et large en haut, avec un robinet régulier. Comment monte l’eau ?', choix: ['Vite au début, puis de moins en moins vite', 'Toujours à la même vitesse', 'Lentement au début, puis de plus en plus vite'], bon: 0, aide: 'Où faut-il le plus d’eau pour monter de 1 cm ?', explique: 'En bas, peu d’eau suffit pour monter. Plus le vase s’élargit, plus il en faut.' },
+  ],
+};

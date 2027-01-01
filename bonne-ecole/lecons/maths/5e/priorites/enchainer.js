@@ -1,0 +1,28 @@
+import { tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Calculer une expression dans le bon ordre et traduire un problème en une seule ligne.',
+  tuto: [
+    { t: 'Qui passe en premier ?', texte: 'Combien fait $2 + 3 \\times 4$ ? Si chacun calcule dans son ordre, on trouve 20 ou 14. Il faut une règle commune.\n\nLa **multiplication** passe avant l’addition : $2 + 12 = $ ==14==.',
+      dit: 'Combien font deux plus trois fois quatre ? De gauche à droite, on trouverait vingt. Mais la bonne réponse est quatorze ! Tout le monde s’est mis d’accord sur une règle : la multiplication passe avant l’addition. On calcule d’abord trois fois quatre.' },
+    { t: 'L’ordre de priorité', texte: 'On respecte toujours cet ordre :', schema: tableau([['Rang', 'On calcule…'], ['1', 'les **parenthèses**, les plus intérieures d’abord'], ['2', 'les **×** et les **÷**, de gauche à droite'], ['3', 'les **+** et les **−**, de gauche à droite']]),
+      dit: 'Voici l’ordre complet. En premier, les parenthèses, en commençant par les plus intérieures. En deuxième, les multiplications et les divisions, de gauche à droite. En dernier, les additions et les soustractions, de gauche à droite aussi.' },
+    { t: 'Une ligne par étape', texte: 'On souligne le calcul prioritaire, on l’effectue, et on **recopie tout le reste**.\n\n$20 - (3 + 5) \\times 2$\n\n$= 20 - 8 \\times 2$\n\n$= 20 - 16$\n\n$= 4$',
+      dit: 'Pour ne pas te tromper, écris une ligne par étape. Vingt, moins, parenthèse, trois plus cinq, fois deux. D’abord la parenthèse : huit. Je recopie tout le reste. Ensuite la multiplication : seize. Enfin la soustraction : vingt moins seize, quatre.' },
+    { t: 'De gauche à droite', texte: 'Sans parenthèses, avec seulement + et −, on avance **de gauche à droite**.\n\n$15 - 6 + 4 = 9 + 4 = 13$\n\nCalculer $6 + 4$ d’abord donnerait 5 : c’est **faux**.\n\nUn grand trait de fraction joue le rôle de parenthèses : $\\frac{8 + 4}{3} = 12 \\div 3 = 4$.',
+      dit: 'Attention à ce piège. Quinze moins six plus quatre. L’addition ne passe pas avant la soustraction : on avance de gauche à droite. Quinze moins six, neuf. Neuf plus quatre, treize. Et dans une fraction, on calcule tout le haut avant de diviser, comme s’il y avait des parenthèses.' },
+    { t: 'Somme ou produit ?', texte: 'La **dernière** opération effectuée donne son nom à l’expression.\n\n$5 + 3 \\times 2$ finit par une addition : c’est une **somme**, de termes 5 et $3 \\times 2$.\n\n$(5 + 3) \\times 2$ finit par une multiplication : c’est un **produit**, de facteurs $5 + 3$ et 2.',
+      dit: 'Comment nommer une expression ? Regarde la toute dernière opération. Cinq plus trois fois deux : on finit par l’addition, c’est une somme. Avec des parenthèses autour de cinq plus trois, on finit par la multiplication : c’est un produit.' },
+  ],
+  retenir: ['Ordre : **parenthèses**, puis **× et ÷**, puis **+ et −**.', 'À priorité égale, on calcule **de gauche à droite**.', 'La **dernière** opération dit si l’expression est une somme, une différence, un produit ou un quotient.'],
+  exos: [
+    h => { const a = h.entier(2, 9), b = h.entier(2, 9), c = h.entier(2, 9); return { type: 'saisie', q: `$${a} + ${b} \\times ${c} =$`, bon: a + b * c, aide: 'La multiplication passe avant.', explique: `${b} × ${c} = ${b * c}, puis ${a} + ${b * c} = ${a + b * c}.` }; },
+    h => { const a = h.entier(2, 9), b = h.entier(2, 9), c = h.entier(2, 9); return { type: 'saisie', q: `$(${a} + ${b}) \\times ${c} =$`, bon: (a + b) * c, aide: 'Les parenthèses d’abord.', explique: `${a} + ${b} = ${a + b}, puis ${a + b} × ${c} = ${(a + b) * c}.` }; },
+    h => { const b = h.entier(3, 8), c = h.entier(2, 9), a = b + h.entier(5, 15); return { type: 'saisie', q: `$${a} - ${b} + ${c} =$`, bon: a - b + c, aide: 'Seulement + et − : de gauche à droite.', explique: `${a} − ${b} = ${a - b}, puis ${a - b} + ${c} = ${a - b + c}.` }; },
+    { type: 'paires', q: 'Relie chaque expression à son nom.', paires: [['$7 + 2 \\times 3$', 'somme'], ['$(7 + 2) \\times 3$', 'produit'], ['$7 - 2 \\times 3$', 'différence'], ['$(7 + 2) \\div 3$', 'quotient']], aide: 'Quelle est la dernière opération effectuée ?', explique: 'On regarde l’opération que l’on fait en dernier.' },
+    h => { const c = h.entier(2, 5), b = h.entier(2, 5), d = h.entier(1, 4), a = (b + d) * c + h.entier(1, 20); return { type: 'saisie', q: `$${a} - (${b} + ${d}) \\times ${c} =$`, bon: a - (b + d) * c, aide: 'Parenthèses, puis multiplication, puis soustraction.', explique: `$${a} - ${b + d} \\times ${c} = ${a} - ${(b + d) * c} = ${a - (b + d) * c}$.` }; },
+    { type: 'choix', q: 'J’achète 3 cahiers à 2 € et un livre à 8 €. Je paie avec 20 €. Quelle expression donne la monnaie ?', choix: ['$20 - (3 \\times 2 + 8)$', '$20 - 3 \\times 2 + 8$', '$(20 - 3) \\times 2 + 8$', '$20 - 3 \\times (2 + 8)$'], bon: 0, aide: 'On enlève **tout** ce que j’ai dépensé.', explique: 'La dépense est $3 \\times 2 + 8 = 14$. Sans parenthèses, on rendrait les 8 € du livre !' },
+    { type: 'saisie', q: '$\\frac{18 - 4}{2 + 5} =$', bon: 2, aide: 'Calcule tout le haut, puis tout le bas.', explique: '$14 \\div 7 = 2$.' },
+    { type: 'choix', q: 'Où placer les parenthèses pour que $4 \\times 5 - 2 + 1$ soit égal à 13 ?', choix: ['$4 \\times (5 - 2) + 1$', '$4 \\times (5 - 2 + 1)$', '$(4 \\times 5) - 2 + 1$', '$4 \\times 5 - (2 + 1)$'], bon: 0, aide: '12 + 1 = 13. Comment obtenir 12 ?', explique: '$4 \\times 3 + 1 = 13$. Les autres donnent 16, 19 et 17.' },
+    { type: 'saisie', q: '$30 - [2 \\times (4 + 3) + 6] =$', bon: 10, aide: 'Commence par les parenthèses les plus intérieures.', explique: '4 + 3 = 7, puis 2 × 7 = 14, puis 14 + 6 = 20, et enfin 30 − 20 = 10.' },
+  ],
+};
