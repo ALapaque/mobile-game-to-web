@@ -1,0 +1,29 @@
+import { tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Écrire et interpréter la réaction entre l’acide chlorhydrique et un métal.',
+  tuto: [
+    { t: 'L’évier qui mousse', texte: 'Du détartrant sur un évier en zinc : ça **mousse**, et le métal est **attaqué**. Un **gaz** se dégage.\n\nL’**acide chlorhydrique** contient des ions $\\ch{H^+}$ et $\\ch{Cl^-}$.',
+      dit: 'Verse un détartrant sur du zinc : ça mousse, et le métal est rongé. Que se passe-t-il ? Le détartrant contient de l’acide chlorhydrique, c’est-à-dire des ions H plus et des ions C l moins. Et un gaz se dégage.' },
+    { t: 'Quel est ce gaz ?', texte: 'On approche une flamme du tube : une petite **détonation** ! C’est du **dihydrogène** $\\ch{H2}$.\n\n==Pas de flamme près d’un acide sur un métal== : ce gaz est explosif.',
+      dit: 'Approche une flamme de l’ouverture du tube. Pop ! Une petite détonation. C’est le test du dihydrogène. Ce gaz est inflammable, et même explosif en grande quantité. Donc jamais de flamme à proximité.' },
+    { t: 'Le bilan avec le fer', texte: 'La solution devient verdâtre. La soude y donne un précipité **vert** : il s’est formé des ions $\\ch{Fe^2+}$.\n\nacide chlorhydrique + fer → dihydrogène + chlorure de fer II',
+      dit: 'Avec du fer, que devient le métal ? On ajoute de la soude à la solution : un précipité vert. Ce sont des ions fer deux ! Le fer a donc été transformé en ions. Le bilan : acide chlorhydrique, plus fer, donne dihydrogène, plus chlorure de fer deux.' },
+    { t: 'L’équation', texte: '$\\ch{Fe} + 2\\,\\ch{H^+} \\to \\ch{Fe^2+} + \\ch{H2}$\n\nLes **atomes** se conservent : 1 Fe, 2 H. Les **charges** aussi : $2 \\times (+1)$ à gauche, $+2$ à droite.\n\nLes ions $\\ch{Cl^-}$ n’ont pas réagi : ce sont des ions **spectateurs**.',
+      dit: 'Voici l’équation : un atome de fer, plus deux ions H plus, donne un ion fer deux plus, et une molécule de dihydrogène. Vérifions. Les atomes : un fer, deux hydrogènes, de chaque côté. Les charges : plus deux à gauche, plus deux à droite. Tout est équilibré. Les ions chlorure regardent sans rien faire : ils sont spectateurs.' },
+    { t: 'Pas tous les métaux', texte: 'Le **fer**, le **zinc** et l’**aluminium** sont attaqués. Le **cuivre**, l’**argent** et l’**or** résistent à l’acide chlorhydrique.',
+      schema: tableau([['Attaqués', 'Non attaqués'], ['fer', 'cuivre'], ['zinc', 'argent'], ['aluminium', 'or']]),
+      dit: 'Tous les métaux ne réagissent pas. Le fer, le zinc et l’aluminium sont attaqués. Le cuivre, l’argent et l’or résistent. C’est pourquoi on ne garde pas un acide dans une boîte en fer, mais dans du verre ou du plastique. À toi !' },
+  ],
+  retenir: ['acide chlorhydrique + fer → **dihydrogène** + chlorure de fer II', '$\\ch{Fe} + 2\\,\\ch{H^+} \\to \\ch{Fe^2+} + \\ch{H2}$', 'Le dihydrogène se reconnaît à sa **détonation** près d’une flamme.', 'Le cuivre, l’argent et l’or ne sont **pas attaqués**.'],
+  exos: [
+    { type: 'choix', q: 'Quel gaz se dégage quand l’acide chlorhydrique attaque le fer ?', choix: ['Le dihydrogène', 'Le dioxygène', 'Le dioxyde de carbone', 'Le chlore'], bon: 0, aide: 'Il fait une petite détonation.', explique: 'Les ions $\\ch{H^+}$ forment du dihydrogène $\\ch{H2}$.' },
+    { type: 'paires', q: 'L’acide chlorhydrique attaque-t-il ce métal ?', paires: [['fer', 'oui'], ['cuivre', 'non'], ['zinc', 'oui'], ['or', 'non']], aide: 'Les métaux précieux résistent.', explique: 'Fer, zinc et aluminium sont attaqués. Cuivre, argent et or ne le sont pas.' },
+    { type: 'ordre', q: 'Écris l’équation de la réaction avec le fer.', bon: ['$\\ch{Fe}$', '$+$', '$2\\,\\ch{H^+}$', '$\\to$', '$\\ch{Fe^2+}$', '$+$', '$\\ch{H2}$'], aide: 'Les réactifs d’abord.', explique: 'Le fer et les ions H⁺ réagissent. Il se forme des ions Fe²⁺ et du dihydrogène.' },
+    { type: 'choix', q: 'Pourquoi les ions $\\ch{Cl^-}$ sont-ils « spectateurs » ?', choix: ['Ils sont là avant et après, sans changer', 'Ils disparaissent', 'Ils forment le gaz', 'Ils deviennent du fer'], bon: 0, aide: 'Un spectateur regarde sans jouer.', explique: 'On les retrouve à la fin : le test au nitrate d’argent reste positif.' },
+    { type: 'trous', q: 'Équilibre la réaction avec l’aluminium.', texte: '2 Al + {6|2|3} H⁺ → 2 Al³⁺ + {3|6|2} H₂', aide: 'Charges à droite : $2 \\times 3 = 6$.', explique: 'Il faut 6 charges + à gauche : 6 H⁺. Et 6 atomes H donnent 3 molécules H₂.' },
+    { type: 'choix', q: 'Comment prouver que du fer a été transformé en ions ?', choix: ['La soude donne un précipité vert', 'L’eau de chaux se trouble', 'Une bûchette se rallume', 'Le nitrate d’argent donne un précipité blanc'], bon: 0, aide: 'C’est le test de $\\ch{Fe^2+}$.', explique: 'Le précipité vert avec la soude caractérise les ions fer II. Le précipité blanc indiquerait les ions chlorure.' },
+    { type: 'choix', q: 'L’équation $\\ch{Zn} + \\ch{H^+} \\to \\ch{Zn^2+} + \\ch{H2}$ est-elle correcte ?', choix: ['Non, il faut 2 ions $\\ch{H^+}$', 'Oui', 'Non, il faut 2 atomes Zn', 'Non, il faut 2 molécules $\\ch{H2}$'], bon: 0, aide: 'Compte les H, puis les charges.', explique: '$\\ch{Zn} + 2\\,\\ch{H^+} \\to \\ch{Zn^2+} + \\ch{H2}$ : 2 H et 2 charges + de chaque côté.' },
+    { type: 'choix', q: 'Dans quel récipient conserver de l’acide chlorhydrique ?', choix: ['Un flacon en verre', 'Une boîte en fer', 'Un seau en zinc', 'Une canette en aluminium'], bon: 0, aide: 'Le récipient ne doit pas réagir.', explique: 'Le verre ne réagit pas avec cet acide. Les trois métaux seraient attaqués.' },
+    { type: 'choix', q: 'Pendant la réaction, le pH de la solution :', choix: ['augmente, car des ions $\\ch{H^+}$ sont consommés', 'diminue, car des ions $\\ch{H^+}$ se forment', 'ne change pas', 'devient nul'], bon: 0, aide: 'Quel ion disparaît ?', explique: 'Les ions H⁺ se transforment en dihydrogène : la solution devient moins acide.' },
+  ],
+};
