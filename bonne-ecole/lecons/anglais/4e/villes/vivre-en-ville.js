@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Décrire un lieu de vie, le comparer et parler de ses habitants.',
+  tuto: [
+    { t: 'Du village à la mégapole', texte: 'Le mot change avec la taille.',
+      schema: tableau([['En anglais', 'En français'], ['[[a village]]', 'un village'], ['[[a town]]', 'une ville'], ['[[a city]]', 'une grande ville'], ['[[the suburbs]]', 'la banlieue'], ['[[a neighbourhood]]', 'un quartier']]),
+      dit: 'Du plus petit au plus grand : [[a village, a town, a city.]] Autour de la grande ville, il y a [[the suburbs]], la banlieue. Attention, en Amérique ou en Australie, [[the suburbs]] évoque surtout des maisons avec jardin. Et ton quartier, c’est [[your neighbourhood]].' },
+    { t: 'Décrire avec précision', texte: 'Des adjectifs, et leurs contraires.',
+      schema: tableau([['L’adjectif', 'Son contraire'], ['[[crowded (bondé)]]', '[[empty]]'], ['[[noisy]]', '[[quiet]]'], ['[[modern]]', '[[old-fashioned]]'], ['[[safe (sûr)]]', '[[dangerous]]']]),
+      dit: 'Pour décrire, choisis bien tes adjectifs. [[Crowded]], plein de monde. [[Noisy]], bruyant. [[Safe]], où l’on se sent en sécurité. Et compare : [[The city is noisier than the village, but it is more exciting.]]' },
+    { t: 'Soweto, Afrique du Sud', texte: '[[Soweto is part of Johannesburg. Under apartheid, Black people had to live in separate areas, far from the centre. In 1976, students protested there and the police shot at them. Today, visitors can see Nelson Mandela’s old house.]]',
+      schema: tableau([['Le mot', 'Le sens'], ['[[an area]]', 'une zone, un quartier'], ['[[to protest]]', 'manifester'], ['[[shot at]]', 'tira sur (*shoot*)']]),
+      dit: 'Une ville raconte aussi une histoire. En Afrique du Sud, [[apartheid]] était un régime qui séparait les gens selon leur couleur de peau, de mille neuf cent quarante-huit au début des années quatre-vingt-dix. [[Black people had to live in separate areas.]] Soweto était l’un de ces quartiers. Nelson Mandela y a vécu, avant de devenir président en mille neuf cent quatre-vingt-quatorze.' },
+    { t: 'Ce qu’il y a, ce qui manque', texte: '==[[There is plenty of]]== : plein de. ==[[There isn’t enough]]== : pas assez. ==[[too much, too many]]== : trop.',
+      schema: exemples(['[[There are plenty of parks.]]', '[[There aren’t enough buses.]]', '[[There is too much traffic.]]']),
+      dit: 'Pour dire ce qui va et ce qui ne va pas. [[There are plenty of parks]] : il y a plein de parcs. [[There aren’t enough buses]] : il n’y a pas assez de bus. [[There is too much traffic]] : il y a trop de circulation. [[Traffic]] ne se compte pas, donc [[too much]].' },
+    { t: 'Ville ou campagne ?', texte: 'Pèse le pour et le contre : ==[[On the one hand]]==… ==[[on the other hand]]==…',
+      schema: exemples(['[[On the one hand, cities are expensive. On the other hand, there is a lot to do.]]']),
+      dit: 'Où préfères-tu vivre ? Pèse le pour et le contre. [[On the one hand, cities are expensive]] : d’un côté, les villes coûtent cher. [[On the other hand, there is a lot to do]] : d’un autre côté, il y a beaucoup à faire. Une main, puis l’autre : facile à retenir.' },
+  ],
+  retenir: ['[[village]], [[town]], [[city]], [[suburbs]], [[neighbourhood]].', '[[plenty of]] plein de, [[not enough]] pas assez, [[too much / too many]] trop.', '[[On the one hand]]… [[on the other hand]]…'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque adjectif à son contraire.', paires: [['[[noisy]]', '[[quiet]]'], ['[[crowded]]', '[[empty]]'], ['[[safe]]', '[[dangerous]]'], ['[[modern]]', '[[old-fashioned]]']], aide: 'crowd : la foule.', explique: '[[quiet]], calme. Ne le confonds pas avec [[quite]], assez.' },
+    { type: 'trous', q: 'Too much ou too many ?', texte: '[[There is too]] {much|many} [[noise and there are too]] {many|much} [[cars.]]', aide: 'Le bruit, les voitures : que peut-on compter ?', explique: '*noise* ne se compte pas ici : *much*. *cars* : *many*.' },
+    { type: 'choix', q: 'Qu’était l’apartheid ?', choix: ['Un régime de séparation des gens selon leur couleur de peau', 'Un quartier de Johannesburg', 'Une fête sud-africaine', 'Un parti politique de Nelson Mandela'], bon: 0, aide: 'Le mot veut dire « séparation » en afrikaans.', explique: 'Il a duré de 1948 au début des années 1990. Mandela, qui l’a combattu, a passé 27 ans en prison.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il n’y a pas assez d’arbres. »', bon: ['There', 'aren’t', 'enough', 'trees.'], pieges: ['isn’t', 'too'], aide: 'Des arbres : pluriel.', explique: '[[not enough]] se place devant le nom.' },
+    { type: 'choix', q: 'Écoute. Où habite cette personne ?', ecoute: 'I live in the suburbs, about twenty minutes from the city centre.', choix: ['En banlieue', 'Au centre-ville', 'À la campagne', 'Dans un village'], bon: 0, aide: 'Vingt minutes la séparent du centre.', explique: '[[the suburbs]], la banlieue. [[the city centre]], le centre-ville.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : « un **quartier** calme ». [[a quiet]] …', bon: ['neighbourhood', 'neighborhood', 'area'], aide: 'Cela vient de neighbour, le voisin.', explique: '[[neighbourhood]], ou [[neighborhood]] aux États-Unis. [[area]] convient aussi.' },
+    { type: 'choix', q: 'Lis : [[Poundbury looks like an old English town, but it is new. Work started in 1993. Shops, offices and houses are mixed, so people can walk to work.]] Quelle est l’idée principale de ce quartier ?', choix: ['Tout faire à pied, dans un décor traditionnel', 'Construire des tours modernes', 'Conserver une ville du Moyen Âge', 'Interdire les magasins'], bon: 0, aide: 'looks like, mais…', explique: '[[Poundbury]], en Angleterre, imite une ville ancienne et mélange logements, commerces et bureaux.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « D’un autre côté, la vie y est moins chère. »', bon: ['On', 'the other', 'hand,', 'life there', 'is', 'cheaper.'], pieges: ['more'], aide: 'Une main, puis l’autre.', explique: '[[on the other hand]] introduit l’argument opposé. *cheap*, [[cheaper]].' },
+    { type: 'trous', q: 'Ville ou campagne ?', texte: '[[I’d]] {rather|prefer} [[live in a village. It’s]] {quieter|more quiet} [[than a city and there is]] {plenty of|plenty} [[fresh air.]] {On the other hand|On the one hand}[[, there aren’t]] {enough|too} [[shops.]]', aide: 'La dernière partie donne l’inconvénient.', explique: '[[I’d rather]] + verbe simple. [[plenty of]] garde son *of*. L’argument opposé : [[on the other hand]].' },
+  ],
+};

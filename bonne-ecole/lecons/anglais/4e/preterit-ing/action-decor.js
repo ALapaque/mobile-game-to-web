@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir entre le prétérit simple et le prétérit en be + -ing.',
+  tuto: [
+    { t: 'Le décor : was + -ing', texte: 'Pour une action **en cours** dans le passé : ==was ou were + verbe en -ing==.',
+      schema: exemples(['[[I was sleeping.]]', '[[They were watching TV.]]', '[[It was raining.]]']),
+      dit: 'Imagine que tu racontes une histoire. D’abord, tu plantes le décor : il pleuvait, je dormais. En anglais : [[It was raining. I was sleeping.]] C’est le présent en i, n, g, déplacé dans le passé : [[am]] et [[is]] deviennent [[was]], [[are]] devient [[were]].' },
+    { t: 'L’action : prétérit simple', texte: 'Puis l’**événement** arrive. Il est bref, il fait avancer l’histoire : prétérit simple.',
+      schema: exemples(['[[The phone rang.]]', '[[Somebody knocked at the door.]]']),
+      dit: 'Et soudain, il se passe quelque chose. Le téléphone sonna : [[The phone rang.]] On frappa à la porte : [[Somebody knocked at the door.]] C’est le prétérit simple. Il fait avancer l’histoire, comme une photo prise au milieu d’un film.' },
+    { t: 'When et while', texte: '==[[when]]== introduit souvent l’événement. ==[[while]]== (pendant que) introduit le décor.',
+      schema: exemples(['[[I was sleeping when the phone rang.]]', '[[While I was sleeping, the phone rang.]]']),
+      dit: 'Pour réunir les deux, deux petits mots. [[When]], quand, devant l’événement : [[I was sleeping when the phone rang.]] [[While]], pendant que, devant le décor : [[While I was sleeping, the phone rang.]] Le long d’un côté, le bref de l’autre.' },
+    { t: 'L’astuce du français', texte: 'Le décor est souvent à l’**imparfait**, l’événement au **passé composé**.',
+      schema: tableau([['En français', 'En anglais'], ['Je **dormais**…', '[[I was sleeping…]]'], ['…quand il **est arrivé**.', '[[…when he arrived.]]']]),
+      dit: 'Le français t’aide souvent. Je dormais, imparfait : décor, donc [[I was sleeping]]. Il est arrivé, passé composé : événement, donc [[he arrived]]. Mais attention, cette astuce a une limite.' },
+    { t: 'La limite de l’astuce', texte: 'L’imparfait dit aussi l’**habitude** ou l’**état**. Là, pas de -ing !',
+      schema: tableau([['En français', 'En anglais'], ['Quand j’étais petit, je **jouais** au foot le samedi.', '[[When I was little, I played football on Saturdays.]]'], ['Je **savais** la réponse.', '[[I knew the answer.]]']]),
+      dit: 'Quand j’étais petit, je jouais au foot tous les samedis. C’est l’imparfait, mais c’est une habitude : [[I played football on Saturdays.]] Pas de i, n, g. Et les verbes comme savoir ou vouloir n’en prennent pas non plus : [[I knew the answer.]] Pose-toi la question : était-ce en train de se passer ?' },
+  ],
+  retenir: ['Décor, action en cours : **was / were + -ing**.', 'Événement bref : **prétérit simple**.', '[[while]] + décor, [[when]] + événement.', 'Habitude passée et verbes d’état : prétérit simple.'],
+  exos: [
+    { type: 'trous', q: 'Décor ou événement ?', texte: '[[I]] {was walking|walked} [[home when I]] {saw|was seeing} [[a fox.]]', aide: 'Le renard surgit au milieu du trajet.', explique: 'Le trajet est en cours : [[was walking]]. Voir le renard est bref : [[saw]].' },
+    { type: 'choix', q: 'Traduis : « Il pleuvait quand nous sommes partis. »', choix: ['[[It was raining when we left.]]', '[[It rained when we were leaving.]]', '[[It was raining when we were leaving.]]', '[[It rains when we left.]]'], bon: 0, aide: 'Un imparfait, un passé composé.', explique: 'Le décor en *was* + *-ing*, l’événement au prétérit simple.' },
+    { type: 'trous', q: 'Choisis le bon lien.', texte: '{While|During} [[I was cooking, the lights went out. I was cooking]] {when|while} [[the lights went out.]]', aide: 'Le premier est suivi d’un sujet et d’un verbe. Le second annonce l’événement.', explique: '*while* + sujet + verbe pour le décor. [[during]] irait avec un nom : [[during the meal]]. *when* introduit l’événement.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Que faisais-tu à huit heures ? »', bon: ['What', 'were', 'you', 'doing', 'at', 'eight?'], pieges: ['did', 'was'], aide: 'L’action était en cours à ce moment-là.', explique: '*were* passe devant *you*, puis le verbe en -ing.' },
+    { type: 'choix', q: 'Écoute. Que s’est-il passé ?', ecoute: 'She was having a shower when her phone rang.', choix: ['Le téléphone a sonné pendant sa douche.', 'Elle a pris une douche après l’appel.', 'Elle a téléphoné sous la douche.', 'Le téléphone est tombé dans la douche.'], bon: 0, aide: 'Le long, c’est la douche.', explique: 'L’événement, [[rang]], coupe l’action en cours, [[was having]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le verbe à la bonne forme (deux mots) : [[At midnight, we]] … (*sleep*)', bon: 'were sleeping', aide: 'À minuit, c’était en train de se passer.', explique: '*we* demande *were*, puis [[sleeping]].' },
+    { type: 'choix', q: 'Traduis : « Quand j’avais six ans, je détestais les épinards. »', choix: ['[[When I was six, I hated spinach.]]', '[[When I was six, I was hating spinach.]]', '[[When I had six years, I hated spinach.]]', '[[When I was six, I hate spinach.]]'], bon: 0, aide: 'Détester est un état. Et l’âge se dit avec be.', explique: '*hate* est un verbe d’état : pas de -ing, malgré l’imparfait.' },
+    { type: 'trous', q: 'L’alibi.', texte: '[[Last night at ten, I]] {was reading|read} [[in bed. Suddenly, I]] {heard|was hearing} [[a noise. While I]] {was going|went} [[downstairs, somebody]] {closed|was closing} [[the front door.]]', aide: 'Deux décors, deux événements.', explique: 'Lire et descendre sont en cours. Entendre le bruit et la porte qui se ferme sont des événements brefs.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Pendant qu’ils dormaient, le chat a mangé le poisson. »', bon: ['While', 'they', 'were', 'sleeping,', 'the cat', 'ate', 'the fish.'], pieges: ['was', 'eating'], aide: 'they : pluriel. Et le repas du chat est l’événement.', explique: 'Décor : [[were sleeping]]. Événement : [[ate]], prétérit de *eat*.' },
+  ],
+};

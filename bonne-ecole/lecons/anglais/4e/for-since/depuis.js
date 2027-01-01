@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Dire depuis quand, pendant combien de temps et il y a combien de temps.',
+  tuto: [
+    { t: 'Ça dure encore', texte: 'Une action commencée dans le passé qui **continue** : present perfect, là où le français met le **présent** !',
+      schema: tableau([['En français', 'En anglais'], ['J’**habite** ici depuis dix ans.', '[[I have lived here for ten years.]]'], ['Elle **est** malade depuis lundi.', '[[She has been ill since Monday.]]']]),
+      dit: 'Voici sans doute l’erreur la plus célèbre des Français. J’habite ici depuis dix ans : en français, c’est du présent. En anglais, l’action a un pied dans le passé et un pied dans le présent. Il faut donc le present perfect : [[I have lived here for ten years.]] On ne dit jamais : [[I live here for ten years.]]' },
+    { t: 'For : la durée', texte: '==[[for]]== + une **durée** : tu peux la mesurer avec un chronomètre.',
+      schema: exemples(['[[for two hours]]', '[[for a week]]', '[[for ages]]']),
+      dit: 'Depuis se dit de deux façons. Première façon : [[for]], avec une durée. [[For two hours, for a week, for ten years.]] On compte du temps qui passe. [[For ages]], c’est depuis une éternité.' },
+    { t: 'Since : le point de départ', texte: '==[[since]]== + un **point de départ** : tu peux l’entourer sur un calendrier.',
+      schema: exemples(['[[since Monday]]', '[[since 2020]]', '[[since I was six]]']),
+      dit: 'Deuxième façon : [[since]], avec un point de départ. [[Since Monday, since 2020, since I was six.]] On ne compte pas, on montre le début. Le test est simple : ça s’entoure sur un calendrier ? C’est [[since]].' },
+    { t: 'Ago : il y a', texte: 'L’action est **finie** : **prétérit** + durée + ==[[ago]]==.',
+      schema: exemples(['[[I arrived two hours ago.]]', '[[They got married ten years ago.]]']),
+      dit: 'Et [[ago]] ? Là, l’action est finie, on regarde en arrière. C’est donc le prétérit : [[I arrived two hours ago]], je suis arrivé il y a deux heures. Et il se met toujours après la durée.' },
+    { t: 'How long : depuis quand ?', texte: '[[How long have you…?]] demande la durée jusqu’à maintenant.',
+      schema: exemples(['[[How long have you known her? For five years.]]', '[[How long have you been here? Since noon.]]']),
+      dit: 'Pour poser la question : [[How long]]. [[How long have you known her?]] Depuis combien de temps la connais-tu ? On répond avec [[for]] ou avec [[since]]. Attention, [[for]] peut aussi aller avec le prétérit si c’est terminé : [[I lived there for two years]], j’y ai vécu deux ans, mais je n’y vis plus.' },
+  ],
+  retenir: ['Ça continue : **present perfect** + [[for]] ou [[since]].', '**for** + durée, **since** + point de départ.', 'C’est fini : **prétérit** + durée + [[ago]].'],
+  exos: [
+    { type: 'paires', q: 'For ou since ?', paires: [['[[three days]]', '[[for]]'], ['[[last summer]]', '[[since]]'], ['[[a long time]]', '[[for]]'], ['[[1998]]', '[[since]]'], ['[[I was born]]', '[[since]]']], aide: 'Chronomètre ou calendrier ?', explique: 'Une durée : *for*. Un point de départ, même une phrase entière : *since*.' },
+    { type: 'trous', q: 'Choisis bien.', texte: '[[I have known Sam]] {for|since} [[six years. He has lived here]] {since|for} 2021.', aide: 'Une durée, puis une date.', explique: '*for* + durée, *since* + point de départ.' },
+    { type: 'choix', q: 'Traduis : « Elle habite à Dublin depuis trois ans. »', choix: ['[[She has lived in Dublin for three years.]]', '[[She lives in Dublin for three years.]]', '[[She lives in Dublin since three years.]]', '[[She has lived in Dublin since three years.]]'], bon: 0, aide: 'Elle y habite encore, et trois ans est une durée.', explique: 'Present perfect, car ça continue, et *for* devant la durée.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Ils sont arrivés il y a une heure. »', bon: ['They', 'arrived', 'an hour', 'ago.'], pieges: ['have', 'since'], aide: 'C’est fini.', explique: '*ago* demande le prétérit, et vient après la durée.' },
+    { type: 'choix', q: 'Écoute. Cette personne y travaille-t-elle encore ?', ecoute: 'I worked there for two years.', choix: ['Non, c’est fini.', 'Oui, depuis deux ans.', 'Oui, elle vient de commencer.'], bon: 0, aide: 'Quel temps entends-tu : worked ou have worked ?', explique: 'Le prétérit ferme la porte : c’est terminé. [[I have worked there for two years]] dirait le contraire.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[I haven’t eaten]] … [[this morning.]]', bon: 'since', aide: 'Ce matin : durée ou point de départ ?', explique: 'Ce matin est un point de départ : *since*.' },
+    { type: 'choix', q: 'On te demande : [[How long have you played the drums?]] Que réponds-tu ?', choix: ['[[Since I was nine.]]', '[[Three years ago.]]', '[[At nine o’clock.]]', '[[In three years.]]'], bon: 0, aide: 'Tu joues encore.', explique: '*How long have you* : la réponse commence par *for* ou *since*.' },
+    { type: 'trous', q: 'Un mail à l’ami perdu.', texte: '[[Dear Jo, I]] {haven’t seen|don’t see} [[you]] {for|since} [[ages! I moved to Cork two years]] {ago|since}[[. I]] {have had|have} [[a dog]] {since|for} [[Christmas.]]', aide: 'Ce qui dure encore, et ce qui est fini.', explique: '*for ages*, une durée. *two years ago*, c’est fini. *have had* : j’ai un chien depuis Noël, et je l’ai toujours.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Depuis quand la connais-tu ? »', bon: ['How', 'long', 'have', 'you', 'known', 'her?'], pieges: ['do', 'know'], aide: 'La relation continue.', explique: '*How long* + *have you* + participe passé : [[know]], [[knew]], [[known]].' },
+  ],
+};

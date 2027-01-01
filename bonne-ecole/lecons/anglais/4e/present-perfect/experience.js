@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Parler de ses expériences avec ever et never.',
+  tuto: [
+    { t: 'Un nouveau temps', texte: '==have ou has + participe passé==. Il fait un **bilan** : ce que j’ai vécu jusqu’à maintenant.',
+      schema: exemples(['[[I have visited London.]]', '[[She has met a famous actor.]]']),
+      dit: 'Voici un temps que le français n’a pas vraiment : le present perfect. Il se construit avec [[have]] et un participe passé. [[I have visited London.]] J’ai visité Londres. Quand ? On s’en moque. Ce qui compte, c’est que maintenant, je connais Londres.' },
+    { t: 'Le participe passé', texte: 'Réguliers : **-ed**, comme le prétérit. Irréguliers : la **troisième colonne**.',
+      schema: tableau([['Verbe', 'Prétérit', 'Participe passé'], ['[[see]]', '[[saw]]', '[[seen]]'], ['[[do]]', '[[did]]', '[[done]]'], ['[[eat]]', '[[ate]]', '[[eaten]]'], ['[[be]]', '[[was / were]]', '[[been]]'], ['[[meet]]', '[[met]]', '[[met]]']]),
+      dit: 'Le participe passé, c’est la fameuse troisième colonne de la liste des verbes irréguliers. [[See, saw, seen. Do, did, done. Eat, ate, eaten. Be, was, been. Meet, met, met.]] Pour les réguliers, rien de neuf : e, d.' },
+    { t: 'Ever et never', texte: '==[[ever]]== : déjà, dans ta vie. ==[[never]]== : jamais. Ils se placent **avant le participe**.',
+      schema: exemples(['[[Have you ever eaten snails?]]', '[[I have never seen snow.]]']),
+      dit: '[[Have you ever eaten snails?]] As-tu déjà mangé des escargots ? [[Ever]], c’est : une fois dans ta vie. Et pour répondre : [[I have never eaten snails.]] Je n’en ai jamais mangé. Les deux mots se glissent juste avant le participe passé.' },
+    { t: 'Been ou gone ?', texte: 'Deux façons d’être « allé » quelque part.',
+      schema: tableau([['La phrase', 'Le sens'], ['[[She has been to Rome.]]', 'Elle y est allée… et elle est revenue.'], ['[[She has gone to Rome.]]', 'Elle y est partie : elle n’est pas là.']]),
+      dit: 'Petit piège utile. [[She has been to Rome]] : elle est déjà allée à Rome, et elle est revenue. [[She has gone to Rome]] : elle est partie à Rome, et elle y est encore. Si tu cherches Mia dans la maison et qu’on te répond [[she has gone to Rome]], inutile de regarder sous le lit.' },
+    { t: 'Et si on donne la date ?', texte: 'Dès qu’on dit **quand**, on repasse au **prétérit**.',
+      schema: exemples(['[[Have you ever been to London? Yes, I have.]]', '[[I went there in 2024.]]']),
+      dit: 'La règle d’or : pas de date avec le present perfect. [[Have you ever been to London? Yes, I have.]] Et dès que tu racontes quand, tu changes de temps : [[I went there in 2024.]] L’expérience d’abord, l’histoire ensuite.' },
+  ],
+  retenir: ['**have / has + participe passé** : un bilan, sans date.', '[[Have you ever…?]] [[I have never…]] : avant le participe.', '[[been to]] : allé et revenu. [[gone to]] : parti, encore là-bas.', 'Avec une **date** : prétérit.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque verbe à son participe passé.', paires: [['[[see]]', '[[seen]]'], ['[[do]]', '[[done]]'], ['[[eat]]', '[[eaten]]'], ['[[be]]', '[[been]]'], ['[[meet]]', '[[met]]']], aide: 'Un seul ne finit pas par n ou ne.', explique: 'La troisième colonne : [[seen]], [[done]], [[eaten]], [[been]], [[met]].' },
+    { type: 'trous', q: 'Have ou has ?', texte: '{Have|Has} [[you ever ridden a horse? My cousin]] {has|have} [[never]] {seen|saw} [[the sea.]]', aide: 'you, puis my cousin. Et une troisième colonne.', explique: '*have you*, *my cousin has*, et le participe passé [[seen]].' },
+    { type: 'choix', q: 'Écoute la question. Que demande-t-on ?', ecoute: 'Have you ever eaten snails?', choix: ['Si tu en as déjà mangé, une fois dans ta vie', 'Si tu en manges souvent', 'Si tu en as mangé hier', 'Si tu veux en manger'], bon: 0, aide: 'ever : dans toute ta vie.', explique: '*Have you ever* + participe passé : une question sur l’expérience.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Je n’ai jamais vu de baleine. »', bon: ['I', 'have', 'never', 'seen', 'a whale.'], pieges: ['ever', 'saw'], aide: 'Jamais se glisse devant le participe.', explique: '*have* + *never* + participe passé.' },
+    { type: 'choix', q: 'Mia n’est pas à la maison. Elle est à Rome. Que dit sa mère ?', choix: ['[[She has gone to Rome.]]', '[[She has been to Rome.]]', '[[She has went to Rome.]]', '[[She have gone to Rome.]]'], bon: 0, aide: 'Elle n’est pas encore revenue.', explique: '[[gone]] : partie, encore là-bas. [[been]] : allée et revenue.' },
+    { type: 'trous', q: 'Present perfect ou prétérit ?', texte: '[[I]] {have met|met} [[a lot of actors in my life. I]] {met|have met} [[Emma Watson in 2023.]]', aide: 'Cherche la date.', explique: 'Un bilan sans date : [[have met]]. Avec *in 2023* : [[met]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le participe passé : [[Have you ever]] … [[a blog?]] (*write*)', bon: 'written', aide: 'write, wrote…', explique: '[[write]], [[wrote]], [[written]], avec deux t.' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[I have seen him yesterday.]]', '[[I have never seen him.]]', '[[I saw him yesterday.]]', '[[Have you seen him?]]'], bon: 0, aide: 'Date et present perfect ne s’entendent pas.', explique: '*yesterday* est une date : il faut [[I saw him yesterday]].' },
+    { type: 'trous', q: 'L’interview du chef.', texte: '{Have|Did} [[you ever cooked for a king? Yes, I]] {have|did}[[! When]] {did you cook|have you cooked} [[for him? I]] {cooked|have cooked} [[for him last year.]]', aide: 'L’expérience d’abord, la date ensuite.', explique: 'Expérience : present perfect. *When* et *last year* demandent le prétérit.' },
+  ],
+};
