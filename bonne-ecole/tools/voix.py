@@ -26,7 +26,16 @@ for (const M of MATIERES) for (const c of CLASSES) for (const l of lecons(M, c))
   for (const p of D.tuto) {{ met(p.dit || p.texte); mots(p.texte); mots(p.schema); }}
   D.retenir.forEach(t => mots(t)); for (const x of D.exos) if (typeof x === 'object') {{ if (x.ecoute) met(`[[${{x.ecoute}}]]`, x.langue); mots(x.explique, x.langue); }}
 }}
-console.log(JSON.stringify(r)); process.exit(0);"""]))
+process.stdout.write(JSON.stringify(r), () => process.exit(0));"""]))
+
+def deja(id, o):
+    F = f'{ICI}/voix/{id}.bin'
+    if not os.path.exists(F): return {}
+    b = open(F, 'rb').read(); n = struct.unpack('>I', b[:4])[0]; return {k: b[4 + n + d:4 + n + d + t] for k, (d, t) in json.loads(b[4:4 + n]).items() if k in o}
+if os.environ.get('LOT'):   # LOT=3/40 : la troisième part sur quarante de ce qui reste à dire, pour enregistrer sur plusieurs machines (.github/workflows/voix.yml)
+    i, n = map(int, os.environ['LOT'].split('/')); parts = [[0, []] for _ in range(n)]; reste = {id: sum(len(t) + 15 for k, (l, t) in o.items() if k not in g) for id, o in TEXTES.items() for g in [deja(id, o)]}
+    for id in sorted((x for x in reste if reste[x]), key=lambda x: (-reste[x], x)): p = min(parts, key=lambda p: p[0]); p[0] += reste[id]; p[1].append(id)
+    TEXTES = {id: TEXTES[id] for id in parts[i - 1][1]}; print(f'{len(TEXTES)} leçons, {parts[i - 1][0]} signes', flush=True)
 
 
 def mots(t): return ''.join(re.findall('[a-z0-9]+', ''.join(c for c in unicodedata.normalize('NFD', t.lower()) if not unicodedata.combining(c))))
@@ -93,9 +102,7 @@ def ecrit(F, garde):
 if __name__ == '__main__':
     charge(); t0 = time.time(); total = 0
     for id, o in TEXTES.items():
-        F = f'{ICI}/voix/{id}.bin'; garde = {}
-        if os.path.exists(F):
-            b = open(F, 'rb').read(); n = struct.unpack('>I', b[:4])[0]; garde = {k: b[4 + n + d:4 + n + d + t] for k, (d, t) in json.loads(b[4:4 + n]).items() if k in o}
+        F = f'{ICI}/voix/{id}.bin'; garde = deja(id, o)
         for k, (l, t) in o.items():
             if k in garde: continue
             xs = []; pire = 0
