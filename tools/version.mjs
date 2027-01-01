@@ -11,7 +11,8 @@ const src = readFileSync('sw.js', 'utf8'), mark = 'const BUILD = null;';
 if (!src.includes(mark)) throw new Error('sw.js : repère « ' + mark + ' » introuvable');
 const FILES = new Function('self', src + ';return FILES')({ addEventListener() { } }), files = {}, missing = [];
 for (const f of FILES) { const h = all[f === './' ? 'index.html' : f.endsWith('/') ? f + 'index.html' : f]; if (h) files[f] = h; else missing.push(f); }
+for (const f in all) if (/^bonne-ecole\/lecons\/.+\.js$/.test(f)) files[f] = all[f];   // les leçons : pas besoin de les annoncer dans FILES
 if (missing.length) throw new Error('Fichiers annoncés dans sw.js mais absents : ' + missing.join(', '));
 const version = sha(JSON.stringify(all));
 writeFileSync('sw.js', src.replace(mark, () => `const BUILD = ${JSON.stringify({ version, files })};`));
-console.log(`Version ${version}, ${FILES.length} fichiers hors ligne`);
+console.log(`Version ${version}, ${Object.keys(files).length} fichiers hors ligne`);

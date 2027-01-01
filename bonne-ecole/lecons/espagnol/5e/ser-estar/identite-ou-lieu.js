@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir entre « ser » et « estar » pour dire qui on est, comment on va et où l’on se trouve.',
+  tuto: [
+    { t: 'Deux verbes pour « être »', texte: 'En français, un seul verbe : *être*. En espagnol, il y en a **deux** : [[ser]] et [[estar]]. Ils ne veulent pas dire la même chose.',
+      schema: exemples(['[[Soy Lucía.]]', '[[Estoy en Madrid.]]'], 'es'),
+      dit: 'En français, on a un seul verbe : être. En espagnol, il y en a deux : [[ser]], et [[estar]]. Écoute Lucía. [[Soy Lucía. Estoy en Madrid.]] Je suis Lucía. Je suis à Madrid. Deux fois « je suis », mais deux verbes différents.' },
+    { t: 'Ser : ce qu’on est', texte: '[[ser]] dit **l’identité** : le nom, l’origine, le métier, le caractère, la couleur. C’est une caractéristique.',
+      schema: exemples(['[[Soy francés.]]', '[[Mi madre es médica.]]', '[[El coche es rojo.]]'], 'es'),
+      dit: 'On utilise [[ser]] pour dire ce qu’on est : son identité, son origine, son métier, son caractère. [[Soy francés.]] Je suis français. [[Mi madre es médica.]] Ma mère est médecin. [[El coche es rojo.]] La voiture est rouge.' },
+    { t: 'Estar : où on est, comment on est', texte: '[[estar]] dit **où** se trouve quelqu’un ou quelque chose, et **comment** il va en ce moment. C’est une situation.',
+      schema: exemples(['[[El libro está en la mesa.]]', '[[Estoy cansado.]]'], 'es'),
+      dit: 'On utilise [[estar]] pour deux choses. D’abord, le lieu : [[el libro está en la mesa.]] Le livre est sur la table. Ensuite, l’état du moment : [[estoy cansado.]] Je suis fatigué.' },
+    { t: 'Les formes au présent', texte: 'Ces deux verbes sont irréguliers. Apprends-les **à voix haute**. Attention aux accents de [[estás]], [[está]] et [[están]].',
+      schema: tableau([['', 'ser', 'estar'], ['je', '[[soy]]', '[[estoy]]'], ['tu', '[[eres]]', '[[estás]]'], ['il, elle', '[[es]]', '[[está]]'], ['nous', '[[somos]]', '[[estamos]]'], ['vous', '[[sois]]', '[[estáis]]'], ['ils, elles', '[[son]]', '[[están]]']], 'es'),
+      dit: 'Voici les formes au présent. Répète après moi. D’abord ser. [[Soy, eres, es, somos, sois, son.]] Et maintenant estar. [[Estoy, estás, está, estamos, estáis, están.]]' },
+    { t: 'La bonne question', texte: 'Demande-toi :\n\n**Qui est-ce ? Comment est-il, en général ?** → [[ser]]\n\n**Où est-il ? Comment va-t-il, là, maintenant ?** → [[estar]]',
+      dit: 'Pour choisir, pose-toi la bonne question. Qui est-ce ? Comment est-il, en général ? C’est ser. Où est-il ? Comment va-t-il, maintenant ? C’est estar. À toi de jouer !' },
+  ],
+  retenir: ['[[ser]] : identité, origine, métier, caractère.', '[[estar]] : lieu, et état du moment.', '[[soy, eres, es, somos, sois, son]]', '[[estoy, estás, está, estamos, estáis, están]]'],
+  exos: [
+    { type: 'trous', q: 'Je suis Pablo.', texte: '{Soy|Estoy} [[Pablo.]]', aide: 'Un prénom, c’est l’identité.', explique: 'Le nom fait partie de l’identité : *ser*.' },
+    { type: 'trous', q: 'Je suis à Séville.', texte: '{Estoy|Soy} [[en Sevilla.]]', aide: 'Où ? C’est un lieu.', explique: 'On dit où l’on se trouve : *estar*.' },
+    { type: 'choix', q: 'Écoute. Que dit cette personne ?', ecoute: 'Mi hermana está en el parque.', choix: ['Ma sœur est au parc.', 'Ma sœur est sympathique.', 'Mon frère est au parc.'], bon: 0, aide: 'Cherche le lieu à la fin de la phrase.', explique: '[[Mi hermana]] : ma sœur. [[en el parque]] : un lieu, donc *está*.' },
+    { type: 'paires', q: 'Relie chaque phrase à la raison du choix.', paires: [['[[Es de México.]]', 'l’origine'], ['[[Está en casa.]]', 'le lieu'], ['[[Está enferma.]]', 'l’état du moment'], ['[[Es profesor.]]', 'le métier']], aide: 'es vient de ser, está vient de estar.', explique: 'Origine et métier : *ser*. Lieu et état du moment : *estar*.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec la bonne forme : [[Nosotros]] … [[españoles.]] (nous sommes espagnols)', bon: 'somos', aide: 'La nationalité est une identité. Cherche le verbe ser avec « nous ».', explique: 'Nationalité : *ser*. Avec [[nosotros]], c’est [[somos]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète avec la bonne forme : [[¿Dónde]] … [[mis llaves?]] (où sont mes clés ?)', bon: 'están', aide: 'Dónde veut dire où. Et il y a un accent à la fin.', explique: 'Un lieu, au pluriel : [[están]], avec un accent sur le a.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Aujourd’hui, Ana est triste. »', bon: ['Hoy', 'Ana', 'está', 'triste.'], pieges: ['es'], aide: 'C’est son humeur d’aujourd’hui.', explique: 'Un état du moment : *estar*. [[Hoy Ana está triste.]]' },
+    { type: 'trous', q: 'Un portrait pour finir.', texte: '[[Diego]] {es|está} [[alto y simpático.]] {Es|Está} [[de Granada. Ahora]] {está|es} [[en clase y]] {está|es} [[contento.]]', aide: 'Ahora veut dire maintenant.', explique: 'Portrait et origine : *es*. Lieu et humeur du moment : *está*.' },
+  ],
+};

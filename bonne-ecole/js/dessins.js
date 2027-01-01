@@ -1,0 +1,18 @@
+// Les dessins des cahiers, un par matière, en aplats. Ils débordent du coin de la couverture.
+const d = (v, c) => `<svg viewBox="${v}" aria-hidden="true">${c}</svg>`;
+export const DESSINS = {
+  maths: d('0 0 100 100', '<path fill="#ffd23f" fill-rule="evenodd" d="M6 94V8L94 94ZM24 76H52L24 49Z"/><path fill="none" stroke="#14245c" stroke-width="3" d="M6 24h8M6 38h8M6 52h8M6 66h8M6 80h8M20 94v-8M34 94v-8M48 94v-8M62 94v-8M76 94v-8"/>'),
+  francais: d('0 0 100 100', '<path fill="#fff" d="M94 4C60 6 30 26 20 66L34 74C70 70 92 42 94 4Z"/><path fill="#ffc9bd" d="M94 4C72 26 46 46 27 70L34 74C70 70 92 42 94 4Z"/><path fill="none" stroke="#5a0f12" stroke-width="4" stroke-linecap="round" d="M76 24C52 44 30 66 12 96M50 47l-4-14M62 37l16 1M38 59l-5-12M46 53l17 3"/>'),
+  anglais: d('0 0 100 100', '<path fill="#fff" d="M10 34H76V62A26 26 0 0 1 50 88H36A26 26 0 0 1 10 62Z"/><path fill="none" stroke="#fff" stroke-width="8" d="M76 44h6a10 10 0 0 1 0 24h-7"/><path fill="#ffd23f" d="M44 34v20l-7-4-7 4V34Z"/><path fill="#06343b" d="M2 90H84V96H2Z"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M30 24c-5-6 5-9 0-16M46 24c-5-6 5-9 0-16M62 24c-5-6 5-9 0-16"/>'),
+  espagnol: d('0 0 100 100', '<path fill="#d62828" d="M50 92 4 46A62 62 0 0 1 96 46Z"/><path fill="#fff" d="M50 92 25 67A35 35 0 0 1 75 67Z"/><path fill="none" stroke="#5a1200" stroke-width="3.500" stroke-linecap="round" d="M50 92 4 46M50 92 20 34M50 92 38 28M50 92 62 28M50 92 80 34M50 92 96 46"/><circle cx="50" cy="92" r="5" fill="#5a1200"/>'),
+  'histoire-geo': d('0 0 100 100', '<circle cx="48" cy="42" r="33" fill="#9fe0ff"/><path fill="#ffd23f" d="M30 18c9-7 20-7 22 1s-9 8-7 16-9 13-15 5-9-15 0-22ZM56 38c8-4 20 0 22 7s-7 24-15 23-3-13-9-17-5-9 2-13Z"/><path fill="none" stroke="#08351c" stroke-width="5" stroke-linecap="round" d="M70 6A42 42 0 1 1 12 68M44 84V94M26 96H64"/>'),
+  'physique-chimie': d('0 0 100 100', '<path fill="#fff" d="M38 6H62V36L88 84A8 8 0 0 1 81 96H19A8 8 0 0 1 12 84L38 36Z"/><path fill="#62e08a" d="M28 62H72L83 84A4 4 0 0 1 80 90H20A4 4 0 0 1 17 84Z"/><circle cx="42" cy="76" r="5" fill="#fff"/><circle cx="58" cy="70" r="3.500" fill="#fff"/><circle cx="60" cy="82" r="4" fill="#fff"/><path stroke="#2b0d52" stroke-width="5" stroke-linecap="round" d="M34 6H66"/>'),
+};
+const i = c => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${c}</svg>`;
+export const I = {
+  retour: i('<path d="M15 4 7 12l8 8"/>'), fermer: i('<path d="M5 5l14 14M19 5 5 19"/>'), lire: i('<path class="p" d="M7 4.500v15l12-7.500Z"/>'), pause: i('<path d="M8 5v14M16 5v14"/>'), son: i('<path d="M4 9.500v5h3.500L13 19V5L7.500 9.500ZM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>'),
+  muet: i('<path d="M4 9.500v5h3.500L13 19V5L7.500 9.500ZM17 9.500l5 5M22 9.500l-5 5"/>'), plus: i('<path d="M12 5v14M5 12h14"/>'), suite: i('<path d="M9 4l8 8-8 8"/>'), fiche: i('<path d="M4 20l1-4L16 5l3 3L8 19ZM14 7l3 3"/>'), coche: i('<path d="M4 13l5 5L20 6"/>'), maison: i('<path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/>'), aide: i('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V15h7v-1.100A6 6 0 0 0 12 3Z"/>'), partage: i('<path d="M12 15V4M8 7.500L12 3.500l4 4M6 11v9h12v-9"/>'),
+};
+/** Un bon point : le petit carton que l'on gagnait à l'école. */
+export const bonPoint = gagne => `<svg class="bp${gagne ? ' gagne' : ''}" viewBox="0 0 34 24" aria-hidden="true"><path class="carton" d="M2 2H32V22H2Z"/><path class="cadre" d="M5 5H29V19H5Z"/><path class="signe" d="M11 12l4 4 8-8"/></svg>`;
+export const bonsPoints = n => `<span class="bps" role="img" aria-label="${n} bon${n > 1 ? 's' : ''} point${n > 1 ? 's' : ''} sur 3">${[0, 1, 2].map(k => bonPoint(k < n)).join('')}</span>`;

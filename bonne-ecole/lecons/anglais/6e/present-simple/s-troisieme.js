@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Mettre le -s au bon endroit quand on parle de quelqu’un au présent.',
+  tuto: [
+    { t: 'Ce qu’on fait d’habitude', texte: 'Le **présent simple** sert à parler de ses habitudes et de ce qui est toujours vrai.\n\nAvec [[I]], [[you]], [[we]] et [[they]], le verbe ne change pas du tout.',
+      schema: exemples(['[[I play tennis.]]', '[[You play tennis.]]', '[[They play tennis.]]']),
+      dit: 'En anglais, le présent simple sert à parler de ses habitudes. Avec I, you, we et they, c’est facile : le verbe ne change pas. Écoute. [[I play tennis. You play tennis. They play tennis.]]' },
+    { t: 'He, she, it : on ajoute -s', texte: 'Quand on parle d’**une seule personne** ou d’**une seule chose**, le verbe prend un ==-s==.\n\nC’est la seule terminaison du présent simple.',
+      schema: exemples(['[[He plays tennis.]]', '[[She likes music.]]', '[[It works.]]']),
+      dit: 'Mais quand on parle d’une seule personne, ou d’une seule chose, le verbe prend un s. Écoute bien la fin du verbe. [[He plays tennis. She likes music. It works.]] Ce s se prononce toujours !' },
+    { t: 'Parfois, c’est -es', texte: 'Après **-s, -sh, -ch, -x** ou **-o**, on écrit ==-es==.\n\nSi le verbe finit par une consonne et **-y**, le y devient ==-ies==. Mais [[play]] garde son y, parce qu’il y a une voyelle devant.',
+      schema: tableau([['Le verbe', 'Avec he, she, it'], ['[[watch]]', '[[watches]]'], ['[[go]]', '[[goes]]'], ['[[study]]', '[[studies]]'], ['[[play]]', '[[plays]]']]),
+      dit: 'Parfois, on écrit e, s. C’est le cas après c, h, comme dans [[he watches]], ou après un o : [[she goes]]. Et quand le verbe finit par une consonne et un y, le y se transforme : [[I study, he studies.]]' },
+    { t: 'Un verbe à part : have', texte: '[[have]] devient ==[[has]]== avec *he*, *she* et *it*.',
+      schema: exemples(['[[I have a dog.]]', '[[She has a cat.]]']),
+      dit: 'Un seul verbe à apprendre par cœur aujourd’hui : avoir. On dit : [[I have a dog]], mais : [[she has a cat.]]' },
+    { t: 'Le bon réflexe', texte: 'Cherche **de qui on parle**. [[My sister]], c’est *she*. [[Tom]], c’est *he*. [[The bus]], c’est *it*.\n\nMais [[Tom and Lily]], c’est *they* : pas de -s !',
+      dit: 'Pour ne jamais oublier, demande-toi de qui on parle. [[My sister]], c’est elle, donc s. [[Tom]], c’est lui, donc s. Mais [[Tom and Lily]], ils sont deux : pas de s sur le verbe. À toi !' },
+  ],
+  retenir: ['[[he]], [[she]], [[it]] : le verbe prend **-s**.', 'Après -s, -sh, -ch, -x, -o : **-es**. Consonne + y : **-ies**.', '[[have]] devient [[has]].'],
+  exos: [
+    { type: 'trous', q: 'Choisis la bonne forme.', texte: '[[My brother]] {plays|play} [[football.]]', aide: 'My brother, c’est he.', explique: '[[My brother]], c’est une seule personne, *he* : le verbe prend -s.' },
+    { type: 'choix', q: 'Écoute. Qu’as-tu entendu ?', ecoute: 'She likes chocolate.', choix: ['[[She likes chocolate.]]', '[[She like chocolate.]]', '[[They like chocolate.]]'], bon: 0, aide: 'Réécoute le début, puis la fin du verbe.', explique: 'On entend *she*, et le -s à la fin de *likes*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Elle va à l’école à pied. »', bon: ['She', 'walks', 'to', 'school.'], pieges: ['walk'], aide: 'Il y a un mot en trop. She demande un -s.', explique: '*She* + verbe avec -s : [[She walks to school.]]' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le verbe entre parenthèses : [[He]] … [[TV every evening.]] (*watch*)', bon: 'watches', aide: 'watch finit par -ch.', explique: 'Après -ch, on ajoute -es : [[He watches TV every evening.]]' },
+    { type: 'trous', q: 'De qui parle-t-on ?', texte: '[[Tom and Lily]] {live|lives} [[in London. Lily]] {has|have} [[a dog.]]', aide: 'Tom and Lily, c’est they. Lily toute seule, c’est she.', explique: 'Ils sont deux : pas de -s. Lily, c’est *she* : *have* devient *has*.' },
+    { type: 'paires', q: 'Relie chaque verbe à sa forme avec [[she]].', paires: [['[[go]]', '[[goes]]'], ['[[study]]', '[[studies]]'], ['[[have]]', '[[has]]'], ['[[read]]', '[[reads]]']], aide: 'Regarde la dernière lettre de chaque verbe.', explique: 'Après -o : -es. Consonne + y : -ies. *have* est irrégulier. Les autres : -s.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le verbe entre parenthèses : [[My cat]] … [[all day.]] (*sleep*)', bon: 'sleeps', aide: 'My cat, c’est une seule chose ou un seul animal.', explique: '[[My cat]], c’est *it* ou *he* : [[My cat sleeps all day.]]' },
+    { type: 'ordre', q: 'Écoute, puis remets la phrase dans l’ordre.', ecoute: 'My father drinks tea in the morning.', bon: ['My father', 'drinks', 'tea', 'in the', 'morning.'], aide: 'Réécoute autant de fois que tu veux.', explique: 'Sujet, verbe, complément : [[My father drinks tea in the morning.]]' },
+  ],
+};

@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir entre « a » et « à » sans hésiter.',
+  tuto: [
+    { t: 'Deux mots, un seul son', texte: '« a » et « à » se prononcent pareil. Ce sont des **homophones**. Mais ils n’ont pas le même métier dans la phrase.',
+      schema: exemples(['Nina ==a== un vélo rouge.', 'Nina va ==à== l’école.']),
+      dit: 'Écoute ces deux phrases. Nina a un vélo rouge. Nina va à l’école. Tu entends deux fois le même son, mais il ne s’écrit pas pareil. Ces deux mots sont des homophones : même prononciation, mais pas le même rôle dans la phrase.' },
+    { t: '« a », c’est le verbe avoir', texte: '« a » sans accent est le verbe **avoir**, conjugué au présent avec *il*, *elle* ou *on*.\n\nIl veut dire « posséder », ou bien il aide à former le passé composé.',
+      schema: exemples(['Il ==a== faim.', 'Elle ==a== fini son livre.']),
+      dit: 'Sans accent, c’est le verbe avoir, au présent, avec il, elle, ou on. Il a faim. On le trouve aussi dans le passé composé : elle a fini son livre.' },
+    { t: '« à », c’est une préposition', texte: '« à » avec un accent grave est une **préposition**, un petit mot invariable. Elle introduit un lieu, une heure, une personne, ou un verbe à l’infinitif.',
+      schema: exemples(['Rendez-vous ==à== midi.', 'Je parle ==à== mon frère.', 'Une machine ==à== laver']),
+      dit: 'Avec un accent grave, c’est une préposition : un petit mot qui ne change jamais. Elle introduit un lieu, une heure, une personne, ou un verbe à l’infinitif. Rendez-vous à midi. Je parle à mon frère. Une machine à laver.' },
+    { t: 'Le test qui marche toujours', texte: 'Mets la phrase au passé : essaie de remplacer par ==avait==.\n\nSi la phrase reste correcte, c’est le verbe : écris **a**. Sinon, écris **à**.',
+      schema: tableau([['La phrase', 'Avec « avait »', 'On écrit'], ['Il … froid', 'Il avait froid : ça marche', '**a**'], ['Il va … Lyon', 'Il va avait Lyon : impossible', '**à**']]),
+      dit: 'Et voici le test qui marche toujours. Remplace le mot par : avait. Il avait froid ? Ça marche. C’est donc le verbe avoir, et on écrit a, sans accent. Il va avait Lyon ? Impossible ! On écrit donc à, avec un accent.' },
+    { t: 'Attention au piège', texte: 'Devant un **participe passé**, c’est « a » : *Elle a mang**é***. Devant un **infinitif**, c’est « à » : *Elle a un gâteau à mang**er***.\n\nLes deux peuvent être dans la même phrase. Fais le test à chaque fois.',
+      dit: 'Dernier piège. Devant un participe passé, c’est le verbe : elle a mangé. Devant un infinitif, c’est la préposition : un gâteau à manger. Les deux se croisent parfois dans la même phrase. Alors, fais le test à chaque fois. À toi !' },
+  ],
+  retenir: ['**a** : verbe avoir. On peut dire **avait** à la place.', '**à** : préposition invariable. « avait » est impossible.', 'Devant un infinitif, c’est toujours **à**.'],
+  exos: [
+    { type: 'trous', q: 'Choisis la bonne écriture.', texte: 'Mon voisin {a|à} trois chats.', aide: 'Mon voisin avait trois chats : est-ce que ça marche ?', explique: 'On peut dire « avait trois chats » : c’est le verbe avoir.' },
+    { type: 'trous', q: 'Choisis la bonne écriture.', texte: 'Nous arrivons {à|a} la gare.', aide: 'Essaie avec « avait ».', explique: '« Nous arrivons avait la gare » est impossible : c’est la préposition, qui introduit ici un lieu.' },
+    { type: 'trous', q: 'Deux fois dans la même phrase.', texte: 'Elle {a|à} téléphoné {à|a} sa grand-mère.', aide: 'Fais le test pour chacun des deux.', explique: '« Elle avait téléphoné » marche. « avait sa grand-mère » ne marche pas ici : on téléphone **à** quelqu’un.' },
+    { type: 'choix', q: 'Quel mot permet de faire le test ?', choix: ['avait', 'était', 'allait', 'et'], bon: 0, aide: 'C’est le verbe avoir, à l’imparfait.', explique: '« avait » est le verbe avoir à l’imparfait : s’il peut remplacer le mot, c’est bien le verbe.' },
+    { type: 'trous', q: 'Attention au piège.', texte: 'Il {a|à} une leçon {à|a} apprendre.', aide: 'Regarde le verbe qui suit le deuxième : « apprendre » est à l’infinitif.', explique: '« Il avait une leçon » marche. Devant l’infinitif « apprendre », c’est toujours **à**.' },
+    { type: 'paires', q: 'Relie chaque exemple à ce que « à » introduit.', paires: [['à midi', 'une heure'], ['à Marseille', 'un lieu'], ['à ma sœur', 'une personne'], ['à réparer', 'un verbe à l’infinitif']], aide: 'Demande-toi : où, quand, qui, ou quoi faire ?', explique: 'La préposition « à » sert dans beaucoup de situations, mais elle s’écrit toujours pareil.' },
+    { type: 'choix', q: 'Quelle phrase est bien écrite ?', choix: ['Il a oublié son sac à la cantine.', 'Il à oublié son sac à la cantine.', 'Il a oublié son sac a la cantine.', 'Il à oublié son sac a la cantine.'], bon: 0, aide: 'Il y a deux mots à vérifier dans chaque phrase.', explique: '« Il avait oublié » : **a**. « à la cantine » est un lieu : **à**.' },
+    { type: 'trous', q: 'Un petit texte pour finir.', texte: 'Hier, Sami {a|à} couru jusqu’{à|a} la plage. Il {a|à} nagé, puis il {a|à} mangé une glace {à|a} la fraise.', aide: 'Teste « avait » cinq fois, calmement.', explique: '« avait couru », « avait nagé », « avait mangé » : verbe avoir. « jusqu’à » et « à la fraise » : préposition.' },
+  ],
+};
