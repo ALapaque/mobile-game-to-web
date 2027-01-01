@@ -131,7 +131,7 @@ const FILES = [
     'js/main.js', 'js/themes.js', 'js/regles.js', 'js/dessins.js', 'js/save.js', 'js/audio.js',
     'sounds/allume.mp3', 'sounds/boum.mp3', 'sounds/couic.mp3', 'sounds/debut.mp3', 'sounds/flac.mp3', 'sounds/gagne.mp3', 'sounds/meche.mp3', 'sounds/pop.mp3', 'sounds/siffle.mp3', 'sounds/surgit.mp3', 'sounds/tic.mp3', 'sounds/toc.mp3', 'sounds/touche.mp3']),
   ...under('bonne-ecole/', ['', 'css/style.css', 'fonts/atkinson.woff2', 'fonts/atkinson-italic.woff2', 'fonts/gabarito.woff2', 'fonts/playwrite-fr.woff2',
-    ...['dessins', 'exos', 'fete', 'hasard', 'main', 'parcours', 'pince', 'progres', 'save', 'schemas', 'suivi', 'texte', 'voix'].map(f => `js/${f}.js`),
+    ...['dessins', 'exos', 'fete', 'hasard', 'main', 'parcours', 'pince', 'progres', 'rappel', 'save', 'schemas', 'suivi', 'texte', 'voix'].map(f => `js/${f}.js`),
     ...['index', 'format', 'maths', 'francais', 'anglais', 'espagnol', 'histoire-geo', 'physique-chimie'].map(f => `programme/${f}.js`)]),   // les leçons s'ajoutent toutes seules (tools/version.mjs), leurs voix restent à part
 ];
 const STABLE = /\/(vendor|fonts|icons)\//, OURS = /^(jeux|dernier-pont)-/;   // dernier-pont- : caches d'avant la page d'accueil
@@ -162,6 +162,21 @@ async function fill() {
   if (BUILD) await c.put(HASHES, new Response(JSON.stringify(BUILD.files)));
 }
 self.addEventListener('install', e => { e.waitUntil(fill()); });
+// Le rappel d'un parent (bonne-ecole/js/rappel.js). Le téléphone exige qu'une notification s'affiche à chaque message reçu
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data.json() || {}; } catch { }
+  const mot = (v, n, sinon) => typeof v === 'string' && v ? v.slice(0, n) : sinon, id = v => typeof v === 'string' && /^[a-z0-9-]{1,20}$/.test(v) ? v : '';
+  e.waitUntil(self.registration.showNotification(mot(d.t, 60, 'Bonne École'), { body: mot(d.b, 160, 'Une petite étape ? Trois minutes suffisent.'), icon: 'icons/icon-192.png', lang: 'fr', tag: 'rappel', renotify: true, data: `bonne-ecole/#/rappel/${id(d.e)}/${id(d.m)}` }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close(); const u = new URL(e.notification.data || 'bonne-ecole/', self.registration.scope).href;
+  e.waitUntil((async () => {
+    const l = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }), c = l.find(c => c.url.includes('/bonne-ecole/')) || l[0];
+    if (!c) return self.clients.openWindow(u);
+    if (!c.url.includes('#/lecon/')) try { await c.navigate(u); } catch { return self.clients.openWindow(u); }   // une leçon en cours ne s'interrompt pas
+    return c.focus();
+  })());
+});
 self.addEventListener('message', e => { if (e.data === 'maj') self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => OURS.test(k) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 

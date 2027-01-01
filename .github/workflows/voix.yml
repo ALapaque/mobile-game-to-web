@@ -47,7 +47,7 @@ jobs:
       contents: write
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 18
       matrix:
         lot: ${{ fromJSON(needs.modeles.outputs.lots) }}
     steps:

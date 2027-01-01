@@ -57,6 +57,7 @@ Le parent crée un code de douze signes ; l'enfant l'accepte en scannant le QR c
 - **Stockage durable** : un espace Vercel Blob **privé** relié au projet (Vercel, projet, Storage, Create Storage, Blob, Private). Rien d'autre à régler. L'offre gratuite bloque tout pendant 30 jours au-delà de 2 000 écritures ou 10 000 lectures par mois, d'où une écriture toutes les dix minutes au plus, et une à la fin d'une séance.
 - **En direct** : le cache de Vercel, qui suffit aussi si le stockage manque ou déborde. La réponse porte `x-garde: durable` ou `cache`.
 - **Nouveau téléphone** : le même code, tapé sur le nouvel appareil, rend toute la progression.
+- **Rappel** (`js/rappel.js`, `api/rappel.js`, `push` dans `sw.js`) : le parent envoie une notification. Le téléphone de l'enfant fabrique les clés et les met dans le carnet chiffré ; le serveur porte un message qu'il ne peut pas lire, sans clé à régler sur Vercel. Sur iPhone, seulement depuis l'app installée (iOS 16.4). Quand un parent arrête, les clés changent.
 - Chacun peut arrêter : le paquet est effacé, remplacé par le mot « fin ».
 
 En local : `node tapis-volant/tools/serveur.mjs 8090`, puis `http://localhost:8090/bonne-ecole/`.
