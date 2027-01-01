@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre un dossier de plusieurs documents et les confronter.',
+  tuto: [
+    { t: 'Un dossier, une question', texte: 'Plusieurs documents, **un seul thème**. Ta tâche : trouver le ==fil== qui les relie.',
+      schema: tableau([['Question', 'À noter'], ['Quel thème commun ?', 'un mot, une question'], ['Quel point de vue ?', 'pour, contre, nuancé'], ['Quelle date, quel pays ?', 'le contexte']]),
+      dit: 'Devant un dossier, résiste à l’envie de tout traduire. Survole d’abord : titres, dates, images, sources. Demande-toi pourquoi quelqu’un a mis ces documents-là ensemble. En deux minutes, tu dois pouvoir dire : ce dossier pose la question de. Le reste est du détail.' },
+    { t: 'Lis : deux voix', texte: '**A.** [[My son learnt to read with a tablet. He is curious, and he asks me things I can’t answer. I would never go back.]]\n\n**B.** [[We removed the tablets last year. The first week was noisy. Then the children started talking to each other again.]]',
+      schema: tableau([['Voix', 'Qui parle ?'], ['A', 'un parent, d’après [[my son]]'], ['B', 'sans doute une école, d’après [[we removed, the children]]']]),
+      dit: 'Deux voix, une question : les tablettes et les enfants. La première est un parent, on le sait grâce à [[my son]]. La seconde, sans doute quelqu’un d’une école : [[we removed the tablets]], [[the children]]. Personne ne te le dit en clair. Tu as trouvé des indices, et tu as déduit. C’est exactement ce qu’on te demande.' },
+    { t: 'Confronter', texte: 'Ne résume pas l’un puis l’autre : **compare-les** sur un même point.',
+      schema: tableau([['Lien', 'On dit'], ['accord', '[[Both documents show that…]]'], ['désaccord', '[[While document A praises…, document B criticises…]]'], ['complément', '[[Document B qualifies this idea.]]']]),
+      dit: 'La mauvaise méthode : le document A dit ça, point. Le document B dit ça, point. La bonne : [[While document A praises tablets, document B criticises them.]] Une seule phrase, deux documents. Et retiens [[to qualify an idea]] : pas qualifier, mais nuancer. Encore un faux ami, et un très utile.' },
+    { t: 'Quand un mot te manque', texte: 'Un mot inconnu n’est **pas** un mur.',
+      schema: tableau([['Indice', 'Exemple'], ['le contexte', 'que peut-on faire à cet endroit ?'], ['la famille du mot', '[[friend, friendly, unfriendly]]'], ['les préfixes', '[[mis- (mal), over- (trop), un- (contraire)]]']]),
+      dit: '[[He was overworked and misunderstood.]] Tu ne connais pas ? Démonte. [[Over]], trop. [[Worked]], travaillé. [[Mis]], mal. [[Understood]], compris. Surmené et incompris. Et si ça ne se démonte pas, saute le mot et continue. Une fois sur deux, la phrase suivante t’explique tout.' },
+    { t: 'À l’écoute : trois passages', texte: 'Un document audio s’écoute **en entonnoir**.',
+      schema: exemples(['**1re écoute** : qui, où, quel sujet, quel ton ?', '**2e écoute** : les idées, dans l’ordre.', '**3e écoute** : chiffres, noms, nuances.']),
+      dit: 'Première écoute : pose ton stylo, ou presque. Qui parle, à qui, de quoi, sur quel ton ? Deuxième : les idées dans l’ordre, trois ou quatre mots chacune. Troisième : les chiffres et les noms. Et accroche-toi aux mots accentués. En anglais, la voix appuie sur ce qui compte.' },
+  ],
+  retenir: ['Survoler, puis trouver la **question commune**.', 'Confronter : [[While document A…, document B…]]', '[[qualify an idea]] : nuancer une idée.', 'Écoute : **situation**, puis **idées**, puis **détails**.'],
+  exos: [
+    { type: 'choix', q: 'Que fais-tu d’abord devant un dossier ?', choix: ['Je survole titres, dates et sources.', 'Je traduis la première ligne.', 'Je cherche chaque mot inconnu.', 'J’écris ma conclusion.'], bon: 0, aide: 'Commence par la vue d’avion.', explique: 'Le survol donne le thème et le contexte. Les détails viennent après.' },
+    { type: 'choix', q: 'Dans le document B, que se passe-t-il après le retrait des tablettes ?', choix: ['Les enfants se remettent à se parler.', 'Les enfants restent bruyants.', 'Les parents se plaignent.', 'L’école ferme.'], bon: 0, aide: 'Then annonce la suite.', explique: '[[Then the children started talking to each other again.]] Le bruit n’a duré qu’une semaine.' },
+    { type: 'trous', q: 'Confronte A et B.', texte: '{Both|Each} [[documents deal with tablets.]] {While|Despite} [[document A praises them, document B]] {describes|describe} [[life without them.]] {Unlike|Unless} [[the parent, the school prefers conversation.]]', aide: 'Accord, opposition, accord du verbe, contraste.', explique: '[[Both documents]] : pluriel. [[While]] + phrase. [[Unlike]] + nom : contrairement à.' },
+    { type: 'paires', q: 'Devine le sens grâce au préfixe.', paires: [['[[overcrowded]]', 'trop plein de monde'], ['[[misheard]]', 'mal entendu'], ['[[unexpected]]', 'inattendu'], ['[[rebuilt]]', 'reconstruit']], aide: 'trop, mal, contraire, de nouveau.', explique: '[[over-]] : trop. [[mis-]] : mal. [[un-]] : contraire. [[re-]] : de nouveau.' },
+    { type: 'choix', q: 'Écoute. Quel est le ton ?', ecoute: 'Honestly, the food was fine, but I expected more for that price.', choix: ['Un peu déçu', 'Enthousiaste', 'Furieux', 'Indifférent au prix'], bon: 0, aide: 'Guette ce qui vient après but.', explique: 'L’avis réel vient après [[but]] : [[I expected more]], j’en attendais davantage.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Le document B nuance cette idée. »', bon: ['Document B', 'qualifies', 'this', 'idea.'], pieges: ['these, nuances'], aide: 'Le verbe est un faux ami.', explique: '[[qualify]] : ici, nuancer, apporter une réserve.' },
+    { type: 'choix', q: 'Oh great, another Monday. Comment faut-il comprendre great ?', choix: ['Comme une ironie', 'Comme une vraie joie', 'Comme une question', 'Comme une taille'], bon: 0, aide: 'Qui se réjouit du lundi ?', explique: 'Le mot dit le contraire de ce qu’il pense : c’est de l’**ironie**, souvent signalée par le contexte.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[Document A is]] … [[favour of tablets in class.]]', bon: 'in', aide: 'Une petite préposition.', explique: '[[in favour of]] : favorable à. Le contraire : [[against]].' },
+    { type: 'trous', q: 'Synthèse en deux phrases.', texte: '[[The documents]] {raise|rise} [[the question of screens at school. Document A is enthusiastic,]] {whereas|because of} [[document B is more cautious,]] {which suggests|what suggests} [[that the answer]] {depends on|depends of} [[the way we use them.]]', aide: 'Quatre pièges déjà vus.', explique: '[[raise a question]]. [[whereas]] + phrase. [[which]] reprend l’idée. [[depend on]], jamais *of*.' },
+  ],
+};

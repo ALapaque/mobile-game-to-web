@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Maîtriser le passif avancé : he is said to, get, being done.',
+  tuto: [
+    { t: 'Le passif à tous les temps', texte: '==be (au temps voulu) + participe passé==. Seul [[be]] change.',
+      schema: tableau([['Temps', 'Exemple'], ['présent', '[[The letters are opened.]]'], ['en cours', '[[The bridge is being repaired.]]'], ['perfect', '[[Two men have been arrested.]]'], ['modal', '[[The work must be finished.]]']]),
+      dit: 'Dans un passif, le participe ne bouge jamais. C’est [[be]] qui voyage dans le temps. [[The bridge is being repaired]] : le pont est en réparation, à cet instant même. Les deux [[be]] se suivent, [[is being]], et c’est parfaitement normal. [[Two men have been arrested]], deux hommes ont été arrêtés, et l’on ne dit pas par qui : par la police, évidemment.' },
+    { t: 'Traduire « on »', texte: 'Le français adore **on**. L’anglais préfère le **passif**.',
+      schema: tableau([['En français', 'En anglais'], ['On m’a volé mon vélo.', '[[My bike was stolen.]]'], ['On parle anglais ici.', '[[English is spoken here.]]'], ['On m’a donné une chance.', '[[I was given a chance.]]']]),
+      dit: 'On m’a volé mon vélo. Si tu sais qui, dis-le à la police. Sinon, passif : [[My bike was stolen.]] Plus surprenant : [[I was given a chance]], on m’a donné une chance. En français, impossible de dire je fus donné une chance. En anglais, la personne qui reçoit peut devenir sujet. Et elle le devient presque toujours.' },
+    { t: 'He is said to…', texte: 'Rapporter une **rumeur** ou une opinion générale.',
+      schema: tableau([['En anglais', 'En français'], ['[[He is said to be rich.]]', 'On dit qu’il est riche.'], ['[[She is believed to live in Leeds.]]', 'On croit qu’elle vit à Leeds.'], ['[[It is thought that…]]', 'On pense que…']]),
+      dit: 'La construction préférée des journalistes prudents. [[He is said to be rich]] : il est dit être riche. On le dit, moi, je n’en sais rien. Ça marche avec [[believed]], [[thought]], [[known]], [[expected]]. Tu transmets l’information, et tu gardes les mains propres.' },
+    { t: 'Quand la rumeur parle du passé', texte: 'On ajoute ==to have + participe passé==.',
+      schema: exemples(['[[He is said **to have hidden** a treasure. On dit qu’il **a caché** un trésor.]]', '[[The castle is believed **to have been built** in 1200.]]']),
+      dit: 'On dit qu’il a caché un trésor. La rumeur est d’aujourd’hui, le trésor est d’hier. Donc [[He is said to have hidden a treasure.]] [[To hide]], cacher maintenant. [[To have hidden]], avoir caché. C’est exactement le même recul qu’avec les modaux : [[have]] plus participe passé.' },
+    { t: 'Get, le passif du quotidien', texte: 'À l’oral, [[get]] remplace souvent [[be]], surtout pour un **événement**, bon ou mauvais.',
+      schema: exemples(['[[He got fired. Il s’est fait virer.]]', '[[My phone got broken.]]', '[[They got married in May.]]']),
+      dit: '[[He was fired]], il a été licencié. [[He got fired]], il s’est fait virer. Même événement, registre différent. [[Get]] donne l’impression que ça te tombe dessus. Parfait pour raconter ta journée, à éviter dans un essai. Et [[they got married]], ils se sont mariés : ça aussi, ça tombe dessus.' },
+  ],
+  retenir: ['Passif : [[be]] au temps voulu + participe passé.', '« On » : souvent un passif. [[I was given…]]', '[[He is said to be…]] ; passé : [[to have + participe passé]].', '[[get]] + participe passé : familier, un événement.'],
+  exos: [
+    { type: 'trous', q: 'Le bon be.', texte: '[[The road]] {is being|is been} [[repaired this week. Three trees]] {have been|have being} [[cut down since Monday. It should]] {be|being} [[finished soon.]]', aide: 'be, being ou been ?', explique: '[[is being]] : en cours. [[have been]] : perfect. Après un modal : [[be]].' },
+    { type: 'choix', q: 'Traduis : « On m’a volé mon vélo. »', choix: ['[[My bike was stolen.]]', '[[On stole my bike.]]', '[[I was stolen my bike.]]', '[[My bike has stolen.]]'], bon: 0, aide: 'Le vélo subit.', explique: '[[steal]] prend pour sujet passif l’objet volé. [[I was robbed]], on m’a dévalisé, prend la personne.' },
+    { type: 'choix', q: 'He is said to speak ten languages. Que sait-on ?', choix: ['On le dit, sans certitude.', 'C’est prouvé.', 'Il l’a dit lui-même.', 'Il parle beaucoup.'], bon: 0, aide: 'is said to rapporte une rumeur.', explique: '[[He is said to]] : on dit de lui que. Celui qui parle ne garantit rien.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « On m’a donné une deuxième chance. »', bon: ['I', 'was', 'given', 'a', 'second chance.'], pieges: ['has, gave'], aide: 'La personne qui reçoit est le sujet.', explique: '[[I was given]] : littéralement *je fus donné*. Courant en anglais, impossible en français.' },
+    { type: 'choix', q: 'Écoute. Où en est le film ?', ecoute: 'Her new film is being shot in Wales.', choix: ['Il est en tournage.', 'Il est terminé.', 'Il est annulé.', 'Il sera tourné l’an prochain.'], bon: 0, aide: 'is being : maintenant.', explique: 'Passif en cours : [[is being shot]], on est en train de le tourner.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète en deux mots : [[He is said to]] … [[a treasure. That was in 1720.]] (*hide*, le trésor est ancien)', bon: 'have hidden', aide: 'Le trésor est plus ancien que la rumeur.', explique: '[[to have]] + participe passé. [[hide]], [[hid]], [[hidden]].' },
+    { type: 'choix', q: 'Laquelle de ces phrases convient le mieux à un **essai** ?', choix: ['[[Many workers were dismissed.]]', '[[Lots of guys got fired.]]', '[[They got kicked out.]]', '[[The boss fired loads of people.]]'], bon: 0, aide: 'Choisis le registre soigné.', explique: '[[get fired]] est familier. [[dismissed]], licencié, au passif avec [[be]], convient à l’écrit.' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[She is believed to has left.]]', '[[She is believed to have left.]]', '[[It is believed that she has left.]]', '[[People believe she has left.]]'], bon: 0, aide: 'Après to, quelle forme ?', explique: 'Après [[to]], base verbale : [[to have left]], jamais *has*.' },
+    { type: 'trous', q: 'Dans le journal.', texte: '[[A painting]] {was stolen|has stolen} [[last night. The thief]] {is thought|thinks} [[to be a former guard. He is believed]] {to have used|to used} [[his old keys. Visitors]] {have been asked|have asked} [[to come back later.]]', aide: 'Aucun sujet n’agit vraiment.', explique: '[[was stolen]] avec une date. [[is thought to be]]. Action antérieure : [[to have used]]. On a demandé aux visiteurs : passif.' },
+  ],
+};
