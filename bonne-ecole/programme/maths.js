@@ -52,5 +52,25 @@ export default {
 };
 /** Les leçons écrites : 'classe/chapitre': [[id, titre, minutes]]. Le fichier est lecons/maths/<classe>/<chapitre>/<id>.js */
 export const LECONS = {
+  '6e/decimaux': [['lire', 'Lire et écrire les nombres', 10], ['comparer', 'Comparer, ranger, arrondir', 10]],
+  '6e/operations': [['calculer', 'Additionner, soustraire, multiplier', 10], ['division', 'Diviser', 10]],
+  '6e/fractions-quotient': [['quotient', 'Une fraction est un nombre', 10]],
+  '6e/fractions-calculs': [['comparer', 'Comparer des fractions', 10], ['additionner', 'Additionner et soustraire', 10], ['prendre', 'Prendre une fraction d’une quantité', 10]],
+  '6e/pourcentages': [['sens', 'Calculer un pourcentage', 10]],
+  '6e/inconnues': [['barres', 'Résoudre une énigme', 10]],
+  '6e/motifs': [['regle', 'Trouver la règle d’un motif', 10]],
+  '6e/perimetres': [['figures', 'Longueurs et périmètres', 10], ['cercle', 'La longueur d’un cercle', 10]],
+  '6e/aires': [['rectangles', 'Calculer une aire', 10]],
+  '6e/volumes': [['paves', 'Calculer un volume', 10]],
+  '6e/durees': [['calculer', 'Calculer avec des heures', 10]],
+  '6e/droites-cercles': [['droites', 'Perpendiculaires et parallèles', 10], ['mediatrice', 'Cercle et médiatrice', 10]],
+  '6e/angles': [['mesurer', 'Mesurer un angle', 10]],
+  '6e/triangles': [['triangles', 'Les triangles', 10], ['quadrilateres', 'Les quadrilatères', 10]],
+  '6e/symetrie-axiale': [['construire', 'Construire un symétrique', 10]],
+  '6e/solides': [['patrons', 'Solides, vues et patrons', 10]],
+  '6e/donnees': [['lire', 'Lire un tableau ou un graphique', 10]],
+  '6e/probabilites': [['chances', 'Calculer une probabilité', 10]],
+  '6e/proportionnalite': [['unite', 'Reconnaître et calculer', 10], ['echelle', 'Lire une échelle', 10]],
+  '6e/algorithmes': [['chemin', 'Programmer un déplacement', 10]],
   '5e/relatifs': [['additionner', 'Additionner deux nombres relatifs', 10]],
 };

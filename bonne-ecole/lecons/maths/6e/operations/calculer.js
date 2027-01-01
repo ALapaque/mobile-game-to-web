@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+import { n, arr, eur } from '../../_outils.js';
+export default {
+  but: 'Additionner, soustraire et multiplier des décimaux, et vérifier avec un ordre de grandeur.',
+  tuto: [
+    { t: 'Chacun à sa place', texte: 'Pour poser une addition ou une soustraction, on aligne **les virgules**. Les unités sont alors sous les unités, les dixièmes sous les dixièmes.\n\n$12,5 + 3,78 = 16,28$',
+      schema: tableau([['', 'Diz.', 'U.', '10ᵉ', '100ᵉ'], ['12,5', '1', '2', '5', '0'], ['+ 3,78', '', '3', '7', '8'], ['= 16,28', '1', '6', '2', '8']]),
+      dit: 'Pour poser une addition ou une soustraction de décimaux, une seule règle : aligne les virgules. Comme ça, les unités sont sous les unités, et les dixièmes sous les dixièmes. S’il manque un chiffre, ajoute un zéro. Douze virgule cinq devient douze virgule cinquante.' },
+    { t: 'Multiplier par 10, 100, 1 000', texte: 'Quand on multiplie par 10, chaque chiffre vaut **10 fois plus** : les unités deviennent des dizaines.\n\n$3,45 \\times 10 = 34,5$\n\n$3,45 \\times 100 = 345$\n\nQuand on divise par 10, c’est l’inverse : $3,45 \\div 10 = 0,345$.',
+      dit: 'Multiplier par dix, c’est donner à chaque chiffre une valeur dix fois plus grande. Les unités deviennent des dizaines, les dixièmes deviennent des unités. Trois virgule quarante-cinq fois dix, égale trente-quatre virgule cinq. Diviser par dix, c’est le contraire.' },
+    { t: 'Multiplier deux décimaux', texte: 'Pour $2,4 \\times 1,3$ :\n\n1. On calcule sans les virgules : $24 \\times 13 = 312$.\n2. On compte les chiffres après la virgule : un dans 2,4 et un dans 1,3, donc **deux**.\n3. On les remet : ==3,12==.',
+      dit: 'Comment multiplier deux décimaux ? D’abord, oublie les virgules : vingt-quatre fois treize, trois cent douze. Ensuite, compte les chiffres après la virgule dans les deux nombres. Un et un, deux. Enfin, remets la virgule pour avoir deux chiffres après : trois virgule douze.' },
+    { t: 'L’ordre de grandeur', texte: 'Avant de calculer, on remplace les nombres par des nombres **proches et faciles**.\n\n$2,4 \\times 1,3$ est proche de $2 \\times 1 = 2$. Trouver 31,2 serait donc impossible !',
+      schema: exemples(['198 + 403, c’est environ 200 + 400 = 600', '6,1 × 4,9, c’est environ 6 × 5 = 30']),
+      dit: 'Comment savoir si on s’est trompé ? Avec un ordre de grandeur. Remplace les nombres par des nombres proches et faciles. Deux virgule quatre fois un virgule trois, c’est proche de deux fois un. Donc trente et un virgule deux, c’est impossible. La virgule serait mal placée.' },
+    { t: 'Calculer malin', texte: 'Dans une somme ou un produit, on peut **changer l’ordre** pour faire apparaître des nombres ronds.\n\n$2,5 \\times 7 \\times 4 = (2,5 \\times 4) \\times 7 = 10 \\times 7 = 70$\n\n$3,6 + 8 + 1,4 = (3,6 + 1,4) + 8 = 13$',
+      dit: 'Dernier conseil : sois malin. Dans une addition ou une multiplication, tu peux changer l’ordre des nombres. Deux virgule cinq fois quatre, ça fait dix. Alors commence par là ! Cherche toujours les nombres qui vont bien ensemble.' },
+  ],
+  retenir: ['Addition, soustraction : on **aligne les virgules**.', 'Multiplication : on calcule sans virgule, puis on remet **autant de chiffres après la virgule qu’il y en a dans les deux nombres**.', 'Un **ordre de grandeur** montre si le résultat est possible.'],
+  exos: [
+    h => { const a = h.entier(11, 89) / 10, b = h.entier(101, 699) / 100; return { type: 'saisie', q: `$${n(a)} + ${n(b)} =$`, bon: arr(a + b), aide: `Écris ${a.toFixed(2).replace('.', ',')} pour avoir deux chiffres après la virgule.`, explique: `On aligne les virgules : ${n(a)} + ${n(b)} = ${n(a + b)}.` }; },
+    h => { const a = h.entier(12, 30), b = h.entier(11, 99) / 10; return { type: 'saisie', q: `$${a} - ${n(b)} =$`, bon: arr(a - b), aide: `Écris ${a},0 puis soustrais.`, explique: `${a},0 − ${n(b)} = ${n(a - b)}. Pour vérifier : ${n(a - b)} + ${n(b)} = ${a}.` }; },
+    { type: 'paires', q: 'Relie chaque calcul à son résultat.', paires: [['$4,2 \\times 10$', '42'], ['$4,2 \\times 100$', '420'], ['$4,2 \\div 10$', '0,42'], ['$4,2 \\div 100$', '0,042']], aide: 'Multiplier par 10 agrandit, diviser par 10 réduit.', explique: 'À chaque fois que l’on multiplie par 10, les chiffres prennent une valeur dix fois plus grande.' },
+    { type: 'choix', q: 'Quel est l’ordre de grandeur de $19,8 \\times 5,1$ ?', choix: ['100', '10', '1 000', '25'], bon: 0, aide: 'Remplace 19,8 par 20 et 5,1 par 5.', explique: '$20 \\times 5 = 100$. Le vrai résultat est 100,98.' },
+    h => { const a = h.entier(2, 9), b = h.entier(2, 9); return { type: 'saisie', q: `$0,${a} \\times 0,${b} =$`, bon: arr(a * b / 100), aide: 'Combien de chiffres après la virgule en tout ?', explique: `${a} × ${b} = ${a * b}, et il faut deux chiffres après la virgule : ${n(a * b / 100)}.` }; },
+    { type: 'choix', q: 'On sait que $123 \\times 45 = 5535$. Combien vaut $12,3 \\times 4,5$ ?', choix: ['55,35', '553,5', '5,535', '5 535'], bon: 0, aide: 'Un ordre de grandeur : $12 \\times 4 = 48$.', explique: 'Un chiffre après la virgule dans chaque nombre, donc deux dans le résultat : 55,35.' },
+    { type: 'saisie', q: 'Calcule astucieusement : $0,25 \\times 37 \\times 4$', bon: 37, aide: 'Commence par $0,25 \\times 4$.', explique: '$0,25 \\times 4 = 1$, puis $1 \\times 37 = 37$.' },
+    h => { const k = h.entier(3, 6), p = h.entier(11, 29) / 10, r = arr(20 - k * p); return { type: 'saisie', q: `Tu achètes ${k} cahiers à ${eur(p)} chacun et tu paies avec un billet de 20 €. Combien te rend-on ?`, unite: '€', bon: r, aide: 'Calcule d’abord le prix de tous les cahiers.', explique: `${k} × ${n(p)} = ${n(k * p)}, donc ${eur(k * p)}. Puis 20 − ${n(k * p)} = ${n(r)}, donc ${eur(r)}.` }; },
+    { type: 'choix', q: 'Sam trouve $4,8 \\times 0,5 = 24$. Comment voir tout de suite que c’est faux ?', choix: ['Multiplier par 0,5, c’est prendre la moitié : le résultat est plus petit que 4,8', 'Une multiplication donne toujours un nombre à virgule', 'Il fallait aligner les virgules'], bon: 0, aide: '0,5, c’est une demie.', explique: 'La moitié de 4,8 est 2,4. Multiplier par un nombre plus petit que 1 donne un résultat plus petit.' },
+  ],
+};
