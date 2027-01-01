@@ -6,6 +6,8 @@ import { PAPIERS, chargeLieux } from './papiers.js';
 import { NUIT, NUIT2, VOTE, TIR } from './temps.js';
 import { save, persist } from './save.js';
 import { Ligne } from './liaison.js';
+import { fiche, son, texte as prise, HAUT } from '../../entre-chien-et-loup/js/prenoms.js';
+import { glisser, deplace, POIGNEE } from '../../js/glisser.js';
 import qrcode from '../vendor/qrcode.js';
 import * as V from './voix.js';
 Object.assign(ART, PAPIERS);
@@ -61,7 +63,7 @@ function dit(deja, cle, qui) {
   const cible = $('texte'), r = V.rythme(cle); let bout = null, n = 0; const blocs = []; r.forEach((p, i) => { if (!bout || n + p.f.length > 135 || r[i - 1].son) { blocs.push(bout = { t: p.t, l: [] }); n = 0; } bout.l.push(p.f); n += p.f.length; if (p.son && p.son[0] > deja - 300) apres(p.son[0] - deja, () => bruit(p.son[1])); });
   if (cible) { const passes = blocs.filter(b => b.t <= deja); const met = b => ecrit(`<span class="${blocs.length > 1 && b.l.join('').length < 9 ? 'cri' : ''}">${html(b.l.join(' '))}</span>`, cible); if (passes.length) met(passes.at(-1)); for (const b of blocs) if (b.t > deja) apres(b.t - deja, () => met(b)); }
   const silences = Object.fromEntries(Object.entries(SONS[cle]).map(([i, s]) => [i, s[1]])), fin = V.longueur(cle); if (deja < fin - 400) V.dit(cle, { silences, depuis: deja < 700 ? 0 : deja / 1000 }).catch(() => { });
-  if (qui != null) { if (fin > deja) apres(fin - deja, () => V.joue('roulement', 0, .7)); const nomme = () => cible?.insertAdjacentHTML('beforeend', ` <strong>${N(qui)}</strong>`); if (fin + 1500 > deja) apres(fin + 1500 - deja, () => { nomme(); const k = prenom(nom(qui)); V.dit(V.longueur(k) ? k : 'inconnu.0').catch(() => { }); }); else nomme(); }
+  if (qui != null) { if (fin > deja) apres(fin - deja, () => V.joue('roulement', 0, .7)); const nomme = () => cible?.insertAdjacentHTML('beforeend', ` <strong>${N(qui)}</strong>`); if (fin + 1500 > deja) apres(fin + 1500 - deja, () => { nomme(); const s = voixDe(qui), k = prenom(nom(qui)); if (s) V.cite(s).catch(() => { }); else V.dit(V.longueur(k) ? k : 'inconnu.0').catch(() => { }); }); else nomme(); }
 }
 /** Les repères d'une étape. « deja » : depuis combien de ms le repère est passé (0 : maintenant). */
 const GESTES = {
@@ -83,10 +85,29 @@ function leve(d) {
   h(t, tard => { if (pris.length) { pris.forEach(i => fenetre(i, 'noire')); if (!tard) bruit('peur'); } else { fenetre(doute[0], 'eveil'); if (!tard) V.note(l.length); } });
 }
 
+/* ---------- les prénoms enregistrés au micro : chacun envoie le sien, et le téléphone du conteur va les chercher ---------- */
+const recus = new Map(); let envoi = null;   // recus : empreinte -> texte ; envoi : mon prénom, et l'empreinte que le serveur lui a donnée
+const voixDe = i => son(recus.get(v.p[i]?.son) || prise(nom(i)));
+function prenoms() {
+  if (v.moi < 0) return; const t = prise(nom(v.moi)), la = v.p[v.moi].son;
+  if (t && envoi?.t !== t) { envoi = { t }; ligne.dit({ t: 'son', d: t }); } else if (t && envoi.k && la !== envoi.k) agir({ a: 'son', x: envoi.k, q: son(t).length / 16 }); else if (!t && la) agir({ a: 'son', x: null });
+  if (save.parle) v.p.forEach(p => { if (p.son && !recus.has(p.son)) { recus.set(p.son, null); ligne.dit({ t: 'ecoute', k: p.son }); } });
+}
+let attendu = null;
+function recoitSon(m) {
+  if (m.recu) { if (envoi) { envoi.k = m.k; recus.set(m.k, envoi.t); if (v) prenoms(); } return; }
+  if (m.d) recus.set(m.k, m.d); else setTimeout(() => { if (!recus.get(m.k)) recus.delete(m.k); }, 5000); if (attendu?.k === m.k) { attendu.ok(); attendu = null; }
+}
+/** La fiche d'un joueur. Chacun enregistre son prénom ; le téléphone du conteur peut aussi enregistrer ceux des autres. */
+async function ecouter(i) {
+  const p = v.p[i], moi = i === v.moi; if (!moi && p.son && !recus.get(p.son)) { ligne.dit({ t: 'ecoute', k: p.son }); await Promise.race([new Promise(ok => { attendu = { k: p.son, ok }; }), new Promise(ok => setTimeout(ok, 1500))]); }
+  const autre = moi ? null : recus.get(p.son) || null; fiche(p.nom, { autre, micro: moi || (save.parle && !autre), note: moi ? 'Ton enregistrement sert seulement à annoncer ton prénom dans ce village.' : !autre && !save.parle ? `${html(p.nom)} peut l’enregistrer sur son téléphone.` : '', change: () => { prenoms(); maj?.(true); } });
+}
+
 /* ---------- une étape après l'autre ---------- */
 function recoit(n) {
   const gel = v?.gel; v = n; recu = performance.now(); if (save.code !== n.code) { save.code = n.code; persist(); } if (n.moi < 0 && !n.attend) return quitter('Tu n’es plus dans ce village.');
-  if (n.s !== pas || n.gel !== gel || n.attend !== recoit.attend) { recoit.attend = n.attend; demarre(); } else maj?.(); reglages();
+  if (n.s !== pas || n.gel !== gel || n.attend !== recoit.attend) { recoit.attend = n.attend; demarre(); } else maj?.(); reglages(); prenoms();
 }
 function demarre() {
   pas = v.s; oublie(); maj = null; V.tais(); $('pause').hidden = !v.gel; if (v.attend) return patiente(); if (v.g && v.phase !== 'salon') monde('peuple', v.p.map(p => p.av));
@@ -169,9 +190,9 @@ ${c ? `<button class="gros" data-a="entrer" data-v="${c}">${invite ? 'Entrer dan
 }
 let invite = new URLSearchParams(location.search).get('code')?.toUpperCase(); if (!/^[A-Z]{4}$/.test(invite || '')) invite = '';
 function joindre(code) {
-  const n = $('nom').value.trim(), a = $('alerte'), non = t => { a.hidden = false; a.textContent = t; }; if (!n) { non('Écris d’abord ton prénom.'); $('nom').focus(); return; } save.nom = n; if (!code) save.parle = true; else if (code !== save.code) save.parle = false; persist(); V.parle(save.parle); if (save.parle) { V.reveille(); V.charge().then(ok => { if (ok && v?.g) demarre(); }); } V.durees(); veille(); accueilli = false; non(code ? 'On frappe à la porte…' : 'On allume les lanternes…'); ecran.querySelectorAll('.bas button').forEach(b => { b.disabled = true; });
+  const n = $('nom').value.trim(), a = $('alerte'), non = t => { a.hidden = false; a.textContent = t; }; if (!n) { non('Écris d’abord ton prénom.'); $('nom').focus(); return; } save.nom = n; envoi = null; if (!code) save.parle = true; else if (code !== save.code) save.parle = false; persist(); V.parle(save.parle); if (save.parle) { V.reveille(); V.charge().then(ok => { if (ok && v?.g) demarre(); }); } V.durees(); veille(); accueilli = false; non(code ? 'On frappe à la porte…' : 'On allume les lanternes…'); ecran.querySelectorAll('.bas button').forEach(b => { b.disabled = true; });
   if (location.search) history.replaceState(null, '', location.pathname);
-  ligne?.partir(); ligne = new Ligne({ code, id: save.id, nom: save.nom, av: save.k, vue: recoit, etat: (ok, n) => toast(ok || n < 2 ? '' : 'Connexion perdue. On réessaie…'), erreur: k => { if (!k) return; ligne = null; if (k === 'inconnue') { save.code = ''; invite = ''; persist(); } menu(k === 'pleine' ? 'Ce village est complet.' : 'Aucun village avec ce code.'); } }); invite = '';
+  ligne?.partir(); ligne = new Ligne({ code, id: save.id, nom: save.nom, av: save.k, vue: recoit, son: recoitSon, etat: (ok, n) => { if (!ok) { for (const [k, d] of recus) if (!d) recus.delete(k); if (!envoi?.k) envoi = null; } toast(ok || n < 2 ? '' : 'Connexion perdue. On réessaie…'); }, erreur: k => { if (!k) return; ligne = null; if (k === 'inconnue') { save.code = ''; invite = ''; persist(); } menu(k === 'pleine' ? 'Ce village est complet.' : 'Aucun village avec ce code.'); } }); invite = '';
 }
 function quitter(mot) { ligne?.partir(); ligne = null; save.code = ''; persist(); verrou?.release?.().catch(() => { }); verrou = null; menu(mot); }
 function qr(code) { const q = qrcode(0, 'M'); q.addData(lien(code)); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`; return `<svg class="qr" viewBox="-3 -3 ${n + 6} ${n + 6}" role="img" aria-label="Code QR pour rejoindre"><path d="M-3 -3h${n + 6}v${n + 6}h-${n + 6}z" fill="#fff"/><path d="${d}" fill="#231a2e"/></svg>`; }
@@ -180,10 +201,11 @@ async function inviter() { const url = lien(v.code), text = `Rejoins-nous dans l
 function salon() {
   V.ambiance(); V.musique(); montre(`<h2 class="titre2">Le village</h2><div class="defile"><div class="carte inviter">${qr(v.code)}<div><small>Le code du village</small><b class="code">${v.code}</b><button class="gros" data-a="inviter">Inviter</button></div></div><ul class="liste" id="gens"></ul><div id="reglage"></div></div><div class="bas"><button class="gros" data-a="lancer" hidden></button><p class="compte" id="compte"></p></div>`, 'soir');
   monde('lieu', 'phare'); monde('foule', null); monde('meute', false); camera('toits'); decor(VIDE); let avant = '';
-  maj = () => {
+  maj = force => {
+    if (glisse.actif()) return; if (force) avant = '';
     const c = chef(), n = v.p.length, r = v.r, cle = JSON.stringify([v.p, r, c, v.moi, save.parle]), manque = MIN - n, b = ecran.querySelector('[data-a=lancer]'); b.hidden = !c; b.disabled = manque > 0; b.textContent = manque > 0 ? `Encore ${manque} joueur${manque > 1 ? 's' : ''}` : 'Distribuer les cartes'; compter(c ? '' : manque > 0 ? `Il manque ${manque} joueur${manque > 1 ? 's' : ''} pour commencer.` : `${nom(v.chef)} lance la partie quand tout le monde est là.`); $('compte').hidden = c; if (cle === avant) return; avant = cle;
     monde('peuple', n < MIN ? [...v.p.map(p => p.av), ...[...Array(16).keys()].filter(k => !v.p.some(p => p.av === k)).slice(0, MIN - n)] : v.p.map(p => p.av)); for (let i = 0; i < Math.max(n, MIN); i++) monde('fenetre', i, v.p[i]?.on ? 'eveil' : 'dort');
-    $('gens').innerHTML = v.p.map((p, i) => `<li class="${p.on ? '' : 'absent'}">${i === v.moi ? `<button class="toit" data-a="matoit" aria-label="Changer ma maison">${logis(p.av)}</button>` : `<span class="toit">${logis(p.av)}</span>`}<b>${N(i)}</b><small>${!p.on ? 'absent' : i === v.chef ? 'mène le village' : i === v.moi ? 'toi' : ''}</small>${c && i !== v.moi ? `<button class="ote" data-a="sort" data-v="${i}" aria-label="Retirer ${N(i)}">×</button>` : ''}</li>`).join('');
+    $('gens').innerHTML = v.p.map((p, i) => `<li class="${p.on ? '' : 'absent'}">${c ? POIGNEE : ''}${i === v.moi ? `<button class="toit" data-a="matoit" aria-label="Changer ma maison">${logis(p.av)}</button>` : `<span class="toit">${logis(p.av)}</span>`}<b>${N(i)}</b><small>${!p.on ? 'absent' : i === v.chef ? 'mène' : i === v.moi ? 'toi' : ''}</small><button class="ecoute${p.son || prise(p.nom) ? ' moi' : ''}" data-a="ecoute" data-v="${i}" aria-label="Écouter le prénom de ${N(i)}">${HAUT}</button>${c && i !== v.moi ? `<button class="ote" data-a="sort" data-v="${i}" aria-label="Retirer ${N(i)}">×</button>` : ''}</li>`).join('');
     const simples = Math.max(n, MIN) - r.loups - r.speciaux.length, inter = (q, x, coche, t, s, d = '') => `<label class="choix">${d}<span><b>${t}</b><small>${s}</small></span><input type="checkbox" data-q="${q}" data-x="${x}" ${coche ? 'checked' : ''} ${!c || (q === 'role' && !coche && simples < 1) ? 'disabled' : ''}></label>`;
     $('reglage').innerHTML = `<h3>Le conteur</h3><div class="carte"><label class="choix"><span><b>Il parle sur ce téléphone</b><small>Un seul suffit, posé au milieu. Les autres restent muets.</small></span><input type="checkbox" data-son ${save.parle ? 'checked' : ''}></label></div>
 <h3>Les rôles</h3><div class="carte"><div class="choix">${vignette('loup')}<span><b>Loups-garous</b><small>Ils dévorent quelqu’un chaque nuit</small></span>${c ? `<div class="pas"><button data-a="loups" data-v="${r.loups - 1}" aria-label="Un loup de moins" ${r.loups > 1 ? '' : 'disabled'}>−</button><span>${r.loups}</span><button data-a="loups" data-v="${r.loups + 1}" aria-label="Un loup de plus" ${r.loups < maxLoups(Math.max(n, MIN)) ? '' : 'disabled'}>+</button></div>` : `<strong>${r.loups}</strong>`}</div>
@@ -198,10 +220,10 @@ function tenir(l, ouvre, ferme) { const va = () => { if (relache) return; relach
 ecran.addEventListener('pointerdown', e => { if (!e.target.closest('[data-tenir]') || relache) return; e.preventDefault(); const r = v.g.roles[v.moi], c = v.g.coeur; $('macarte').innerHTML = `${portrait(r)}<div class="nomrole"><b>${ROLES[r][0]}</b><small>${ROLES[r][1]}</small>${c != null ? `<em>${COEUR}<span>Ton cœur bat pour ${N(c)}</span></em>` : ''}</div>`; $('macarte').hidden = false; relache = () => { relache = null; $('macarte').hidden = true; }; });
 let verrou; async function veille() { try { if (ligne && (!verrou || verrou.released)) verrou = await navigator.wakeLock?.request('screen'); } catch { /* refusé : l'écran s'éteindra */ } }
 function toast(t, ms) { clearTimeout(toast.t); $('toast').hidden = !t; $('toast').textContent = t; if (ms) toast.t = setTimeout(() => { $('toast').hidden = true; }, ms); }
-async function sonner(o) { save.parle = o; persist(); V.parle(o); $('parle').checked = o; if (o) { const r = V.reveille(); toast('Le conteur s’éclaircit la voix…'); await r; const ok = await V.charge(); toast(ok ? '' : 'La voix n’a pas pu se charger.', 3000); } if (v && v.phase !== 'salon') demarre(); else if (o) V.dit('t_essai.0').catch(() => { }); maj?.(); }
+async function sonner(o) { save.parle = o; persist(); V.parle(o); if (v) prenoms(); $('parle').checked = o; if (o) { const r = V.reveille(); toast('Le conteur s’éclaircit la voix…'); await r; const ok = await V.charge(); toast(ok ? '' : 'La voix n’a pas pu se charger.', 3000); } if (v && v.phase !== 'salon') demarre(); else if (o) V.dit('t_essai.0').catch(() => { }); maj?.(); }
 const ACTES = {
   creer: () => joindre(null), entrer: c => joindre(c), toit: () => { save.k = (save.k + 1) % 16; save.nom = $('nom').value.trim(); persist(); menu(); }, code: () => { save.nom = $('nom').value.trim(); persist(); $('lettres').value = ''; $('d-code').showModal(); $('lettres').focus(); },
-  inviter, matoit: () => agir({ a: 'toit', x: (v.p[v.moi].av + 1) % 16 }), sort: x => agir({ a: 'sort', x: +x }), loups: x => agir({ a: 'regle', q: 'loups', x: +x }), debat: x => agir({ a: 'regle', q: 'debat', x: +x }), lancer: () => agir({ a: 'lancer' }),
+  inviter, ecoute: i => ecouter(+i), matoit: () => agir({ a: 'toit', x: (v.p[v.moi].av + 1) % 16 }), sort: x => agir({ a: 'sort', x: +x }), loups: x => agir({ a: 'regle', q: 'loups', x: +x }), debat: x => agir({ a: 'regle', q: 'debat', x: +x }), lancer: () => agir({ a: 'lancer' }),
   passer: () => agir({ a: 'passer' }), fait: () => agir({ a: 'fait' }), soin: () => agir({ a: 'soin' }), voter: () => agir({ a: 'voter' }), blanc: () => agir({ a: 'vise', x: -1 }), air: () => agir({ a: 'fait', x: null }), rejouer: () => agir({ a: 'rejouer' }), village: () => agir({ a: 'village' }), bilan: () => { oublie(); V.tais(); bilan(); },
 };
 ecran.addEventListener('click', e => {
@@ -210,6 +232,8 @@ ecran.addEventListener('click', e => {
 });
 ecran.addEventListener('change', e => { const d = e.target.dataset; if ('son' in d) return sonner(e.target.checked); if (!d.q) return; agir(d.q === 'role' ? { a: 'regle', q: 'role', x: d.x } : { a: 'regle', q: d.q, x: e.target.checked }); });
 ecran.addEventListener('keydown', e => { if (e.target.id !== 'nom' || e.key !== 'Enter') return; e.target.blur(); if (invite && e.target.value.trim()) joindre(invite); });
+// Celui qui mène change l'ordre des maisons. La liste bouge tout de suite, et le serveur confirme.
+const glisse = glisser(ecran, (de, vers) => { if (v?.phase !== 'salon') return; if (de !== vers) { v.p = deplace(v.p, de, vers); const m = v.moi; v.moi = m === de ? vers : m > de && m <= vers ? m - 1 : m < de && m >= vers ? m + 1 : m; agir({ a: 'place', x: de, q: vers }); } maj?.(true); });
 const entre = () => { const c = $('lettres').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c.length !== 4) { $('err').textContent = 'Il faut 4 lettres.'; return; } $('d-code').close(); joindre(c); }; $('code-ok').onclick = entre; $('lettres').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); entre(); } }; $('lettres').oninput = () => { $('err').textContent = ''; }; $('code-non').onclick = () => $('d-code').close();
 const dlg = $('reglages'); $('roles').innerHTML = Object.entries(ROLES).map(([r, [t, d]]) => `<li>${vignette(r)}<div><b>${t}</b><small>${d}</small></div></li>`).join('') + `<li>${COEUR}<div><b>Les amoureux</b><small>Si l’un part, l’autre aussi. Un loup et une autre âme amoureux gagnent à deux, s’ils restent les derniers.</small></div></li>`;
 function reglages() { if (!dlg.open) return; const jeu = v && !['salon', 'fin'].includes(v.phase); $('partie').hidden = !v; $('b-pause').hidden = !jeu || v.gel; $('absents').innerHTML = jeu && chef() ? v.p.map((p, i) => !p.on && !p.parti && vivant(i) ? `<li><span>${N(i)} est absent</span><button class="lien" data-i="${i}">Retirer du village</button></li>` : '').join('') : ''; }

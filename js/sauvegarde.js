@@ -1,6 +1,6 @@
 // La sauvegarde à emporter : toute la progression dans un fichier, et ce fichier remis en place.
 // Chaque jeu garde la sienne sous « dossier.v1 » : un nouveau jeu est donc compris sans rien changer ici.
-const CLE = /^[a-z0-9-]+\.v\d+$/, RECENTS = 'salle-de-jeux.recents', REMIS = 'salle-de-jeux.remis', EN_LIGNE = ['tapis-volant.v1', 'loup-y-es-tu.v1'], FORMAT = 'salle-de-jeux';
+const CLE = /^[a-z0-9-]+\.v\d+$/, RECENTS = 'salle-de-jeux.recents', REMIS = 'salle-de-jeux.remis', EN_LIGNE = ['tapis-volant.v1', 'loup-y-es-tu.v1'], FORMAT = 'salle-de-jeux', PRENOMS = 'prenoms-dits.v1';   // PRENOMS : les prénoms enregistrés au micro, gardés avec le reste mais ce n'est pas un jeu
 const button = document.getElementById('garder'), box = document.createElement('dialog'), UA = navigator.userAgent;
 const ios = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const installed = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone;
@@ -56,7 +56,7 @@ function page(titre, texte, boutons, aide = '') {
 }
 const ferme = () => box.close();
 function menu() {
-  const n = Object.keys(lit()).length;
+  const n = Object.keys(lit()).filter(k => k !== PRENOMS).length;
   page('Ta progression', ios ? 'Si tu supprimes l’icône de l’app, tes parties s’effacent. Garde-les dans un fichier pour les retrouver.' : 'Tes parties restent sur cet appareil. Garde-les dans un fichier pour les retrouver ailleurs.',
     [...(n ? [[n > 1 ? `Garder mes ${n} jeux` : 'Garder mon jeu', garde]] : []), ['Remettre une sauvegarde', choisit, n > 0], ['Fermer', ferme, true]],
     !n ? 'Rien à garder pour l’instant : joue d’abord un peu.' : ios ? 'Choisis ensuite « Enregistrer dans Fichiers ».' : '');
@@ -72,7 +72,7 @@ function choisit() {
   i.click();
 }
 function confirme(s) {
-  const n = Object.keys(s.jeux).length, ici = lit(), pris = Object.keys(s.jeux).filter(k => ici[k]).length;
+  const l = Object.keys(s.jeux).filter(k => k !== PRENOMS), n = l.length, ici = lit(), pris = l.filter(k => ici[k]).length;
   const le = s.le ? ` du ${s.le.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}` : '';
   page(`Remettre ${jeux(n)} ?`, `Sauvegarde${le}. ` + (pris ? `Elle remplace ta progression actuelle dans ${jeux(pris)}.` : 'Elle ne remplace aucune partie en cours.'),
     [['Remettre en place', () => { try { const avant = remet(s); change = true; fini(n, avant); } catch { page('Pas assez de place', 'Le navigateur a refusé la sauvegarde. Rien n’a changé ici.', [['Fermer', ferme]]); } }], ['Annuler', menu, true]],

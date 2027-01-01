@@ -1,5 +1,6 @@
 // Le narrateur : une voix enregistrée d'avance (voix/), donc la même sur tous les téléphones, et sans réseau.
 // La synthèse vocale de Safari n'est pas utilisée : ses voix changent d'un iPhone à l'autre et rien ne garantit qu'elle parle.
+import { tampon } from './prenoms.js';
 const VOL = { vent: .5, grillons: .35, feu: .4, chouette: .45, chouette2: .45, hurle: .6, coq: .5, tir: .9, corbeau: .5, roulement: .6, page: .5, tambour: .8, cloche: .6, volet: .5, porte: .6, touche: .35, gagne: .6,
   glas: .7, douze: .7, violon: .55, peur: .6, lueur: .35, pas: .8, neige: .9, clous: .7, grince: .7, coeur: .8, orage: .9, pluie: .3, horloge: .7, foule: .3, grogne: .5, ronfle: .8, brindille: .8, souffle: .5, vaisselle: .7, casse: .8,
   // Les musiques : une seconde de rab de chaque côté, pour que la boucle ne s'entende pas
@@ -68,6 +69,11 @@ export async function dit(cle, { phrase, silences = {}, fait } = {}) {
     };
     phrase?.(0); passe(0, 0);
   });
+}
+/** Dit un prénom enregistré au micro. */
+export async function cite(x) {
+  if (!ac) throw new Error('pas de son'); const b = tampon(ac, x); tais(); baisse(true);
+  return new Promise(ok => { const s = parole = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.value = 1.9; s.connect(g); g.connect(ac.destination); s.start(); attente(b.duration + .05, s, () => { parole = null; baisse(false); ok(); }); });
 }
 /** Attend sur l'horloge du son, qui s'arrête avec lui. */
 function attente(s, qui, f) { const fin = ac.currentTime + s, t = () => { if (parole !== qui) return; ac.currentTime >= fin ? f() : setTimeout(t, 60); }; t(); }

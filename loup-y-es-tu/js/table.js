@@ -5,20 +5,20 @@ import * as R from '../../entre-chien-et-loup/js/regles.js';
 import { CONTES, PHRASES, prenom, toutes, scene } from './recits.js';
 import DUREES from './durees.js';
 import { NUIT, NUIT2, VOTE, TIR, CARTES } from './temps.js';
-export const PLACES = R.MAX;
+export const PLACES = R.MAX, SONS = true;   // SONS : le serveur garde les prénoms enregistrés au micro
 const SILENCES = Object.fromEntries(Object.entries(toutes()).map(([k, t]) => [k, Object.values(scene(t).sons).reduce((a, s) => a + s[1] * 1000 + 150, 0)]));
 /** Le temps que prend une réplique, silences et prénom compris, en ms. */
-export const duree = (cle, nom) => (DUREES[cle] || 3) * 1000 + (SILENCES[cle] || 0) + (nom == null ? 0 : 1500 + (DUREES[prenom(nom)] || DUREES['inconnu.0'] || 3) * 1000);
+export const duree = (cle, nom, son) => (DUREES[cle] || 3) * 1000 + (SILENCES[cle] || 0) + (nom == null ? 0 : 1500 + (son || (DUREES[prenom(nom)] || DUREES['inconnu.0'] || 3) * 1000));
 const hasard = (a, b) => a + Math.random() * (b - a), pris = l => l[Math.floor(Math.random() * l.length)];
 const variante = (S, k) => { const n = PHRASES[k].length; let i = Math.floor(Math.random() * n); if (n > 1 && S.dits[k] === i) i = (i + 1) % n; S.dits[k] = i; return `${k}.${i}`; };
 export const propre = (nom, av) => ({ nom: String(nom ?? '').replace(/[\p{C}<>]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 12) || 'Joueur', av: Number.isInteger(av) && av >= 0 && av < 16 ? av : 0 });
 
 export const creer = () => ({ v: 1, k: 0, s: 0, phase: 'salon', t0: 0, du: 0, gel: null, p: [], file: [], r: { ...R.conseil(R.MIN), auto: true, revele: true, amoureux: false, debat: 0 }, contes: [], dits: {}, g: null, e: {}, pick: {}, fait: [], notes: [], partis: [] });
-const enJeu = S => S.g && !['salon', 'fin'].includes(S.phase), ici = p => p.j && p.on, chef = S => S.p.findIndex(ici);
+const enJeu = S => S.g && !['salon', 'fin'].includes(S.phase), ici = p => p.j && p.on, chef = S => { const i = S.p.findIndex(p => p.j === S.tete && ici(p)); return i >= 0 ? i : S.p.findIndex(ici); };   // S.tete : qui a créé le village, quelle que soit sa place dans la liste
 function regle(S) { const n = Math.max(R.MIN, S.p.length); Object.assign(S.r, S.r.auto ? R.conseil(n) : R.borne(n, S.r.loups, S.r.speciaux)); }
 function assoit(S, j, q) {
   let av = q.av; while (S.p.some(p => p.av === av)) av = (av + 1) % 16; let nom = q.nom; for (let i = 2; S.p.some(p => p.nom.toLowerCase() === nom.toLowerCase()); i++) nom = `${q.nom.slice(0, 10)} ${i}`;
-  S.p.push({ j, nom, av, on: true, off: 0, v: 0 }); regle(S);
+  S.tete ??= j; S.p.push({ j, nom, av, on: true, off: 0, v: 0 }); regle(S);
 }
 /** Rend false si le village est complet. Qui arrive en pleine partie attend la suivante. */
 export function entrer(S, j, nom, av, now) {
@@ -46,7 +46,7 @@ class Scene {
   constructor(S) { this.S = S; this.t = 0; this.l = []; }
   attend(ms) { this.t += ms; return this; }
   pose(...x) { this.l.push([Math.round(this.t), ...x]); return this; }
-  dit(cle, qui) { this.pose('dit', cle, ...(qui == null ? [] : [qui])); this.t += duree(cle, qui == null ? null : this.S.p[qui].nom) + 350; return this; }
+  dit(cle, qui) { this.pose('dit', cle, ...(qui == null ? [] : [qui])); this.t += duree(cle, ...(qui == null ? [] : [this.S.p[qui].nom, this.S.p[qui].son?.[1]])) + 350; return this; }
 }
 function etape(S, phase, now, sc, e = {}, du) { S.s++; S.k++; S.phase = phase; S.t0 = now; S.pick = {}; S.fait = []; S.e = { ...e, l: sc?.l || [], parle: Math.round(sc?.t || 0) }; S.du = du === undefined ? now + Math.round(sc.t) : du ? now + Math.round((sc?.t || 0) + du) : 0; }
 const conte = S => CONTES.find(c => c.id === S.g.conte), sc = S => new Scene(S);
@@ -120,9 +120,11 @@ export function suite(S, now) {
 /** Un geste d'un joueur. Rend true si la partie a changé. */
 export function agir(S, j, m, now) {
   const i = S.p.findIndex(p => p.j === j); if (i < 0 || !m || typeof m !== 'object') return false; const p = S.p[i], g = S.g, c = i === chef(S), ok = () => { S.k++; return true; };
+  if (m.a === 'son') { const q = m.x === null ? null : /^[0-9a-f]{16}$/.test(m.x) && m.q > 0 ? [m.x, Math.min(2400, Math.round(m.q))] : undefined; if (q === undefined || (q?.[0] ?? null) === (p.son?.[0] ?? null)) return false; p.son = q; return ok(); }   // son prénom, dit par le joueur lui-même
   if (S.phase === 'salon') {
     if (m.a === 'toit') { const q = propre(p.nom, m.x); let av = q.av; while (S.p.some(o => o !== p && o.av === av)) av = (av + 1) % 16; p.av = av; return ok(); }
     if (!c) return false; if (m.a === 'lancer') return S.p.filter(p => p.j).length >= R.MIN && lancer(S, now); if (m.a === 'sort' && S.p[m.x] && m.x !== i) { S.p.splice(m.x, 1); regle(S); return ok(); }
+    if (m.a === 'place') { const n = S.p.length, bon = x => Number.isInteger(x) && x >= 0 && x < n; if (!bon(m.x) || !bon(m.q) || m.x === m.q) return false; S.p.splice(m.q, 0, ...S.p.splice(m.x, 1)); return ok(); }
     if (m.a === 'regle') { const r = S.r; if (m.q === 'loups') { r.auto = false; r.loups = Math.round(+m.x) || 1; } else if (m.q === 'role' && R.SPECIAUX.includes(m.x)) { r.auto = false; r.speciaux = R.SPECIAUX.filter(k => k === m.x ? !r.speciaux.includes(k) : r.speciaux.includes(k)); } else if (m.q === 'revele' || m.q === 'amoureux') r[m.q] = !!m.x; else if (m.q === 'debat' && [0, 3, 5].includes(m.x)) r.debat = m.x; else return false; regle(S); return ok(); }
     return false;
   }
@@ -150,7 +152,7 @@ export function agir(S, j, m, now) {
 /** Jamais les identifiants, ni la carte des autres, ni ce qu'ils ont répondu. */
 export function vue(S, j, now, code) {
   const moi = S.p.findIndex(p => p.j === j), g = S.g, la = S.phase === 'cartes' ? S.p.map((_, i) => i).filter(i => ici(S.p[i])) : attendus(S), t = S.gel ? S.gel.ecoule : now - S.t0, fin = S.phase === 'fin';
-  const v = { code, k: S.k, s: S.s, phase: S.phase, ecoule: t, reste: S.gel ? S.gel.reste : S.du ? Math.max(0, S.du - now) : 0, gel: !!S.gel, moi, chef: chef(S), attend: S.file.some(f => f.j === j), r: S.r, e: S.e, fini: S.fait.filter(i => la.includes(i)).length, sur: la.length, p: S.p.map(p => ({ nom: p.nom, av: p.av, on: p.on, v: p.v, parti: !p.j })) };
+  const v = { code, k: S.k, s: S.s, phase: S.phase, ecoule: t, reste: S.gel ? S.gel.reste : S.du ? Math.max(0, S.du - now) : 0, gel: !!S.gel, moi, chef: chef(S), attend: S.file.some(f => f.j === j), r: S.r, e: S.e, fini: S.fait.filter(i => la.includes(i)).length, sur: la.length, p: S.p.map(p => ({ nom: p.nom, av: p.av, on: p.on, v: p.v, parti: !p.j, son: p.son?.[0] })) };
   if (!g) return v; const n = {}; g.roles.forEach((r, i) => { if (!g.revele || R.vivant(g, i)) n[r] = (n[r] || 0) + 1; }); const coeur = g.coeurs?.includes(moi) ? g.coeurs[0] === moi ? g.coeurs[1] : g.coeurs[0] : null;
   v.g = { conte: g.conte, nuit: g.nuit, revele: g.revele, amoureux: !!g.coeurs, morts: g.morts, camp: g.camp, compte: n, coeur, coeurs: fin ? g.coeurs : null, roles: g.roles.map((r, i) => fin || i === moi || (g.revele && !R.vivant(g, i)) ? r : null) }; v.fait = S.fait.includes(moi); if (moi < 0) return v;
   if (['agir', 'vote'].includes(S.phase)) v.choix = S.pick[moi] ?? null;
