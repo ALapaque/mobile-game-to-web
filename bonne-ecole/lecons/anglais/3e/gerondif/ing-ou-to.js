@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir la forme du verbe après un autre verbe ou une préposition.',
+  tuto: [
+    { t: 'Deux verbes qui se suivent', texte: 'En français, le second est toujours à l’infinitif. En anglais, c’est le ==premier verbe qui décide==.',
+      schema: tableau([['+ to', '+ -ing'], ['[[I want to go.]]', '[[I enjoy going out.]]'], ['[[I decided to go.]]', '[[I avoid going there.]]']]),
+      dit: 'En français, pas de question : je veux partir, j’évite de partir, toujours l’infinitif. En anglais, c’est le premier verbe qui commande. [[I want to go.]] [[I avoid going there.]] Il faut donc apprendre chaque verbe avec sa suite.' },
+    { t: 'Ceux qui veulent to', texte: 'Ils regardent souvent vers l’**avenir** : vouloir, espérer, décider.',
+      schema: exemples(['[[want to, hope to, decide to]]', '[[need to, promise to, would like to]]']),
+      dit: 'Ceux qui prennent [[to]] regardent souvent devant eux. [[I want to, I hope to, I decided to, I promise to, I would like to.]] On n’a pas encore fait l’action : on y va, et [[to]], c’est la direction.' },
+    { t: 'Ceux qui veulent -ing', texte: 'Souvent des **goûts**, ou des activités **déjà connues**.',
+      schema: exemples(['[[enjoy, like, love, hate]]', '[[avoid, finish, stop, keep, can’t stand]]']),
+      dit: 'Ceux qui prennent i, n, g parlent souvent d’une activité qu’on connaît déjà. [[I enjoy reading]], j’aime lire. [[I finished eating]], j’ai fini de manger. [[Stop talking!]] Arrête de parler. [[I can’t stand waiting]] : je ne supporte pas d’attendre.' },
+    { t: 'Après une préposition : toujours -ing', texte: 'Sans exception, même après un **to** qui est préposition.',
+      schema: tableau([['La préposition', 'Exemple'], ['[[good at]]', '[[I’m good at drawing.]]'], ['[[without]]', '[[He left without saying goodbye.]]'], ['[[before, after]]', '[[Wash your hands before eating.]]'], ['[[look forward to]]', '[[I look forward to seeing you.]]']]),
+      dit: 'Voici une règle sans exception, profites-en. Après une préposition : toujours i, n, g. [[Good at drawing. Without saying goodbye. Before eating.]] Et le piège : [[look forward to]], avoir hâte de. Ici, [[to]] est une préposition : [[I look forward to seeing you.]]' },
+    { t: 'Les deux, avec deux sens', texte: 'Quelques verbes acceptent les deux… et changent de sens !',
+      schema: tableau([['La phrase', 'Le sens'], ['[[I stopped smoking.]]', 'J’ai arrêté de fumer.'], ['[[I stopped to smoke.]]', 'Je me suis arrêté pour fumer.'], ['[[Remember to call!]]', 'N’oublie pas d’appeler !'], ['[[I remember calling.]]', 'Je me souviens d’avoir appelé.']]),
+      dit: 'Pour finir, deux farceurs. [[I stopped smoking]] : j’ai arrêté de fumer. Bravo. [[I stopped to smoke]] : je me suis arrêté pour fumer. Moins bravo. Et [[remember to call]], pense à appeler, c’est devant toi. [[I remember calling]], je me souviens avoir appelé, c’est derrière.' },
+  ],
+  retenir: ['**to** : [[want]], [[hope]], [[decide]], [[need]], [[would like]].', '**-ing** : [[enjoy]], [[avoid]], [[finish]], [[stop]], [[can’t stand]].', 'Après une **préposition** : toujours **-ing**.'],
+  exos: [
+    { type: 'paires', q: 'To ou -ing ?', paires: [['[[want]]', '+ to'], ['[[enjoy]]', '+ -ing'], ['[[decide]]', '+ to'], ['[[avoid]]', '+ -ing'], ['[[hope]]', '+ to']], aide: 'Vers l’avenir, ou déjà connu ?', explique: 'Vouloir, décider, espérer : on regarde devant, *to*. Apprécier, éviter : *-ing*.' },
+    { type: 'trous', q: 'Choisis la bonne forme.', texte: '[[I’d like]] {to learn|learning} [[Welsh. I’m good at]] {learning|to learn} [[languages.]]', aide: 'would like, puis une préposition.', explique: '[[would like to]] + verbe. Après *at*, préposition : *-ing*.' },
+    { type: 'choix', q: 'Traduis : « Il est parti sans payer. »', choix: ['[[He left without paying.]]', '[[He left without to pay.]]', '[[He left without pay.]]', '[[He left without paid.]]'], bon: 0, aide: 'without est une préposition.', explique: 'Préposition + *-ing*, toujours.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « J’ai hâte de te rencontrer. »', bon: ['I', 'look', 'forward', 'to', 'meeting', 'you.'], pieges: ['meet'], aide: 'Ce to est une préposition.', explique: '[[look forward to]] + *-ing* : idéal pour finir un mail.' },
+    { type: 'choix', q: 'Écoute. Qu’ont-ils fait ?', ecoute: 'We stopped to take a photo.', choix: ['Ils ont fait une pause pour prendre une photo.', 'Ils ont arrêté de prendre des photos.', 'Ils ont raté la photo.', 'Ils ont refusé la photo.'], bon: 0, aide: 'stop to : le but.', explique: '[[stop to]] + verbe : s’arrêter pour. [[stop taking]] : arrêter de prendre.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le verbe à la bonne forme : [[Have you finished]] … [[your letter?]] (*write*)', bon: 'writing', aide: 'finish demande…', explique: '*finish* + *-ing*. Le e de *write* tombe.' },
+    { type: 'choix', q: 'Ta grand-mère part en voyage. Tu veux qu’elle pense à t’écrire. Que dis-tu ?', choix: ['[[Remember to write to me!]]', '[[Remember writing to me!]]', '[[Remember write to me!]]', '[[I remember to write to you!]]'], bon: 0, aide: 'L’action est encore devant elle.', explique: '[[remember to]] : penser à faire. [[remember -ing]] : se souvenir d’avoir fait.' },
+    { type: 'trous', q: 'Les résolutions de Jack.', texte: '[[I have decided]] {to stop|stopping} {eating|to eat} [[sweets. I avoid]] {running|to run}[[, but I hope]] {to do|doing} [[more sport. I’m tired of]] {being|be} [[tired!]]', aide: 'Chaque premier verbe commande le suivant.', explique: '*decide to*, *stop* + -ing, *avoid* + -ing, *hope to*, et *of* + -ing.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Évite de manger avant de nager. »', bon: ['Avoid', 'eating', 'before', 'swimming.'], pieges: ['to eat', 'swim'], aide: 'Un verbe à -ing, puis une préposition.', explique: '*avoid* + *-ing*, et *before* + *-ing*.' },
+  ],
+};
