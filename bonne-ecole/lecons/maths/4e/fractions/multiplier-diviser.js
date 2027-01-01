@@ -1,0 +1,29 @@
+import { fig, P, T, F, irr, sur, pgcd } from '../../_outils.js';
+const part = fig(330, 190, [[0, 1, 2, 3, 4].map(i => [0, 1, 2].map(j => P([[15 + i * 60, 15 + j * 50], [75 + i * 60, 15 + j * 50], [75 + i * 60, 65 + j * 50], [15 + i * 60, 65 + j * 50]], i < 4 && j < 2 ? 'plein' : i < 4 || j < 2 ? 'teinte' : 'blanc'))), T(165, 185, '8 cases sur 15', 'bleu')], 'Un rectangle de 5 colonnes et 3 lignes. 4 colonnes et 2 lignes se croisent sur 8 cases');
+export default {
+  but: 'Multiplier et diviser des fractions.',
+  tuto: [
+    { t: 'Une part d’une part', texte: 'Prendre $\\frac{2}{3}$ de $\\frac{4}{5}$, c’est **multiplier**.\n\n$\\frac{2}{3} \\times \\frac{4}{5} = \\frac{2 \\times 4}{3 \\times 5} = \\frac{8}{15}$\n\nOn multiplie les numérateurs entre eux, et les dénominateurs entre eux.', schema: part,
+      dit: 'Prendre deux tiers de quatre cinquièmes, c’est multiplier. Regarde le rectangle : quatre colonnes sur cinq, deux lignes sur trois. Elles se croisent sur huit cases, sur quinze en tout. On a multiplié en haut, et multiplié en bas. Pas besoin de dénominateur commun !' },
+    { t: 'Simplifier avant', texte: 'Cherche les facteurs qui sont en haut **et** en bas avant de calculer.\n\n$\\frac{7}{9} \\times \\frac{9}{5} = \\frac{7 \\times 9}{9 \\times 5} = \\frac{7}{5}$\n\nOn évite ainsi les grands nombres.',
+      dit: 'Un conseil : ne te précipite pas. Écris le produit, et regarde s’il y a le même facteur en haut et en bas. Ici, neuf se simplifie tout de suite. Il reste sept cinquièmes, sans poser une seule multiplication.' },
+    { t: 'L’inverse', texte: 'L’**inverse** d’un nombre, c’est celui qui donne 1 quand on les multiplie.\n\nL’inverse de $\\frac{3}{4}$ est $\\frac{4}{3}$.\n\nL’inverse de $5$ est $\\frac{1}{5}$.\n\nNe confonds pas avec l’**opposé** de 5, qui est $-5$.',
+      dit: 'Voici un mot important : l’inverse. Pour une fraction, on la retourne. L’inverse de trois quarts, c’est quatre tiers, car leur produit vaut un. L’inverse de cinq, c’est un cinquième. Et zéro n’a pas d’inverse !' },
+    { t: 'Diviser', texte: 'Diviser par une fraction, c’est **multiplier par son inverse**.\n\n$\\frac{2}{3} \\div \\frac{5}{7} = \\frac{2}{3} \\times \\frac{7}{5} = \\frac{14}{15}$',
+      dit: 'Pour diviser, on transforme : diviser par une fraction, c’est multiplier par son inverse. La première ne bouge pas. La deuxième se retourne. Et on finit par une multiplication, que tu connais déjà.' },
+    { t: 'Est-ce logique ?', texte: 'Combien de verres de $\\frac{1}{4}$ de litre dans 3 litres ?\n\n$3 \\div \\frac{1}{4} = 3 \\times 4 = 12$\n\nOn divise, et le résultat est **plus grand** : normal, les verres sont petits !',
+      dit: 'Combien de verres d’un quart de litre dans trois litres ? Chaque litre remplit quatre verres, donc douze verres. On a divisé, et le résultat a grandi. C’est normal : plus le verre est petit, plus on en remplit.' },
+  ],
+  retenir: ['$\\frac{a}{b} \\times \\frac{c}{d} = \\frac{a \\times c}{b \\times d}$', 'L’inverse de $\\frac{a}{b}$ est $\\frac{b}{a}$.', 'Diviser par une fraction, c’est **multiplier par son inverse**.'],
+  exos: [
+    h => { const [a, b, c, d] = [h.entier(1, 4), h.un([5, 7, 9]), h.entier(1, 5), h.un([7, 8, 11])]; return { type: 'saisie', q: `Calcule $${F(a, b)} \\times ${F(c, d)}$.`, bon: `${a * c}/${b * d}`, aide: 'En haut ensemble, en bas ensemble.', explique: `$\\frac{${a} \\times ${c}}{${b} \\times ${d}} = ${F(a * c, b * d)}$.` }; },
+    { type: 'paires', q: 'Relie chaque nombre à son inverse.', paires: [['$\\frac{2}{3}$', '$\\frac{3}{2}$'], ['$4$', '$\\frac{1}{4}$'], ['$\\frac{1}{6}$', '$6$'], ['$-\\frac{3}{5}$', '$-\\frac{5}{3}$']], aide: 'Leur produit doit faire 1.', explique: 'On retourne la fraction, et le signe ne change pas.' },
+    { type: 'choix', q: 'Par quoi remplace-t-on $\\frac{3}{8} \\div \\frac{2}{5}$ ?', choix: ['$\\frac{3}{8} \\times \\frac{5}{2}$', '$\\frac{8}{3} \\times \\frac{2}{5}$', '$\\frac{3}{8} \\times \\frac{2}{5}$', '$\\frac{8}{3} \\times \\frac{5}{2}$'], bon: 0, aide: 'Seule la deuxième fraction se retourne.', explique: 'On garde la première et on multiplie par l’inverse de la deuxième.' },
+    h => { const [a, b, c, d] = [h.entier(1, 5), h.un([7, 9, 11]), h.un([2, 3, 5]), h.un([4, 7, 8])]; return { type: 'saisie', q: `Calcule $${F(a, b)} \\div ${F(c, d)}$.`, bon: sur(a * d, b * c), aide: 'Multiplie par l’inverse.', explique: `$${F(a, b)} \\times ${F(d, c)} = ${F(a * d, b * c)}${pgcd(a * d, b * c) > 1 ? ' = ' + irr(a * d, b * c) : ''}$.` }; },
+    { type: 'choix', q: 'Donne le résultat **simplifié** de $\\frac{5}{12} \\times \\frac{6}{5}$.', choix: ['$\\frac{1}{2}$', '$\\frac{11}{17}$', '$\\frac{6}{12}$', '$\\frac{25}{72}$'], bon: 0, aide: 'Le 5 est en haut et en bas.', explique: 'Il reste $\\frac{6}{12} = \\frac{1}{2}$.' },
+    { type: 'saisie', q: 'Les $\\frac{3}{4}$ des élèves d’un club sont des filles. Parmi elles, $\\frac{2}{5}$ font du judo. Quelle fraction du club sont les filles qui font du judo ?', bon: '3/10', aide: 'Une part d’une part : on multiplie.', explique: '$\\frac{2}{5} \\times \\frac{3}{4} = \\frac{6}{20} = \\frac{3}{10}$.' },
+    { type: 'saisie', q: 'On remplit des bouteilles de $\\frac{3}{4}$ de litre avec 12 litres de jus. Combien de bouteilles ?', bon: 16, aide: '$12 \\div \\frac{3}{4}$', explique: '$12 \\times \\frac{4}{3} = \\frac{48}{3} = 16$ bouteilles.' },
+    { type: 'saisie', q: 'Calcule $\\frac{1}{2} + \\frac{3}{2} \\times \\frac{5}{6}$.', bon: '7/4', aide: 'La multiplication est prioritaire.', explique: '$\\frac{3}{2} \\times \\frac{5}{6} = \\frac{15}{12} = \\frac{5}{4}$, puis $\\frac{2}{4} + \\frac{5}{4} = \\frac{7}{4}$.' },
+    { type: 'choix', q: 'Sans calculer : $10 \\div \\frac{1}{3}$ est…', choix: ['plus grand que 10', 'plus petit que 10', 'égal à 10'], bon: 0, aide: 'Combien de tiers y a-t-il dans 10 ?', explique: 'Il y a 30 tiers dans 10. Diviser par un nombre entre 0 et 1 agrandit.' },
+  ],
+};

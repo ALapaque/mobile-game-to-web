@@ -1,0 +1,3 @@
+import { fig, P, droit, T } from '../../_outils.js';
+/** Un triangle rectangle en A : B en haut, C à droite. ab, ac, bc : les textes des côtés ; noms des sommets. */
+export const rect = (ab, ac, bc, [A, B, C] = ['A', 'B', 'C'], alt = `Un triangle ${A}${B}${C} rectangle en ${A}`, h = 120, l = 190) => fig(300, h + 70, [P([[50, h + 30], [50, 30], [50 + l, h + 30]]), droit([50, 30], [50, h + 30], [50 + l, h + 30]), T(36, h + 46, A), T(44, 24, B), T(64 + l, h + 42, C), ab ? T(42, h / 2 + 35, ab, 'bleu', 'end') : '', ac ? T(50 + l / 2, h + 52, ac, 'bleu') : '', bc ? T(60 + l / 2, h / 2 + 18, bc, 'rouge', 'start') : ''], alt);
