@@ -1,0 +1,33 @@
+import { tableau, frise, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Réussir les douze premières minutes de l’oral.',
+  tuto: [
+    { t: 'Le déroulement', texte: 'Note sur **20**, coefficient **5**.',
+      schema: tableau([['Partie', 'Points'], ['lecture', '2'], ['explication linéaire', '8'], ['grammaire', '2'], ['œuvre et entretien', '8']]),
+      dit: 'L’oral dure vingt minutes, après trente minutes de préparation. D’abord, douze minutes sur un texte de ta liste : tu le lis, tu l’expliques, tu réponds à une question de grammaire. Ensuite, huit minutes sur une œuvre que tu as choisie.' },
+    { t: 'Lire à voix haute', texte: '**Deux points** faciles, si l’on s’entraîne.\nJuste avant : **présente** et **situe** le texte.',
+      schema: tableau([['À soigner', 'Pourquoi'], ['le **souffle**, les pauses', 'le sens'], ['les **liaisons**, le e des vers', 'le rythme'], ['le **ton**', 'l’émotion']]),
+      dit: 'Commence par situer le texte en quelques phrases. Puis lis. Lentement. Respecte les silences, et le e dans les vers. Ne joue pas la comédie, mais fais sentir le sens. Une bonne lecture montre déjà que tu as compris.' },
+    { t: 'L’explication linéaire', texte: 'On suit le texte **dans l’ordre**, mouvement par mouvement.\nEnviron **vingt lignes** à expliquer.',
+      schema: frise([['1', '**Projet de lecture**'], ['2', 'Annonce des **mouvements**'], ['3', 'Explication **au fil** du texte', 1], ['4', '**Conclusion**']]),
+      dit: 'À l’écrit, on classe par idées. À l’oral, on suit le fil du texte. Annonce ta question, puis les mouvements, c’est-à-dire les grandes étapes. Ensuite, avance ligne après ligne, en choisissant les détails importants. Citer, nommer, interpréter : la brique n’a pas changé.' },
+    { t: 'La question de grammaire', texte: 'Le jury te demande l’**analyse syntaxique** d’une courte phrase ou d’une partie de phrase.\nRéponse en **trois temps** : j’**identifie**, j’**analyse**, je donne l’**effet** si je le vois.',
+      schema: exemples(['« Analysez la négation dans… » « Analysez la subordonnée… »']),
+      dit: 'La question de grammaire vaut deux points. Elle porte sur un petit morceau du texte. J’identifie : c’est une subordonnée relative. J’analyse : introduite par qui, elle complète le nom chevalier. Et si tu peux, ajoute ce que cela apporte au sens.' },
+    { t: 'Trente minutes de préparation', texte: 'Des **mots**, pas des phrases : tu dois **parler**, pas lire.',
+      schema: tableau([['Temps', 'Je fais'], ['5 min', 'relire, retrouver la question'], ['5 min', 'la grammaire'], ['15 min', 'noter les **idées clés**'], ['5 min', 'revoir l’œuvre choisie']]),
+      dit: 'Trente minutes, c’est court. Fais la grammaire tôt, tant que tu es calme. Note des mots clés, surligne le texte, mais n’écris pas tout : si tu lis tes notes, ta voix s’éteint. Regarde le jury, et respire. À toi !' },
+  ],
+  retenir: ['**30 min** de préparation, **12 + 8 min** de passage.', 'Lecture **2**, explication **8**, grammaire **2**, entretien **8**.', 'Explication **linéaire** : dans l’ordre du texte.', 'Des **mots clés**, pas un texte rédigé.'],
+  exos: [
+    { type: 'saisie', q: 'Combien de minutes dure le passage devant le jury ?', bon: 20, unite: 'minutes', aide: '12 + 8.', explique: '**Vingt minutes**, après trente de préparation.' },
+    { type: 'paires', q: 'Relie chaque partie à ses points.', paires: [['lecture à voix haute', '2 points'], ['explication linéaire', '8 points sur le texte'], ['œuvre et entretien', '8 points, dernière partie']], aide: 'La lecture vaut peu, mais elle est facile à gagner.', explique: 'Et **2 points** pour la grammaire : 20 en tout.' },
+    { type: 'ordre', q: 'Remets l’oral en ordre.', bon: ['Situer le texte et le lire', 'Expliquer le texte', 'Répondre en grammaire', 'Présenter une œuvre'], aide: 'La lecture ouvre le passage.', explique: 'L’**entretien** suit la présentation de l’œuvre.' },
+    { type: 'choix', q: 'Qu’est-ce qu’une explication linéaire ?', choix: ['Une explication qui suit l’ordre du texte', 'Une lecture ligne par ligne sans commentaire', 'Un plan en trois axes', 'Un résumé'], bon: 0, aide: '« Linéaire ».', explique: 'On avance **mouvement par mouvement**.' },
+    { type: 'trous', q: 'Écrit ou oral ?', texte: 'On classe par axes : {commentaire|oral}. On suit le fil du texte : {oral|commentaire}.', aide: 'Deux chemins pour une même lecture.', explique: 'La **brique** d’analyse, elle, reste la même.' },
+    { type: 'choix', q: '« Analysez : *le chevalier qui monta dans la charrette*. » Bonne réponse ?', choix: ['Relative, introduite par « qui », complément de l’antécédent « chevalier »', 'C’est une phrase au passé', 'C’est une complétive, COD', 'C’est un complément de lieu'], bon: 0, aide: 'Que complète « qui monta… » ?', explique: 'Nature, subordonnant, **fonction** : tout y est.' },
+    { type: 'choix', q: 'Que noter pendant la préparation ?', choix: ['Des mots clés et des citations', 'Tout le texte de l’explication', 'Rien', 'La vie de l’auteur'], bon: 0, aide: 'Dois-tu lire ou parler ?', explique: 'Une feuille **légère** libère le regard et la voix.' },
+    { type: 'choix', q: 'Tu perds le fil au milieu. Que faire ?', choix: ['Respirer, relire la phrase du texte et repartir de là', 'T’excuser longuement', 'Quitter la salle', 'Recommencer au début'], bon: 0, aide: 'Où est ton meilleur appui ?', explique: 'Le **texte** est devant toi : il te remet sur les rails.' },
+    { type: 'choix', q: 'Vrai ou faux : Pour bien lire un poème, il faut aller vite pour garder du temps.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Que doit-on entendre ?', explique: 'La lecture est notée : le **rythme** et le sens comptent.' },
+  ],
+};

@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre le *Discours de la servitude volontaire* et son parcours, « "Défendre" et "entretenir" la liberté ».',
+  tuto: [
+    { t: 'Un texte de jeunesse explosif', texte: '**Étienne de La Boétie** (1530-1563) l’écrit très jeune, avant ses vingt-cinq ans. Son ami **Montaigne** le fera connaître.\n\nLe titre est un **paradoxe** : *servitude*, mais *volontaire*.',
+      dit: 'La Boétie a peut-être dix-huit ans quand il commence ce texte. Son titre est déjà un choc. La servitude, c’est l’esclavage. Mais volontaire ? Qui voudrait être esclave ? C’est pourtant ce qu’il va démontrer. Montaigne, son grand ami, gardera sa mémoire.' },
+    { t: 'La question', texte: 'Comment **un seul** homme peut-il dominer des **milliers** d’autres ?\n\nIl n’a que la force **qu’on lui donne**. Le tyran a deux yeux, deux mains, un corps, comme tout le monde.',
+      dit: 'Regarde bien le tyran, dit La Boétie. Il a deux yeux, deux mains, un corps. Comme toi. D’où lui vient tant de puissance ? De vous ! Les yeux qui espionnent, les mains qui frappent, c’est vous qui les lui prêtez.' },
+    { t: 'La réponse', texte: 'Pas besoin de **combattre** : il suffit de **ne plus soutenir**. Le tyran tombe alors comme un **colosse** privé de sa base.',
+      schema: exemples(['Soyez résolus de ne servir plus, et vous voilà libres.']),
+      dit: 'Et voici la phrase la plus célèbre. Soyez résolus de ne servir plus, et vous voilà libres. Il ne demande pas de tuer le tyran. Il demande de cesser de le porter. La grande statue, sans socle, s’effondre toute seule.' },
+    { t: 'Pourquoi on accepte', texte: 'Six hommes autour du tyran, puis six cents, puis six mille…',
+      schema: tableau([['Cause', 'Explication'], ['la **coutume**', 'on naît serf, on s’habitue'], ['les **divertissements**', 'jeux et fêtes endorment'], ['l’**intérêt**', 'une **pyramide** de profiteurs']]),
+      dit: 'Pourquoi acceptons-nous ? D’abord par habitude : qui est né enchaîné ne sent plus ses chaînes. Ensuite, parce qu’on nous amuse. Enfin, parce que beaucoup y gagnent. Six hommes profitent du tyran, six cents profitent des six, et ainsi de suite. Chacun tient l’autre.' },
+    { t: 'Défendre et entretenir', texte: '*Défendre* la liberté, c’est la **protéger** quand on l’attaque. L’*entretenir*, c’est la **cultiver** : apprendre, lire, parler, rester **amis** plutôt que complices.\n\nIl persuade : questions, apostrophes, images, « vous ».',
+      dit: 'La liberté se défend quand elle est menacée. Mais elle s’entretient aussi chaque jour, comme un jardin : par l’étude, la parole, l’amitié. Écoute le style : des questions, des images, des vous lancés au lecteur. C’est un discours fait pour réveiller. À toi !' },
+  ],
+  retenir: ['Le tyran n’a que le pouvoir **qu’on lui donne**.', 'Ne plus servir **suffit** : le colosse sans base.', 'Trois causes : **coutume**, **divertissement**, **intérêt**.', '*Défendre* : protéger. *Entretenir* : cultiver.'],
+  exos: [
+    { type: 'choix', q: 'Pourquoi le titre est-il un paradoxe ?', choix: ['On ne choisit pas, d’habitude, d’être esclave', 'Le texte est trop court', 'Un discours n’est pas un livre', 'La Boétie était roi'], bon: 0, aide: 'Rapproche les deux mots.', explique: '*Servitude* et *volontaire* semblent **incompatibles**.' },
+    { type: 'choix', q: 'D’où vient la force du tyran ?', choix: ['De ceux qui le servent', 'De sa taille', 'Des dieux', 'De sa naissance seule'], bon: 0, aide: 'Qui lui prête des yeux et des mains ?', explique: 'Le pouvoir est un **prêt** qu’on peut reprendre.' },
+    { type: 'paires', q: 'Relie chaque cause à un exemple.', paires: [['coutume', '« on a toujours obéi »'], ['divertissement', 'des jeux pour le peuple'], ['intérêt', 'un poste offert par le tyran']], aide: 'Laquelle endort ?', explique: 'Trois chaînes **invisibles**.' },
+    { type: 'trous', q: 'Complète.', texte: 'Le tyran est comparé à un {colosse|enfant} dont on retire la {base|couronne}.', aide: 'Une très grande statue.', explique: 'L’image montre une puissance **fragile**.' },
+    { type: 'choix', q: 'Que demande La Boétie au peuple ?', choix: ['De cesser de servir', 'De tuer le tyran', 'De fuir le pays', 'D’élire un roi'], bon: 0, aide: '« Ne servir plus ».', explique: 'C’est un **refus**, pas une guerre.' },
+    { type: 'choix', q: '« D’où a-t-il pris tant d’yeux dont il vous épie, si vous ne les lui donnez ? » Quel est l’effet du « vous » ?', choix: ['Il secoue le lecteur en le rendant responsable', 'Il le flatte', 'Il le fait rire', 'Il parle au tyran'], bon: 0, aide: 'À qui s’adresse-t-on ?', explique: 'L’**apostrophe** transforme la victime en acteur.' },
+    { type: 'choix', q: 'Comment fonctionne la « pyramide » ?', choix: ['Chacun domine un plus petit et dépend d’un plus grand', 'Le peuple est au sommet', 'Tous sont égaux', 'Le tyran est seul'], bon: 0, aide: 'Six, six cents, six mille…', explique: 'La domination tient par une **chaîne** de complicités.' },
+    { type: 'choix', q: 'Lequel illustre « entretenir » la liberté ?', choix: ['Lire et débattre chaque jour', 'Attendre un sauveur', 'Obéir par habitude', 'Se distraire pour oublier'], bon: 0, aide: 'Cultiver, pas seulement protéger.', explique: 'Une liberté qu’on n’exerce pas s’**éteint**.' },
+    { type: 'choix', q: 'Vrai ou faux : Selon La Boétie, l’être humain est naturellement fait pour obéir.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'D’où vient l’habitude de servir ?', explique: 'Par nature, il est **libre** : c’est la coutume qui le déforme.' },
+  ],
+};

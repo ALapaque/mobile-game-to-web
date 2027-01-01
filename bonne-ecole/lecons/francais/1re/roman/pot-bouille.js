@@ -1,0 +1,30 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre le roman de Zola et son parcours, « Dévoiler les rouages de la société ».',
+  tuto: [
+    { t: 'Le projet de Zola', texte: '*Pot-Bouille* (**1882**) est le **dixième** roman des *Rougon-Macquart*.\n\nLa *pot-bouille*, c’est la cuisine ordinaire d’un ménage. Zola soulève le **couvercle** de la bourgeoisie.',
+      dit: 'Après les ouvriers de L’Assommoir, Zola s’attaque aux bourgeois. Le titre désigne la cuisine de tous les jours, un peu grasse, un peu douteuse. Soulevons le couvercle, dit Zola, et regardons ce qui mijote.' },
+    { t: 'Un immeuble comme héros', texte: '**Rue de Choiseul**, à Paris.',
+      schema: tableau([['Lieu', 'Ce qu’on y voit'], ['façade, grand escalier', 'luxe, silence, faux marbre'], ['appartements', 'disputes, dettes, adultères'], ['cour de service', 'ordures et vérités'], ['derniers étages', 'les **bonnes**, le froid']]),
+      dit: 'Le vrai héros, c’est un immeuble. Devant, un escalier chauffé, du faux marbre, un silence respectable. Derrière, une cour sombre où les domestiques se crient les secrets des maîtres. Zola fait une coupe de la maison, comme un savant coupe un organisme.' },
+    { t: 'Octave Mouret, notre guide', texte: 'Jeune provincial ambitieux, **Octave** entre dans chaque appartement. Il veut réussir par les **femmes**.\n\nIl dirigera ensuite le grand magasin d’*Au Bonheur des Dames* (1883).',
+      dit: 'Pour visiter la maison, il nous faut un guide. C’est Octave Mouret, beau garçon venu du Midi. Il séduit, il observe, il calcule. Grâce à lui, toutes les portes s’ouvrent. On le retrouvera patron d’un grand magasin dans le roman suivant.' },
+    { t: 'Le mariage est un marché', texte: '**Mme Josserand** chasse le mari pour ses filles : toilettes, mensonges, dot promise et jamais payée.\n\nTout s’achète, tout se **cache**. On parle de morale en la piétinant.',
+      dit: 'Regarde madame Josserand. Elle traîne ses filles de salon en salon pour leur trouver un mari. Elle promet une dot qu’elle n’a pas. Le mariage est un commerce. Et chacun parle de vertu en sachant que tout le monde ment. C’est l’hypocrisie que Zola met à nu.' },
+    { t: 'La voix des servantes', texte: '**Adèle**, une bonne, accouche **seule**, sans bruit, sous les toits. Personne ne veut savoir.\n\nLe roman finit sur le mot d’une domestique : toutes les maisons se valent,',
+      schema: exemples(['C’est cochon et compagnie.']),
+      dit: 'Les bonnes voient tout et n’ont droit à rien. Adèle accouche seule, la nuit, dans sa chambre glacée, sans oser crier. C’est une des scènes les plus dures de Zola. Et c’est une servante qui a le dernier mot : cochon et compagnie. La vérité vient d’en bas. À toi !' },
+  ],
+  retenir: ['**1882**, dixième *Rougon-Macquart*.', 'L’**immeuble** résume la société : façade propre, cour sale.', 'Cible : l’**hypocrisie** bourgeoise, le mariage-marché.', 'Les **domestiques** disent la vérité.'],
+  exos: [
+    { type: 'choix', q: 'Que désigne le mot « pot-bouille » ?', choix: ['La cuisine ordinaire du ménage', 'Un grand restaurant', 'Un jeu de cartes', 'Une rue de Paris'], bon: 0, aide: 'On y fait bouillir la marmite.', explique: 'Le titre annonce un **mélange** peu ragoûtant.' },
+    { type: 'paires', q: 'Relie chaque lieu à ce qu’il montre.', paires: [['grand escalier', 'la respectabilité'], ['cour de service', 'les secrets crachés'], ['chambres du haut', 'la misère des bonnes']], aide: 'Qui habite sous les toits ?', explique: 'L’espace est **social** : chaque étage a son rang.' },
+    { type: 'trous', q: 'Complète.', texte: 'Octave Mouret est un {provincial|aristocrate}. Plus tard, il dirigera un grand {magasin|théâtre}.', aide: 'Pense à *Au Bonheur des Dames*.', explique: 'C’est un personnage **observateur** autant qu’un séducteur.' },
+    { type: 'choix', q: 'Que cherche Mme Josserand ?', choix: ['Marier ses filles', 'Ouvrir un magasin', 'Sauver Adèle', 'Quitter Paris'], bon: 0, aide: 'Elle court les salons.', explique: 'Le mariage est une **affaire** : dot, apparences, mensonges.' },
+    { type: 'choix', q: 'Pourquoi insister sur le **faux** marbre de l’escalier ?', choix: ['Il annonce une vertu de façade', 'Le vrai coûtait trop cher à Zola', 'Pour décrire un palais', 'Pour faire rêver'], bon: 0, aide: 'Faux comme…', explique: 'Le décor est une **métaphore** : tout est plaqué.' },
+    { type: 'choix', q: 'Quel est l’effet de la scène où Adèle accouche seule ?', choix: ['Elle dénonce l’indifférence des maîtres', 'Elle fait rire', 'Elle célèbre la famille', 'Elle ralentit l’histoire'], bon: 0, aide: 'Où sont les autres habitants ?', explique: 'Le contraste avec les discours **moraux** est accablant.' },
+    { type: 'choix', q: 'Pourquoi donner le dernier mot à une servante ?', choix: ['Parce qu’elle voit l’envers du décor', 'Parce qu’elle est riche', 'Parce qu’elle est la narratrice', 'Par hasard'], bon: 0, aide: 'D’où regarde-t-elle la maison ?', explique: 'Le **jugement** vient de ceux qu’on n’écoute pas.' },
+    { type: 'choix', q: 'Quel argument lie l’œuvre au parcours ?', choix: ['Zola montre les mécanismes cachés : argent, désir, apparences', 'Zola raconte une enquête policière', 'Zola fait l’éloge de la bourgeoisie', 'Zola décrit la campagne'], bon: 0, aide: 'Des « rouages » : comme une machine.', explique: 'Il démonte la société comme un **horloger**.' },
+    { type: 'choix', q: 'Vrai ou faux : Zola n’attaque que les ouvriers dans *Les Rougon-Macquart*.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'De qui parle *Pot-Bouille* ?', explique: 'Il étudie **tous** les milieux, ici la bourgeoisie.' },
+  ],
+};

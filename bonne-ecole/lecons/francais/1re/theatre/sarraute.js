@@ -1,0 +1,27 @@
+export default {
+  but: 'Comprendre *Pour un oui ou pour un non* et son parcours, « Théâtre et dispute ».',
+  tuto: [
+    { t: 'Presque rien', texte: '**Nathalie Sarraute** écrit d’abord cette pièce pour la **radio**. Elle paraît en **1982**.\n\nDeux amis, **H. 1** et **H. 2**. Pas de noms, presque pas de décor. L’un s’est **éloigné** : pourquoi ?',
+      dit: 'Deux hommes, deux vieux amis. L’autrice ne leur donne même pas de nom : homme un, homme deux. L’un demande à l’autre : pourquoi t’es-tu éloigné ? L’autre hésite. Ce n’est rien. Vraiment rien. Et de ce rien va naître toute la pièce.' },
+    { t: 'Le crime : une intonation', texte: 'Un jour, H. 1 a dit à H. 2 : « **C’est bien, ça.** » Avec un petit **étirement**, un petit **suspens**.\n\nH. 2 y a entendu du **mépris**.',
+      dit: 'Voici le crime. Un jour, le second a parlé d’un petit succès. Et son ami a répondu : c’est bien, ça. En étirant un peu le mot bien. Trois fois rien. Mais le second y a entendu : pour toi, c’est déjà beaucoup. Et l’amitié s’est fissurée.' },
+    { t: 'Les tropismes', texte: 'Sarraute appelle **tropismes** ces mouvements minuscules qui nous traversent **avant** les mots : gêne, recul, blessure.\n\nComme une plante se tourne vers la lumière, **sans le décider**.',
+      dit: 'Le mot vient des sciences : un tropisme, c’est le mouvement d’une plante qui se tourne vers la lumière. Pour Sarraute, nous faisons pareil. Devant un mot, quelque chose en nous se rétracte. C’est minuscule, et c’est énorme. Son théâtre agrandit ces mouvements, comme un microscope.' },
+    { t: 'Le procès', texte: 'On appelle des **voisins** comme **jurés**. Ils ne comprennent pas.\n\nPuis la dispute **grandit** : derrière trois mots, deux façons de **vivre** s’affrontent, la réussite rangée et la liberté en marge.',
+      dit: 'Comme au tribunal, on fait venir des voisins pour juger. Ils ne voient pas le problème. Mais la dispute continue, et le vrai sujet apparaît. Le premier a réussi, selon les règles. Le second vit en marge. Chacun se sent jugé par l’autre. Ce n’était donc pas rien.' },
+    { t: 'La dispute fait le théâtre', texte: 'Au théâtre, **parler, c’est agir**. Silences, points de suspension, reprises : le texte montre la **recherche du mot**.\n\nParenté : Molière (*Le Misanthrope*), Musset, Reza (*« Art »*).',
+      dit: 'La dispute est le moteur du théâtre depuis toujours. Alceste et Célimène. Camille et Perdican. Ici, il n’y a même plus d’intrigue : seulement la dispute. Les points de suspension sont partout. On cherche le mot juste, et chaque mot risque de blesser. À toi !' },
+  ],
+  retenir: ['**H. 1** et **H. 2** : pas de noms, deux positions.', '« C’est bien, ça » : tout est dans l’**intonation**.', '**Tropismes** : mouvements intérieurs minuscules, avant les mots.', 'Au théâtre, **parler, c’est agir**.'],
+  exos: [
+    { type: 'choix', q: 'Pourquoi les personnages n’ont-ils pas de nom ?', choix: ['Pour que chacun puisse s’y reconnaître', 'Par oubli', 'Parce qu’ils sont cachés', 'Parce que c’est une enquête'], bon: 0, aide: 'H. 1, H. 2 : ce pourrait être…', explique: 'L’anonymat rend le conflit **universel**.' },
+    { type: 'choix', q: 'Qu’est-ce qui a blessé H. 2 ?', choix: ['Le ton d’une phrase', 'Un vol', 'Un coup', 'Un mensonge'], bon: 0, aide: '« C’est bien, ça. »', explique: 'Le **ton** dit autre chose que les mots.' },
+    { type: 'saisie', clavier: 'texte', q: 'Comment Sarraute nomme-t-elle ces mouvements minuscules en nous ?', bon: ['tropismes', 'tropisme | des tropismes | les tropismes'], aide: 'Le mot vient de la biologie.', explique: 'C’est aussi le titre de son **premier livre** (1939).' },
+    { type: 'trous', q: 'Complète.', texte: 'La pièce fut d’abord écrite pour la {radio|télévision}. Tout repose donc sur la {voix|lumière}.', aide: 'Qu’a-t-on à la radio ?', explique: 'L’**écoute** est au cœur de l’œuvre.' },
+    { type: 'paires', q: 'Relie chaque élément à son effet.', paires: [['points de suspension', 'la parole hésite'], ['voisins appelés', 'un procès miniature'], ['noms réduits à une lettre', 'des êtres universels']], aide: 'Qui juge ?', explique: 'Chaque choix **agrandit** un presque rien.' },
+    { type: 'choix', q: 'Que révèle la dispute peu à peu ?', choix: ['Deux conceptions de la vie', 'Une affaire d’argent', 'Une rivalité amoureuse', 'Un secret de famille'], bon: 0, aide: 'L’un a réussi, l’autre vit en marge.', explique: 'Le petit mot était la **pointe** d’un vieux conflit.' },
+    { type: 'choix', q: '« Rompre pour un oui ou pour un non », d’ordinaire, c’est :', choix: ['Rompre pour une raison futile', 'Rompre après un vote', 'Refuser de répondre', 'Se marier vite'], bon: 0, aide: 'C’est une expression courante.', explique: 'La pièce montre que le « futile » peut être **profond**.' },
+    { type: 'choix', q: 'Quel argument pour le parcours ?', choix: ['La dispute suffit à créer une action dramatique', 'Une pièce exige des combats', 'La dispute doit finir en mariage', 'Sans décor, il n’y a pas de théâtre'], bon: 0, aide: 'Que se passe-t-il, à part des mots ?', explique: 'Chaque réplique **modifie** le lien entre les deux amis.' },
+    { type: 'choix', q: 'Vrai ou faux : Les voisins comprennent tout de suite le problème.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'À quoi ressemble ce rien, vu de loin ?', explique: 'De l’extérieur, c’est **invisible** : d’où la solitude de H. 2.' },
+  ],
+};

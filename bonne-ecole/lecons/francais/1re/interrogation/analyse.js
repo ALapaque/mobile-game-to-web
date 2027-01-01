@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser une interrogation : portée, forme, valeur.',
+  tuto: [
+    { t: 'Totale ou partielle ?', texte: 'C’est la **portée** de la question : sur toute la phrase, ou sur un élément.',
+      schema: tableau([['Interrogation', 'Réponse'], ['**totale**', '*oui* ou *non*'], ['**partielle**', 'une information']]),
+      dit: 'Premier réflexe : peut-on répondre par oui ou par non ? Si oui, l’interrogation est totale. Elle porte sur toute la phrase. Si l’on attend une information, qui, quand, où, pourquoi, elle est partielle. Elle porte sur un seul élément.' },
+    { t: 'Trois façons de demander', texte: 'À la 3e personne, on ajoute parfois un **-t-** : *Parle-**t**-il ?*',
+      schema: tableau([['Forme', 'Registre'], ['*Tu viens ?*', 'familier, oral'], ['*Est-ce que tu viens ?*', 'courant'], ['*Viens-tu ?*', 'soutenu']]),
+      dit: 'On peut poser la même question de trois façons. Avec l’intonation seule : tu viens ? Avec est-ce que. Ou en inversant le sujet : viens-tu ? Plus on inverse, plus c’est soutenu. L’inversion peut être complexe : Dorante ment-il ?' },
+    { t: 'Les mots interrogatifs', texte: 'Donne leur **nature**, puis leur **fonction**.',
+      schema: tableau([['Nature', 'Exemples'], ['**pronoms**', 'qui, que, quoi, lequel'], ['**déterminants**', 'quel, quelle'], ['**adverbes**', 'où, quand, comment, pourquoi']]),
+      dit: 'Une interrogation partielle utilise un mot interrogatif. Ce peut être un pronom, comme qui ou que. Un déterminant, comme quel, devant un nom. Ou un adverbe, comme où et quand. Donne sa nature et sa fonction, et tu gagnes des points.' },
+    { t: 'L’interrogation indirecte', texte: 'Plus d’**inversion**, plus de **point d’interrogation**, plus de *est-ce que*. La subordonnée est **COD**.',
+      schema: exemples(['Qui vient ? → Je me demande **qui vient**.', 'Viens-tu ? → Je me demande **si tu viens**.']),
+      dit: 'On peut glisser une question dans une autre phrase. Je me demande qui vient. Elle devient une subordonnée, complément d’objet du verbe. On enlève l’inversion, on enlève le point d’interrogation. Et on n’écrit jamais : je me demande est-ce que tu viens.' },
+    { t: 'Est-ce une vraie question ?', texte: 'La question **rhétorique** contient déjà sa réponse.',
+      schema: tableau([['Valeur', 'Exemple'], ['demande', 'Quelle heure est-il ?'], ['**rhétorique**', 'Qui ne veut être heureux ?'], ['ordre poli', 'Peux-tu fermer la porte ?'], ['indignation', 'Tu oses revenir ?']]),
+      dit: 'Toutes les questions n’attendent pas une réponse. Qui ne veut être heureux ? Tout le monde le veut. C’est une question rhétorique : elle affirme. D’autres ordonnent, ou s’indignent. La forme est une chose, la valeur en est une autre. À toi !' },
+  ],
+  retenir: ['**Totale** : oui ou non. **Partielle** : une information.', 'Intonation, *est-ce que*, **inversion**.', 'Indirecte : ni inversion, ni « ? », ni *est-ce que*.', '**Rhétorique** : la question affirme.'],
+  exos: [
+    { type: 'trous', q: 'Totale ou partielle ?', texte: '« Aimez-vous Molière ? » : {totale|partielle}. « Où vas-tu ? » : {partielle|totale}.', aide: 'Peut-on répondre par oui ?', explique: '*Où* réclame un **lieu**.' },
+    { type: 'choix', q: 'Quelle forme est la plus soutenue ?', choix: ['Perdican aime-t-il Camille ?', 'Est-ce que Perdican aime Camille ?', 'Perdican aime Camille ?'], bon: 0, aide: 'Cherche l’inversion.', explique: 'C’est une inversion **complexe** : le nom, puis le pronom *il*.' },
+    { type: 'choix', q: 'Mets à l’indirect : « Où est-il ? »', choix: ['Je me demande où il est.', 'Je me demande où est-il ?', 'Je me demande est-ce qu’il est où.'], bon: 0, aide: 'Ni inversion, ni point d’interrogation.', explique: 'L’ordre **sujet-verbe** revient.' },
+    { type: 'choix', q: 'Mets à l’indirect : « A-t-il menti ? »', choix: ['Elle demande s’il a menti.', 'Elle demande a-t-il menti.', 'Elle demande qu’il a menti.'], bon: 0, aide: 'Question totale…', explique: 'L’interrogation totale devient une subordonnée en **si**.' },
+    { type: 'paires', q: 'Relie chaque mot à sa nature.', paires: [['quel', 'déterminant'], ['qui', 'pronom'], ['comment', 'adverbe']], aide: 'Lequel se place devant un nom ?', explique: '*Quel livre*, *qui vient*, *comment faire*.' },
+    { type: 'choix', q: '« Comment un seul homme peut-il asservir un peuple ? » Sur quoi porte la question ?', choix: ['La manière', 'Le lieu', 'Le temps', 'Toute la phrase'], bon: 0, aide: 'Que veut dire « comment » ?', explique: 'Interrogation **partielle**, avec un adverbe de manière.' },
+    { type: 'choix', q: '« Mais qui ne voit que cet homme ment ? » Quelle valeur ?', choix: ['Rhétorique : tout le monde le voit', 'Une vraie demande', 'Un ordre', 'Une hypothèse'], bon: 0, aide: 'Attend-on un nom ?', explique: 'L’auteur **affirme** en feignant de demander.' },
+    { type: 'saisie', clavier: 'texte', q: 'Que faut-il ajouter entre les traits d’union ? « Parle-…-il ? »', bon: ['t', '-t- | le t'], aide: 'Une lettre de liaison.', explique: 'Le **-t-** euphonique évite le heurt de deux voyelles.' },
+    { type: 'choix', q: '« Je sais pourquoi tu pars. » Fonction de la subordonnée ?', choix: ['COD de « sais »', 'Complément de cause', 'Sujet', 'Complément de l’antécédent'], bon: 0, aide: 'Je sais quoi ?', explique: 'Elle commence par *pourquoi*, mais elle répond à **quoi** : COD.' },
+  ],
+};

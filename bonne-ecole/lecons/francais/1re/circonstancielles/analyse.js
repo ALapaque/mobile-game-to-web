@@ -1,0 +1,33 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser une subordonnée circonstancielle comme à l’oral du bac.',
+  tuto: [
+    { t: 'Ce qu’on attend', texte: 'Une **circonstancielle** dépend d’une **principale**. Le plus souvent, elle est **déplaçable** et **supprimable**.\nAnalyse complète : **nature, mot subordonnant, fonction**.',
+      schema: exemples(['**Dès qu’il parle**, tout se tait. = Tout se tait **dès qu’il parle**.']),
+      dit: 'Une subordonnée circonstancielle précise les circonstances de l’action principale. Le plus souvent, on peut la déplacer ou la supprimer. À l’oral, donne trois éléments : sa nature, le mot qui l’introduit, et sa fonction.' },
+    { t: 'Cause et conséquence', texte: 'La cause vient **avant** dans les faits, la conséquence **après**.',
+      schema: tableau([['Lien', 'Outils'], ['**cause**', 'parce que, puisque, comme'], ['**conséquence**', 'si bien que, de sorte que, si… que']]),
+      dit: 'La cause explique pourquoi. La conséquence dit le résultat. Attention à si, suivi de que : il a si froid qu’il tremble. Le froid est la cause, trembler est la conséquence. Demande-toi toujours : qu’est-ce qui arrive en premier dans les faits ?' },
+    { t: 'But, condition, concession', texte: 'Attention au **mode** : indicatif ou subjonctif ?',
+      schema: tableau([['Lien', 'Outils', 'Mode'], ['**but**', 'pour que, afin que', 'subj.'], ['**condition**', 'si / à condition que', 'ind. / subj.'], ['**concession**', 'bien que, quoique', 'subj.']]),
+      dit: 'Le but, c’est le résultat voulu, pas encore atteint : d’où le subjonctif. La condition, c’est si, suivi de l’indicatif. La concession, c’est l’obstacle qui n’empêche rien : bien qu’il soit tard, il lit. Après bien que, toujours le subjonctif.' },
+    { t: 'Le temps', texte: 'Quel fait arrive **en premier** ?',
+      schema: tableau([['Ordre des faits', 'Outils'], ['avant', 'avant que (**subj.**)'], ['pendant', 'quand, pendant que'], ['après', 'dès que, après que (**ind.**)']]),
+      dit: 'Pour le temps, regarde l’ordre des faits. Avant que demande le subjonctif, car l’action n’a pas encore eu lieu. Après que demande l’indicatif, car c’est déjà fait. Le petit ne, dans avant qu’il ne vienne, n’est pas une négation. On l’appelle explétif.' },
+    { t: 'Les pièges', texte: '*Si* peut aussi introduire une **interrogative** : *Je me demande **si** tu viens.*',
+      schema: exemples(['**Comme** il pleut, je reste. (cause)', '**Comme** j’entrais, il sortit. (temps)', 'Il ment **comme** il respire. (comparaison)']),
+      dit: 'Un même mot peut changer de rôle. Comme peut dire la cause, le temps ou la comparaison. Teste avec un synonyme : puisque, au moment où, de la même façon que. Et si n’est pas toujours une condition : je me demande si tu viens, c’est une question cachée. À toi !' },
+  ],
+  retenir: ['Analyse : **nature, subordonnant, fonction**.', '*Bien que, pour que, avant que* : **subjonctif**.', '*Après que* : **indicatif**.', '*Comme* : cause, temps ou comparaison.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque subordonnant à son lien.', paires: [['puisque', 'cause'], ['si bien que', 'conséquence'], ['afin que', 'but'], ['quoique', 'concession']], aide: 'Lequel exprime un obstacle inutile ?', explique: 'Le subordonnant est ton **premier indice**.' },
+    { type: 'choix', q: '« Il crie si fort que les vitres tremblent. » Que dit la subordonnée ?', choix: ['La conséquence', 'La cause', 'La condition', 'Le but'], bon: 0, aide: 'Qu’est-ce qui arrive en second ?', explique: '*Si… que* : intensité, puis **conséquence**.' },
+    { type: 'trous', q: 'Choisis le mode.', texte: 'Bien qu’il {soit|est} jeune, il gouverne. Après qu’il {a|ait} parlé, on vote.', aide: 'L’un demande le subjonctif, l’autre non.', explique: '*Bien que* : subjonctif. *Après que* : **indicatif**.' },
+    { type: 'choix', q: '« Comme elle avait menti, on ne la crut plus. » Valeur de « comme » ?', choix: ['Cause', 'Temps', 'Comparaison', 'But'], bon: 0, aide: 'Remplace par « puisque ».', explique: '*Puisqu’elle avait menti* : ça marche, c’est la **cause**.' },
+    { type: 'choix', q: 'Dans quelle phrase « si » n’exprime-t-il pas une condition ?', choix: ['Je ne sais pas si Dorante ment.', 'Si Dorante ment, il rougit.', 'Si tu mens, je pars.'], bon: 0, aide: 'Laquelle cache une question ?', explique: '*Est-ce que Dorante ment ?* : interrogative **indirecte**, COD de « sais ».' },
+    { type: 'choix', q: 'Transforme en concession : « Il est blessé, mais il combat. »', choix: ['Quoiqu’il soit blessé, il combat.', 'Parce qu’il est blessé, il combat.', 'Il est blessé pour qu’il combatte.'], bon: 0, aide: 'L’obstacle n’empêche rien.', explique: '*Quoique* + **subjonctif**.' },
+    { type: 'saisie', clavier: 'texte', q: 'Mets « venir » au bon temps : « Je finis avant qu’il … » (un mot)', bon: ['vienne', 'ne vienne'], aide: '*Avant que* + subjonctif.', explique: 'L’action n’a pas encore eu lieu : **subjonctif**.' },
+    { type: 'choix', q: '« Il se cache pour qu’on le cherche. » Fonction de la subordonnée ?', choix: ['Complément circonstanciel de but', 'COD', 'Complément de l’antécédent', 'Complément circonstanciel de cause'], bon: 0, aide: 'Dans quelle intention ?', explique: '*Pour que* + subjonctif : résultat **voulu**.' },
+    { type: 'ordre', q: 'Analyse une subordonnée dans le bon ordre.', bon: ['Repérer le verbe conjugué', 'Trouver le mot subordonnant', 'Nommer la nature', 'Donner la fonction'], aide: 'Du repérage à l’analyse.', explique: 'Cet ordre **rassure** aussi le jury.' },
+  ],
+};

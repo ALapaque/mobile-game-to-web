@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser la forme, la portée et l’effet d’une négation.',
+  tuto: [
+    { t: 'Deux morceaux', texte: 'À l’écrit, le **ne** est obligatoire.',
+      schema: tableau([['Négation', 'Nie…'], ['ne… **pas**', 'toute l’affirmation'], ['ne… **plus**', 'la suite'], ['ne… **jamais**', 'tous les moments'], ['ne… **rien, personne**', 'toute chose, tout être']]),
+      dit: 'La négation française est un couple. Ne, et un deuxième mot. Ne pas, ne plus, ne jamais, ne rien. À l’oral, on oublie souvent le ne. À l’écrit, jamais. Et au bac, dis bien quels sont les deux mots.' },
+    { t: 'Totale ou partielle', texte: 'C’est la **portée** de la négation.',
+      schema: exemples(['Il **ne** dort **pas**. (**totale** : on nie tout)', 'Il **ne** dort **jamais** ici. (**partielle** : on nie un élément)', '**Personne ne** dort. (partielle, et *personne* est **sujet**)']),
+      dit: 'La négation totale porte sur toute la phrase : il ne dort pas. La négation partielle porte sur un élément : le moment, avec jamais, la personne, avec personne, la chose, avec rien. Pense à donner la fonction : dans personne ne dort, personne est sujet.' },
+    { t: 'La restriction : ne… que', texte: 'Ce n’est **pas** une vraie négation : il aime bel et bien quelqu’un. On parle de négation **restrictive** ou **exceptive**.',
+      schema: exemples(['Il **n’**aime **que** lui. = Il aime **seulement** lui.']),
+      dit: 'Voici le piège préféré des jurys. Il n’aime que lui. Est-ce que la phrase dit non ? Pas vraiment. Elle dit seulement. Il aime une seule personne : lui-même. On appelle cela une négation restrictive, ou exceptive.' },
+    { t: 'Les « ne » bizarres', texte: 'L’**explétif** ne nie **rien** : on peut le supprimer.',
+      schema: tableau([['Cas', 'Exemple'], ['**ne** seul, soutenu', 'Je **n’**ose parler.'], ['**ne** explétif', 'Je crains qu’il **ne** vienne.']]),
+      dit: 'Parfois ne est tout seul. Dans une langue soutenue, il suffit à nier : je n’ose parler, c’est je n’ose pas. Mais attention : je crains qu’il ne vienne veut dire que j’ai peur de sa venue ! Ce ne là est explétif. Il ne nie rien.' },
+    { t: 'Nier sans « ne »', texte: 'Par le **lexique** : *impossible, refuser, sans, ignorer*.\n\nDeux effets à repérer :',
+      schema: tableau([['Figure', 'Exemple'], ['**litote**', '*Va, je **ne** te hais **point**.*'], ['double négation', '*Ce n’est pas **im**possible.*']]),
+      dit: 'On peut nier avec un préfixe, impossible, un verbe, refuser, ou une préposition, sans. Et nier peut servir à affirmer plus fort. Chimène dit à Rodrigue : va, je ne te hais point. Cela veut dire : je t’aime. C’est une litote. À toi !' },
+  ],
+  retenir: ['**Totale** : ne… pas. **Partielle** : jamais, rien, personne…', '**Ne… que** = **seulement**.', 'Le **ne explétif** ne nie rien.', '**Litote** : dire moins pour faire entendre plus.'],
+  exos: [
+    { type: 'trous', q: 'Totale ou partielle ?', texte: '« Il ne ment pas » : {totale|partielle}. « Il ne ment jamais » : {partielle|totale}.', aide: 'L’une vise seulement le moment.', explique: '*Jamais* nie le **temps**.' },
+    { type: 'choix', q: '« Dorante ne pense qu’à briller. » Quelle négation ?', choix: ['Restrictive', 'Totale', 'Explétive', 'Lexicale'], bon: 0, aide: 'Remplace par « seulement ».', explique: 'Il pense **seulement** à briller.' },
+    { type: 'paires', q: 'Relie chaque phrase à son type.', paires: [['Il ne vient pas.', 'totale'], ['Il ne voit rien.', 'partielle'], ['Il ne boit que de l’eau.', 'restrictive'], ['J’ai peur qu’il ne parte.', 'explétif']], aide: 'Dans laquelle a-t-on peur de son départ ?', explique: 'Le même petit *ne*, quatre **fonctionnements**.' },
+    { type: 'choix', q: '« Rien ne change. » Fonction de « rien » ?', choix: ['Sujet', 'COD', 'Attribut', 'Adverbe'], bon: 0, aide: 'Qu’est-ce qui ne change pas ?', explique: '*Rien* est un **pronom**, sujet de « change ».' },
+    { type: 'choix', q: '« Je crains que la reine ne se fâche. » De quoi ai-je peur ?', choix: ['Qu’elle se fâche', 'Qu’elle ne se fâche pas', 'De rien'], bon: 0, aide: 'Supprime le « ne ».', explique: '*Ne* **explétif** : le sens reste positif.' },
+    { type: 'choix', q: '« Ce n’est pas bête du tout ! » Quelle figure ?', choix: ['Une litote', 'Une hyperbole', 'Une comparaison', 'Une anaphore'], bon: 0, aide: 'Dit-on plus ou moins que ce qu’on pense ?', explique: 'On dit moins pour faire entendre **très intelligent**.' },
+    { type: 'saisie', clavier: 'texte', q: 'Quel préfixe négatif forme le contraire de « légal » ?', bon: ['il', 'il- | illégal'], aide: 'Il change devant un l.', explique: '*In-* devient **il-** devant *l* : *illégal*.' },
+    { type: 'choix', q: '« Ni l’or ni la grandeur ne nous rendent heureux » (La Fontaine). Que nie-t-on ?', choix: ['Les deux sujets, l’un et l’autre', 'Seulement l’or', 'Le bonheur en général', 'Le verbe « être »'], bon: 0, aide: 'Sur quoi portent les deux « ni » ?', explique: '*Ni… ni… ne* : négation **coordonnée**, portée sur les deux sujets.' },
+    { type: 'choix', q: 'Quelle phrase respecte l’écrit soutenu ?', choix: ['Je n’ai rien vu.', 'J’ai rien vu.', 'J’ai pas rien vu.'], bon: 0, aide: 'Cherche le « ne ».', explique: 'À l’écrit, le **ne** est obligatoire.' },
+  ],
+};

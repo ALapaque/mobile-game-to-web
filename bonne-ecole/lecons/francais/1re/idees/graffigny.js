@@ -1,0 +1,31 @@
+import { frise, tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre les *Lettres d’une Péruvienne* et leur parcours, « Un nouvel univers s’est offert à mes yeux ».',
+  tuto: [
+    { t: 'Un succès oublié', texte: '**Françoise de Graffigny** publie ce roman **épistolaire** en **1747**. Immense succès en Europe, puis l’oubli, puis la redécouverte.\n\nL’héroïne, **Zilia**, est une princesse **inca**.',
+      dit: 'En mille sept cent quarante-sept, toute l’Europe lit ce livre. Puis on l’oublie pendant longtemps. Aujourd’hui, on le redécouvre. C’est un roman par lettres. Celle qui écrit s’appelle Zilia. Elle vient du Pérou, au temps des Incas.' },
+    { t: 'L’histoire', texte: 'Arrachée à son pays, Zilia se construit **seule**.',
+      schema: frise([['1', 'Les Espagnols enlèvent **Zilia** le jour de ses noces avec **Aza**'], ['2', 'Un Français, **Déterville**, la recueille et l’aime'], ['3', 'À Paris, elle découvre et **juge**'], ['4', 'Aza l’a oubliée : elle choisit de vivre **libre**', 1]]),
+      dit: 'Le jour de son mariage avec Aza, Zilia est enlevée par les conquérants espagnols. En mer, des Français la recueillent. Déterville, un noble, tombe amoureux d’elle. Elle, elle écrit à Aza. Mais Aza en aime une autre. Que va-t-elle faire ?' },
+    { t: 'Des nœuds aux mots', texte: 'Zilia écrit d’abord avec des **quipos**, des cordelettes à **nœuds**. Puis elle apprend le **français**.\n\nApprendre une langue, c’est gagner un **monde**, et une **voix**.',
+      dit: 'Au début, Zilia n’a pas de papier. Elle noue des cordelettes, les quipos, comme les Incas. Quand elles sont finies, elle doit apprendre à écrire en français. C’est difficile, mais cela change tout. Celle qui avait été enlevée comme un objet devient quelqu’un qui pense et qui écrit.' },
+    { t: 'Le regard étranger', texte: 'Comme Montesquieu dans les *Lettres persanes* (1721).',
+      schema: tableau([['Elle s’étonne…', '…donc elle critique'], ['des miroirs, des carrosses', 'le goût du **paraître**'], ['des politesses', 'les mots **vides**'], ['des pauvres ignorés', 'l’**injustice**']]),
+      dit: 'Zilia regarde la France comme nous regarderions une autre planète. Elle s’étonne, et son étonnement nous oblige à voir. Tant de luxe, et tant de pauvres. Tant de politesses, et si peu de sincérité. Montesquieu avait utilisé ce procédé. Ici, la voix est celle d’une femme.' },
+    { t: 'Une fin audacieuse', texte: 'Elle dénonce l’**éducation** donnée aux femmes : on leur apprend à plaire, pas à penser.\n\nElle refuse d’épouser Déterville, lui offre son **amitié**, et garde sa maison et ses livres.',
+      schema: exemples(['Je suis, je vis, j’existe.']),
+      dit: 'Zilia va plus loin. Elle écrit que les Françaises sont mal élevées, au sens propre : on ne leur apprend rien d’utile. Et à la fin, surprise. Elle ne se marie pas. Elle garde son indépendance, sa bibliothèque, et le plaisir d’exister. Certains lecteurs ont protesté. À toi !' },
+  ],
+  retenir: ['**1747**, roman par lettres, héroïne **inca**.', '**Quipos**, puis français : conquérir une **voix**.', '**Regard étranger** : l’étonnement devient critique.', 'Fin : ni mariage ni couvent, la **liberté**.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque personnage à son rôle.', paires: [['Zilia', 'celle qui écrit'], ['Aza', 'le fiancé perdu'], ['Déterville', 'l’ami français amoureux']], aide: 'À qui écrit-elle ?', explique: 'Trois personnages, et une seule grande **voix**.' },
+    { type: 'saisie', clavier: 'texte', q: 'Comment s’appellent les cordelettes à nœuds des Incas, dans le roman ?', bon: ['quipos', 'quipo | quipus | quipu | des quipos | les quipos'], aide: 'Le mot commence par « qui ».', explique: 'Les **quipos** servent d’écriture à Zilia.' },
+    { type: 'ordre', q: 'Remets l’histoire en ordre.', bon: ['L’enlèvement au Pérou', 'La rencontre de Déterville', 'La découverte de Paris', 'Le choix de l’indépendance'], aide: 'La liberté est au bout.', explique: 'Un trajet de l’**objet volé** à la femme libre.' },
+    { type: 'trous', q: 'Complète.', texte: 'Zilia s’{étonne|amuse} du luxe. Son étonnement devient une {critique|flatterie}.', aide: 'Que révèle un regard neuf ?', explique: 'Le naïf voit ce que l’**habitude** cache.' },
+    { type: 'choix', q: 'Quelle œuvre utilise le même procédé ?', choix: ['*Lettres persanes*', '*Le Menteur*', '*Phèdre*', '*Pot-Bouille*'], bon: 0, aide: 'Deux voyageurs venus de Perse.', explique: '**Montesquieu** en 1721 : des Persans visitent la France.' },
+    { type: 'choix', q: 'Que reproche Zilia à l’éducation des femmes ?', choix: ['Elle apprend à plaire, pas à penser', 'Elle est trop longue', 'Elle est réservée aux pauvres', 'Elle est trop scientifique'], bon: 0, aide: 'Que leur enseigne-t-on ?', explique: 'C’est une critique **féministe** avant le mot.' },
+    { type: 'choix', q: 'Pourquoi la fin a-t-elle surpris ?', choix: ['L’héroïne refuse de se marier', 'L’héroïne meurt', 'Aza revient', 'Déterville disparaît'], bon: 0, aide: 'Comment finissaient les romans ?', explique: 'On attendait un **mariage** : elle choisit l’amitié et l’étude.' },
+    { type: 'choix', q: 'Quel double sens a le titre du parcours ?', choix: ['Elle découvre la France, et elle se découvre elle-même', 'Elle voyage deux fois', 'Elle écrit deux livres', 'Elle perd la vue'], bon: 0, aide: 'Un univers dehors, un univers…', explique: 'Le « nouvel univers » est aussi **intérieur**.' },
+    { type: 'choix', q: 'Vrai ou faux : Apprendre le français enferme Zilia.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Que peut-elle faire ensuite ?', explique: 'La langue lui donne le pouvoir de **juger** et de choisir.' },
+  ],
+};

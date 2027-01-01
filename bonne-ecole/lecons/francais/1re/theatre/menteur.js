@@ -1,0 +1,31 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre la comédie de Corneille et son parcours, « Mensonge et comédie ».',
+  tuto: [
+    { t: 'Corneille fait rire', texte: '*Le Menteur* est joué pendant l’hiver **1643-1644**. Corneille, déjà célèbre pour *Le Cid*, s’inspire d’une pièce **espagnole** d’Alarcón.\n\nComédie en **cinq actes**, en **alexandrins**.',
+      dit: 'On connaît le Corneille tragique. Voici le Corneille comique. Il s’inspire d’une pièce espagnole et nous offre une comédie légère, rapide, brillante. Le héros n’a qu’un défaut. Mais quel défaut !' },
+    { t: 'Dorante arrive à Paris', texte: 'Étudiant en droit venu de **Poitiers**, il veut **éblouir**. Il rencontre aux Tuileries **Clarice** et **Lucrèce**, et confond leurs noms.',
+      schema: tableau([['Personnage', 'Rôle'], ['**Dorante**', 'le menteur'], ['**Cliton**', 'son valet lucide'], ['**Géronte**', 'son père'], ['**Alcippe**', 'le rival jaloux']]),
+      dit: 'Dorante débarque de Poitiers. Étudiant en droit, c’est banal. Alors il s’invente quatre ans de guerre en Allemagne. Il aborde deux jeunes filles, Clarice et Lucrèce, et se trompe de nom. Le quiproquo est lancé. Cliton, son valet, n’en croit pas ses oreilles.' },
+    { t: 'Trois grands mensonges', texte: 'Chaque mensonge en **appelle** un autre.',
+      schema: exemples(['Il faut bonne mémoire après qu’on a menti.']),
+      dit: 'Il invente une guerre. Il invente une fête sur la rivière, avec musique et festin. Puis il invente un mariage, avec pistolet et porte enfoncée, pour éviter celui que son père prépare. Le problème, dit son valet, c’est qu’il faut bonne mémoire après qu’on a menti.' },
+    { t: 'Le menteur est un artiste', texte: 'Ses récits sont pleins de **détails**. Il invente, il joue, il improvise : c’est un **auteur** et un **acteur**.\n\nLe théâtre aussi est un **mensonge** qui nous ravit : c’est du **théâtre dans le théâtre**.',
+      dit: 'Pourquoi aimons-nous ce menteur ? Parce qu’il a du génie. Il donne des détails, il fait voir, il entraîne. C’est un auteur de théâtre ! Et nous, dans la salle, nous payons pour croire à une histoire fausse. Corneille fait l’éloge de son propre art.' },
+    { t: 'Une morale ?', texte: 'Géronte, humilié, lance : « Êtes-vous **gentilhomme** ? » Pour un noble, mentir, c’est perdre l’**honneur**.\n\nMais Dorante n’est pas vraiment **puni**. Et Cliton conclut :',
+      schema: exemples(['Par un si rare exemple apprenez à mentir.']),
+      dit: 'La pièce devient grave un instant, quand le père demande : êtes-vous gentilhomme ? Un noble ne ment pas. Mais à la fin, Dorante s’en tire bien. Et le valet se tourne vers nous : par un si rare exemple, apprenez à mentir. Ironie, ou éloge ? À toi !' },
+  ],
+  retenir: ['Hiver **1643-1644**, comédie en **alexandrins**.', 'Dorante ment pour **briller** : guerre, fête, mariage.', 'Le menteur ressemble à l’**auteur** et à l’**acteur**.', 'Fin **ambiguë** : le menteur n’est pas vraiment puni.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque personnage à son rôle.', paires: [['Dorante', 'le menteur'], ['Cliton', 'le valet'], ['Géronte', 'le père'], ['Alcippe', 'le rival']], aide: 'Le valet voit tout.', explique: '**Cliton** dit tout haut ce que pense le public.' },
+    { type: 'ordre', q: 'Remets les mensonges en ordre.', bon: ['La guerre en Allemagne', 'La fête sur l’eau', 'Le faux mariage'], aide: 'De la vantardise à la nécessité.', explique: 'L’enjeu **grandit** à chaque fois.' },
+    { type: 'choix', q: 'Pourquoi Dorante s’invente-t-il un mariage ?', choix: ['Pour échapper à celui que veut son père', 'Pour séduire Cliton', 'Pour devenir riche', 'Pour quitter Paris'], bon: 0, aide: 'Que prépare Géronte ?', explique: 'Il refuse Clarice… sans savoir que c’est **elle** qu’il aime !' },
+    { type: 'trous', q: 'Complète.', texte: 'Dorante confond les noms de Clarice et de {Lucrèce|Poitiers} : c’est un {quiproquo|aparté}.', aide: 'Une personne prise pour une autre.', explique: 'Le menteur est lui-même **trompé** : belle ironie.' },
+    { type: 'choix', q: '« Il faut bonne mémoire après qu’on a menti. » Que veut dire ce vers ?', choix: ['Un menteur doit se souvenir de ses inventions', 'Il faut apprendre ses leçons', 'Mentir rend intelligent', 'On oublie vite un mensonge'], bon: 0, aide: 'Que se passe-t-il s’il se contredit ?', explique: 'Sa formule est une petite **maxime** comique.' },
+    { type: 'choix', q: 'En quoi Dorante ressemble-t-il à un auteur ?', choix: ['Il invente des récits détaillés auxquels on croit', 'Il écrit des lettres', 'Il connaît le droit', 'Il est pauvre'], bon: 0, aide: 'Que fait un dramaturge ?', explique: 'Le mensonge devient un **art** de la fiction.' },
+    { type: 'choix', q: 'Que signifie « Êtes-vous gentilhomme ? »', choix: ['Un noble ne devrait pas mentir', 'Es-tu poli ?', 'As-tu un titre de propriété ?', 'Es-tu le fils du roi ?'], bon: 0, aide: 'Quelle valeur compte pour la noblesse ?', explique: 'La scène touche presque à la **tragédie** : l’honneur est en jeu.' },
+    { type: 'choix', q: 'Comment comprendre le dernier vers, « apprenez à mentir » ?', choix: ['Comme un clin d’œil ironique au public', 'Comme une loi', 'Comme un regret du père', 'Comme une menace'], bon: 0, aide: 'Qui parle, et à qui ?', explique: 'Le valet salue le **plaisir** du théâtre autant que le vice.' },
+    { type: 'choix', q: 'Vrai ou faux : Dorante est sévèrement puni à la fin.', choix: ['Vrai', 'Faux'], fixe: 1, bon: 1, aide: 'Finit-il seul ?', explique: 'Il s’apprête à se marier : la morale reste **souriante**.' },
+  ],
+};
