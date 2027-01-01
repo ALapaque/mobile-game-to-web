@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Choisir entre will, be going to et le présent en be + -ing.',
+  tuto: [
+    { t: 'Pas un futur, mais plusieurs', texte: 'L’anglais n’a pas **un** temps du futur : il dit ==comment== on voit l’avenir.',
+      schema: tableau([['La forme', 'Le point de vue'], ['[[will]]', 'prédiction, décision sur l’instant, promesse'], ['[[be going to]]', 'intention, ou indice visible'], ['[[be + -ing]]', 'rendez-vous fixé, organisé']]),
+      dit: 'En français, une terminaison, et voilà le futur. L’anglais, lui, te demande ton point de vue. Je le prédis ? [[Will.]] J’en ai l’intention ? [[Be going to.]] C’est déjà dans l’agenda ? Le présent en i, n, g. Trois regards sur l’avenir.' },
+    { t: 'Le présent pour l’avenir', texte: 'Un arrangement **déjà pris**, avec une heure, un lieu ou une personne.',
+      schema: exemples(['[[I’m seeing the dentist on Monday.]]', '[[We’re flying to Dublin tomorrow.]]', '[[What are you doing tonight?]]']),
+      dit: 'Oui, un présent peut parler du futur, comme en français : demain, je vois le dentiste. [[I’m seeing the dentist on Monday.]] Le rendez-vous est pris, noté, inévitable. C’est ainsi qu’on invite : [[What are you doing tonight?]] Tu fais quoi ce soir ?' },
+    { t: 'Will ou going to ?', texte: 'Le premier se décide **en parlant**, le second était **déjà décidé**.',
+      schema: tableau([['La situation', 'On dit'], ['« Il n’y a plus de lait. » « J’y vais ! »', '[[I’ll get some.]]'], ['J’avais prévu d’y aller.', '[[I’m going to get some milk.]]'], ['Les nuages sont noirs.', '[[It’s going to rain.]]'], ['À mon avis…', '[[I think it will rain.]]']]),
+      dit: 'La différence se joue au moment de la décision. Il n’y a plus de lait ? [[I’ll get some]] : je me décide à l’instant. [[I’m going to get some milk]] : j’y pensais déjà. Pour la météo : je vois les nuages, [[going to]]. Je donne mon avis, [[will]].' },
+    { t: 'Jamais will après when', texte: 'Après ==[[when, as soon as, until, before]]==, on met le **présent**.',
+      schema: exemples(['[[I’ll call you as soon as I arrive.]]', '[[Wait until I come back.]]']),
+      dit: 'Rappel de troisième, et piège éternel. [[As soon as I arrive]], dès que j’arriverai. [[Until I come back]], jusqu’à ce que je revienne. En français, un futur ou un subjonctif. En anglais, un simple présent. Pas de [[will]] derrière ces mots.' },
+    { t: 'Les degrés de certitude', texte: '[[Robots are likely to replace some jobs.]]',
+      schema: tableau([['La certitude', 'La formule'], ['presque sûr', '[[It is bound to happen.]]'], ['probable', '[[It is likely to happen.]]'], ['possible', '[[It may happen.]]'], ['improbable', '[[It is unlikely to happen.]]']]),
+      dit: 'Enfin, gradue tes prédictions. [[It is bound to happen]] : c’est obligé. [[It is likely to happen]] : c’est probable. [[It may happen]] : peut-être. [[It is unlikely]] : peu probable. [[Likely]] ressemble à un adverbe, mais c’est un adjectif. Dans un devoir sur l’avenir, ces quatre formules valent de l’or.' },
+  ],
+  retenir: ['**will** : prédiction, décision immédiate. **be going to** : intention, indice. **be + -ing** : rendez-vous.', 'Après [[when]], [[as soon as]], [[until]] : **présent**.', '[[likely to]], probable. [[unlikely to]], improbable.'],
+  exos: [
+    { type: 'paires', q: 'Quel futur pour quelle situation ?', paires: [['Un billet de train déjà réservé', 'be + -ing'], ['Une offre d’aide spontanée', 'will'], ['Un vase au bord de la table', 'be going to'], ['Une promesse', 'will']], aide: 'Organisé, décidé sur l’instant, visible.', explique: 'Le rendez-vous au présent en *-ing*, l’indice avec *going to*, l’offre et la promesse avec *will*.' },
+    { type: 'trous', q: 'Choisis la forme la plus naturelle.', texte: '[[Sorry, I can’t come: I]] {am having|will have} [[dinner with Ann at eight.]] {I’ll|I’m going to} [[see you tomorrow then, OK?]]', aide: 'Un rendez-vous fixé, puis une décision qui vient de naître.', explique: 'Le dîner est organisé : *be* + *-ing*. La proposition naît dans la conversation : *will*.' },
+    { type: 'choix', q: 'Traduis : « Dès qu’il arrivera, nous mangerons. »', choix: ['[[As soon as he arrives, we’ll eat.]]', '[[As soon as he will arrive, we’ll eat.]]', '[[As soon as he arrives, we eat yesterday.]]', '[[As soon as he arrived, we’ll eat.]]'], bon: 0, aide: 'Deux futurs en français, un seul en anglais.', explique: 'Après [[as soon as]], le présent.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Que fais-tu samedi ? »', bon: ['What', 'are', 'you', 'doing', 'on', 'Saturday?'], pieges: ['do', 'will'], aide: 'On demande ce qui est déjà prévu.', explique: 'Présent en *be* + *-ing* pour un projet organisé.' },
+    { type: 'choix', q: 'Écoute. Que va-t-il se passer, selon cette personne ?', ecoute: 'Prices are likely to rise next year.', choix: ['Les prix vont probablement augmenter.', 'Les prix vont sûrement baisser.', 'Les prix n’augmenteront pas.', 'Les prix ont augmenté.'], bon: 0, aide: 'likely : probable.', explique: '[[be likely to]] + verbe : il est probable que. [[to rise]], augmenter.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[Don’t open the door until I]] … (*say so* : « avant que je le dise », deux mots)', bon: 'say so', aide: 'Après until, pas de will.', explique: '[[until]] + présent.' },
+    { type: 'choix', q: 'Il fait 2 °C, ta sœur sort en tee-shirt. Que dis-tu ?', choix: ['[[You’re going to be cold!]]', '[[You’re being cold tomorrow!]]', '[[You will to be cold!]]', '[[You are cold yesterday!]]'], bon: 0, aide: 'L’indice est sous tes yeux.', explique: 'La conséquence est visible : *be going to*.' },
+    { type: 'trous', q: 'L’agenda de Noé.', texte: '[[I]] {am meeting|meet} [[Lou at six. I]] {am going to ask|ask} [[her to the party: I’ve thought about it all week. I think she]] {will say|is saying} [[yes. I’ll phone you when it]] {is|will be} [[over!]]', aide: 'Rendez-vous, intention, prédiction, puis le piège final.', explique: '[[when]] est suivi du présent, même si l’action est à venir.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Il est peu probable qu’elle gagne. »', bon: ['She', 'is', 'unlikely', 'to', 'win.'], pieges: ['will', 'winning'], aide: 'L’anglais préfère la personne comme sujet.', explique: '*be unlikely to* + verbe. Le sujet est la personne, pas « il ».' },
+  ],
+};

@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Construire un paragraphe clair : idée, explication, exemple, conclusion.',
+  tuto: [
+    { t: 'Une idée, un paragraphe', texte: 'La recette : ==[[Point, Explanation, Example, Link]]==.',
+      schema: tableau([['L’étape', 'Son rôle'], ['[[Point]]', 'l’idée, en une phrase'], ['[[Explanation]]', 'pourquoi c’est vrai'], ['[[Example]]', 'une preuve concrète'], ['[[Link]]', 'retour à la question']]),
+      dit: 'Un bon paragraphe anglais se construit presque comme un meuble en kit. D’abord l’idée, en une phrase. Puis l’explication. Puis un exemple. Puis tu refermes, en revenant à la question. Quatre étapes. Pas de suspense : l’idée vient en premier, pas à la fin.' },
+    { t: 'La phrase d’ouverture', texte: 'La [[topic sentence]] annonce **une seule** idée.',
+      schema: tableau([['Trop vague', 'Précise'], ['[[There are many problems with phones.]]', '[[Phones prevent teenagers from sleeping well.]]'], ['[[Travelling is good.]]', '[[Travelling teaches us to be patient.]]']]),
+      dit: 'Tout se joue dans la première phrase, [[the topic sentence]]. [[There are many problems with phones]] : trop vague, on ne sait pas où tu vas. [[Phones prevent teenagers from sleeping well]] : voilà, on sait de quoi tu vas parler. Une idée, et une seule.' },
+    { t: 'Les connecteurs à leur place', texte: 'En tête de phrase, ils sont suivis d’une ==virgule==.',
+      schema: tableau([['Pour…', 'On écrit'], ['commencer', '[[First of all, To begin with,]]'], ['ajouter', '[[Moreover, In addition,]]'], ['illustrer', '[[For instance, such as]]'], ['conclure', '[[To conclude, All in all,]]']]),
+      dit: 'Les connecteurs sont les panneaux de ta copie. [[First of all]] pour commencer. [[Moreover]], de plus. [[For instance]], par exemple. [[All in all]], tout bien considéré. N’en mets pas à chaque phrase : un panneau tous les dix mètres, et plus personne ne les lit.' },
+    { t: 'Étoffer ses phrases', texte: 'Remplace les mots usés.',
+      schema: tableau([['Au lieu de…', 'Essaie'], ['[[good]]', '[[beneficial, rewarding]]'], ['[[bad]]', '[[harmful, damaging]]'], ['[[a lot of]]', '[[a wide range of]]'], ['[[I think]]', '[[I am convinced that]]'], ['[[important]]', '[[essential, crucial]]']]),
+      dit: 'Certains mots sont fatigués : [[good, bad, important]]. Donne-leur un congé. [[Good]] devient [[beneficial]]. [[Bad]] devient [[harmful]], nocif. Attention quand même : n’utilise que des mots dont tu es sûr. Un mot simple et juste bat un mot savant et faux.' },
+    { t: 'Se relire : la liste des cinq', texte: 'Cinq vérifications, toujours les mêmes, dans le même ordre.',
+      schema: exemples(['Le **-s** de la 3e personne', 'Les **temps** : sont-ils cohérents ?', 'Les **majuscules** : [[English, Monday]]', 'Les noms **indénombrables** : [[information]]', 'Les **articles** en trop : [[life is short]]']),
+      dit: 'Enfin, garde cinq minutes pour te relire, avec une liste. Le s de la troisième personne. Les temps. Les majuscules aux langues et aux jours. Les indénombrables, comme [[information]]. Et les articles en trop : [[life is short]], et pas [[the life]]. Cinq points, et deux points de plus, souvent.' },
+  ],
+  retenir: ['**Point, Explanation, Example, Link** : quatre étapes.', 'La première phrase annonce **une** idée précise.', 'Connecteur en tête : **virgule**. Et toujours une relecture en cinq points.'],
+  exos: [
+    { type: 'ordre', q: 'Remets le paragraphe dans l’ordre.', bon: ['Learning a musical instrument teaches patience.', 'Indeed, you need months of practice before you play well.', 'For instance, my cousin spent a year on one song.', 'Therefore, music lessons should be free for all.'], aide: 'Idée, explication, exemple, conclusion.', explique: '[[Point, Explanation, Example, Link]] : chaque connecteur donne un indice.' },
+    { type: 'choix', q: 'Quelle est la meilleure phrase d’ouverture ?', choix: ['[[School uniforms reduce bullying.]]', '[[Uniforms are a thing that exists.]]', '[[There are many opinions about uniforms.]]', '[[I will now talk about uniforms.]]'], bon: 0, aide: 'Une idée précise, à défendre.', explique: 'Elle annonce une seule idée, que la suite pourra expliquer et illustrer. [[bullying]], le harcèlement.' },
+    { type: 'paires', q: 'Relie chaque connecteur à son rôle.', paires: [['[[Moreover,]]', 'ajouter'], ['[[For instance,]]', 'illustrer'], ['[[However,]]', 'opposer'], ['[[All in all,]]', 'conclure']], aide: 'instance : un cas.', explique: 'Un bon connecteur annonce ce qui vient. Le lecteur n’est jamais perdu.' },
+    { type: 'trous', q: 'Ponctuation et connecteurs.', texte: '[[Cycling is healthy.]] {Moreover,|Moreover} [[it is cheap. Many sports]]{, such as|. Such as} [[rowing, are harder to practise.]]', aide: 'En tête, puis au milieu.', explique: 'Un connecteur en tête prend une virgule. [[such as]] ne commence jamais une phrase.' },
+    { type: 'choix', q: 'Par quoi remplacer [[bad]] dans [[Too much sugar is bad for children]] ?', choix: ['[[harmful]]', '[[beneficial]]', '[[rewarding]]', '[[crucial]]'], bon: 0, aide: 'harm : le mal, le tort.', explique: '[[harmful]], nocif. Les trois autres sont positifs ou neutres.' },
+    { type: 'choix', q: 'Quelle phrase contient une faute de la « liste des cinq » ?', choix: ['[[The life is difficult for refugees.]]', '[[Life is difficult for refugees.]]', '[[I need some information.]]', '[[She speaks English.]]'], bon: 0, aide: 'Un article en trop.', explique: 'Idée générale : pas d’article. [[Life is difficult]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Corrige le mot fautif. [[My sister want to study German.]] Écris la bonne forme du verbe.', bon: 'wants', aide: 'Premier point de la liste.', explique: 'Le -s de la troisième personne : [[my sister wants]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Les écrans empêchent les adolescents de dormir. »', bon: ['Screens', 'prevent', 'teenagers', 'from', 'sleeping.'], pieges: ['to', 'sleep'], aide: 'prevent + personne + …', explique: '[[prevent somebody from]] + *-ing* : empêcher de.' },
+    { type: 'trous', q: 'Un paragraphe complet.', texte: '{First of all|At the end}[[, sport is]] {beneficial|harmful} [[for your mind. Indeed, it reduces stress.]] {For instance|However}[[, I]] {sleep|sleeps} [[better after a match.]] {That is why|Despite} [[I recommend it to everybody.]]', aide: 'Ouverture, idée positive, exemple, conclusion.', explique: 'Chaque connecteur a son rôle. [[That is why]], c’est pourquoi, ferme la démonstration.' },
+  ],
+};

@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Employer les mots de liaison de l’opposition, de la concession et du but.',
+  tuto: [
+    { t: 'Pourquoi relier ?', texte: 'Sans liens, des idées. Avec des liens, une ==pensée==. Mais chaque lien a sa **construction**.',
+      schema: tableau([['Suivi d’une phrase', 'Suivi d’un nom ou de -ing'], ['[[although]]', '[[despite, in spite of]]'], ['[[because]]', '[[because of]]'], ['[[while, whereas]]', '[[unlike]]']]),
+      dit: 'Un mot de liaison, ce n’est pas un ornement, c’est une articulation. Et chacun a sa construction. [[Although]] veut une phrase. [[Despite]] veut un nom. Les mélanger est l’erreur la plus fréquente en seconde. Apprends donc chaque lien avec ce qui le suit.' },
+    { t: 'Concéder : bien que, malgré', texte: 'Même idée, deux constructions.',
+      schema: exemples(['[[Although it was raining, we went out.]]', '[[Despite the rain, we went out.]]', '[[Despite being tired, we went out.]]']),
+      dit: '[[Although it was raining, we went out]] : bien qu’il ait plu. Une phrase complète après [[although]]. [[Despite the rain]] : malgré la pluie. Un nom. Et devant un verbe, i, n, g : [[despite being tired]], bien que fatigués. Jamais [[despite of]] ! C’est [[in spite of]] qui prend [[of]].' },
+    { t: 'Opposer : mais, tandis que', texte: '[[I love tea, whereas my brother hates it.]]\n\n[[It is cheap. However, it is fragile.]]',
+      schema: tableau([['Le lien', 'Sa place'], ['[[but]]', 'au milieu de la phrase'], ['[[However,]]', 'en tête, suivi d’une virgule'], ['[[whereas, while]]', 'entre deux faits qu’on compare']]),
+      dit: 'Pour opposer, [[but]] au milieu de la phrase, [[however]] au début de la suivante, avec une virgule. Et pour comparer deux faits, [[whereas]], tandis que : [[I love tea, whereas my brother hates it.]] Un mot élégant qui fait tout de suite grandir une copie.' },
+    { t: 'Dire le but', texte: '[[I whispered so that she could sleep.]]',
+      schema: tableau([['Le but', 'Exemple'], ['pour faire', '[[I left early to catch the bus.]]'], ['plus formel', '[[in order to catch the bus]]'], ['pour ne pas', '[[so as not to miss the bus]]'], ['pour que quelqu’un', '[[so that she could sleep]]']]),
+      dit: 'Le but, c’est [[to]], ou [[in order to]], plus soutenu. Pour ne pas : [[so as not to miss the bus.]] Et si le sujet change, il faut [[so that]], suivi d’un modal : [[I whispered so that she could sleep]], j’ai chuchoté pour qu’elle puisse dormir.' },
+    { t: 'Par quel moyen ?', texte: '==[[by]] + -ing== : en faisant.',
+      schema: tableau([['En français', 'En anglais'], ['J’ai appris **en regardant** des séries.', '[[I learnt by watching series.]]'], ['Il est tombé **en courant**.', '[[He fell while running.]]']]),
+      dit: 'Un dernier, très français : en faisant. Si c’est le moyen, [[by]] : [[I learnt by watching series]], j’ai appris en regardant des séries. Si c’est en même temps, [[while]] : [[He fell while running]]. On n’apprend pas à tomber en courant. Enfin, pas exprès.' },
+  ],
+  retenir: ['**although** + phrase. **despite** ou **in spite of** + nom ou -ing.', '[[However]], en tête, avec une virgule. [[whereas]] compare deux faits.', 'But : [[to]], [[so as not to]], [[so that]] + sujet + modal. Moyen : [[by + -ing]].'],
+  exos: [
+    { type: 'paires', q: 'Phrase ou nom ? Que met-on après ?', paires: [['[[although]]', 'une phrase'], ['[[despite]]', 'un nom ou -ing'], ['[[because]]', 'une phrase'], ['[[in spite of]]', 'un nom ou -ing']], aide: 'Un of à la fin annonce un nom.', explique: 'Une conjonction introduit une phrase, une préposition un nom ou un verbe en *-ing*.' },
+    { type: 'trous', q: 'Although ou despite ?', texte: '{Although|Despite} [[she was ill, she sang.]] {Despite|Although} [[her illness, she sang.]]', aide: 'Une phrase, puis un nom.', explique: 'Même sens, deux constructions.' },
+    { type: 'choix', q: 'Traduis : « J’ai appris l’anglais en lisant. »', choix: ['[[I learnt English by reading.]]', '[[I learnt English in reading.]]', '[[I learnt English to read.]]', '[[I learnt English by read.]]'], bon: 0, aide: 'C’est le moyen.', explique: '*by* + *-ing*.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « J’ai noté pour ne pas oublier. »', bon: ['I', 'wrote it', 'down', 'so as', 'not', 'to', 'forget.'], pieges: ['for'], aide: 'not se glisse avant to.', explique: '[[so as not to]] + verbe : pour ne pas.' },
+    { type: 'choix', q: 'Écoute. Comment sont les deux frères ?', ecoute: 'He’s outgoing, whereas his twin is really shy.', choix: ['Opposés', 'Identiques', 'Tous deux timides', 'Tous deux sociables'], bon: 0, aide: 'whereas compare.', explique: '[[outgoing]], sociable. [[whereas]] souligne le contraste.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[The hotel was old.]] … [[, it was very comfortable.]] (*Cependant*)', bon: ['however', 'nevertheless'], aide: 'En tête, avec une virgule.', explique: '[[However]], ou [[Nevertheless]], plus soutenu.' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[Despite of the noise, I slept.]]', '[[Despite the noise, I slept.]]', '[[In spite of the noise, I slept.]]', '[[Although it was noisy, I slept.]]'], bon: 0, aide: 'Un of de trop.', explique: '[[despite]] sans *of*, [[in spite of]] avec.' },
+    { type: 'trous', q: 'Un paragraphe argumenté.', texte: '{Although|Despite} [[tourism creates jobs, it can damage nature.]] {However|Whereas}[[, we can limit this]] {by|for} [[choosing trains. Parks should close at night]] {so that|so as to} [[animals can rest.]]', aide: 'Le dernier est suivi d’un nouveau sujet.', explique: '[[so that]] + sujet + modal. [[so as to]] serait suivi d’un verbe.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Elle a parlé lentement pour que je puisse comprendre. »', bon: ['She', 'spoke', 'slowly', 'so that', 'I', 'could', 'understand.'], pieges: ['to', 'for'], aide: 'Le sujet change.', explique: '*so that* + *I* + *could*.' },
+  ],
+};
