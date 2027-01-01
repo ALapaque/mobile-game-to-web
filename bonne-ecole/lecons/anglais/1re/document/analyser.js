@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser un texte, une image ou une vidéo avec méthode.',
+  tuto: [
+    { t: 'Présenter en deux phrases', texte: 'Nature, auteur, date, sujet. ==Deux phrases suffisent.==',
+      schema: tableau([['Élément', 'On dit'], ['nature', '[[This document is an article / a cartoon / an extract from…]]'], ['source', '[[It was published in The Guardian in 2024.]]'], ['sujet', '[[It deals with…]]']]),
+      dit: 'Commence par la carte d’identité. Qu’est-ce que c’est ? [[It is a cartoon, an extract from a novel.]] D’où ça vient ? [[It was published in]], au passif. De quoi ça parle ? [[It deals with]], ça traite de. Deux phrases, et le lecteur sait où il est. Pas besoin de trois lignes de politesse.' },
+    { t: 'Qui parle, à qui, pourquoi ?', texte: 'Un document vise un **public** et un **but**.',
+      schema: tableau([['But', 'On dit'], ['informer', '[[to inform]]'], ['convaincre', '[[to persuade]]'], ['critiquer', '[[to criticise]]'], ['faire rire', '[[to entertain, to mock]]']]),
+      dit: 'Une publicité, un roman et un tweet n’attendent pas la même chose de toi. Demande-toi : [[Who is the target audience?]] Quel est le public visé ? [[What is the purpose?]] Quel est le but ? [[To inform, to persuade, to mock.]] La réponse éclaire tout le reste.' },
+    { t: 'Lis : une publicité honnête ?', texte: '[[Tired of ordinary water? Our AquaPure bottle contains 100% natural molecules. Nine influencers out of ten already love it. Don’t be the last to shine.]]\n\nL’eau la plus ordinaire est « 100 % naturelle ». Le texte **suggère** sans rien prouver.',
+      schema: tableau([['Le mot', 'Le sens'], ['[[out of]]', 'sur (neuf sur dix)'], ['[[to shine]]', 'briller']]),
+      dit: 'Lis cette fausse publicité avec moi. [[Nine influencers out of ten already love it.]] Neuf influenceurs sur dix. Lesquels ? Payés par qui ? [[Don’t be the last to shine]] : la peur d’être en retard. Le texte ne ment presque pas. Il suggère. [[To imply]], sous-entendre : voilà le verbe qu’il te faut.' },
+    { t: 'Lire entre les lignes', texte: 'Varie les verbes : ils disent **comment** le document parle.',
+      schema: tableau([['Verbe', 'Usage'], ['[[to show]]', 'le document le montre clairement'], ['[[to suggest, to imply]]', 'il le sous-entend'], ['[[to emphasise]]', 'il insiste dessus'], ['[[to contrast]]', 'il oppose deux choses']]),
+      dit: 'Si tu écris [[the author says]] à chaque ligne, tu perds des points et ton lecteur s’endort. Quand c’est clair, [[shows]]. Quand c’est caché, [[implies]] ou [[suggests]]. Quand l’auteur insiste, [[emphasises]]. Choisir le bon verbe, c’est déjà analyser.' },
+    { t: 'Affirmer, citer, expliquer', texte: 'Chaque idée en trois temps : ==point, preuve, explication==.',
+      schema: exemples(['**Point.** [[The ad plays on fear.]]', '**Preuve.** [[It says "Don’t be the last".]]', '**Explication.** [[This makes the reader feel left behind.]]']),
+      dit: 'Le trio gagnant. J’affirme : [[The ad plays on fear]], la pub joue sur la peur. Je prouve, avec une citation courte. J’explique l’effet : [[This makes the reader feel left behind]], le lecteur se sent à la traîne. Une citation sans explication, c’est une preuve oubliée dans un tiroir.' },
+  ],
+  retenir: ['Présenter : **nature, source, sujet**, en deux phrases.', 'Chercher le **public** et le **but**.', '[[imply]] : sous-entendre. [[emphasise]] : insister sur.', '**Point, preuve, explication.**'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque verbe à son sens.', paires: [['[[to imply]]', 'sous-entendre'], ['[[to emphasise]]', 'insister sur'], ['[[to mock]]', 'se moquer de'], ['[[to deal with]]', 'traiter de']], aide: 'L’un des quatre ne dit pas les choses ouvertement.', explique: '[[imply]] : le lecteur doit deviner. [[deal with]] présente le sujet.' },
+    { type: 'trous', q: 'Présente le document.', texte: '[[This document is]] {an extract from|an extract of the} [[a novel. It]] {was published|has published} [[in 2019. It deals]] {with|of} [[friendship.]]', aide: 'Un livre ne publie pas, on le publie.', explique: '[[an extract from]], [[was published]] au passif, [[deal with]].' },
+    { type: 'choix', q: 'Quel est le but principal de la publicité AquaPure ?', choix: ['[[to persuade]]', '[[to inform]]', '[[to apologise]]', '[[to warn]]'], bon: 0, aide: 'Elle veut vendre.', explique: '[[to persuade]] : convaincre. Elle donne l’air d’informer, mais ne prouve rien.' },
+    { type: 'choix', q: 'Que vaut l’argument « Nine influencers out of ten » ?', choix: ['Peu, car on ignore qui a été interrogé.', 'Beaucoup, car c’est un chiffre.', 'Beaucoup, car 90 % est une majorité.', 'Rien, car dix est un nombre pair.'], bon: 0, aide: 'Un chiffre a besoin d’une source.', explique: 'Neuf sur dix de qui ? Un chiffre sans source impressionne, mais ne prouve pas.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « L’auteur sous-entend que la ville est dangereuse. »', bon: ['The author', 'implies', 'that', 'the city', 'is', 'dangerous.'], pieges: ['imply, be'], aide: 'Sujet, verbe, that, puis une phrase.', explique: '[[imply that]] + phrase. Troisième personne : [[implies]].' },
+    { type: 'choix', q: 'The teacher smiled and looked at the clock for the fifth time. Que peut-on en déduire ?', choix: ['Il a hâte que le cours finisse.', 'Il répare l’horloge.', 'Il est en avance.', 'Il adore ce cours.'], bon: 0, aide: 'Pourquoi regarder l’heure cinq fois ?', explique: 'Le texte ne le dit pas, il le montre : [[This suggests that he is bored.]]' },
+    { type: 'choix', q: 'Quelle phrase est une vraie **explication** ?', choix: ['[[This makes the reader feel guilty.]]', '[[The text says "Don’t be the last".]]', '[[The document is an advert.]]', '[[It was published in 2021.]]'], bon: 0, aide: 'L’une parle de l’effet produit.', explique: 'La citation est une preuve, la date et la nature sont de la présentation. L’explication dit l’**effet** ou l’**intention**.' },
+    { type: 'saisie', clavier: 'texte', q: 'Complète : [[What is the target]] … [[?]] (*le public visé*)', bon: 'audience', aide: 'En français, ce mot mesure le succès d’une émission.', explique: '[[the target audience]] : le public visé.' },
+    { type: 'trous', q: 'Analyse d’un dessin.', texte: '[[The cartoonist]] {mocks|mocks of} [[people who film everything. The man saves his phone]] {instead of|instead} [[his friend,]] {which|what} [[is absurd. The drawing]] {implies|implicates} [[that we have lost our priorities.]]', aide: 'Trois pièges de construction, un faux frère.', explique: '[[mock]] sans préposition. [[instead of]] + nom. [[which]] reprend la phrase. [[implicate]] veut dire *impliquer dans un crime*.' },
+  ],
+};

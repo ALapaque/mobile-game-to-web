@@ -1,0 +1,33 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Déduire ou reprocher avec un modal + have + participe passé.',
+  tuto: [
+    { t: 'Un modal qui regarde en arrière', texte: 'Un modal n’a pas vraiment de passé. Pour juger un fait passé, on ajoute ==have + participe passé== derrière.',
+      schema: exemples(['[[She **must be** tired. Elle doit être fatiguée.]]', '[[She **must have been** tired. Elle devait être fatiguée.]]']),
+      dit: 'Comment mettre [[must]] au passé ? On ne touche pas au modal. C’est ce qui suit qui recule : [[have]] plus participe passé. [[She must be tired]], maintenant. [[She must have been tired]], hier. Et [[have]] reste toujours [[have]], même après [[she]], parce que derrière un modal, rien ne s’accorde.' },
+    { t: 'Mener l’enquête', texte: 'Du plus sûr au plus douteux :',
+      schema: tableau([['On dit', 'Degré de certitude'], ['[[He must have left.]]', 'Il est sûrement parti.'], ['[[He may have left.]]', 'Il est peut-être parti.'], ['[[He can’t have left.]]', 'Il n’a pas pu partir.']]),
+      dit: 'Te voilà détective. Le manteau a disparu : [[He must have left]], il a dû partir. Pas de trace : [[He may have left]], ou [[he might have left]], il est peut-être parti. Ses clés sont là, sa voiture aussi : [[He can’t have left]], ce n’est pas possible. Attention, le contraire de [[must]], ici, c’est [[can’t]].' },
+    { t: 'Reprocher, regretter', texte: '==should have + participe passé== : il aurait fallu, mais on ne l’a pas fait.',
+      schema: exemples(['[[You should have told me. Tu aurais dû me le dire.]]', '[[I shouldn’t have shouted. Je n’aurais pas dû crier.]]']),
+      dit: '[[You should have told me.]] Tu aurais dû me le dire. Trop tard, bien sûr. C’est la phrase préférée des parents, des arbitres de canapé et des gens qui regrettent leur coupe de cheveux. Au négatif : [[I shouldn’t have shouted]], je n’aurais pas dû crier.' },
+    { t: 'Could have, needn’t have', texte: 'Dans les deux cas, la réalité est le **contraire**.',
+      schema: tableau([['On dit', 'Cela veut dire'], ['[[You could have won.]]', 'Tu aurais pu gagner (et tu as perdu).'], ['[[You needn’t have waited.]]', 'Ce n’était pas la peine d’attendre (et tu as attendu).']]),
+      dit: '[[You could have won]] : tu aurais pu gagner. Sous-entendu, tu as perdu. [[You needn’t have waited]] : tu n’avais pas besoin de m’attendre. Sous-entendu, tu m’as attendu, et tu as froid. À chaque fois, la phrase cache son contraire.' },
+    { t: 'À l’oreille', texte: 'À l’oral, [[have]] s’écrase : on entend ==« should’v »==. Certains anglophones écrivent *should of* : c’est une **faute**.',
+      schema: exemples(['[[I should’ve known.]]', '[[She must’ve forgotten.]]']),
+      dit: 'Tends l’oreille. [[I should’ve known.]] [[She must’ve forgotten.]] Le [[have]] devient un petit souffle, et on croit entendre le mot [[of]]. Beaucoup d’anglophones l’écrivent même comme ça, et leurs profs s’arrachent les cheveux. Toi, tu sais : c’est toujours [[have]].' },
+  ],
+  retenir: ['[[must have]] + participe passé : il a dû. [[can’t have]] : il n’a pas pu.', '[[may / might have]] : peut-être.', '[[should have]] : reproche, regret.', 'On écrit [[should have]], jamais *should of*.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque phrase à son sens.', paires: [['[[He must have forgotten.]]', 'il a sûrement oublié'], ['[[He might have forgotten.]]', 'il a peut-être oublié'], ['[[He can’t have forgotten.]]', 'il n’a pas pu oublier'], ['[[He shouldn’t have forgotten.]]', 'il n’aurait pas dû oublier']], aide: 'Trois déductions et un reproche.', explique: '[[must]], [[might]], [[can’t]] mesurent la certitude. [[should]] juge.' },
+    { type: 'choix', q: 'Le sol est mouillé ce matin. Que déduis-tu ?', choix: ['[[It must have rained last night.]]', '[[It must rain last night.]]', '[[It should have rained last night.]]', '[[It can’t have rained last night.]]'], bon: 0, aide: 'C’est une quasi-certitude sur le passé.', explique: '[[must have]] + participe passé. [[should have rained]] voudrait dire qu’il aurait dû pleuvoir.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris les deux mots qui manquent : [[You should]] … [[me! I was worried.]] (*tell*)', bon: 'have told', aide: 'Un reproche sur le passé.', explique: '[[should have]] + participe passé. [[tell]] : [[told]].' },
+    { type: 'trous', q: 'L’enquête.', texte: '[[His keys are here, so he]] {can’t have|must have} [[gone home. The window is open: the thief]] {must have|mustn’t have} [[used it. We don’t know where he is. He]] {might have|should have} [[taken the train.]]', aide: 'Impossible, sûr, peut-être.', explique: '[[can’t have]] : impossible. [[must have]] : sûr. [[might have]] : simple hypothèse.' },
+    { type: 'choix', q: 'Écoute. L’autre a-t-il attendu ?', ecoute: 'You shouldn’t have waited for me.', choix: ['Oui', 'Non', 'On ne sait pas'], bon: 0, aide: 'La phrase cache son contraire.', explique: '[[You shouldn’t have waited]] : tu n’aurais pas dû attendre. Il a donc attendu.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Nous aurions pu gagner ce match. »', bon: ['We', 'could', 'have', 'won', 'this match.'], pieges: ['had, win'], aide: 'Derrière un modal, c’est toujours have.', explique: '[[could have won]] : on aurait pu, mais on a perdu.' },
+    { type: 'choix', q: 'Une phrase contient une faute d’écriture. Laquelle ?', choix: ['[[I should of called you.]]', '[[I should have called you.]]', '[[I should’ve called you.]]', '[[I shouldn’t have called you.]]'], bon: 0, aide: 'Un mot est écrit comme il s’entend.', explique: '[[should’ve]] se prononce presque comme *should of*, mais c’est [[have]].' },
+    { type: 'choix', q: 'You needn’t have cooked: we’ve already eaten. Que s’est-il passé ?', choix: ['La personne a cuisiné pour rien.', 'La personne n’a pas cuisiné.', 'La personne n’a pas le droit de cuisiner.', 'Il faut cuisiner tout de suite.'], bon: 0, aide: 'Les invités ont déjà mangé.', explique: '[[needn’t have]] + participe passé : l’action a eu lieu, mais elle était inutile.' },
+    { type: 'trous', q: 'Après l’examen.', texte: '[[I failed. I]] {should have|must have} [[worked harder. Lou got full marks: she]] {must have|can’t have} [[studied all night. I]] {shouldn’t have|needn’t} [[gone to that party. Well, it]] {could have|can} [[been worse!]]', aide: 'Regret, déduction, regret, puis consolation.', explique: '[[should have worked]], j’aurais dû. [[must have studied]], elle a dû. [[It could have been worse]] : ç’aurait pu être pire.' },
+  ],
+};

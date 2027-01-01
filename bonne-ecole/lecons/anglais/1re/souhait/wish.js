@@ -1,0 +1,30 @@
+import { tableau, exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Exprimer un regret ou un souhait avec wish et if only.',
+  tuto: [
+    { t: 'Rêver d’un autre présent', texte: 'Pour regretter **le présent**, l’anglais recule d’un temps : ==wish + prétérit==.',
+      schema: tableau([['La réalité', 'Le souhait'], ['[[I don’t have a dog.]]', '[[I wish I had a dog.]]'], ['[[It is raining.]]', '[[I wish it wasn’t raining.]]'], ['[[I can’t swim.]]', '[[I wish I could swim.]]']]),
+      dit: 'Je n’ai pas de chien. Dommage. [[I wish I had a dog]], si seulement j’avais un chien. Écoute bien [[had]] : un prétérit, et pourtant je parle d’aujourd’hui. Le passé sert ici à prendre de la distance avec la réalité. Comme en français, d’ailleurs : si j’avais un chien.' },
+    { t: 'Regretter le passé', texte: 'Un cran plus loin : ==wish + had + participe passé==.',
+      schema: tableau([['Ce qui s’est passé', 'Le regret'], ['[[I didn’t listen.]]', '[[I wish I had listened.]]'], ['[[I ate six pancakes.]]', '[[I wish I hadn’t eaten six pancakes.]]']]),
+      dit: 'Cette fois, c’est trop tard. [[I wish I hadn’t eaten six pancakes.]] Je n’aurais pas dû manger six crêpes. Pour regretter le passé, on recule encore d’un cran : [[had]] plus participe passé. Présent regretté, prétérit. Passé regretté, past perfect. Un cran, puis deux.' },
+    { t: 'Râler contre les autres', texte: '[[wish + would]] : on voudrait que quelqu’un **change de comportement**.',
+      schema: exemples(['[[I wish you would stop singing.]]', '[[I wish the bus would come.]]']),
+      dit: '[[I wish you would stop singing.]] J’aimerais bien que tu arrêtes de chanter. Avec [[would]], on s’agace, on attend un geste de l’autre. Du coup, on ne l’emploie pas pour soi-même : pas de [[I wish I would]]. Pour soi, on dit [[I wish I could]].' },
+    { t: 'If only, la version forte', texte: '[[If only]] se construit comme [[wish]], avec plus d’émotion. Après [[I]], [[he]] ou [[she]], le style soigné préfère ==were== à *was*.',
+      schema: exemples(['[[If only I were taller!]]', '[[If only she had told me!]]']),
+      dit: '[[If only]], si seulement. Mêmes temps que [[wish]], mais avec un soupir en plus. [[If only I were taller!]] Si seulement j’étais plus grand ! [[If only she had told me!]] Si seulement elle me l’avait dit ! À l’oral, traîne un peu sur [[only]], et tu joues la tragédie.' },
+  ],
+  retenir: ['Regret du **présent** : [[wish]] + prétérit.', 'Regret du **passé** : [[wish]] + [[had]] + participe passé.', 'Agacement : [[I wish you would…]]', '[[If only]] : mêmes temps, plus d’émotion.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque situation au regret qui convient.', paires: [['Je suis petit.', '[[I wish I were taller.]]'], ['J’ai trop mangé.', '[[I wish I had eaten less.]]'], ['Mon frère chante fort.', '[[I wish he would stop.]]'], ['Je ne sais pas nager.', '[[I wish I could swim.]]']], aide: 'Un regret du passé demande had.', explique: 'Présent : prétérit ou [[could]]. Passé : [[had eaten]]. Agacement : [[would]].' },
+    { type: 'trous', q: 'Regret du présent.', texte: '[[I wish I]] {had|have} [[a brother. I wish my room]] {were|is} [[bigger. I wish I]] {could|can} [[play the piano.]]', aide: 'Recule d’un temps.', explique: 'Le prétérit après [[wish]] ne parle pas du passé : il dit que ce n’est pas vrai.' },
+    { type: 'choix', q: 'Tu as oublié ton parapluie et tu es trempé. Que dis-tu ?', choix: ['[[I wish I had taken my umbrella.]]', '[[I wish I took my umbrella tomorrow.]]', '[[I wish I have taken my umbrella.]]', '[[I wish I would take my umbrella.]]'], bon: 0, aide: 'L’oubli est passé, on n’y peut plus rien.', explique: 'Regret du passé : [[wish]] + [[had taken]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Si seulement elle m’avait téléphoné ! »', bon: ['If', 'only', 'she', 'had', 'phoned', 'me!'], pieges: ['has, would'], aide: 'Un regret du passé.', explique: '[[If only]] + past perfect.' },
+    { type: 'choix', q: 'Écoute. L’a-t-il dit ?', ecoute: 'I wish I hadn’t said that.', choix: ['Oui, et il le regrette.', 'Non, et il le regrette.', 'Non, heureusement.', 'Il va bientôt le dire.'], bon: 0, aide: 'La réalité est le contraire du souhait.', explique: '[[I wish I hadn’t said that]] : il l’a dit. La phrase exprime l’inverse du réel.' },
+    { type: 'saisie', clavier: 'texte', q: 'Écris le verbe à la bonne forme : [[It’s so cold! I wish it]] … [[summer.]] (*be*)', bon: ['was', 'were'], aide: 'Regret du présent.', explique: '[[I wish it were summer]], ou [[was]], plus courant à l’oral.' },
+    { type: 'choix', q: 'Une phrase contient une erreur. Laquelle ?', choix: ['[[I wish I know the answer.]]', '[[I wish I knew the answer.]]', '[[I wish I had known the answer.]]', '[[I wish you would answer.]]'], bon: 0, aide: 'Un verbe est resté au présent.', explique: 'Après [[wish]], jamais de présent dans ces emplois : [[I wish I knew]].' },
+    { type: 'choix', q: 'I wish you would listen to me. Que ressent cette personne ?', choix: ['De l’agacement', 'De la joie', 'De la peur', 'De l’admiration'], bon: 0, aide: 'Elle attend un changement.', explique: '[[wish + would]] reproche un comportement : *j’aimerais bien que tu m’écoutes*.' },
+    { type: 'trous', q: 'Le lendemain de la fête.', texte: '[[I wish I]] {hadn’t stayed|didn’t stay} [[up so late last night. I have a test now, and I wish I]] {were|am} [[in bed. If only my phone]] {would|will} [[stop ringing! Next time, I]] {will listen|listened} [[to Mum.]]', aide: 'Passé, présent, agacement, puis vrai futur.', explique: '[[last night]] : past perfect. Maintenant : [[were]]. Le téléphone agace : [[would]]. La dernière phrase est une promesse : [[will]].' },
+  ],
+};
