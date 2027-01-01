@@ -1,0 +1,31 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser la conquête de l’espace public par les femmes.',
+  tuto: [
+    { t: 'Dedans, dehors', texte: '[[el hogar]] : le foyer. [[el ámbito privado]] : la sphère privée. [[el espacio público]]. [[las tareas domésticas]] : les tâches ménagères. [[el reparto]] : le partage.',
+      schema: tableau([['Espagnol', 'Français'], ['[[el hogar]]', 'le foyer'], ['[[el ámbito]]', 'la sphère'], ['[[las tareas]]', 'les tâches'], ['[[el reparto]]', 'le partage']], 'es'),
+      dit: 'Longtemps, l’espace public, la rue, la politique, le travail, a été celui des hommes. L’espace privé, [[el hogar]], celui des femmes. Cette frontière s’est déplacée, par des lois et par des luttes.' },
+    { t: 'Clara Campoamor', texte: 'Députée en **1931**, elle défend le **droit de vote des femmes**, contre l’avis d’une partie de son propre camp. Il est adopté ; elles votent aux élections générales en **1933**.',
+      schema: exemples(['[[La libertad se aprende ejerciéndola.]] La liberté s’apprend en l’exerçant.'], 'es'),
+      dit: 'Au Parlement de la Seconde République, certains disent : les femmes voteront comme leur curé, attendons. Clara Campoamor répond que la liberté s’apprend en l’exerçant. Elle gagne. [[La libertad se aprende ejerciéndola.]]' },
+    { t: 'Quarante ans de recul', texte: 'Sous **Franco**, une femme mariée avait besoin de la **permission de son mari** pour travailler ou ouvrir un compte. Cette règle disparaît en **1975**.',
+      schema: frise([['1931', 'Le droit de vote des femmes.'], ['1975', 'Fin de la permission du mari.'], ['2004', 'Loi contre les violences de genre.'], ['2018', 'Grève féministe massive du 8 mars.']]),
+      dit: 'La dictature renvoie les femmes au foyer. Pour signer un contrat, pour ouvrir un compte en banque, il faut l’accord du mari, [[la licencia marital.]] Ce n’est qu’en mille neuf cent soixante-quinze que la loi change. Tes grands-parents étaient déjà nés !' },
+    { t: 'Ni una menos', texte: 'Né en **Argentine** en **2015**, le mouvement [[Ni una menos]] (« pas une de moins ») dénonce les **féminicides**. Il s’est étendu à toute l’Amérique latine.',
+      schema: exemples(['[[¡Ni una menos!]] Pas une de moins !'], 'es'),
+      dit: '[[Ni una menos.]] Pas une de moins. Trois mots, partis d’Argentine en deux mille quinze, contre les meurtres de femmes. La rue et les réseaux se répondent : l’espace public, aujourd’hui, est aussi numérique.' },
+    { t: 'Et la maison ?', texte: 'Le partage des tâches reste inégal : c’est la « double journée », [[la doble jornada]].\n\nEn Espagne, depuis **2021**, les congés de naissance des deux parents ont la **même durée**.',
+      dit: 'L’égalité se joue aussi dans la cuisine. [[La doble jornada]], c’est travailler dehors, puis encore à la maison. L’Espagne a fait un choix fort : les deux parents ont le même congé de naissance, et il n’est pas transférable. Une loi peut-elle changer les habitudes ? Voilà un bon sujet.' },
+  ],
+  retenir: ['**1931** : vote des femmes, avec Clara Campoamor.', '**1975** : fin de la permission du mari.', '[[Ni una menos]] : Argentine, 2015.', '[[el hogar, el reparto de tareas, la doble jornada]]'],
+  exos: [
+    { type: 'ordre', q: 'Range dans l’ordre du temps.', bon: ['Voto femenino', 'Dictadura de Franco', 'Ley contra la violencia de género', 'Huelga del 8 de marzo'], aide: '1931, 1939, 2004, 2018.', explique: '1931, 1939-1975, 2004, 2018.' },
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[el hogar]]', 'le foyer'], ['[[el reparto]]', 'le partage'], ['[[la huelga]]', 'la grève'], ['[[las tareas]]', 'les tâches']], aide: 'repartir : partager.', explique: '[[hogar]] foyer, [[reparto]] partage, [[huelga]] grève, [[tareas]] tâches.' },
+    { type: 'choix', q: 'Qui a défendu le vote des femmes au Parlement en 1931 ?', choix: ['Clara Campoamor', 'Frida Kahlo', 'Isabelle de Castille'], bon: 0, aide: 'Une députée de la Seconde République.', explique: 'Clara Campoamor, avocate et députée.' },
+    { type: 'choix', q: 'Écoute. Qu’est-ce que la grand-mère ne pouvait pas faire seule ?', choix: ['Ouvrir un compte en banque', 'Ouvrir la porte', 'Compter'], bon: 0, ecoute: 'Mi abuela no podía abrir una cuenta sin permiso de su marido.', aide: 'una cuenta.', explique: '[[abrir una cuenta]] : ouvrir un compte.' },
+    { type: 'trous', q: 'Sous la dictature.', texte: '[[Era obligatorio que el marido]] {diera|dé} [[su permiso para que ella]] {trabajara|trabaje}.', aide: 'Era : au passé.', explique: 'Verbe principal au passé : subjonctif imparfait.' },
+    { type: 'choix', q: 'Que dénonce [[Ni una menos]] ?', choix: ['Les violences contre les femmes', 'Le chômage des jeunes', 'La pollution'], bon: 0, aide: 'Pas une femme de moins.', explique: 'Les féminicides et toutes les violences faites aux femmes.' },
+    { type: 'trous', q: 'Mesurer le chemin.', texte: '[[Aunque la ley]] {ha cambiado|haya cambiado}[[, el reparto de tareas]] {sigue siendo|sigue a ser} [[desigual.]]', aide: 'Le changement de loi est un fait.', explique: 'Fait réel : [[aunque]] + indicatif. [[seguir]] + gérondif.' },
+    { type: 'choix', q: 'Lis : [[Mi padre dice que « ayuda » en casa. Mi madre contesta: no ayudas, compartes.]] Que reproche la mère au mot « aider » ?', choix: ['Il suppose que la maison est l’affaire des femmes.', 'Il est mal prononcé.', 'Il veut dire que le père ne fait rien.'], bon: 0, aide: 'ayudar, compartir : quelle différence ?', explique: '« Aider » suppose que la tâche appartient à l’autre. « Partager » la met en commun.' },
+  ],
+};

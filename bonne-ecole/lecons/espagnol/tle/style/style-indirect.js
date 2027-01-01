@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Passer du style direct au style indirect.',
+  tuto: [
+    { t: 'Direct, indirect', texte: 'Direct : [[Dice: « Estoy cansado. »]]\n\nIndirect : [[Dice que está cansado.]]',
+      schema: exemples(['[[Dice que está cansado.]] Il dit qu’il est fatigué.'], 'es'),
+      dit: 'Citer, c’est le style direct. [[Dice: estoy cansado.]] Raconter ce qu’il dit, c’est le style indirect. [[Dice que está cansado.]] La personne change : je devient il.' },
+    { t: 'Des verbes plus précis que « dire »', texte: '[[afirmar, explicar, añadir]] (ajouter), [[contestar]] (répondre), [[confesar]] (avouer), [[negar]] (nier), [[prometer]].',
+      schema: tableau([['Espagnol', 'Français'], ['[[añadir]]', 'ajouter'], ['[[contestar]]', 'répondre'], ['[[confesar]]', 'avouer'], ['[[negar]]', 'nier']], 'es'),
+      dit: 'Évite de répéter [[decir.]] [[Afirma que]], il affirme que. [[Añade que]], il ajoute que. [[Confiesa que]], il avoue que. [[Niega que]], il nie que, et là, attention : subjonctif ! [[Niega que sea verdad.]]' },
+    { t: 'Au passé, tout recule', texte: 'Si l’introducteur est au **passé** :\n\nprésent → **imparfait**\n\npassé simple ou composé → **plus-que-parfait**\n\nfutur → **conditionnel**',
+      schema: tableau([['Il dit', 'Il a dit que'], ['[[« Estoy bien. »]]', '[[estaba bien]]'], ['[[« He comido. »]]', '[[había comido]]'], ['[[« Vendré. »]]', '[[vendría]]']], 'es'),
+      dit: 'Comme en français, si le verbe qui introduit est au passé, tout recule d’un cran. [[Estoy]] devient [[estaba. He comido]] devient [[había comido. Vendré]] devient [[vendría.]]' },
+    { t: 'Les ordres', texte: 'Un **ordre** rapporté : [[decir que]] + **subjonctif**.\n\n[[« ¡Ven! »]] → [[Me dice que venga.]] → [[Me dijo que viniera.]]',
+      schema: tableau([['Information', 'Ordre'], ['[[Dice que viene.]]', '[[Dice que venga.]]'], ['[[Dijo que venía.]]', '[[Dijo que viniera.]]']], 'es'),
+      dit: 'Le point délicat : les ordres. [[¡Ven!]] Viens ! Il me dit de venir : [[me dice que venga.]] Au passé : [[me dijo que viniera.]] Le même verbe [[decir]], avec l’indicatif, rapporte une information, et avec le subjonctif, un ordre.' },
+    { t: 'Questions et repères de temps', texte: 'Question en oui ou non : [[Me preguntó si tenía tiempo.]] Sinon on garde le mot interrogatif, **avec l’accent** : [[Me preguntó dónde vivía.]]\n\n[[mañana]] → [[al día siguiente]]. [[ayer]] → [[el día anterior]]. [[hoy]] → [[aquel día]].',
+      dit: 'Pour une question : [[me preguntó si tenía tiempo]], il m’a demandé si j’avais le temps. [[Me preguntó dónde vivía]], où j’habitais. Et les repères bougent : [[mañana]] devient [[al día siguiente]], [[ayer]] devient [[el día anterior.]]' },
+  ],
+  retenir: ['Introducteur au passé : présent → **imparfait**, futur → **conditionnel**, passé → **plus-que-parfait**.', 'Ordre : [[decir que]] + **subjonctif**.', '[[mañana]] → [[al día siguiente]], [[ayer]] → [[el día anterior]]'],
+  exos: [
+    { type: 'trous', q: 'Au présent.', texte: '[[Ana: « Tengo hambre. » Ana dice]] {que|de} {tiene|tenga} [[hambre.]]', aide: 'Elle donne une information.', explique: 'Information : [[que]] + indicatif.' },
+    { type: 'trous', q: 'Au passé.', texte: '[[Ana: « Vendré. » Ana dijo que]] {vendría|vendrá}.', aide: 'Le futur recule.', explique: 'Futur → conditionnel.' },
+    { type: 'paires', q: 'Relie chaque verbe à sa traduction.', paires: [['[[añadir]]', 'ajouter'], ['[[negar]]', 'nier'], ['[[contestar]]', 'répondre'], ['[[confesar]]', 'avouer']], aide: 'contestar est un faux ami.', explique: '[[contestar]] : répondre, et non contester.' },
+    { type: 'choix', q: 'Écoute. Que lui a dit le médecin ?', choix: ['De se reposer', 'Qu’il se reposait', 'Qu’il se reposera'], bon: 0, ecoute: 'El médico me dijo que descansara.', aide: 'descansara : subjonctif.', explique: '[[me dijo que descansara]] : il m’a dit de me reposer. Un ordre rapporté.' },
+    { type: 'saisie', clavier: 'texte', q: 'Rapporte : « ¡Escucha! » [[Me dice que]] …', bon: 'escuche', aide: 'Ordre, au présent : je.', explique: 'Ordre rapporté : subjonctif présent, [[escuche]].' },
+    { type: 'saisie', clavier: 'texte', q: 'Rapporte : « He perdido las llaves. » [[Dijo que]] … [[perdido las llaves.]]', bon: 'había', aide: 'Passé composé → plus-que-parfait.', explique: '[[había perdido]] : il avait perdu.' },
+    { type: 'trous', q: 'Tout change.', texte: '[[Leo: « Mañana te llamaré. » Leo me dijo que]] {al día siguiente|mañana} [[me]] {llamaría|llamará}.', aide: 'Le repère et le temps reculent.', explique: '[[mañana]] → [[al día siguiente]], futur → conditionnel.' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Elle m’a demandé si je parlais espagnol. »', bon: ['Me', 'preguntó', 'si', 'hablaba', 'español.'], pieges: ['que hablo'], aide: 'Une question en oui ou non.', explique: '[[Me preguntó si hablaba español.]]' },
+  ],
+};

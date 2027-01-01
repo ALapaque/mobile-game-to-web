@@ -1,0 +1,31 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Construire, nuancer et défendre son propos.',
+  tuto: [
+    { t: 'Un plan simple et solide', texte: 'Introduction : le **thème** et la **question**. Deux ou trois **idées**, chacune avec un **exemple hispanique**. Conclusion : ta **réponse**.',
+      schema: tableau([['Étape', 'Formule'], ['introduire', '[[El documento plantea…]]'], ['développer', '[[En primer lugar…]]'], ['illustrer', '[[Por ejemplo…]]'], ['conclure', '[[En definitiva…]]']], 'es'),
+      dit: 'Pas de plan compliqué. Une question claire, deux ou trois idées, et pour chacune un exemple précis : une œuvre, une date, un pays. Puis une conclusion qui répond vraiment. Un exemple exact vaut mieux qu’une page de généralités.' },
+    { t: 'Les connecteurs', texte: 'Ajouter : [[además, asimismo]]. Opposer : [[sin embargo, en cambio]]. Cause : [[ya que, puesto que]]. Conséquence : [[por lo tanto, así que]].',
+      schema: tableau([['Rôle', 'Connecteur'], ['ajouter', '[[además, asimismo]]'], ['opposer', '[[sin embargo]]'], ['expliquer', '[[ya que, puesto que]]'], ['conséquence', '[[por lo tanto]]']], 'es'),
+      dit: 'Les connecteurs sont les panneaux de ta route. Ajouter : [[además.]] Opposer : [[sin embargo.]] Expliquer : [[ya que.]] Conclure : [[por lo tanto.]] Un par paragraphe suffit, bien choisi.' },
+    { t: 'Nuancer', texte: '[[Es cierto que…, pero…]] : il est vrai que…, mais…\n\n[[Depende de…]] : cela dépend de… [[Hasta cierto punto]] : jusqu’à un certain point. [[No creo que]] + subjonctif.',
+      schema: exemples(['[[Es cierto que es difícil, pero vale la pena.]] C’est vrai que c’est difficile, mais ça vaut la peine.'], 'es'),
+      dit: 'Un avis nuancé n’est pas un avis mou. [[Es cierto que las redes son peligrosas, pero no creo que haya que prohibirlas.]] Il est vrai que les réseaux sont dangereux, mais je ne crois pas qu’il faille les interdire. Tu concèdes, puis tu tranches.' },
+    { t: 'À l’oral', texte: 'Des **notes**, pas un texte à lire. Regarde ton interlocuteur.\n\nGagner du temps : [[Pues…, A ver…, Es decir…]] Faire répéter : [[¿Podría repetir la pregunta, por favor?]]',
+      schema: exemples(['[[¿Podría repetir la pregunta, por favor?]]'], 'es'),
+      dit: 'À l’oral, ne lis pas : parle. Écris dix mots-clés, pas dix phrases. Tu cherches un mot ? [[A ver]], voyons. Ou contourne-le : [[es una cosa que sirve para.]] Tu n’as pas compris ? [[¿Podría repetir la pregunta, por favor?]] C’est un signe d’aisance, pas une faute.' },
+    { t: 'Relire utile', texte: 'Cinq vérifications : **accords**, **ser/estar**, **por/para**, **subjonctif** après [[que]], **accents** du passé.',
+      dit: 'Garde cinq minutes pour relire, avec une liste. Les accords. [[Ser]] ou [[estar]] ? [[Por]] ou [[para]] ? Le subjonctif après [[quiero que, para que.]] Les accents du passé simple. Un passage par type d’erreur : tu en trouveras deux fois plus.' },
+  ],
+  retenir: ['Une question, 2 ou 3 idées, un **exemple précis** pour chacune.', '[[además, sin embargo, ya que, por lo tanto, en definitiva]]', '[[Es cierto que…, pero no creo que]] + subjonctif', 'Relecture : accords, ser/estar, por/para, subjonctif, accents.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque connecteur à son rôle.', paires: [['[[además]]', 'ajouter'], ['[[sin embargo]]', 'opposer'], ['[[ya que]]', 'expliquer'], ['[[por lo tanto]]', 'conséquence']], aide: 'ya que : puisque.', explique: 'Quatre rôles, quatre connecteurs.' },
+    { type: 'trous', q: 'Concéder puis trancher.', texte: '[[Es cierto que]] {es|sea} [[caro, pero no creo que]] {sea|es} [[inútil.]]', aide: 'Certain, puis douteux.', explique: '[[es cierto que]] + indicatif, [[no creo que]] + subjonctif.' },
+    { type: 'choix', q: 'À l’oral, tu n’as pas compris la question. Que dis-tu ?', choix: ['[[¿Podría repetir, por favor?]]', '[[¡Repite!]]', '[[No sé, adiós.]]'], bon: 0, aide: 'Poliment.', explique: 'Le conditionnel de politesse : [[¿Podría repetir?]]' },
+    { type: 'choix', q: 'Écoute. Quel est l’avis de cette personne ?', choix: ['Elle est d’accord, avec une réserve.', 'Elle est totalement contre.', 'Elle n’a pas d’avis.'], bon: 0, ecoute: 'Estoy de acuerdo, pero solo hasta cierto punto.', aide: 'hasta cierto punto.', explique: '[[hasta cierto punto]] : jusqu’à un certain point.' },
+    { type: 'ordre', q: 'Remets ce paragraphe dans l’ordre.', bon: ['El arte puede denunciar.', 'Por ejemplo, Picasso pintó Guernica.', 'Este cuadro muestra el dolor.', 'Por lo tanto, el arte es un arma.'], aide: 'Idée, exemple, analyse, conclusion.', explique: 'L’idée, un exemple précis, ce qu’il montre, puis la conséquence.' },
+    { type: 'trous', q: 'Chasse aux erreurs.', texte: '[[El cuadro]] {está|es} [[en Madrid y fue pintado]] {por|para} [[Picasso]] {para|por} [[denunciar la guerra.]]', aide: 'Lieu, auteur, but.', explique: '[[estar]] pour le lieu, [[por]] pour l’auteur, [[para]] pour le but.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « cela vaut la peine » : [[vale la]] …', bon: 'pena', aide: 'Le mot veut aussi dire chagrin.', explique: '[[vale la pena]] : cela vaut la peine.' },
+    { type: 'choix', q: 'Quel exemple illustre le mieux l’idée « des artistes défendent la mémoire des victimes » ?', choix: ['*Guernica*, peint après le bombardement de 1937', 'Les artistes sont souvent sensibles', 'Il existe beaucoup de musées en Espagne'], bon: 0, aide: 'Une œuvre, une date, un fait.', explique: 'L’exemple est précis et prouve l’idée. Les deux autres restent des généralités.' },
+  ],
+};

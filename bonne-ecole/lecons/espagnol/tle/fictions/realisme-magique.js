@@ -1,0 +1,30 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre le réalisme magique et les jeux entre fiction et réalité.',
+  tuto: [
+    { t: 'Le merveilleux ordinaire', texte: 'Le **réalisme magique** raconte des faits **impossibles** comme s’ils étaient **normaux**. Personne ne s’étonne.\n\n[[lo maravilloso]], [[lo cotidiano]] (le quotidien).',
+      schema: exemples(['[[Nadie se extraña.]] Personne ne s’étonne.'], 'es'),
+      dit: 'Une femme s’envole en pliant des draps, et la famille regrette surtout les draps. Voilà le réalisme magique ! Dans un conte de fées, on est dans un autre monde. Ici, le merveilleux entre dans la cuisine, et personne ne s’étonne.' },
+    { t: 'García Márquez', texte: 'Colombien (1927-2014). [[Cien años de soledad]] (**1967**) raconte sept générations de la famille Buendía, dans le village imaginaire de **Macondo**. Prix **Nobel** en **1982**.',
+      schema: tableau([['Œuvre', 'Auteur'], ['[[Cien años de soledad]]', 'García Márquez'], ['[[La casa de los espíritus]]', 'Isabel Allende'], ['[[Ficciones]]', 'Borges'], ['[[Final del juego]]', 'Cortázar']], 'es'),
+      dit: 'Gabriel García Márquez disait qu’il racontait comme sa grand-mère, avec un visage impassible. Macondo est inventé, mais l’histoire de la Colombie y est bien là : guerres civiles, compagnie bananière, massacre d’ouvriers que l’on fait semblant d’oublier.' },
+    { t: 'Borges et Cortázar', texte: 'Argentins. **Borges** imagine des bibliothèques infinies. Dans [[Continuidad de los parques]], **Cortázar** fait d’un **lecteur** la victime du roman qu’il lit.',
+      dit: 'En Argentine, la fiction joue avec nous. Cortázar raconte un homme qui lit un roman dans son fauteuil. Dans le roman, un assassin approche d’un homme, assis, qui lit un roman. Tu as compris ? La frontière entre le livre et la vie vient de céder.' },
+    { t: '*Le Labyrinthe de Pan*', texte: 'Film de **Guillermo del Toro**, mexicain (**2006**). Espagne, **1944** : Ofelia, face à un beau-père franquiste cruel, entre dans un monde de fées et de monstres.',
+      schema: exemples(['[[La fantasía le permite resistir.]] L’imaginaire lui permet de résister.'], 'es'),
+      dit: 'Ofelia fuit-elle dans l’imaginaire ? Ou ce monde existe-t-il ? Le film ne tranche pas. Mais regarde bien : le pire monstre n’est pas dans le labyrinthe, il porte un uniforme. La fiction éclaire la dictature mieux qu’une leçon.' },
+    { t: 'Analyser un récit', texte: '[[el narrador]] : le narrateur. [[el personaje]] : le personnage. [[la trama]] : l’intrigue. [[el desenlace]] : le dénouement. [[inverosímil]] : invraisemblable.\n\n[[como si]] + subjonctif imparfait.',
+      dit: 'Pour analyser : qui raconte, [[el narrador]] ? Quelle est l’intrigue, [[la trama]] ? Comment finit-elle, [[el desenlace]] ? Et surtout, quel effet ? [[El narrador lo cuenta como si fuera normal.]] Le narrateur le raconte comme si c’était normal.' },
+  ],
+  retenir: ['**Réalisme magique** : l’impossible raconté comme normal.', '**García Márquez** : [[Cien años de soledad]], 1967. Nobel 1982.', '[[el narrador, la trama, el desenlace]]', '[[como si]] + subjonctif imparfait'],
+  exos: [
+    { type: 'choix', q: 'Qu’est-ce qui caractérise le réalisme magique ?', choix: ['L’impossible y semble normal.', 'Les héros sont des magiciens.', 'Tout s’explique à la fin.'], bon: 0, aide: 'Personne ne s’étonne.', explique: 'Le merveilleux se glisse dans le quotidien sans surprendre personne.' },
+    { type: 'paires', q: 'Relie chaque auteur à son pays.', paires: [['García Márquez', 'Colombie'], ['Cortázar', 'Argentine'], ['Isabel Allende', 'Chili'], ['Del Toro', 'Mexique']], aide: 'Macondo ressemble à un village de Colombie.', explique: 'Quatre créateurs, quatre pays.' },
+    { type: 'trous', q: 'Comme si.', texte: '[[El narrador lo cuenta como si]] {fuera|es} {normal|raro}.', aide: 'como si + quel temps ? Et quel effet ?', explique: '[[como si]] + subjonctif imparfait. L’effet vient de la normalité.' },
+    { type: 'choix', q: 'Écoute. De quoi parle-t-on ?', choix: ['Du dénouement', 'Du narrateur', 'Du titre'], bon: 0, ecoute: 'El desenlace sorprende al lector.', aide: 'el desenlace.', explique: '[[el desenlace]] : le dénouement.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « le personnage » : [[el]] …', bon: 'personaje', aide: 'Un mot en -aje.', explique: '[[el personaje]] : le personnage. Comme [[viaje]], il est masculin.' },
+    { type: 'choix', q: 'Dans *Le Labyrinthe de Pan*, à quelle époque sommes-nous ?', choix: ['Au début du franquisme', 'Pendant la conquête', 'En 2006'], bon: 0, aide: '1944.', explique: 'En 1944, cinq ans après la fin de la guerre civile.' },
+    { type: 'choix', q: 'Lis : [[Aquella noche llovieron flores amarillas. Por la mañana, los vecinos sacaron las palas para limpiar las calles.]] Pourquoi est-ce du réalisme magique ?', choix: ['Les voisins réagissent comme devant de la neige.', 'Les fleurs sont jaunes.', 'L’histoire se passe la nuit.'], bon: 0, aide: 'sacaron las palas : ils sortirent les pelles.', explique: 'L’événement est impossible, mais la réaction est banale : on nettoie.' },
+    { type: 'trous', q: 'Commente le film.', texte: '[[El director]] {mezcla|mezcle} [[lo real]] {con|en} [[lo fantástico para que el espectador]] {dude|duda}.', aide: 'mélanger avec. Et pour que.', explique: '[[mezclar con]] : mélanger à. [[para que]] + subjonctif : [[dude]], de dudar.' },
+  ],
+};

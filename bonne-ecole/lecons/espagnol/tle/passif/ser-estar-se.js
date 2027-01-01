@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Distinguer action, résultat et tournure en « se ».',
+  tuto: [
+    { t: 'Trois traductions', texte: 'Le français « la porte est ouverte » cache **deux** idées : l’**action** ou le **résultat**.',
+      schema: tableau([['Idée', 'Exemple'], ['action', '[[fue construida]]'], ['résultat', '[[está construida]]'], ['sans auteur', '[[se construyó]]']], 'es'),
+      dit: 'La maison est construite : par quelqu’un, en ce moment ? Ou est-elle terminée ? L’espagnol ne confond jamais l’action et le résultat. Il a même trois outils : [[ser, estar]] et [[se.]]' },
+    { t: 'Ser + participe : l’action', texte: '[[El puente fue construido por los romanos.]]\n\nL’auteur est introduit par [[por]]. Le participe **s’accorde**.',
+      schema: exemples(['[[La novela fue escrita por García Márquez.]]'], 'es'),
+      dit: 'Avec [[ser]], on raconte l’action, et l’auteur est souvent cité, avec [[por.]] [[La novela fue escrita por García Márquez.]] Le roman a été écrit par García Márquez. Le participe s’accorde : [[escrita.]]' },
+    { t: 'Estar + participe : le résultat', texte: '[[La puerta está abierta.]] L’action est finie, on voit le **résultat**.',
+      schema: exemples(['[[Los deberes están hechos.]] Les devoirs sont faits.'], 'es'),
+      dit: 'Avec [[estar]], on constate. [[La puerta está abierta.]] La porte est ouverte. Qui l’a ouverte ? Peu importe. [[Los deberes están hechos.]] Les devoirs sont faits. Là aussi, on accorde.' },
+    { t: 'Se : la tournure préférée', texte: 'L’espagnol évite le passif avec [[ser]] à l’oral. Il préfère [[se]] : [[Se construyó en 1900.]]\n\nLe verbe **s’accorde** : [[Se vendieron mil libros.]]',
+      schema: exemples(['[[Se vendieron mil libros.]] Mille livres ont été vendus.'], 'es'),
+      dit: 'À l’oral, on préfère [[se.]] [[El museo se abrió en 1992.]] Le musée a été ouvert. [[Se vendieron mil libros.]] Mille livres ont été vendus. Attention à l’accord, et on ne cite pas l’auteur.' },
+    { t: 'Ou retourner la phrase', texte: 'Autre solution naturelle : mettre le complément devant et le **reprendre** par un pronom.\n\n[[Este cuadro lo pintó Goya.]]',
+      schema: exemples(['[[Este cuadro lo pintó Goya.]] Ce tableau a été peint par Goya.'], 'es'),
+      dit: 'Enfin, une tournure très vivante. [[Este cuadro lo pintó Goya.]] Mot à mot : ce tableau, Goya l’a peint. On traduit par : ce tableau a été peint par Goya. Élégant et bien espagnol !' },
+  ],
+  retenir: ['[[ser]] + participe (+ [[por]]) : l’**action**.', '[[estar]] + participe : le **résultat**.', '[[se]] + verbe accordé : sans auteur.', '[[Este cuadro lo pintó Goya.]]'],
+  exos: [
+    { type: 'trous', q: 'L’action.', texte: '[[El puente]] {fue|estuvo} [[construido]] {por|para} [[los romanos.]]', aide: 'L’auteur est cité.', explique: '[[ser]] + participe + [[por]].' },
+    { type: 'trous', q: 'Le résultat.', texte: '[[No hace falta llamar: la puerta]] {está|es} {abierta|abierto}.', aide: 'On constate. Et puerta est féminin.', explique: '[[estar]] + participe accordé.' },
+    { type: 'paires', q: 'Relie chaque phrase à son idée.', paires: [['[[Fue pintado por Goya.]]', 'action'], ['[[Está pintado de azul.]]', 'résultat'], ['[[Se pintó en 1814.]]', 'sans auteur']], aide: 'ser, estar, se.', explique: 'Action avec auteur, état obtenu, action sans auteur.' },
+    { type: 'choix', q: 'Écoute. Que dit-on des billets ?', choix: ['Ils ont tous été vendus.', 'Ils sont en vente.', 'Ils sont trop chers.'], bon: 0, ecoute: 'Se vendieron todas las entradas en una hora.', aide: 'se vendieron todas.', explique: '[[se vendieron todas las entradas]] : tous les billets ont été vendus.' },
+    { type: 'saisie', clavier: 'texte', q: 'Accorde le participe de [[escribir]] : [[Las cartas fueron]] … [[por su abuela.]]', bon: 'escritas', aide: 'Irrégulier, féminin pluriel.', explique: '[[escrito]] devient [[escritas]] avec [[las cartas]].' },
+    { type: 'trous', q: 'La tournure en se.', texte: '[[En 1978 se]] {aprobó|aprobaron} [[la Constitución y se]] {celebraron|celebró} [[muchas fiestas.]]', aide: 'Cherche le sujet de chaque verbe.', explique: '[[la Constitución]] au singulier, [[muchas fiestas]] au pluriel.' },
+    { type: 'choix', q: 'Quelle est la traduction la plus naturelle de « Ce roman a été écrit par une adolescente » ?', choix: ['[[Esta novela la escribió una adolescente.]]', '[[Esta novela está escrita una adolescente.]]', '[[Esta novela se escribió una adolescente.]]'], bon: 0, aide: 'On met le complément devant et on le reprend.', explique: '[[Esta novela la escribió…]] Le pronom [[la]] reprend [[esta novela]].' },
+    { type: 'ordre', q: 'Remets dans l’ordre : « Les devoirs sont déjà faits. »', bon: ['Los deberes', 'ya', 'están', 'hechos.'], pieges: ['son'], aide: 'On constate le résultat.', explique: 'Résultat : [[estar]]. [[Los deberes ya están hechos.]]' },
+  ],
+};

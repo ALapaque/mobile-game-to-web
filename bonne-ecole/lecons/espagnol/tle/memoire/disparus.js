@@ -1,0 +1,31 @@
+import { exemples, frise, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Comprendre les politiques de mémoire en Espagne et en Amérique latine.',
+  tuto: [
+    { t: 'Mémoire et histoire', texte: '[[la memoria]] : la mémoire. [[el olvido]] : l’oubli. [[los desaparecidos]] : les disparus. [[la fosa común]] : la fosse commune. [[hacer justicia]] : rendre justice.',
+      schema: tableau([['Espagnol', 'Français'], ['[[el olvido]]', 'l’oubli'], ['[[la fosa común]]', 'la fosse commune'], ['[[el testigo]]', 'le témoin'], ['[[el duelo]]', 'le deuil']], 'es'),
+      dit: 'L’histoire cherche à établir les faits. La mémoire, elle, appartient aux vivants : elle dit ce que l’on choisit de ne pas oublier. Faut-il tourner la page, ou d’abord la lire ?' },
+    { t: 'L’Espagne et ses fosses', texte: 'Plus de **100 000** victimes de la guerre et du franquisme reposeraient encore dans des fosses. En **1977**, la loi d’**amnistie** empêche les procès. Lois de mémoire : **2007**, puis **2022**.',
+      schema: frise([['1977', 'Loi d’**amnistie**.'], ['2007', 'Loi de mémoire historique.'], ['2019', 'La dépouille de **Franco** quitte son mausolée.'], ['2022', 'Loi de mémoire démocratique.']]),
+      dit: 'Après Franco, l’Espagne choisit la réconciliation, et le silence : on a parlé de pacte de l’oubli, [[el pacto del olvido.]] Puis les petits-enfants ont posé des questions. En deux mille sept et en deux mille vingt-deux, des lois aident à ouvrir les fosses et à rendre un nom aux morts.' },
+    { t: 'L’Argentine et ses grands-mères', texte: 'La dictature (1976-1983) a volé des **bébés** à des prisonnières. Les [[Abuelas de Plaza de Mayo]] ont retrouvé environ **140** de ces petits-enfants, grâce à la **génétique**.',
+      schema: exemples(['[[Recuperó su identidad.]] Il a retrouvé son identité.'], 'es'),
+      dit: 'Des enfants nés en prison ont été donnés à d’autres familles, souvent proches du régime. Les grands-mères de la place de Mai les cherchent depuis mille neuf cent soixante-dix-sept. Elles en ont retrouvé environ cent quarante. Imagine : apprendre à quarante ans ton vrai nom.' },
+    { t: 'Le Chili', texte: 'Dictature de **Pinochet**, 1973-1990. À Santiago, le **Musée de la Mémoire et des Droits de l’homme** ouvre en **2010**.',
+      dit: 'Au Chili aussi, des milliers de personnes ont été tuées ou ont disparu. À Santiago, un musée expose leurs visages, des lettres, des dessins d’enfants. Le lieu lui-même devient mémoire : [[un lugar de memoria.]]' },
+    { t: 'Débattre', texte: '[[reabrir heridas]] : rouvrir des blessures. [[cerrar heridas]] : refermer des blessures. [[conviene que]] + subjonctif : il convient que.',
+      schema: exemples(['[[No hay futuro sin memoria.]] Pas d’avenir sans mémoire.'], 'es'),
+      dit: 'Les uns disent : on rouvre des blessures, [[se reabren heridas.]] Les autres répondent : elles n’ont jamais été fermées. À l’oral, expose les deux thèses, puis la tienne. [[A mi juicio, no hay futuro sin memoria.]] À mon avis, pas d’avenir sans mémoire.' },
+  ],
+  retenir: ['Espagne : amnistie **1977**, lois de mémoire **2007** et **2022**.', 'Argentine : [[Abuelas de Plaza de Mayo]], environ 140 petits-enfants retrouvés.', 'Chili : dictature de Pinochet, 1973-1990.', '[[el olvido, los desaparecidos, la fosa común, cerrar heridas]]'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque mot à sa traduction.', paires: [['[[el olvido]]', 'l’oubli'], ['[[el testigo]]', 'le témoin'], ['[[la herida]]', 'la blessure'], ['[[el duelo]]', 'le deuil']], aide: 'olvidar : oublier.', explique: '[[olvido]] oubli, [[testigo]] témoin, [[herida]] blessure, [[duelo]] deuil.' },
+    { type: 'paires', q: 'Relie chaque pays à sa dictature.', paires: [['Espagne', 'Franco, 1939-1975'], ['Chili', 'Pinochet, 1973-1990'], ['Argentine', 'junte, 1976-1983']], aide: 'Une junte : plusieurs militaires.', explique: 'Trois régimes militaires, trois durées.' },
+    { type: 'choix', q: 'Comment les Abuelas identifient-elles leurs petits-enfants ?', choix: ['Grâce à la génétique', 'Grâce à leur passeport', 'Grâce à leur accent'], bon: 0, aide: 'L’ADN.', explique: 'On compare l’ADN avec celui des familles, gardé dans une banque de données.' },
+    { type: 'choix', q: 'Écoute. Qu’a découvert cet homme ?', choix: ['Sa véritable identité', 'Une fosse commune', 'Un trésor'], bon: 0, ecoute: 'A los cuarenta años descubrió su verdadera identidad.', aide: 'su verdadera identidad.', explique: '[[su verdadera identidad]] : sa véritable identité.' },
+    { type: 'trous', q: 'Au passé.', texte: '[[Las familias pedían que se]] {abrieran|abran} [[las fosas y que se]] {hiciera|haga} [[justicia.]]', aide: 'pedían est à l’imparfait.', explique: 'Concordance : subjonctif imparfait.' },
+    { type: 'saisie', clavier: 'texte', q: 'Traduis « l’oubli » : [[el]] …', bon: 'olvido', aide: 'De olvidar.', explique: '[[el olvido]].' },
+    { type: 'choix', q: 'Quel argument est **contre** l’ouverture des fosses ?', choix: ['[[Reabre heridas del pasado.]]', '[[Permite hacer el duelo.]]', '[[Devuelve la dignidad a las víctimas.]]'], bon: 0, aide: 'Cherche l’idée négative.', explique: '« Cela rouvre des blessures » s’y oppose. Les deux autres sont des arguments pour.' },
+    { type: 'choix', q: 'Lis : [[Mi abuela guardó una silla vacía en la mesa durante cincuenta años. El día del entierro, por fin la quitó.]] Que symbolise la chaise ?', choix: ['L’attente d’un disparu', 'Un invité en retard', 'La pauvreté de la famille'], bon: 0, aide: 'vacía : vide. entierro : enterrement.', explique: 'La place reste à celui qui a disparu. L’enterrement permet enfin le deuil.' },
+  ],
+};
