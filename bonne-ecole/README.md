@@ -17,7 +17,7 @@ Une matière est un parcours : une île par partie du programme, une escale par 
 2. Écrire le fichier de la leçon (modèles : les six premières).
 3. `node bonne-ecole/tools/verifier.mjs <matière>` doit finir à 0 défaut. Il ne juge pas le fond : relire chaque réponse et chaque fait.
 
-Rien à ajouter dans `sw.js` : `tools/version.mjs` prend toutes les leçons.
+Rien à ajouter dans `sw.js` : `tools/version.mjs` prend toutes les leçons, et les range en un paquet par matière et par classe pour l’installation hors ligne.
 
 ```js
 import { droite, frise, tableau, exemples, dessin } from '../../../../js/schemas.js';
