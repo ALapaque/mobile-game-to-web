@@ -1,0 +1,26 @@
+import { tableau } from '../../../../js/schemas.js';
+import { repere, n, arr } from '../../_outils.js';
+export default {
+  but: 'Trouver et utiliser le coefficient de proportionnalité, et reconnaître un graphique proportionnel.',
+  tuto: [
+    { t: 'Le nombre magique', texte: 'Pour passer de la première ligne à la deuxième, on multiplie **toujours** par 1,5. Ce nombre est le **coefficient de proportionnalité**.', schema: tableau([['Essence (L)', '2', '10', '40'], ['Prix (€)', '3', '15', '60']]),
+      dit: 'À la pompe, deux litres coûtent trois euros, dix litres coûtent quinze euros. On passe d’une ligne à l’autre en multipliant toujours par le même nombre : un virgule cinq. C’est le coefficient de proportionnalité. Ici, c’est le prix d’un litre.' },
+    { t: 'Le trouver', texte: 'On divise une valeur de la **deuxième** ligne par celle de la **première** :\n\n$15 \\div 10 = 1,5$\n\nPour revenir en arrière, de la deuxième à la première, on **divise** par 1,5.',
+      dit: 'Comment le trouver ? Divise un nombre du bas par celui du haut. Quinze divisé par dix, un virgule cinq. Ensuite, pour aller du haut vers le bas, multiplie. Pour remonter, divise.' },
+    { t: 'Remplir un tableau', texte: 'Combien coûtent 25 L ? $25 \\times 1,5 = 37,50$ €.\n\nCombien de litres avec 24 € ? $24 \\div 1,5 = 16$ L.\n\nOn peut aussi jouer sur les colonnes : 50 L, c’est $40 + 10$, donc $60 + 15 = 75$ €.', schema: tableau([['Essence (L)', '25', '16', '50'], ['Prix (€)', '37,50', '24', '75']]),
+      dit: 'Avec ce coefficient, tu remplis tout le tableau. Vingt-cinq litres ? Vingt-cinq fois un virgule cinq. Vingt-quatre euros ? Vingt-quatre divisé par un virgule cinq. Et n’oublie pas les raccourcis : ajouter deux colonnes, ou en doubler une.' },
+    { t: 'Sur un graphique', texte: 'Une situation de proportionnalité donne des points **alignés avec l’origine**.\n\nSi la droite ne passe pas par l’origine, ce n’est pas proportionnel.', schema: repere({ x: [0, 6], y: [0, 9], px: 1, py: 3, h: 220, courbes: [[x => 1.5 * x, 'bleu']], points: [[2, 3], [4, 6], [6, 9]], nx: 'litres', ny: 'euros' }, 'Des points alignés sur une droite qui passe par l’origine'),
+      dit: 'La proportionnalité se voit aussi sur un graphique. Les points sont alignés, et la droite passe par l’origine. Les deux sont nécessaires ! Normal : zéro litre, zéro euro. Si la droite démarre plus haut, il y a un prix fixe, et ce n’est pas proportionnel.' },
+  ],
+  retenir: ['**Coefficient** $= \\frac{\\text{valeur de la 2e ligne}}{\\text{valeur de la 1re ligne}}$, toujours le même.', 'On **multiplie** par le coefficient pour descendre, on **divise** pour remonter.', 'Graphique proportionnel : points alignés **avec l’origine**.'],
+  exos: [
+    h => { const c = h.un([1.5, 2.5, 3, 4, 0.5]), a = h.entier(1, 5) * 2; return { type: 'saisie', q: `Quel est le coefficient qui fait passer de la 1re à la 2e ligne ?`, schema: tableau([['Masse (kg)', n(a), n(a * 3)], ['Prix (€)', n(a * c), n(a * 3 * c)]]), bon: c, aide: 'Divise le bas par le haut.', explique: `${n(a * c)} ÷ ${a} = ${n(c)}.` }; },
+    { type: 'choix', q: 'Ce tableau est-il proportionnel ?', schema: tableau([['4', '6', '10'], ['10', '15', '24']]), choix: ['Non', 'Oui, de coefficient 2,5', 'Oui, on ajoute 6'], bon: 0, aide: 'Calcule les trois quotients.', explique: '10 ÷ 4 = 2,5 et 15 ÷ 6 = 2,5, mais 24 ÷ 10 = 2,4.' },
+    h => { const c = h.entier(2, 9) / 2, a = h.entier(2, 6) * 2; return { type: 'saisie', q: `Le coefficient est ${n(c)}. Quelle valeur de la 2e ligne correspond à ${a} ?`, bon: arr(a * c), aide: 'On multiplie.', explique: `${a} × ${n(c)} = ${n(a * c)}.` }; },
+    { type: 'choix', q: 'Quel graphique montre une situation de proportionnalité ?', choix: ['Des points alignés sur une droite qui passe par l’origine', 'Des points alignés sur une droite qui coupe l’axe à 3', 'Des points sur une courbe qui passe par l’origine'], bon: 0, aide: 'Il faut **deux** conditions.', explique: 'Alignés, **et** avec l’origine.' },
+    h => { const c = h.un([12, 15, 20]), t = h.entier(2, 5); return { type: 'saisie', q: `Un cycliste roule toujours à la même vitesse : ${c} km en une heure. En combien d’heures parcourt-il ${c * t} km ?`, unite: 'h', bon: t, aide: 'On remonte : on divise.', explique: `${c * t} ÷ ${c} = ${t} h.` }; },
+    { type: 'saisie', q: 'Une imprimante sort 45 pages en 3 minutes. Combien en sort-elle en 7 minutes ?', unite: 'pages', bon: 105, aide: 'Combien de pages par minute ?', explique: '45 ÷ 3 = 15 pages par minute, et 15 × 7 = 105.' },
+    { type: 'choix', q: 'Un forfait coûte 10 € par mois, plus 2 € par Go. Le prix est-il proportionnel au nombre de Go ?', choix: ['Non : 1 Go coûte 12 €, et 2 Go coûtent 14 €', 'Oui, de coefficient 2', 'Oui, de coefficient 12'], bon: 0, aide: 'Si on double les Go, le prix double-t-il ?', explique: 'À 0 Go, on paie déjà 10 €. Le graphique ne passe pas par l’origine.' },
+    { type: 'saisie', q: 'Dans 100 g de fromage blanc, il y a 8 g de protéines. Quelle masse de fromage blanc apporte 20 g de protéines ?', unite: 'g', bon: 250, aide: 'Quel coefficient fait passer de 8 à 100 ?', explique: '100 ÷ 8 = 12,5, et 20 × 12,5 = 250 g. Ou bien : 20 g, c’est 2,5 fois 8 g.' },
+  ],
+};
