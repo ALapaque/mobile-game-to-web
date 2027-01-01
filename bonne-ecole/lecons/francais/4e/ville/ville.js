@@ -1,0 +1,30 @@
+import { exemples } from '../../../../js/schemas.js';
+export default {
+  but: 'Analyser les images de la ville, entre rêve et cauchemar.',
+  tuto: [
+    { t: 'Une héroïne nouvelle', texte: 'Au XIXe siècle, les villes grandissent à toute vitesse : usines, gares, foules. La ville devient un **personnage**.\n\nElle attire et elle effraie : elle est **ambivalente**.',
+      dit: 'Au dix-neuvième siècle, des milliers de paysans partent vers les villes. Usines, gares, boulevards, foule. Les écrivains sont fascinés. Dans leurs livres, la ville n’est plus un décor, elle devient un personnage. Elle attire, et elle fait peur. On dit qu’elle est ambivalente.' },
+    { t: 'Conquérir la ville', texte: 'Dans *Le Père Goriot* de **Balzac**, le jeune **Rastignac** regarde Paris du haut du cimetière du Père-Lachaise.\nLa ville est un **défi** : on y monte, ou l’on s’y perd. Ce récit d’apprentissage est un **roman de formation**.',
+      schema: exemples(['« À nous deux maintenant ! »']),
+      dit: 'Rastignac est jeune, pauvre et ambitieux. À la fin du Père Goriot, du haut du cimetière du Père-Lachaise, il regarde Paris qui s’allume, et lui lance : à nous deux maintenant ! Il parle à la ville comme à un adversaire. Il veut la conquérir.' },
+    { t: 'La ville monstre', texte: '**Baudelaire**, *Les Sept Vieillards*. Le poète **Émile Verhaeren** parle de *villes tentaculaires* : des pieuvres qui avalent les campagnes.',
+      schema: exemples(['Fourmillante cité, cité pleine de rêves,', 'Où le spectre, en plein jour, raccroche le passant !']),
+      dit: 'Fourmillante cité, cité pleine de rêves, où le spectre, en plein jour, raccroche le passant. Chez Baudelaire, Paris grouille comme une fourmilière, et les fantômes s’y promènent à midi. Le poète belge Verhaeren, lui, voit des villes tentaculaires, comme des pieuvres qui avalent la campagne.' },
+    { t: 'La ville miroir', texte: 'Le paysage peut refléter une **émotion** : c’est un **état d’âme**.\n**Verlaine**. *Pleure / pleut* : deux mots presque identiques, l’intérieur et l’extérieur se confondent.',
+      schema: exemples(['Il pleure dans mon cœur', 'Comme il pleut sur la ville.']),
+      dit: 'Il pleure dans mon cœur comme il pleut sur la ville. Écoute : pleure, pleut. Presque le même mot. Chez Verlaine, la pluie du dehors et la tristesse du dedans se confondent. La ville devient le miroir d’une émotion. On parle de paysage état d’âme.' },
+    { t: 'Analyser une description', texte: 'Pose quatre questions :\n\n- Quel **point de vue** ? (d’en haut, dans la foule…)\n- Quels **sens** ?\n- Quelles **images** ?\n- Quelle **impression** d’ensemble ?',
+      dit: 'Pour analyser une description de ville, pose quatre questions. D’où regarde-t-on ? D’en haut, comme Rastignac, ou perdu dans la foule ? Quels sens sont sollicités ? Quelles images, une fourmilière, une pieuvre, une mer ? Et quelle impression s’en dégage ? À toi de marcher en ville !' },
+  ],
+  retenir: ['La ville est **ambivalente** : elle attire et elle effraie.', 'On la compare à un être vivant : **fourmilière, pieuvre, monstre**.', 'Le paysage peut refléter un **état d’âme**.'],
+  exos: [
+    { type: 'choix', q: 'Que signifie « ambivalente » ?', choix: ['Qui a deux aspects opposés', 'Très grande', 'Qui bouge', 'Inconnue'], bon: 0, aide: 'Elle attire et elle…', explique: '*ambi-* : les deux. La ville est à la fois promesse et danger.' },
+    { type: 'choix', q: 'À qui Rastignac dit-il « À nous deux maintenant ! » ?', choix: ['À Paris', 'À un duelliste', 'À sa mère', 'Au père Goriot'], bon: 0, aide: 'Que regarde-t-il d’en haut ?', explique: 'Il défie la ville comme un adversaire : elle est personnifiée.' },
+    { type: 'paires', q: 'Relie chaque auteur à son image de la ville.', paires: [['Balzac', 'un défi à relever'], ['Verhaeren', 'une pieuvre'], ['Verlaine', 'un cœur sous la pluie'], ['Baudelaire', 'une cité de spectres']], aide: '« Tentaculaire » fait penser à quel animal ?', explique: 'Quatre regards, entre conquête, menace et mélancolie.' },
+    { type: 'choix', q: '« Les immeubles se penchaient pour écouter les passants. » Quel procédé ?', choix: ['Personnification', 'Comparaison', 'Litote', 'Anaphore'], bon: 0, aide: 'Qui se penche et écoute ?', explique: 'Les immeubles agissent comme des humains.' },
+    { type: 'trous', q: 'Choisis le mot selon l’impression.', texte: 'Ville accueillante : les vitrines {scintillaient|ricanaient}. Ville menaçante : la foule m’{engloutit|égaya}.', aide: 'Un verbe suffit à tout changer.', explique: 'Le choix des verbes crée l’atmosphère.' },
+    { type: 'choix', q: 'Pourquoi Verlaine rapproche-t-il « pleure » et « pleut » ?', choix: ['Pour confondre la pluie et la tristesse', 'Pour donner la météo', 'Par erreur', 'Pour faire rire'], bon: 0, aide: 'Dedans et dehors.', explique: 'Les sons se ressemblent, comme le temps qu’il fait et ce que le poète ressent.' },
+    { type: 'ordre', q: 'Remets dans l’ordre ce regard qui descend vers la ville.', bon: ['Du haut de la colline, tout semblait calme.', 'Plus bas, on distinguait les rues.', 'Bientôt, la rumeur monta.', 'Enfin, la foule m’emporta.'], aide: 'De la vue d’ensemble à la foule.', explique: 'Le point de vue passe de l’extérieur à l’intérieur, du calme à l’agitation.' },
+    { type: 'choix', q: 'Comment appelle-t-on un roman où un jeune personnage découvre le monde et grandit ?', choix: ['Un roman de formation', 'Un roman policier', 'Une épopée', 'Un éditorial'], bon: 0, aide: 'Il se « forme ».', explique: 'On dit **roman de formation** ou d’apprentissage.' },
+  ],
+};

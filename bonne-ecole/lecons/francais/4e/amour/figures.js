@@ -1,0 +1,32 @@
+import { exemples, tableau } from '../../../../js/schemas.js';
+export default {
+  but: 'Identifier antithèse, oxymore, hyperbole et gradation.',
+  tuto: [
+    { t: 'Un sentiment contradictoire', texte: 'L’amour rend heureux **et** malheureux. Pour dire ces contraires, les poètes ont des **figures de style**.\n**Louise Labé**, 1555.',
+      schema: exemples(['Je vis, je meurs ; je me brûle et me noie.']),
+      dit: 'Je vis, je meurs, je me brûle et me noie. Louise Labé écrit cela au seizième siècle. L’amour est plein de contraires. Comment le dire avec des mots ? Grâce aux figures de style, des façons de parler qui surprennent et qui frappent.' },
+    { t: 'L’antithèse et l’oxymore', texte: 'L’oxymore réunit deux mots opposés dans **le même groupe**.',
+      schema: tableau([['Figure', 'Définition', 'Exemple'], ['antithèse', 'deux contraires dans une phrase', 'je ris et je pleure'], ['oxymore', 'deux contraires **collés**', 'une douce violence']]),
+      dit: 'Deux figures jouent sur les contraires. L’antithèse oppose deux idées dans la phrase : je ris et je pleure. L’oxymore colle les contraires dans le même groupe : une douce violence, un silence assourdissant. L’oxymore est plus serré, plus étonnant.' },
+    { t: 'L’hyperbole et la gradation', texte: '**Hyperbole** : exagération. *Je meurs d’amour.*\n\n**Gradation** : des termes de plus en plus forts.',
+      schema: exemples(['Je l’estime, je l’aime, ==je l’adore==.']),
+      dit: 'L’hyperbole exagère : je meurs d’amour, je t’ai attendu mille ans. La gradation fait monter l’intensité, marche après marche : je l’estime, je l’aime, je l’adore. Elle peut aussi descendre.' },
+    { t: 'La litote', texte: 'En dire **moins** pour faire entendre **plus**.\nChimène à Rodrigue, dans *Le Cid* de **Corneille**. Elle veut dire : *je t’aime*.',
+      schema: exemples(['Va, je ne te hais point.']),
+      dit: 'Parfois, on dit moins pour faire comprendre plus. Dans Le Cid, Chimène doit détester Rodrigue, qui a tué son père. Elle lui dit : va, je ne te hais point. Autrement dit : je t’aime. C’est une litote, et c’est l’une des plus célèbres déclarations d’amour du théâtre.' },
+    { t: 'Nommer ne suffit pas', texte: 'L’effet compte plus que le nom.',
+      schema: exemples(['==« je me brûle et me noie »== (je cite)', 'est une ==antithèse== (je nomme)', 'qui montre ==le trouble== de celle qui aime (j’explique).']),
+      dit: 'N’oublie pas l’essentiel. Nommer une figure ne rapporte rien si tu n’expliques pas son effet. Je me brûle et me noie : cette antithèse montre le trouble de celle qui aime, prise entre deux extrêmes. À toi !' },
+  ],
+  retenir: ['**Antithèse** : contraires dans une phrase. **Oxymore** : contraires dans un groupe.', '**Hyperbole** : exagérer. **Gradation** : monter par degrés.', '**Litote** : dire moins pour faire entendre plus.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque exemple à sa figure.', paires: [['un silence assourdissant', 'oxymore'], ['Je t’ai appelé mille fois.', 'hyperbole'], ['un mot, un cri, un hurlement', 'gradation'], ['Ce n’est pas mauvais.', 'litote']], aide: 'Contraires collés, exagération, montée, atténuation.', explique: 'Chaque figure produit un effet différent.' },
+    { type: 'choix', q: '« Le jour je te fuis, la nuit je te cherche. » Quelle figure ?', choix: ['Antithèse', 'Oxymore', 'Litote', 'Anaphore'], bon: 0, aide: 'Les contraires sont-ils dans le même groupe ?', explique: 'jour / nuit, fuis / cherche : des contraires répartis dans la phrase.' },
+    { type: 'choix', q: 'Lequel est un oxymore ?', choix: ['une obscure clarté', 'une nuit obscure', 'une clarté immense', 'la nuit et le jour'], bon: 0, aide: 'Deux mots opposés, collés.', explique: '*obscure* et *clarté* s’opposent dans le même groupe. L’expression vient du *Cid*.' },
+    { type: 'choix', q: 'Que veut dire Chimène par « je ne te hais point » ?', choix: ['Je t’aime', 'Je te déteste', 'Je te pardonne un peu', 'Je ne te connais pas'], bon: 0, aide: 'La litote dit moins pour faire entendre plus.', explique: 'Elle ne peut pas l’avouer directement : Rodrigue a tué son père.' },
+    { type: 'ordre', q: 'Construis une gradation, du plus faible au plus fort.', bon: ['Il m’agace,', 'il m’irrite,', 'il me met en rage.'], pieges: ['il me plaît,'], aide: 'Un mot n’a rien à faire là.', explique: 'L’intensité monte à chaque verbe.' },
+    { type: 'trous', q: 'Nomme la figure.', texte: '« Une tristesse joyeuse » : {oxymore|hyperbole}. « J’ai versé des fleuves de larmes » : {hyperbole|litote}.', aide: 'Contraires, ou exagération ?', explique: 'Les contraires sont collés, puis les larmes sont exagérées.' },
+    { type: 'choix', q: 'Que manque-t-il à cette réponse : « Il y a une hyperbole. » ?', choix: ['L’effet produit sur le lecteur', 'Le nom de la figure', 'La date du poème', 'Une majuscule'], bon: 0, aide: 'Citer, nommer, et…', explique: 'Il manque aussi la citation : on cite, on nomme, puis on explique l’**effet**.' },
+    { type: 'saisie', clavier: 'texte', q: 'Quelle figure consiste à dire peu pour suggérer beaucoup ?', bon: ['la litote', 'litote', 'une litote'], aide: 'Chimène s’en sert.', explique: '*Litote* vient d’un mot grec qui signifie « simplicité ».' },
+  ],
+};
