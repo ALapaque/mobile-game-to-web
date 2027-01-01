@@ -5,7 +5,11 @@ Cours et exercices de la 6ème à la terminale : maths, français, anglais, espa
 - `programme/<matière>.js` : le plan de l'année, classe par classe, d'après les textes officiels (chaque classe donne sa source ; `revoir` dit à quelle rentrée le programme change), et `LECONS`, la liste des leçons écrites.
 - `lecons/<matière>/<classe>/<chapitre>/<leçon>.js` : une leçon.
 - `voix/` : les enregistrements, au même chemin, en `.bin`. Facultatifs : sans eux, la voix du téléphone lit.
-- `js/` : `main.js` écrans, `exos.js` exercices, `texte.js` mise en forme et formules, `schemas.js` schémas, `voix.js` lecture, `suivi.js` partage avec le parent, `save.js` sauvegarde (clé `bonne-ecole.v1`, à ne jamais changer).
+- `js/` : `main.js` écrans, `parcours.js` le chemin d'île en île, `progres.js` étapes, coquillages, séries et coffres, `pince.js` le crabe et ses tenues, `fete.js` sons et confettis, `exos.js` exercices, `texte.js` mise en forme et formules, `schemas.js` schémas, `voix.js` lecture, `suivi.js` partage avec le parent, `save.js` sauvegarde (clé `bonne-ecole.v1`, à ne jamais changer).
+
+## Le jeu
+
+Une matière est un parcours : une île par partie du programme, une escale par chapitre, un phare à la fin de l'année. Une leçon se joue en trois étapes d'environ trois minutes : le cours, l'entraînement (première moitié des exercices), le défi (seconde moitié). Un chapitre fini ouvre un coffre. Trois étapes gagnent la journée, et le jeu le dit : l'enfant peut s'arrêter. Deux jours de repos ne cassent pas la série, une erreur n'enlève rien. Aucune escale n'est verrouillée, pour suivre l'ordre de la classe. Un chapitre sans leçon reste visible, en petit, pour qu'on voie toujours le chemin entier.
 
 ## Ajouter une leçon
 
@@ -21,7 +25,7 @@ export default {
   but: 'Ce que l’élève saura faire.',
   tuto: [{ t: 'Titre de page', texte: 'Écrit, court.', schema: tableau([...]), dit: 'Le même contenu, raconté à l’oral.' }],   // 4 à 6 pages, une idée par page
   retenir: ['Deux à quatre encadrés.'],
-  exos: [ /* 8 environ, du plus simple au plus difficile, de types variés */ ],
+  exos: [ /* 8 à 10, de types variés : la première moitié fait l'entraînement, la seconde le défi, plus corsé */ ],
 };
 ```
 

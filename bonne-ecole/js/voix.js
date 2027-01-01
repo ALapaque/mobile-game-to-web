@@ -5,6 +5,7 @@ const LOCALE = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES' }, ICI = new URL('../', i
 export const empreinte = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (const c of s) { const k = c.codePointAt(0); a = Math.imul(a ^ k, 2654435761); b = Math.imul(b ^ k, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (b >>> 0).toString(16).padStart(8, '0') + (a >>> 0).toString(16).padStart(8, '0'); };
 /** Découpe un texte en morceaux d'une seule langue : [{ t, l, k }]. k nomme l'enregistrement. */
 export const morceaux = (texte, langue = 'en') => String(texte).split(/\[\[(.+?)\]\]/).map((t, i) => ({ t: nu(t), l: i % 2 ? langue : 'fr' })).filter(m => /[\p{L}\p{N}]/u.test(m.t)).map(m => ({ ...m, k: empreinte(m.l + ' ' + m.t) }));
+export const contexte = () => ac;
 let ac, son = {}, lecon = null, tour = 0, source = null;
 /** À appeler pendant un toucher : iOS n'ouvre le son qu'à ce moment. */
 export function reveille() {
