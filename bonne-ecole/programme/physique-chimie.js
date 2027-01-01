@@ -43,5 +43,13 @@ export default {
   }),
 };
 export const LECONS = {
+  '6e/proprietes': [['trier-materiaux', 'Trier les matériaux', 9], ['changements-etat', 'Fondre, geler, bouillir', 9]],
+  '6e/masse-volume': [['mesurer', 'Mesurer une masse et un volume', 10], ['proportionnel', 'Lourd ou léger ? Comparer à volume égal', 9]],
+  '6e/melanges': [['dissoudre-separer', 'Dissoudre et séparer', 10], ['transformation-chimique', 'Quand le mélange devient autre chose', 9]],
+  '6e/mouvements': [['trajectoire', 'Immobile ou en mouvement ?', 9], ['vitesse', 'Calculer une vitesse', 10]],
+  '6e/energie': [['formes-chaine', 'L’énergie change de forme', 9], ['ressources', 'D’où vient notre énergie ?', 8]],
+  '6e/saisons': [['jour-nuit-saisons', 'Le jour, la nuit et les saisons', 10]],
+  '6e/circuit': [['boucle', 'Une boucle, une pile, une lampe', 10]],
+  '6e/information': [['signaux', 'Des signaux pour informer', 8]],
   '4e/poids': [['p-egal-mg', 'Poids et masse, ce n’est pas pareil', 10]],
 };
