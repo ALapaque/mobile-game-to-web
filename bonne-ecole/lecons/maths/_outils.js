@@ -129,3 +129,5 @@ export const py = s => `<pre class="schema" style="overflow-x:auto;padding:14px 
 export const axe = (fin, b, pts) => { const X = v => 20 + v / fin * 300; return fig(340, 74, [L(10, 40, 332, 40), ...[...Array(fin * b + 1)].map((_, i) => L(X(i / b), i % b ? 35 : 30, X(i / b), i % b ? 45 : 50)), ...[...Array(fin + 1)].map((_, i) => T(X(i), 68, i)), ...pts.map(([v, t]) => Q(X(v), 40, t, 0, -14))], `Demi-droite graduée de 0 à ${fin}, chaque unité partagée en ${b}`); };
 /** Un prix : 3,60 € ou 4 € */
 export const eur = v => `${Number.isInteger(arr(v, 2)) ? n(v) : n(Math.trunc(arr(v, 2))) + ',' + arr(v, 2).toFixed(2).split('.')[1]} €`;
+/** Le coefficient binomial « k parmi n », à mettre entre deux $. */
+export const binom = (a, b) => `\\left({}_{${b}}^{${a}}\\right)`;
