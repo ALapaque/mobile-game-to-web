@@ -5,10 +5,14 @@
 //   ordre   { q, bon: ['She', 'plays'], pieges: [...] }    remettre les morceaux dans l'ordre
 //   paires  { q, paires: [['gauche', 'droite'], ...] }     relier deux colonnes
 //   place   { q, droite: { de, a, pas }, bon: 3 }          toucher un point d'une droite graduée
+//   construire { q, points, donne, etapes, but, cache } tracer une figure avec les instruments, voir geo.js
+//   touche  { q, figure, cibles: [...], bon: 0 }          toucher une ou plusieurs parties d'une figure
 // Pour tous : aide (coup de pouce), explique (après la réponse), schema, ecoute (texte étranger à entendre), langue.
 import { riche, paragraphes, nu } from './texte.js';
 import { droite } from './schemas.js';
 import { des } from './hasard.js';
+import { construire, touche } from './construire.js';
+import { rejoue, lis } from './geo.js';
 const ACCENTS = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const range = s => String(s).trim().toLowerCase().replace(/[’‘]/g, "'").replace(/[−–]/g, '-').replace(/[\s\u00a0\u202f]+/g, ' ').replace(/ ?([!?.;:]) ?/g, '$1').replace(/[.]$/, '');
 const nombre = s => { s = range(s).replace(/ /g, '').replace(',', '.').replace(/^\+/, ''); const f = s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); return f ? f[1] / f[2] : /^-?\d+(\.\d+)?$/.test(s) ? +s : NaN; };
@@ -29,6 +33,7 @@ const SON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.5
 const sec = (t, L) => riche(t, L).replace(/<span role="button" tabindex="0" class="mot"/g, '<span');
 
 const TYPES = {
+  construire, touche,
   choix(x, box, maj, L) {
     const l = x.choix.map((t, i) => [t, i]), o = x.fixe ? l : des().melange(l); let pris = null;
     box.innerHTML = `<div class="choix" role="radiogroup">${o.map(([t, i]) => `<button type="button" role="radio" aria-checked="false" data-i="${i}"><span>${sec(t, L)}</span></button>`).join('')}</div>`;
@@ -106,5 +111,7 @@ export function defauts(x) {
   if (t === 'ordre' && !(x.bon?.length > 1)) d.push('ordre : il faut au moins deux morceaux');
   if (t === 'paires' && (!(x.paires?.length > 1) || x.paires.length > 6 || new Set(x.paires.map(p => nu(String(p[0])))).size !== x.paires.length)) d.push('paires : de deux à six, toutes différentes à gauche');
   if (t === 'place') { const { de, a, pas = 1 } = x.droite || {}; if (!(x.bon >= de && x.bon <= a) || Math.abs((x.bon - de) / pas - Math.round((x.bon - de) / pas)) > 1e-9) d.push('place : la réponse n’est pas une graduation'); if ((a - de) / pas > 14) d.push('place : trop de graduations pour un doigt'); }
+  if (t === 'construire') d.push(...rejoue(x));
+  if (t === 'touche') { const b = [x.bon].flat(); try { x.cibles.forEach(s => lis(s, x.figure.points)); (x.figure.traits || []).forEach(s => lis(s, x.figure.points)); } catch (e) { d.push('touche : ' + e.message); } if (!b.length || b.some(i => !x.cibles[i]) || b.length >= x.cibles.length) d.push('touche : bonne réponse introuvable'); }
   return d;
 }

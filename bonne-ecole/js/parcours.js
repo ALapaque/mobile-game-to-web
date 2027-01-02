@@ -49,7 +49,7 @@ export function trace(e, M, c) {
           y += 112;
         });
       });
-      pts.push([LARGE / 2, y + 30]); h.push(`<button type="button" class="coffre${fini ? ' ouvert' : ''}" data-coffre="${ch.titre}" style="top:${y - 4}px" aria-label="Coffre de l’escale${fini ? ', ouvert' : ''}">${COFFRE(fini)}</button>`); y += 108;
+      pts.push([LARGE / 2, y + 30]); h.push(`<button type="button" class="coffre${fini ? ' ouvert' : ''}" data-coffre="${ch.titre}" data-sorte="${l.every(x => x.citee) ? 'cite' : e.coffres[`${M.id}/${c}/${ch.id}`] ? 'gagne' : ''}" style="top:${y - 4}px" aria-label="Coffre de l’escale${fini ? ', ouvert' : ''}">${COFFRE(fini)}</button>`); y += 108;
     }
     y += 24; pts.push([LARGE / 2, y]);
     let d = `M${pts[0]}`; for (let k = 1; k < pts.length; k++) { const [a, b] = pts[k - 1], [x, z] = pts[k], m = (b + z) / 2; d += `C${a} ${m} ${x} ${m} ${x} ${z}`; }

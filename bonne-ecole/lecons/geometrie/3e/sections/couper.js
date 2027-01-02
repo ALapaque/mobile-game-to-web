@@ -1,0 +1,32 @@
+import { figure, cube, homo } from '../../../../js/geo.js';
+const K = cube(1.9, 1, 4), ar = ['[AB]', '[BC]', '[CD]', '[DA]', '[BF]', '[FG]', '[GC]', '[GH]', '[HD]', 'tirets:[AE]', 'tirets:[EF]', 'tirets:[EH]'];
+const sec = (pts, n, alt) => figure({ H: 7, points: { ...K, ...pts }, traits: [`poly(${n},jaune)`, ...ar] }, alt);
+const hor = { I: homo(K.D, K.A, .55), J: homo(K.C, K.B, .55), L: homo(K.G, K.F, .55), M: homo(K.H, K.E, .55) }, are = { I: homo(K.B, K.A, .5), J: homo(K.C, K.B, .8), L: homo(K.G, K.F, .8), M: homo(K.F, K.E, .5) };
+const py = { A: [1.6, 1], B: [6, 1], C: [8.2, 2.5], D: [3.8, 2.5], S: [4.9, 6.6] }, pc = Object.fromEntries(['A', 'B', 'C', 'D'].map(k => [k + "'", homo(py[k], py.S, .5)]));
+const o = [5, 3.5], H = [5, 5.3], rs = Math.sqrt(9 - 3.24);
+export default {
+  but: 'Prévoir la forme obtenue quand un plan coupe un solide.',
+  tuto: [
+    { t: 'Un coup de couteau', texte: 'Couper un solide par un **plan**, c’est le trancher bien droit. La surface de la coupe s’appelle la **section**.\n\nParallèle à une face du cube : un **carré** identique.', schema: sec(hor, 'I,J,L,M', 'Un cube coupé par un plan parallèle à une face'),
+      dit: 'Prends un bloc de fromage et un couteau. La tranche que tu découvres, c’est la section. Si tu coupes un cube parallèlement à une face, tu retrouves un carré, exactement de la même taille que la face.' },
+    { t: 'Parallèle à une arête', texte: 'On penche le couteau, mais il reste **parallèle à une arête**. La section d’un pavé est alors toujours un **rectangle**.', schema: sec(are, 'I,J,L,M', 'Un cube coupé par un plan parallèle à une arête'),
+      dit: 'Maintenant, penche le couteau, mais garde-le parallèle à une arête. La section est un rectangle. Son grand côté est l’arête. L’autre côté se calcule avec Pythagore, sur la face.' },
+    { t: 'Pyramide et cône', texte: 'Un plan **parallèle à la base** donne une **réduction** de la base.\n\nÀ mi-hauteur, toutes les longueurs sont divisées par 2.', schema: figure({ H: 7.2, points: { ...py, ...pc }, traits: ["poly(A',B',C',D',jaune)", '[AB]', '[BC]', '[SA]', '[SB]', '[SC]', 'tirets:[CD]', 'tirets:[DA]', 'tirets:[SD]'] }, 'Une pyramide coupée à mi-hauteur'),
+      dit: 'Coupe la pointe d’une pyramide, parallèlement au sol. La petite pyramide du dessus est une réduction de la grande. À mi-hauteur, tout est deux fois plus petit. Et son volume est huit fois plus petit : c’est surprenant !' },
+    { t: 'La sphère', texte: 'La section d’une **sphère** est toujours un **cercle**.\n\nLe triangle OHM est **rectangle en H** :\n\n$HM^2 = OM^2 - OH^2$.', schema: figure({ H: 7, points: { O: o, H, M: [5 + rs, 5.3], N: [5 - rs, 5.3] }, traits: ['c(O,3)', 'rouge:[NM]', 'bleu:[OH]', 'bleu:[OM]', 'droit(O,H,M)'] }, 'Une sphère vue de profil, coupée par un plan'),
+      dit: 'Coupe une orange où tu veux : tu trouves toujours un cercle. Plus tu t’éloignes du centre, plus il est petit. Son rayon se calcule avec Pythagore : le triangle bleu et rouge est rectangle. L’hypoténuse, c’est le rayon de la sphère.' },
+    { t: 'Le cylindre', texte: 'Plan **parallèle à la base** : un **disque**.\n\nPlan **parallèle à l’axe** : un **rectangle**.',
+      dit: 'Une bûche de bois ronde. Si tu la scies en travers, tu vois un disque. Si tu la fends dans la longueur, tu vois un rectangle. Même solide, deux sections bien différentes.' },
+  ],
+  retenir: ['Cube, pavé : plan parallèle à une face ou à une arête, section **rectangle** (ou carré).', 'Cylindre : **disque** ou **rectangle**. Sphère : toujours un **cercle**.', 'Pyramide, cône : parallèle à la base, la section est une **réduction** de la base.'],
+  exos: [
+    { type: 'paires', q: 'Relie chaque coupe à sa section.', paires: [['Sphère', 'cercle'], ['Cylindre, parallèle à l’axe', 'rectangle'], ['Cube, parallèle à une face', 'carré'], ['Pyramide à base triangulaire, parallèle à la base', 'triangle']], aide: 'Imagine la trace du couteau.', explique: 'Dans la pyramide, la section a toujours la forme de la base.' },
+    { type: 'construire', q: 'Un plan parallèle à la face ABFE coupe le cube en I, J, L et M. Trace la **section**.', H: 7, points: { ...K, ...hor }, donne: ar, etapes: ['[IJ]', '[JL]', '[LM]', '[MI]'], but: ['[IJ]', '[JL]', '[LM]', '[MI]'], aide: 'Fais le tour : on relie deux points d’une même face.', explique: 'La section est un carré identique à une face.' },
+    h => { const [a, b, c] = h.un([[3, 4, 5], [6, 8, 10], [5, 12, 13]]); return { type: 'saisie', q: `Une sphère de rayon ${c} cm est coupée par un plan à ${b} cm de son centre. Quel est le **rayon** du cercle obtenu ?`, unite: 'cm', bon: a, aide: 'Le rayon de la sphère est l’hypoténuse.', explique: `${c}² − ${b}² = ${a * a}, et √${a * a} = ${a} cm.` }; },
+    { type: 'choix', q: 'On coupe un cylindre de rayon 3 cm et de hauteur 10 cm par un plan qui contient son **axe**. On obtient…', choix: ['un rectangle de 6 cm sur 10 cm', 'un rectangle de 3 cm sur 10 cm', 'un disque de rayon 3 cm', 'un ovale'], bon: 0, aide: 'Le plan passe par le milieu : quelle largeur ?', explique: 'La largeur est le diamètre : 2 × 3 = 6 cm.' },
+    { type: 'construire', q: 'Ce plan est parallèle à l’arête [BF]. Il passe par I, J et M. Place le dernier point **L** : trace la section [IJ], [JL], [LM], [MI].', H: 7, points: { ...K, I: are.I, J: are.J, M: are.M }, donne: ar, cache: { L: are.L }, etapes: ['para(BF,J)', '[IJ]', '[JL]', '[LM]', '[MI]'], but: ['[IJ]', '[JL]', '[LM]', '[MI]'], aide: 'Par J, trace la parallèle à (BF) : elle coupe [FG] en L.', explique: 'La section est un rectangle, et (JL) est parallèle à (BF).' },
+    { type: 'saisie', q: 'Un cube a une arête de 8 cm. Un plan parallèle à [BF] passe par C et coupe [AB] à 6 cm de B. Quel est le côté **penché** de la section ?', unite: 'cm', bon: 10, aide: 'Sur la face avant, un triangle rectangle en B.', explique: '6² + 8² = 100 : il mesure 10 cm. La section est un rectangle de 10 cm sur 8 cm.' },
+    { type: 'saisie', q: 'Un cône de volume 240 cm³ est coupé à **mi-hauteur**, parallèlement à la base. Quel est le volume du **petit cône** du dessus ?', unite: 'cm³', bon: 30, aide: 'Longueurs divisées par 2, volume divisé par 2 × 2 × 2.', explique: '240 ÷ 8 = 30 cm³.' },
+    { type: 'saisie', q: 'Une pyramide à base carrée de 9 cm de côté et de 12 cm de hauteur est coupée à **4 cm du sommet**, parallèlement à la base. Quel est le côté du carré de section ?', unite: 'cm', bon: 3, aide: 'Le rapport de réduction est 4 / 12.', explique: '4 / 12 = 1 / 3, et 9 ÷ 3 = 3 cm.' },
+  ],
+};

@@ -7,7 +7,7 @@ for (const M of MATIERES) for (const c of CLASSES) {
   const P = M.plan[c], ids = P.parties.flatMap(q => q.chapitres); if (new Set(ids.map(x => x.id)).size !== ids.length) faute(`${M.id}/${c}`, 'deux chapitres ont le même id'); for (const ch of ids) if (!/^[a-z0-9-]+$/.test(ch.id) || !ch.titre || !ch.notions) faute(`${M.id}/${c}/${ch.id}`, 'chapitre mal écrit');
   for (const k in M.lecons) if (k.startsWith(c + '/') && !ids.some(x => x.id === k.slice(c.length + 1))) faute(M.id, 'leçon rangée dans un chapitre inconnu : ' + k);
   for (const l of lecons(M, c)) {
-    connues.add(l.id + '.js'); if (!l.id.startsWith(filtre)) continue; n++; const f = `${R}lecons/${l.id}.js`; if (!existsSync(f)) { faute(l.id, 'fichier absent'); continue; }
+    if (l.citee) { if (!l.titre) faute(`${M.id}/${c}`, 'leçon citée introuvable : ' + l.id); continue; } connues.add(l.id + '.js'); if (!l.id.startsWith(filtre)) continue; n++; const f = `${R}lecons/${l.id}.js`; if (!existsSync(f)) { faute(l.id, 'fichier absent'); continue; }
     const D = (await import(f)).default; if (!(l.min >= 3 && l.min <= 30)) faute(l.id, 'durée étrange'); equilibre(l.id + ' but', D.but);
     if (!(D.tuto?.length >= 3)) faute(l.id, 'au moins trois pages de cours'); if (!(D.retenir?.length)) faute(l.id, '« retenir » manque'); if (!(D.exos?.length >= 6)) faute(l.id, 'au moins six exercices');
     D.tuto?.forEach((s, i) => { equilibre(`${l.id} page ${i + 1}`, s.texte); if (!s.t) faute(l.id, `page ${i + 1} sans titre`); if (!s.dit) faute(l.id, `page ${i + 1} : « dit » manque`); else { if (/[$*=]|\\/.test(s.dit)) faute(l.id, `page ${i + 1} : « dit » doit être du texte parlé, sans signe`); if (!morceaux(s.dit).length) faute(l.id, `page ${i + 1} : rien à dire`); dites += s.dit.split(/\s+/).length; } });

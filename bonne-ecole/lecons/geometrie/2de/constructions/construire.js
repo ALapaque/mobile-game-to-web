@@ -1,0 +1,27 @@
+import { vivante, film, plus, vect, nb } from '../../../../js/geo.js';
+const g = { A: [2, 2], B: [4, 3], C: [3, 5] }, som = (A, B, C) => plus(B, vect(A, C));
+const N = (d, e) => [`bleu:fl(${d})`, `vert:fl(${e})`];
+export default {
+  but: 'Placer un point défini par une égalité de vecteurs.',
+  tuto: [
+    { t: 'Un vecteur, c’est un trajet', texte: '$\\vec{AM} = \\vec{u}$ se lit : « **pars de A** et fais le trajet $\\vec{u}$ ».\n\nLe point de départ est toujours la **première lettre**.',
+      dit: 'Une égalité de vecteurs, c’est une feuille de route. La première lettre te dit d’où tu pars. La suite te dit quel trajet faire. Et le point que tu cherches, c’est l’endroit où tu arrives.' },
+    { t: 'Une somme', texte: '$\\vec{AM} = \\vec{AB} + \\vec{AC}$ : on fait le premier trajet, **puis** le second.\n\nABMC est un **parallélogramme**.', schema: film({ H: 7.5, grille: 1, points: { ...g, M: som(g.A, g.B, g.C) } }, [['On part de A.', '.A'], ['Le trajet de A à B.', 'bleu:fl(AB)'], ['Puis, depuis B, le trajet de A à C.', 'pale:fl(AC)', 'vert:fl(BM)'], ['On est arrivé en M.', '.M', 'rouge:fl(AM)']], 'Construction de la somme de deux vecteurs'),
+      dit: 'Pour une somme, on enchaîne. D’abord le trajet de A à B. Puis, sans bouger de B, on recopie le trajet de A à C. L’arrivée, c’est le point M. Et l’ordre ne change rien : tu peux commencer par l’autre.' },
+    { t: 'Un multiple', texte: 'Bouge M et regarde le coefficient : positif, **même sens** ; négatif, **sens contraire**.', schema: vivante({ H: 5, points: { A: [4, 2], B: [6, 2.6], M: [8, 3.2] }, bouge: { M: p => { const k = Math.max(-1.5, Math.min(2.5, Math.round((p[0] - 4) / 2 * 4) / 4)); return k ? [4 + 2 * k, 2 + .6 * k] : null; } }, traits: () => ['pale:(AB)', 'bleu:fl(AB)', 'rouge:tirets:fl(AM)'], dit: P => `Vecteur AM = ${nb((P.M[0] - 4) / 2, 2)} × vecteur AB` }, 'Un point M défini par un multiple du vecteur AB'),
+      dit: 'Un multiple allonge ou raccourcit le trajet, sans changer de direction. Deux, c’est deux fois plus loin. Un demi, c’est le milieu. Et un nombre négatif te fait partir de l’autre côté.' },
+    { t: 'Changer le départ', texte: 'Si l’égalité ne part pas d’un point connu, on utilise **Chasles** :\n\n$\\vec{MA} + 2\\vec{MB} = \\vec{0}$\n\n$\\vec{MA} + 2(\\vec{MA} + \\vec{AB}) = \\vec{0}$\n\n$3\\vec{MA} = -2\\vec{AB}$\n\nDonc $\\vec{AM} = \\frac{2}{3}\\vec{AB}$.',
+      dit: 'Parfois, le point cherché apparaît partout. Impossible de partir de là ! Alors on glisse un point connu au milieu, grâce à la relation de Chasles. On regroupe, et on obtient une feuille de route qui part de A. C’est la grande astuce du chapitre.' },
+  ],
+  retenir: ['$\\vec{AM} = \\vec{u}$ : on **part de A** et on suit $\\vec{u}$.', '$\\vec{AM} = \\vec{AB} + \\vec{AC}$ : ABMC est un **parallélogramme**.', 'Si M apparaît plusieurs fois, **Chasles** pour se ramener à $\\vec{AM} = …$'],
+  exos: [
+    { type: 'construire', q: 'Place **M** tel que $\\vec{AM} = \\vec{AB} + \\vec{AC}$.', grille: 1, points: g, donne: N('AB', 'AC'), cache: { M: [5, 6] }, etapes: ['.M'], aide: 'Va en B, puis recopie le trajet de A à C.', explique: 'De A à C : 1 à droite, 3 en haut. Depuis B, on arrive en M.' },
+    { type: 'construire', q: 'Place **M** tel que $\\vec{AM} = -2\\vec{AB}$.', H: 6, grille: 1, points: { A: [6, 3], B: [8, 4] }, donne: ['bleu:fl(AB)'], cache: { M: [2, 1] }, etapes: ['.M'], aide: 'Deux fois le trajet, dans l’autre sens, en partant de A.', explique: 'De A à B : 2 à droite, 1 en haut. Le contraire, deux fois : 4 à gauche, 2 en bas.' },
+    { type: 'choix', q: '$\\vec{AM} = \\frac{1}{2}\\vec{AB}$. Que peut-on dire de M ?', choix: ['M est le milieu de [AB]', 'B est le milieu de [AM]', 'M est à l’extérieur de [AB]', 'AM = 2AB'], bon: 0, aide: 'On fait la moitié du trajet.', explique: 'On part de A et on s’arrête à mi-chemin de B.' },
+    { type: 'construire', q: 'Place **M** tel que $\\vec{BM} = \\vec{AC}$.', H: 7, grille: 1, points: { A: [2, 4], B: [4, 1], C: [6, 6] }, donne: ['bleu:fl(AC)'], cache: { M: [8, 3] }, etapes: ['.M'], aide: 'Attention au départ : c’est B.', explique: 'De A à C : 4 à droite, 2 en haut. On part de B.' },
+    { type: 'construire', q: 'Place **M** tel que $\\vec{AM} = 2\\vec{AB} - \\vec{AC}$.', H: 6, grille: 1, points: { A: [2, 3], B: [4, 4], C: [1, 5] }, donne: N('AB', 'AC'), cache: { M: [7, 3] }, etapes: ['.M'], aide: '2 fois AB : 4 à droite, 2 en haut. Puis le contraire de AC.', explique: 'AC : 1 à gauche, 2 en haut. Son contraire : 1 à droite, 2 en bas. Total : 5 à droite, 0 en haut.' },
+    { type: 'trous', q: 'Simplifie avec la relation de Chasles (en vecteurs).', texte: 'AB + BC = {AC|CA|BB}\n\nMB − MA = {AB|BA|MM}\n\nAB + CA = {CB|BC|AC}', aide: 'L’arrivée du premier doit être le départ du second.', explique: 'MB − MA = AM + MB = AB. Et AB + CA = CA + AB = CB.' },
+    { type: 'construire', q: 'Place **M** tel que $\\vec{MA} + \\vec{MB} = \\vec{0}$.', H: 6, grille: 1, points: { A: [2, 1], B: [8, 5] }, donne: ['bleu:fl(AB)'], cache: { M: [5, 3] }, etapes: ['.M'], aide: 'Les deux trajets s’annulent : M est juste entre les deux.', explique: 'C’est le milieu de [AB].' },
+    { type: 'construire', q: 'Place **M** tel que $\\vec{MA} + 2\\vec{MB} = \\vec{0}$.', H: 6, grille: 1, points: { A: [2, 1], B: [8, 4] }, donne: ['bleu:fl(AB)'], cache: { M: [6, 3] }, etapes: ['.M'], aide: 'Avec Chasles : $\\vec{AM} = \\frac{2}{3}\\vec{AB}$.', explique: 'Les deux tiers de « 6 à droite, 3 en haut » : 4 à droite, 2 en haut. M est plus près de B, qui compte double.' },
+  ],
+};
