@@ -8,16 +8,16 @@ import * as suivi from './suivi.js';
 import * as rappel from './rappel.js';
 import { DESSINS, I } from './dessins.js';
 import { pince, visage, coquille, TENUES } from './pince.js';
-import { trace, etoiles, LARGE } from './parcours.js';
-import { ETAPES, JOURNEE, part, faite, avance, escaleFinie, suivante, serie, aujourdhui, prochaineTenue, finit } from './progres.js';
+import { liste, etoiles, simple, COURT } from './chapitres.js';
+import { JOURNEE, part, avance, escaleFinie, derniere, suivante, serie, aujourdhui, prochaineTenue, finit } from './progres.js';
 import { son, inter, confettis } from './fete.js';
 import qrcode from '../../loup-y-es-tu/vendor/qrcode.js';
 const app = document.getElementById('app'), $ = (s, r = app) => r.querySelector(s), ech = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const va = h => { location.hash = '#/' + h; }, pl = (n, m, p = m + 's') => `${n} ${n > 1 ? p : m}`, calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const crabe = (e, humeur, classe) => pince({ couleur: e.couleur, tenue: e.tenue, humeur, classe });
-let quitte = () => { }, seance = 0, vient = null;   // vient : l'étape qui vient de finir, pour que Pince avance sur le parcours
-/** Change d'écran. sorte : ardoise (la mer), parcours ou cahier (une étape). */
-function ecran(sorte, html, couleur = '') { app.className = sorte; app.dataset.m = couleur; app.innerHTML = html; document.querySelector('meta[name=theme-color]').content = sorte.startsWith('cahier') ? '#ffffff' : sorte === 'parcours' ? getComputedStyle(app).getPropertyValue('--c').trim() : '#d4f2f5'; scrollTo(0, 0); const h = $('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+let quitte = () => { }, seance = 0, vient = null;   // vient : l'étape qui vient de finir, pour retrouver son chapitre déplié
+/** Change d'écran. sorte : ardoise (la mer), matiere ou cahier (une étape). */
+function ecran(sorte, html, couleur = '') { app.className = sorte; app.dataset.m = couleur; app.innerHTML = html; document.querySelector('meta[name=theme-color]').content = sorte.startsWith('cahier') ? '#ffffff' : sorte === 'matiere' ? getComputedStyle(app).getPropertyValue('--c').trim() : '#d4f2f5'; scrollTo(0, 0); const h = $('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
 const haut = (retour, titre, droite = '') => `<header><a class="rond" href="${retour}" aria-label="Retour">${I.retour}</a><h1>${titre}</h1>${droite}</header>`;
 const choixClasse = c => CLASSES.map(k => `<option value="${k}"${k === c ? ' selected' : ''}>${NOM_CLASSE[k]}</option>`).join('');
 const etiquette = e => `<span class="etiquette">${visage(e)}<b>${ech(e.nom)}</b><span>${NOM_CLASSE[e.classe]}</span></span>`;
@@ -64,11 +64,11 @@ function fiche(e, apres) {
 function accepteRappels(dit) { rappel.active().then(r => { S.enfants.forEach(x => suivi.publie(x)); dit(r === 'actif' ? 'C’est fait : tes parents peuvent t’envoyer un rappel.' : 'Les notifications ne sont pas autorisées.'); }, () => dit('Ça n’a pas marché. Vérifie le réseau, puis réessaie.')); }
 
 /* ---------- le bureau ---------- */
-/** La prochaine étape, toutes matières confondues : la leçon commencée en dernier, sinon la matière la moins avancée. */
+/** La prochaine étape : dans la matière travaillée en dernier. Rien tant que l'enfant n'a rien choisi. */
 function prochaine(e) {
-  const t = MATIERES.map(M => suivante(e, M, e.classe)).filter(x => x && (!x.M.plus || x.k > 0)), en = t.filter(x => x.k > 0).sort((a, b) => e.faits[b.l.id].le - e.faits[a.l.id].le);
-  return en[0] || t.sort((a, b) => avance(e, a.M, e.classe).n - avance(e, b.M, e.classe).n)[0];
+  return MATIERES.map(M => ({ M, d: derniere(e, M, e.classe) })).filter(x => x.d).sort((a, b) => e.faits[b.d.id].le - e.faits[a.d.id].le || !!a.d.citee - !!b.d.citee).map(x => suivante(e, x.M, e.classe)).find(Boolean);
 }
+const nbFinis = (e, M, c) => { const l = lecons(M, c); return M.plan[c].parties.flatMap(q => q.chapitres).filter(ch => escaleFinie(e, l.filter(x => x.chapitre === ch))).length; };
 /** Une leçon citée s'ouvre depuis le cahier qui la cite : on y revient en la quittant. */
 const dans = (M, id) => id.startsWith(M.id + '/') ? '' : '/' + M.id;
 const semaine7 = e => [...Array(7).keys()].map(i => { const d = new Date(Date.now() - (6 - i) * 864e5); return { nom: d.toLocaleDateString('fr-FR', { weekday: 'short' }).slice(0, 2), n: e.etapes[jour(d)] || 0, auj: i === 6 }; });
@@ -76,9 +76,9 @@ function bureau() {
   const e = moi(); if (!e) return va(''); const p = prochaine(e), n = aujourdhui(e), reste = JOURNEE - n, s = serie(e), T = prochaineTenue(e);
   ecran('ardoise', `${haut('#/', ech(e.nom), `<span class="compte" aria-label="${pl(e.coq, 'coquillage')}">${coquille()}${e.coq}</span><button type="button" id="fiche" class="rond" aria-label="Ma fiche">${I.fiche}</button>`)}
     <main class="large"><div class="plage0">${crabe(e, reste > 0 ? 'content' : 'joie')}<div class="bulle"><b>${reste > 0 ? n ? `Encore ${pl(reste, 'étape')}` : 'Trois étapes aujourd’hui' : 'Journée gagnée !'}</b>${reste > 0 ? n ? 'et ta journée est gagnée.' : 'et ta journée est gagnée. Une étape dure trois minutes.' : 'Tu peux t’arrêter là, ou continuer pour le plaisir.'}${trois(n)}</div></div>
-    ${p ? `<a class="reprendre" data-m="${p.M.id}" href="#/lecon/${p.l.id}/${p.k}${dans(p.M, p.l.id)}"><small>${p.M.nom} · ${ETAPES[p.k].nom}</small><b>${p.l.titre}</b><span>Étape ${p.k + 1} sur 3</span>${I.lire}</a>` : ''}
+    ${p ? `<a class="reprendre" data-m="${p.M.id}" href="#/lecon/${p.l.id}/${p.k}${dans(p.M, p.l.id)}"><small>Reprendre · ${p.M.nom}</small><b>${p.l.titre}</b><span>${COURT[p.k]}</span>${I.lire}</a>` : '<h2>Choisis une matière, puis le chapitre que tu vois en classe</h2>'}
     ${e.liens.length && !S.sansRappel && ['possible', 'installer'].includes(rappel.etat()) ? `<section class="carte rappels"><h2>Les rappels de tes parents</h2><p role="status">${rappel.etat() === 'installer' ? 'Installe l’app sur l’écran d’accueil (Partager, puis « Sur l’écran d’accueil ») pour les recevoir.' : 'Une notification arrive quand ils te proposent une leçon.'}</p><div>${rappel.etat() === 'installer' ? '' : '<button type="button" id="rappels" class="gros">Les recevoir</button>'}<button type="button" id="sans" class="lien">${rappel.etat() === 'installer' ? 'J’ai compris' : 'Non merci'}</button></div></section>` : ''}
-    <div class="cahiers">${MATIERES.map(M => { const a = avance(e, M, e.classe); return `<a class="couverture" data-m="${M.id}" href="#/parcours/${M.id}/${e.classe}"><b>${M.nom}</b>${DESSINS[M.id]}<small>${a.sur ? a.n === a.sur ? 'Tout est fait' : `${a.n} sur ${pl(a.sur, 'étape')}` : 'Bientôt'}</small>${a.sur ? jauge(a.n, a.sur) : ''}</a>`; }).join('')}</div>
+    <div class="cahiers">${MATIERES.map(M => { const a = { ...avance(e, M, e.classe), f: nbFinis(e, M, e.classe), ch: M.plan[e.classe].parties.flatMap(q => q.chapitres).length }; return `<a class="couverture" data-m="${M.id}" href="#/parcours/${M.id}/${e.classe}"><b>${M.nom}</b>${DESSINS[M.id]}<small>${a.f ? `${a.f} sur ${pl(a.ch, 'chapitre')}` : pl(a.ch, 'chapitre')}</small>${jauge(a.n, a.sur)}</a>`; }).join('')}</div>
     <section class="carte"><h2>Ma semaine<span>${s ? `Série : ${pl(s, 'jour')}` : ''}</span></h2><div class="jours7">${semaine7(e).map(j => `<span class="${j.auj ? 'auj' : ''}" aria-label="${j.nom} : ${pl(j.n, 'étape')}">${coquille(j.n > 0)}${j.nom}</span>`).join('')}</div><p>Deux jours de repos ne cassent pas la série.</p></section>
     <a class="carte tenue" href="#/tenues">${pince({ couleur: e.couleur, tenue: T ? T.id : e.tenue })}<span><b>${T ? T.nom : 'Toutes les tenues'}</b>${T ? `Encore ${pl(T.prix - e.coq, 'coquillage')}${jauge(e.coq, T.prix)}` : 'Ta garde-robe est complète.'}</span>${I.suite}</a></main>`);
   $('#fiche').onclick = () => fiche(e, bureau);
@@ -91,22 +91,20 @@ function tenues() {
   app.onclick = ev => { const b = ev.target.closest('[data-t]'); if (!b) return; e.tenue = b.dataset.t; garde(); son('coquille'); suivi.publie(e); const y = scrollY; tenues(); scrollTo(0, y); };
 }
 
-/* ---------- le parcours d'une matière ---------- */
-function parcours(mid, c) {
+/* ---------- les chapitres d'une matière ---------- */
+function chapitres(mid, c) {
   const M = matiere(mid), e = moi(); if (!M || !e) return va(''); if (!CLASSES.includes(c)) c = e.classe;
-  const P = M.plan[c], a = avance(e, M, c), ch = P.parties.flatMap(q => q.chapitres), L = lecons(M, c), ecrites = new Set(L.map(l => l.chapitre)).size, finies = ch.filter(x => escaleFinie(e, L.filter(l => l.chapitre === x))).length;
-  ecran('parcours', `<header><a class="rond" href="#/bureau" aria-label="Retour">${I.retour}</a><h1>${M.nom}</h1><select aria-label="Classe">${choixClasse(c)}</select><div class="etat">${jauge(finies, ch.length)}<p><span>${pl(finies, 'escale finie', 'escales finies')} sur ${ch.length}</span><span>${a.n < a.sur ? `Encore ${pl(a.sur - a.n, 'étape')}` : ecrites < ch.length ? `${ch.length - ecrites} à venir` : 'Arrivée !'}</span></p></div></header>
-    <main>${trace(e, M, c)}<p class="source">${P.note ? P.note + ' ' : ''}Programme officiel : <a href="${P.source}" target="_blank" rel="noopener">${P.texte}</a>.</p></main>`, mid);
+  const P = M.plan[c], L = lecons(M, c), ch = P.parties.flatMap(q => q.chapitres), finis = nbFinis(e, M, c), d = derniere(e, M, c), p = d && suivante(e, M, c);
+  ecran('matiere', `<header><a class="rond" href="#/bureau" aria-label="Retour">${I.retour}</a><h1>${M.nom}</h1><select aria-label="Classe">${choixClasse(c)}</select></header>
+    <main>${p ? `<a class="reprendre" href="#/lecon/${p.l.id}/${p.k}${dans(M, p.l.id)}"><small>Reprendre · ${COURT[p.k]}</small><b>${p.l.titre}</b><span>${p.l.chapitre.titre}</span>${I.lire}</a>` : ''}
+    <label class="cherche"><span>${finis ? `${pl(finis, 'chapitre fini', 'chapitres finis')} sur ${ch.length}` : 'Quel chapitre vois-tu en classe ?'}</span><input type="search" placeholder="Chercher un chapitre" autocomplete="off" enterkeyhint="search"></label>
+    ${liste(e, M, c, vient?.id || d?.id, id => dans(M, id))}<p id="rien" class="source" role="status" hidden>Aucun chapitre trouvé. Essaie un autre mot, ou une autre classe.</p><p class="source">${P.note ? P.note + ' ' : ''}Programme officiel : <a href="${P.source}" target="_blank" rel="noopener">${P.texte}</a>.</p></main>`, mid);
   $('select').onchange = ev => location.replace(`#/parcours/${mid}/${ev.target.value}`);
-  const ici = $('.ici'), cible = ici || (vient && $(`[data-l="${vient.id}"][data-k="2"]`)); if (cible) scrollTo(0, cible.getBoundingClientRect().top + scrollY - innerHeight * .45);
-  // Pince saute de l'étape finie à la suivante
-  if (vient && ici && !calme) { const d = $(`[data-l="${vient.id}"][data-k="${vient.k}"]`); if (d) { const u = d.getBoundingClientRect(), v = ici.getBoundingClientRect(), x = u.left - v.left, y = u.top - v.top - 30; if (Math.hypot(x, y) < 900) ici.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: `translate(${x / 2}px,${y / 2 - 70}px)`, offset: .5 }, { transform: 'none' }], { duration: 750, delay: 250, easing: 'ease-in-out', fill: 'backwards' }); } }
-  vient = null;
-  app.onclick = ev => {
-    const n = ev.target.closest('.noeud'), x = ev.target.closest('.coffre'); if (x) return feuille(`<h2>${x.dataset.coffre}</h2><p>${x.dataset.sorte === 'cite' ? `Ces leçons sont aussi dans un autre cahier, avec leurs coquillages.${x.matches('.ouvert') ? ' Tu les as toutes finies.' : ''}` : x.matches('.ouvert') ? x.dataset.sorte ? 'Coffre ouvert : tu as gagné 50 coquillages ici.' : 'Escale terminée.' : 'Finis toutes les étapes de cette escale pour ouvrir le coffre : 50 coquillages.'}</p>`);
-    if (!n) return; const { l, k } = n.dataset, f = e.faits[l], ok = faite(f, +k), E = ETAPES[k], t = lecon(l), libre = ok || +k === 0 || faite(f, k - 1);
-    if (!libre) { n.classList.remove('tremble'); n.offsetWidth; n.classList.add('tremble'); }
-    feuille(`<p class="surtitre">Étape ${+k + 1} sur 3</p><h2>${E.nom} : ${t.titre}</h2><p>${libre ? `${E.quoi}, environ ${Math.max(2, Math.round(t.min / 3))} minutes.${ok && +k ? ` Ton meilleur score : ${+k === 1 ? f.a : f.b} %.` : ''}` : `Finis d’abord l’étape « ${ETAPES[k - 1].nom} ».`}</p>${libre ? `<p class="prix">${coquille()}${ok ? 'Déjà faite : la moitié des coquillages' : +k === 0 ? '10 coquillages' : +k === 1 ? '10 coquillages, et 2 par bonne réponse' : '20 coquillages, et 3 par bonne réponse'}</p><a class="gros" href="#/lecon/${l}/${k}${dans(M, l)}">${ok ? 'Refaire' : 'C’est parti'}</a>` : ''}`, mid);
+  const o = vient && $('.chap[open]'); if (o) scrollTo(0, o.getBoundingClientRect().top + scrollY - 84); vient = null;
+  $('.cherche input').oninput = ev => {
+    const q = simple(ev.target.value).split(/\s+/).filter(Boolean); let vus = 0;
+    for (const s of app.querySelectorAll('.partie')) { let n = 0; for (const x of s.querySelectorAll('.chap')) { x.hidden = !q.every(m => (x.dataset.mots || '').includes(m)); if (!x.hidden) n++; } s.hidden = !n; vus += n; }
+    $('#rien').hidden = vus > 0;
   };
 }
 /** Une petite feuille qui monte du bas. Elle se ferme en touchant à côté. */
@@ -173,12 +171,12 @@ async function ouvreLecon(id, k, cahier) {
 
   /** La fin d'une étape : ce qu'elle a rapporté, et ce qu'il reste. */
   function bilan(bons, total, rate) {
-    compte(); const g = finit(e, id, k, bons, total, rate, mid), p = total ? bons / total : 1, n = aujourdhui(e), S2 = suivante(e, M, c), fini = g.coffre > 0, T = prochaineTenue(e); vient = { id, k }; suivi.publie(e, null); document.onkeydown = null; let i = 0;
+    compte(); const g = finit(e, id, k, bons, total, rate, mid), p = total ? bons / total : 1, n = aujourdhui(e), meme = lecons(M, c), ici = meme.find(x => x.id === id), S2 = [suivante(e, M, c)].find(x => x && x.l.chapitre === ici?.chapitre), fini = g.coffre > 0, T = prochaineTenue(e); vient = { id, k }; suivi.publie(e, null); document.onkeydown = null; let i = 0;
     const gain = (titre, petit, plus, reste = '', classe = '') => `<li class="${classe}" style="--n:${i++}"><span><b>${titre}</b>${petit ? `<small>${petit}</small>` : ''}</span>${plus ? `<span class="plus">+${plus}${coquille()}</span>` : ''}${reste}</li>`;
-    ecran('cahier lecon', `<main class="page fin">${crabe(e, p >= .5 ? 'joie' : 'content')}<h1>${fini ? 'Escale terminée !' : p === 1 ? k ? 'Sans faute !' : 'Cours terminé !' : p >= .75 ? 'Bien joué !' : p >= .5 ? 'Étape franchie !' : 'Étape franchie, à revoir'}</h1><p>${total ? `${pl(bons, 'bonne réponse', 'bonnes réponses')} sur ${total} du premier coup` : l.titre}</p>${k === 2 ? etoiles(points(e.faits[id])) : ''}
-      <ul class="gains">${gain(g.neuve ? 'Étape réussie' : 'Étape refaite', '', g.etape)}${g.coffre ? gain('Coffre de l’escale', g.escale, g.coffre, '', 'cadeau') : gain(g.escale, `${pl(g.n, 'étape')} sur ${g.sur} avant le coffre`, 0, jauge(g.n, g.sur))}${g.jour ? gain('Journée gagnée', 'Tu peux t’arrêter là, ou continuer pour le plaisir.', g.jour, '', 'cadeau') : n < JOURNEE ? gain('Aujourd’hui', `Encore ${pl(JOURNEE - n, 'étape')}`, 0, trois(n)) : ''}${g.tenue ? `<li class="cadeau" style="--n:${i++}"><span><b>Nouvelle tenue</b><small>${g.tenue.nom}</small></span>${pince({ couleur: e.couleur, tenue: g.tenue.id, humeur: 'joie' })}</li>` : T ? gain(T.nom, `Encore ${pl(T.prix - e.coq, 'coquillage')}`, 0, jauge(e.coq, T.prix)) : ''}</ul>
+    ecran('cahier lecon', `<main class="page fin">${crabe(e, p >= .5 ? 'joie' : 'content')}<h1>${fini ? 'Chapitre terminé !' : p === 1 ? k ? 'Sans faute !' : 'Cours terminé !' : p >= .75 ? 'Bien joué !' : p >= .5 ? 'Étape franchie !' : 'Étape franchie, à revoir'}</h1><p>${total ? `${pl(bons, 'bonne réponse', 'bonnes réponses')} sur ${total} du premier coup` : l.titre}</p>${k === 2 ? etoiles(points(e.faits[id])) : ''}
+      <ul class="gains">${gain(g.neuve ? 'Étape réussie' : 'Étape refaite', '', g.etape)}${g.coffre ? gain('Chapitre terminé', g.escale, g.coffre, '', 'cadeau') : gain(g.escale, `${pl(g.n, 'étape')} sur ${g.sur} dans ce chapitre`, 0, jauge(g.n, g.sur))}${g.jour ? gain('Journée gagnée', 'Tu peux t’arrêter là, ou continuer pour le plaisir.', g.jour, '', 'cadeau') : n < JOURNEE ? gain('Aujourd’hui', `Encore ${pl(JOURNEE - n, 'étape')}`, 0, trois(n)) : ''}${g.tenue ? `<li class="cadeau" style="--n:${i++}"><span><b>Nouvelle tenue</b><small>${g.tenue.nom}</small></span>${pince({ couleur: e.couleur, tenue: g.tenue.id, humeur: 'joie' })}</li>` : T ? gain(T.nom, `Encore ${pl(T.prix - e.coq, 'coquillage')}`, 0, jauge(e.coq, T.prix)) : ''}</ul>
       ${rate.length ? `<section class="arevoir"><h2>À revoir</h2><ul>${rate.slice(0, 4).map(t => `<li>${ech(t)}</li>`).join('')}</ul></section>` : ''}</main>
-      <footer><div class="bas">${p < .5 ? `<button type="button" id="encore" class="lire">Refaire</button>` : ''}${g.tenue ? '<button type="button" id="mets" class="lire">La porter</button>' : ''}<a class="gros" href="${chemin}">${S2 ? 'Continuer' : 'Voir le parcours'}</a></div></footer>`, mid);
+      <footer><div class="bas">${p < .5 ? `<button type="button" id="encore" class="lire">Refaire</button>` : ''}${g.tenue ? '<button type="button" id="mets" class="lire">La porter</button>' : ''}${S2 ? `<a class="lire" href="${chemin}">Chapitres</a><a class="gros" href="#/lecon/${S2.l.id}/${S2.k}${dans(M, S2.l.id)}">${S2.l.id === id ? COURT[S2.k] : 'Leçon suivante'}</a>` : `<a class="gros" href="${chemin}">Voir les chapitres</a>`}</div></footer>`, mid);
     app.style.setProperty('--pied', $('footer').offsetHeight + 'px'); son(fini || g.jour || g.tenue ? 'coffre' : 'fini'); [...app.querySelectorAll('.gains li')].forEach((li, n) => { if (li.querySelector('.plus')) son('coquille', n * 2, .75 + n * .16); }); if (p >= .5) confettis(fini || g.jour ? 80 : 40);
     if ($('#encore')) $('#encore').onclick = exos; if ($('#mets')) $('#mets').onclick = ev => { e.tenue = g.tenue.id; garde(); son('coquille'); $('.fin>.pince').outerHTML = crabe(e, 'joie'); ev.currentTarget.remove(); };
   }
@@ -265,7 +263,7 @@ function route() {
   quitte(); quitte = () => { }; document.querySelector('.confettis')?.remove(); app.onclick = null; document.querySelectorAll('dialog').forEach(d => d.close());
   const h = decodeURIComponent(location.hash); if (h.startsWith('#suivi=')) { history.replaceState(null, '', '#/rejoindre'); return code(h); }
   const [a, ...r] = h.replace(/^#\/?/, '').split('/');
-  if (a === 'bureau') bureau(); else if (a === 'tenues') tenues(); else if (a === 'parcours') parcours(r[0], r[1]); else if (a === 'lecon') ouvreLecon(r.slice(0, 4).join('/'), r[4], r[5]); else if (a === 'parent') parent(); else if (a === 'inviter') inviter(r[0]); else if (a === 'suivi') suivre(r[0]);
+  if (a === 'bureau') bureau(); else if (a === 'tenues') tenues(); else if (a === 'parcours') chapitres(r[0], r[1]); else if (a === 'lecon') ouvreLecon(r.slice(0, 4).join('/'), r[4], r[5]); else if (a === 'parent') parent(); else if (a === 'inviter') inviter(r[0]); else if (a === 'suivi') suivre(r[0]);
   else if (a === 'ici') { const e = S.enfants.find(x => x.id === r[0]); e ? carnet(e) : va('parent'); } else if (a === 'code') code();
   else if (a === 'rappel') { const e = S.enfants.find(x => x.id === r[0]); if (e) { S.moi = e.id; garde(); } location.replace(!e ? '#/' : matiere(r[1]) ? `#/parcours/${r[1]}/${e.classe}` : '#/bureau'); } else accueil();
 }
