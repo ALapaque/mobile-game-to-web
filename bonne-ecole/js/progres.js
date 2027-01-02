@@ -1,4 +1,4 @@
-// La progression. Une leçon tient en trois étapes courtes ; un chapitre est une escale, avec un coffre au bout ; une année a une arrivée, le phare.
+// La progression. Une leçon tient en trois étapes courtes ; un chapitre fini rapporte des coquillages en plus (son « coffre », dans la sauvegarde). Rien n'est fermé : on commence par le chapitre que l'on veut.
 import { MATIERES, matiere, lecons, lecon } from '../programme/index.js';
 import { TENUES } from './pince.js';
 import { jour, garde, de, note } from './save.js';
@@ -14,8 +14,13 @@ const escale = (M, c, id) => { const l = lecons(M, c), x = l.find(x => x.id === 
 /** Le nom du coffre d'un chapitre. Un chapitre fait seulement de leçons citées n'en a pas : leur coffre est dans leur cahier. */
 export const coffre = (M, c, l) => l.some(x => !x.citee) ? `${M.id}/${c}/${l[0].chapitre.id}` : null;
 export const escaleFinie = (e, l) => l.length > 0 && l.every(x => nbFaites(e.faits[x.id]) === 3);
-/** La prochaine étape d'une matière : la suite d'une leçon commencée, sinon la première jamais faite. */
-export function suivante(e, M, c) { const l = lecons(M, c), x = l.find(x => { const n = nbFaites(e.faits[x.id]); return n && n < 3; }) || l.find(x => !nbFaites(e.faits[x.id])); return x ? { l: x, M, k: [0, 1, 2].find(k => !faite(e.faits[x.id], k)) } : null; }
+/** La leçon travaillée en dernier dans une matière, ou rien. */
+export const derniere = (e, M, c) => lecons(M, c).filter(x => nbFaites(e.faits[x.id])).sort((a, b) => e.faits[b.id].le - e.faits[a.id].le)[0];
+/** La prochaine étape d'une matière : là où l'enfant en est en classe. La leçon travaillée en dernier, puis le reste de son chapitre, puis les chapitres suivants ; ceux qu'il a passés viennent à la fin. */
+export function suivante(e, M, c) {
+  const l = lecons(M, c), d = derniere(e, M, c), i = d ? l.findIndex(x => x.id === d.id) : 0, reste = x => nbFaites(e.faits[x.id]) < 3, tour = [...l.slice(i), ...l.slice(0, i)];
+  const x = (d && reste(d) && d) || (d && l.find(y => y.chapitre === d.chapitre && reste(y))) || tour.find(reste); return x ? { l: x, M, k: [0, 1, 2].find(k => !faite(e.faits[x.id], k)) } : null;
+}
 /** Les jours où l'enfant a travaillé, d'affilée. Deux jours de repos ne cassent pas la série : c'est l'école, pas une corvée. */
 export function serie(e) { const a = Object.keys(e.etapes).filter(j => e.etapes[j] > 0).sort().reverse(); let n = 0, avant = Date.parse(jour()); for (const j of a) { const t = Date.parse(j); if (avant - t > 3 * 864e5 + 36e5) break; n++; avant = t; } return n; }
 export const aujourdhui = e => e.etapes[jour()] || 0;
